@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Python Discord Bots | Avinaba Maity</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060913'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2310b981' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2310b981'%3EAM%3C/text%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-dot"></span>Avinaba Maity</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="discord-bots.html" class="active">Discord Bots</a>
+        <a href="web-scraping.html">Web Scraping</a>
+        <a href="ui-ux.html">UI/UX</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="avinaba_maity_cv.pdf" download class="nav-cv">Download CV</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html" onclick="closeMobileMenu()">Home</a>
+      <a href="discord-bots.html" class="active" onclick="closeMobileMenu()">Discord Bots</a>
+      <a href="web-scraping.html" onclick="closeMobileMenu()">Web Scraping</a>
+      <a href="ui-ux.html" onclick="closeMobileMenu()">UI/UX</a>
+      <a href="index.html#contact" onclick="closeMobileMenu()">Contact</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-hero reveal">
+      <div class="breadcrumb"><a href="index.html">← Back to Home</a> / <span>Discord Bots</span></div>
+      <h1>Custom <span class="gradient-text">Python Discord Bots</span> Built for 24/7 Uptime</h1>
+      <p class="hero-sub">
+        From clean moderation and ticket panels to database-backed economy, verification, and API integrations—engineered in <code>discord.py</code> and deployed ready to run.
+      </p>
+      <div class="btn-row">
+        <a href="https://www.fiverr.com/s/lr3QmZe" target="_blank" class="btn btn-primary">Order on Fiverr</a>
+        <a href="index.html#contact" class="btn btn-secondary">Request Custom Quote</a>
+      </div>
+    </div>
+
+    <!-- What I Build -->
+    <section class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-label">01 // Features</div>
+          <h2>What Your Bot Can Do</h2>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card spotlight">
+          <h3>Interactive Slash Commands & UI</h3>
+          <p>Modern <code>/commands</code>, custom embeds, interactive buttons, dropdown select menus, and modal forms that feel native to Discord.</p>
+          <div class="pills"><span class="pill">/slash</span><span class="pill">Buttons</span><span class="pill">Modals</span></div>
+        </div>
+        <div class="card spotlight">
+          <h3>Moderation, Tickets & Roles</h3>
+          <p>Automated welcome cards, button-based verification, private support ticket channels with transcripts, auto-roles, and full audit logging.</p>
+          <div class="pills"><span class="pill">Tickets</span><span class="pill">Auto-Roles</span><span class="pill">Logs</span></div>
+        </div>
+        <div class="card spotlight">
+          <h3>APIs, Databases & 24/7 Hosting</h3>
+          <p>Persistent SQLite/PostgreSQL storage, external REST API hooks (webhooks, live alerts, crypto/game stats), and Render cloud deployment.</p>
+          <div class="pills"><span class="pill">SQLite</span><span class="pill">REST APIs</span><span class="pill">Render</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages -->
+    <section class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-label">02 // Packages</div>
+          <h2>Transparent Pricing</h2>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card spotlight">
+          <span class="price-badge">BASIC</span>
+          <div class="tier-price">$30</div>
+          <div class="tier-sub">2–3 Days Delivery • 1 Revision</div>
+          <ul class="feature-list">
+            <li>Up to 5 custom slash commands</li>
+            <li>Clean embeds & welcome / auto-role setup</li>
+            <li>Clean Python source code + README</li>
+            <li>Free cloud hosting setup guide</li>
+          </ul>
+          <a href="https://www.fiverr.com/s/lr3QmZe" target="_blank" class="btn btn-secondary">Order Basic</a>
+        </div>
+
+        <div class="card spotlight card-featured">
+          <span class="price-badge">STANDARD • POPULAR</span>
+          <div class="tier-price">$60</div>
+          <div class="tier-sub">4 Days Delivery • 2 Revisions</div>
+          <ul class="feature-list">
+            <li>Up to 12 slash commands + buttons/menus</li>
+            <li>Ticket system, moderation & audit logs</li>
+            <li>Database integration (SQLite / JSON)</li>
+            <li>Full 24/7 cloud hosting deployment</li>
+          </ul>
+          <a href="https://www.fiverr.com/s/lr3QmZe" target="_blank" class="btn btn-primary">Order Standard</a>
+        </div>
+
+        <div class="card spotlight">
+          <span class="price-badge">PREMIUM</span>
+          <div class="tier-price">$100+</div>
+          <div class="tier-sub">7 Days Delivery • 3 Revisions</div>
+          <ul class="feature-list">
+            <li>Full custom server automation suite</li>
+            <li>External API & webhook integrations</li>
+            <li>Persistent database + role permissions</li>
+            <li>24/7 deployment + 7-day priority support</li>
+          </ul>
+          <a href="index.html#contact" class="btn btn-secondary">Discuss Custom Bot</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-label">03 // FAQ</div>
+          <h2>Discord Bot Questions</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">Do I get full ownership of the source code?<span class="faq-icon">+</span></button>
+          <div class="faq-a"><p>Yes. Every package includes the clean, well-commented Python source code and a README so you can modify or self-host it anytime.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How does 24/7 free cloud hosting work?<span class="faq-icon">+</span></button>
+          <div class="faq-a"><p>For lightweight bots, I deploy on Render with an HTTP keep-alive endpoint and UptimeRobot monitoring at $0/month. For high-traffic bots, I can deploy to your VPS (DigitalOcean, Hetzner, Railway, etc.).</p></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Avinaba Maity • Python Discord Bot Developer</span>
+      <a href="index.html" class="project-link">← Back to Portfolio</a>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
