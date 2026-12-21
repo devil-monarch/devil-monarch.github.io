@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Figma UI/UX Prototyping | Avinaba Maity</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060913'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2310b981' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2310b981'%3EAM%3C/text%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-dot"></span>Avinaba Maity</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="discord-bots.html">Discord Bots</a>
+        <a href="web-scraping.html">Web Scraping</a>
+        <a href="ui-ux.html" class="active">UI/UX</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="avinaba_maity_cv.pdf" download class="nav-cv">Download CV</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html" onclick="closeMobileMenu()">Home</a>
+      <a href="discord-bots.html" onclick="closeMobileMenu()">Discord Bots</a>
+      <a href="web-scraping.html" onclick="closeMobileMenu()">Web Scraping</a>
+      <a href="ui-ux.html" class="active" onclick="closeMobileMenu()">UI/UX</a>
+      <a href="index.html#contact" onclick="closeMobileMenu()">Contact</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-hero reveal">
+      <div class="breadcrumb"><a href="index.html">← Back to Home</a> / <span>UI/UX Prototyping</span></div>
+      <h1>Clean <span class="gradient-text">Figma Wireframes</span> & Clickable Prototypes</h1>
+      <p class="hero-sub">
+        Structured user flows, modern dark/light UI systems, and developer-ready Figma files so you can validate your app or landing page before writing code.
+      </p>
+      <div class="btn-row">
+        <a href="index.html#contact" class="btn btn-primary">Request a Design Quote</a>
+        <a href="index.html#projects" class="btn btn-secondary">View Portfolio</a>
+      </div>
+    </div>
+
+    <section class="reveal">
+      <div class="grid">
+        <div class="card spotlight">
+          <span class="price-badge">STARTER</span>
+          <div class="tier-price">$25</div>
+          <div class="tier-sub">2–3 Days Delivery • 2 Revisions</div>
+          <ul class="feature-list">
+            <li>Up to 3 clean screens (Web or Mobile)</li>
+            <li>Structured layout & typography hierarchy</li>
+            <li>Organized Figma source file</li>
+          </ul>
+          <a href="index.html#contact" class="btn btn-secondary">Book Starter</a>
+        </div>
+
+        <div class="card spotlight card-featured">
+          <span class="price-badge">STANDARD</span>
+          <div class="tier-price">$55</div>
+          <div class="tier-sub">4–5 Days Delivery • 3 Revisions</div>
+          <ul class="feature-list">
+            <li>Up to 8 screens + clickable Figma prototype</li>
+            <li>Reusable color, button & text style guide</li>
+            <li>Developer-ready spacing & asset export</li>
+          </ul>
+          <a href="index.html#contact" class="btn btn-primary">Book Standard</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Avinaba Maity • UI/UX Prototyping</span>
+      <a href="index.html" class="project-link">← Back to Portfolio</a>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
