@@ -83,7 +83,7 @@
       top: 0;
       z-index: 50;
       backdrop-filter: blur(14px);
-      background: rgba(6, 9, 19, 0.75);
+      background: rgba(6, 9, 19, 0.78);
       border-bottom: 1px solid var(--border);
     }
 
@@ -115,7 +115,7 @@
 
     .nav-links {
       display: flex;
-      gap: 1.75rem;
+      gap: 1.5rem;
       align-items: center;
     }
 
@@ -131,9 +131,22 @@
       color: var(--text);
     }
 
+    .nav-cv {
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0 !important;
+      background: rgba(16, 185, 129, 0.08);
+      font-size: 0.84rem !important;
+    }
+
+    .nav-cv:hover {
+      background: rgba(16, 185, 129, 0.18);
+    }
+
     /* Hero Section */
     .hero {
-      padding: 5.5rem 0 4.5rem;
+      padding: 5.2rem 0 4rem;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 3rem;
@@ -177,7 +190,7 @@
     }
 
     h1 {
-      font-size: clamp(2.4rem, 4.5vw, 3.5rem);
+      font-size: clamp(2.35rem, 4.4vw, 3.45rem);
       font-weight: 800;
       line-height: 1.12;
       letter-spacing: -0.03em;
@@ -192,7 +205,7 @@
 
     .hero-sub {
       color: var(--muted);
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       max-width: 540px;
       margin-bottom: 2rem;
     }
@@ -200,21 +213,22 @@
     .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.85rem;
+      gap: 0.75rem;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      padding: 0.78rem 1.35rem;
+      gap: 0.45rem;
+      padding: 0.75rem 1.25rem;
       border-radius: 10px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
       border: none;
+      font-family: inherit;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
@@ -355,6 +369,8 @@
       border-radius: 14px;
       padding: 1.65rem;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
       transition: transform 0.25s ease, border-color 0.25s ease;
       backdrop-filter: blur(10px);
     }
@@ -382,6 +398,14 @@
       opacity: 1;
     }
 
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.1rem;
+      gap: 0.75rem;
+    }
+
     .card-icon {
       width: 40px;
       height: 40px;
@@ -395,7 +419,19 @@
       font-family: "JetBrains Mono", monospace;
       font-weight: 700;
       font-size: 0.95rem;
-      margin-bottom: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .price-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #67e8f9;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.28);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .card h3 {
@@ -408,6 +444,7 @@
       color: var(--muted);
       font-size: 0.93rem;
       margin-bottom: 1.25rem;
+      flex-grow: 1;
     }
 
     .pills {
@@ -424,6 +461,67 @@
       border: 1px solid rgba(16, 185, 129, 0.2);
       padding: 0.24rem 0.6rem;
       border-radius: 6px;
+    }
+
+    /* Project Media Preview Slot */
+    .project-media {
+      width: 100%;
+      height: 155px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(6, 182, 212, 0.06));
+      margin-bottom: 1.15rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      position: relative;
+    }
+
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-placeholder-title {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      color: #a7f3d0;
+      margin-bottom: 0.25rem;
+    }
+
+    .media-placeholder-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .project-links {
+      display: flex;
+      gap: 0.9rem;
+      margin-top: 1.1rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-link {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #a7f3d0;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-link:hover {
+      color: #22d3ee;
+      transform: translateX(2px);
     }
 
     /* Filter Tabs */
@@ -460,26 +558,153 @@
       display: none;
     }
 
-    /* Contact CTA */
-    .cta-box {
-      margin-top: 1rem;
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(6, 20, 26, 0.9));
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      border-radius: 18px;
-      padding: 3rem 2rem;
-      text-align: center;
+    /* 3-Step Workflow Strip */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .step-card {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
       position: relative;
-      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.25s ease;
     }
 
-    .cta-box h2 {
-      margin-bottom: 0.65rem;
+    .step-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
     }
 
-    .cta-box p {
+    .step-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+      display: inline-block;
+    }
+
+    .step-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
       color: var(--muted);
-      max-width: 520px;
-      margin: 0 auto 1.75rem;
+    }
+
+    /* Reviews Section */
+    .review-banner {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px dashed rgba(16, 185, 129, 0.35);
+      border-radius: 14px;
+      padding: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .review-banner h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .review-banner p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 600px;
+    }
+
+    /* Contact Section + Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 2rem;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(6, 20, 26, 0.88));
+      border: 1px solid rgba(16, 185, 129, 0.26);
+      border-radius: 18px;
+      padding: 2.5rem;
+    }
+
+    .contact-info h2 {
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .contact-meta span {
+      color: var(--accent);
+      font-family: "JetBrains Mono", monospace;
+      margin-right: 0.4rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(6, 9, 19, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.78rem 0.95rem;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .form-status {
+      font-size: 0.86rem;
+      min-height: 1.2rem;
+      color: #a7f3d0;
     }
 
     /* Footer */
@@ -534,9 +759,15 @@
 
     /* Responsive */
     @media (max-width: 860px) {
-      .hero {
+      .hero,
+      .contact-grid {
         grid-template-columns: 1fr;
+      }
+      .hero {
         padding: 3.5rem 0 2.5rem;
+      }
+      .contact-grid {
+        padding: 1.65rem;
       }
       .nav-links {
         display: none;
@@ -556,8 +787,11 @@
       </a>
       <div class="nav-links">
         <a href="#services">Services</a>
+        <a href="#process">How I Work</a>
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
+        <!-- Upload avinaba_maity_cv.pdf to your GitHub repo root -->
+        <a href="avinaba_maity_cv.pdf" download class="nav-cv">Download CV</a>
       </div>
     </div>
   </nav>
@@ -577,11 +811,12 @@
           Computer Science & AI Engineering student in Kolkata. I engineer custom Discord bots, automated web scrapers, workflow scripts, and clean Figma prototypes that save time and scale smoothly.
         </p>
         <div class="btn-row">
-          <button class="btn btn-primary" onclick="copyEmail()">Copy Email</button>
+          <a href="avinaba_maity_cv.pdf" download class="btn btn-primary">Download CV</a>
+          <button class="btn btn-secondary" onclick="copyEmail()">Copy Email</button>
           <!-- REPLACE THE LINKS BELOW WITH YOUR ACTUAL PROFILES -->
           <a href="https://github.com/devil-monarch" target="_blank" class="btn btn-secondary">GitHub</a>
           <a href="https://linkedin.com/in/avinaba-maity-251b7735a" target="_blank" class="btn btn-secondary">LinkedIn</a>
-          <a href="https://fiverr.com/YOUR_FIVERR" target="_blank" class="btn btn-secondary">Fiverr</a>
+          <a href="https://www.fiverr.com/s/RVBZVyx" target="_blank" class="btn btn-secondary">Fiverr</a>
         </div>
       </div>
 
@@ -599,18 +834,21 @@
       </div>
     </section>
 
-    <!-- Services -->
+    <!-- Services + Starting Prices -->
     <section id="services" class="reveal">
       <div class="section-head">
         <div>
-          <div class="section-label">01 // Capabilities</div>
+          <div class="section-label">01 // Capabilities & Rates</div>
           <h2>What I Can Build For You</h2>
         </div>
       </div>
 
       <div class="grid">
         <div class="card spotlight">
-          <div class="card-icon">&gt;_</div>
+          <div class="card-top">
+            <div class="card-icon">&gt;_</div>
+            <span class="price-badge">From $30 / ₹2,500</span>
+          </div>
           <h3>Custom Discord Bots</h3>
           <p>Slash commands, music bots, ticket systems, moderation logs, and API integrations—hosted 24/7 on Render with automated uptime monitoring.</p>
           <div class="pills">
@@ -621,7 +859,10 @@
         </div>
 
         <div class="card spotlight">
-          <div class="card-icon">{}</div>
+          <div class="card-top">
+            <div class="card-icon">{}</div>
+            <span class="price-badge">From $25 / ₹2,000</span>
+          </div>
           <h3>Web Scraping & Automation</h3>
           <p>Clean Python scripts that extract leads, prices, or listings into CSV/Excel sheets and automate repetitive file or notification workflows.</p>
           <div class="pills">
@@ -632,7 +873,10 @@
         </div>
 
         <div class="card spotlight">
-          <div class="card-icon">UI</div>
+          <div class="card-top">
+            <div class="card-icon">UI</div>
+            <span class="price-badge">From $25 / ₹2,000</span>
+          </div>
           <h3>UI/UX Prototyping</h3>
           <p>Modern wireframes, clickable app and web prototypes, and cohesive typography and color systems crafted in Figma.</p>
           <div class="pills">
@@ -644,11 +888,39 @@
       </div>
     </section>
 
-    <!-- Projects -->
+    <!-- How I Work (3-Step Strip) -->
+    <section id="process" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-label">02 // Workflow</div>
+          <h2>How I Work</h2>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">STEP 01</span>
+          <h3>Scope & Transparent Quote</h3>
+          <p>Share your requirements or workflow bottleneck. You get a clear breakdown of features, timeline, and fixed pricing within 24 hours.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">STEP 02</span>
+          <h3>Build & Live Demo</h3>
+          <p>I build and test locally, then share a live video walkthrough or test server link so you can verify everything works before final delivery.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">STEP 03</span>
+          <h3>Deploy & Clean Handover</h3>
+          <p>You receive clean, well-documented code with a step-by-step README—plus optional cloud hosting setup on Render with uptime monitoring.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects (With Media Slots & GitHub Links) -->
     <section id="projects" class="reveal">
       <div class="section-head">
         <div>
-          <div class="section-label">02 // Selected Work</div>
+          <div class="section-label">03 // Selected Work</div>
           <h2>Featured Projects</h2>
         </div>
         <div class="filter-tabs">
@@ -661,6 +933,12 @@
 
       <div class="grid">
         <div class="card spotlight project-card" data-category="automation">
+          <div class="project-media">
+            <!-- TO ADD A SCREENSHOT/GIF: Replace the two <div> lines below with:
+                 <img src="images/discord-bot.gif" alt="Custom Discord Bot Demo" /> -->
+            <div class="media-placeholder-title">[ Discord Bot Demo / GIF ]</div>
+            <div class="media-placeholder-sub">Slash commands • Cloud keep-alive</div>
+          </div>
           <h3>Custom Discord Music & Utility Bots</h3>
           <p>Engineered and deployed multiple Python Discord bots featuring manual slash-command syncing, private server access controls, HTTP keep-alive servers, and UptimeRobot monitoring.</p>
           <div class="pills">
@@ -668,9 +946,17 @@
             <span class="pill">Cloud Hosting</span>
             <span class="pill">UptimeRobot</span>
           </div>
+          <div class="project-links">
+            <a href="https://github.com/YOUR_USERNAME" target="_blank" class="project-link">View on GitHub →</a>
+          </div>
         </div>
 
         <div class="card spotlight project-card" data-category="design">
+          <div class="project-media">
+            <!-- TO ADD A SCREENSHOT: Replace with <img src="images/figma-ui.png" alt="Figma UI Preview" /> -->
+            <div class="media-placeholder-title">[ Figma Prototype Preview ]</div>
+            <div class="media-placeholder-sub">Wireframes • Typography & Color System</div>
+          </div>
           <h3>Interactive UI/UX Prototype & System</h3>
           <p>Designed hybrid wireframes, structured typography and color guides, and clickable user flows in Figma for clean, conversion-focused interfaces.</p>
           <div class="pills">
@@ -678,9 +964,17 @@
             <span class="pill">Prototyping</span>
             <span class="pill">UI/UX</span>
           </div>
+          <div class="project-links">
+            <a href="#contact" class="project-link">Request Figma Link →</a>
+          </div>
         </div>
 
         <div class="card spotlight project-card" data-category="systems">
+          <div class="project-media">
+            <!-- TO ADD A SCREENSHOT: Replace with <img src="images/systems.png" alt="Systems Architecture" /> -->
+            <div class="media-placeholder-title">[ Systems & Low-Level Lab ]</div>
+            <div class="media-placeholder-sub">OS Kernels • Virtualization • Debugging</div>
+          </div>
           <h3>Kernel, Virtualization & OS Architecture</h3>
           <p>Hands-on academic projects exploring kernel memory management, process scheduling, hypervisor resource abstraction, and executable debugging fundamentals.</p>
           <div class="pills">
@@ -688,20 +982,86 @@
             <span class="pill">Linux</span>
             <span class="pill">Networking</span>
           </div>
+          <div class="project-links">
+            <a href="https://github.com/devil-monarch" target="_blank" class="project-link">View Repositories →</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="reveal">
-      <div class="cta-box">
-        <div class="section-label">03 // Get In Touch</div>
-        <h2>Need a bot, script, or prototype?</h2>
-        <p>Send a quick message describing what you need built. I’ll reply with a clear scope, timeline, and fair quote.</p>
-        <div class="btn-row" style="justify-content: center;">
-          <a href="mailto:avinaba.maity0@gmail.com" class="btn btn-primary">Email avinaba.maity0@gmail.com</a>
-          <button class="btn btn-secondary" onclick="copyEmail()">Copy Address</button>
+    <!-- Client Reviews (Ready to Expand) -->
+    <section id="reviews" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-label">04 // Client Feedback</div>
+          <h2>Reviews & Guarantees</h2>
         </div>
+      </div>
+
+      <div class="review-banner">
+        <div>
+          <h3>Verified Client Reviews Coming Soon</h3>
+          <p>Currently onboarding my first batch of freelance clients at introductory rates. Every project includes clean source code, a live working demo before final payment, and responsive support.</p>
+        </div>
+        <a href="#contact" class="btn btn-secondary">Book a Starter Slot</a>
+      </div>
+
+      <!--
+      WHEN YOU GET YOUR FIRST 2-3 REVIEWS, DELETE THE .review-banner ABOVE AND UNCOMMENT THIS GRID:
+      <div class="grid">
+        <div class="card">
+          <p>"Avinaba built our custom Discord ticket bot in 2 days and set up 24/7 hosting without a single hiccup."</p>
+          <div class="pills"><span class="pill">★★★★★ • Fiverr Client</span></div>
+        </div>
+        <div class="card">
+          <p>"Super clean Python scraper with clear documentation. Saved our team hours every week."</p>
+          <div class="pills"><span class="pill">★★★★★ • Upwork Client</span></div>
+        </div>
+      </div>
+      -->
+    </section>
+
+    <!-- Contact + Working Form -->
+    <section id="contact" class="reveal">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="section-label">05 // Get In Touch</div>
+          <h2>Need a bot, script, or prototype?</h2>
+          <p>Tell me what you want built and your rough timeline. I’ll reply directly to your email with a clear plan and fair quote.</p>
+          <div class="contact-meta">
+            <div><span>EMAIL:</span> avinaba.maity0@gmail.com</div>
+            <div><span>BASE:</span> Kolkata, India (IST / Remote Worldwide)</div>
+            <div><span>REPLY:</span> Usually within 12–24 hours</div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-secondary" onclick="copyEmail()">Copy Email</button>
+            <a href="avinaba_maity_cv.pdf" download class="btn btn-secondary">Download CV</a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+          <!-- GET YOUR FREE KEY AT https://web3forms.com AND PASTE IT BELOW -->
+          <input type="hidden" name="access_key" value="13112e7a-50a3-44fb-9487-5772eabdbd51" />
+          <input type="hidden" name="subject" value="New Portfolio Inquiry for Avinaba Maity" />
+
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g., Alex" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Project Details</label>
+            <textarea id="message" name="message" placeholder="Tell me about the Discord bot, Python script, scraper, or UI you need..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submitBtn">Send Message</button>
+          <div class="form-status" id="formStatus"></div>
+        </form>
       </div>
     </section>
 
@@ -757,7 +1117,7 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
@@ -781,14 +1141,59 @@
       });
     });
 
-    // 5. One-Click Email Copy + Toast
+    // 5. Toast Helper & One-Click Email Copy
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+
     function copyEmail() {
       navigator.clipboard.writeText("avinaba.maity0@gmail.com").then(() => {
-        const toast = document.getElementById("toast");
-        toast.classList.add("show");
-        setTimeout(() => toast.classList.remove("show"), 2600);
+        showToast("Email copied to clipboard!");
       });
     }
+
+    // 6. Contact Form Submission (Web3Forms AJAX)
+    const form = document.getElementById("contactForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const formStatus = document.getElementById("formStatus");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+
+      if (formData.get("access_key") === "YOUR_WEB3FORMS_ACCESS_KEY") {
+        formStatus.textContent = "Form not activated yet — please email avinaba.maity0@gmail.com directly.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      formStatus.textContent = "";
+
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: formData
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          form.reset();
+          formStatus.textContent = "Message sent! I'll reply within 24 hours.";
+          showToast("Message sent successfully!");
+        } else {
+          formStatus.textContent = "Something went wrong. Please email me directly.";
+        }
+      } catch (err) {
+        formStatus.textContent = "Network error. Please email avinaba.maity0@gmail.com.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Message";
+      }
+    });
   </script>
 </body>
 </html>
