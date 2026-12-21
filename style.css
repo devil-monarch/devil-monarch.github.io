@@ -614,7 +614,7 @@ h2 { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.02em; }
 /* Project Media Preview Slot */
 .project-media {
   width: 100%;
-  height: 155px;
+  aspect-ratio: 16 / 9;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(6, 182, 212, 0.06));
@@ -625,7 +625,6 @@ h2 { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.02em; }
   align-items: center;
   justify-content: center;
   text-align: center;
-  
 }
 
 .project-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
