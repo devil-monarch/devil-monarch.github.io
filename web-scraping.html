@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Web Scraping & Data Extraction | Avinaba Maity</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060913'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2310b981' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2310b981'%3EAM%3C/text%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-dot"></span>Avinaba Maity</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="discord-bots.html">Discord Bots</a>
+        <a href="web-scraping.html" class="active">Web Scraping</a>
+        <a href="ui-ux.html">UI/UX</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="avinaba_maity_cv.pdf" download class="nav-cv">Download CV</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html" onclick="closeMobileMenu()">Home</a>
+      <a href="discord-bots.html" onclick="closeMobileMenu()">Discord Bots</a>
+      <a href="web-scraping.html" class="active" onclick="closeMobileMenu()">Web Scraping</a>
+      <a href="ui-ux.html" onclick="closeMobileMenu()">UI/UX</a>
+      <a href="index.html#contact" onclick="closeMobileMenu()">Contact</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-hero reveal">
+      <div class="breadcrumb"><a href="index.html">← Back to Home</a> / <span>Web Scraping</span></div>
+      <h1>Automated <span class="gradient-text">Python Web Scraping</span> Into Clean Excel & CSV</h1>
+      <p class="hero-sub">
+        Turn messy websites, product catalogs, and directories into clean, deduplicated spreadsheets—built with BeautifulSoup, Playwright, Selenium, and Pandas.
+      </p>
+      <div class="btn-row">
+        <a href="https://www.fiverr.com/s/BbwZWvb" target="_blank" class="btn btn-primary">Order on Fiverr</a>
+        <a href="index.html#contact" class="btn btn-secondary">Send Target URL for Quote</a>
+      </div>
+    </div>
+
+    <!-- Sample Output Preview -->
+    <section class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-label">01 // Clean Output Example</div>
+          <h2>From Raw Webpages to Ready-to-Use Data</h2>
+        </div>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Product_Name</th>
+              <th>Category</th>
+              <th>Price_USD</th>
+              <th>Rating</th>
+              <th>Stock_Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Mechanical Keyboard 75%</td><td>Peripherals</td><td>$89.99</td><td>4.8 (312)</td><td>In Stock</td></tr>
+            <tr><td>USB-C Docking Station</td><td>Accessories</td><td>$49.50</td><td>4.6 (184)</td><td>In Stock</td></tr>
+            <tr><td>27" 144Hz IPS Monitor</td><td>Displays</td><td>$219.00</td><td>4.9 (520)</td><td>Low Stock</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Packages (Matches your Fiverr $30 / $60 / $100 tiers) -->
+    <section class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-label">02 // Packages</div>
+          <h2>Scraping & Automation Tiers</h2>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card spotlight">
+          <span class="price-badge">BASIC</span>
+          <div class="tier-price">$30</div>
+          <div class="tier-sub">3 Days Delivery • 1 Revision</div>
+          <ul class="feature-list">
+            <li>Scrape 1 static website (up to 500 records)</li>
+            <li>Clean formatting & deduplication</li>
+            <li>Delivered in Excel (.xlsx), CSV, or JSON</li>
+            <li>Optional reusable Python script (+$15)</li>
+          </ul>
+          <a href="https://www.fiverr.com/s/BbwZWvb" target="_blank" class="btn btn-secondary">Order Basic</a>
+        </div>
+
+        <div class="card spotlight card-featured">
+          <span class="price-badge">STANDARD • POPULAR</span>
+          <div class="tier-price">$60</div>
+          <div class="tier-sub">4 Days Delivery • 2 Revisions</div>
+          <ul class="feature-list">
+            <li>Scrape up to 2 sites (up to 3,000 records)</li>
+            <li>Handles JavaScript / dynamic pages</li>
+            <li>Reusable Python source code + README</li>
+            <li>Excel, CSV, JSON, or Google Sheets</li>
+          </ul>
+          <a href="https://www.fiverr.com/s/BbwZWvb" target="_blank" class="btn btn-primary">Order Standard</a>
+        </div>
+
+        <div class="card spotlight">
+          <span class="price-badge">PREMIUM</span>
+          <div class="tier-price">$100</div>
+          <div class="tier-sub">7 Days Delivery • 3 Revisions</div>
+          <ul class="feature-list">
+            <li>Up to 3 complex / multi-page sources</li>
+            <li>Advanced data cleaning with Pandas</li>
+            <li>Automated reusable scraper + setup guide</li>
+            <li>7-day post-delivery support included</li>
+          </ul>
+          <a href="index.html#contact" class="btn btn-secondary">Request Custom Quote</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="review-banner">
+        <div>
+          <h3>Have a specific website in mind?</h3>
+          <p>Message me the URL first—I’ll inspect the page structure and confirm whether it’s static or dynamic before you spend a dollar. (Publicly available data only.)</p>
+        </div>
+        <a href="index.html#contact" class="btn btn-primary">Send Your URL</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Avinaba Maity • Python Web Scraping & Automation</span>
+      <a href="index.html" class="project-link">← Back to Portfolio</a>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
