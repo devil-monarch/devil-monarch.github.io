@@ -4,6 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Avinaba Maity | Python Automation, Discord Bots & UI/UX</title>
+  <meta name="description" content="Computer Science & AI Engineering student building custom Python Discord bots, web scrapers, workflow automations, and Figma UI/UX prototypes." />
+
+  <!-- Open Graph / Social Preview Tags (Discord, WhatsApp, LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Avinaba Maity | Python Bots, Automation & UI/UX" />
+  <meta property="og:description" content="Custom Python Discord bots, web scrapers, workflow automations, and clean Figma prototypes. Available for freelance & remote internships." />
+  <meta property="og:url" content="https://YOUR_USERNAME.github.io/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Avinaba Maity | Python Bots, Automation & UI/UX" />
+  <meta name="twitter:description" content="Custom Python Discord bots, web scrapers, workflow automations, and Figma UI/UX prototypes." />
+
+  <!-- Custom Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060913'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2310b981' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2310b981'%3EAM%3C/text%3E%3C/svg%3E" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -83,7 +97,7 @@
       top: 0;
       z-index: 50;
       backdrop-filter: blur(14px);
-      background: rgba(6, 9, 19, 0.78);
+      background: rgba(6, 9, 19, 0.82);
       border-bottom: 1px solid var(--border);
     }
 
@@ -115,7 +129,7 @@
 
     .nav-links {
       display: flex;
-      gap: 1.5rem;
+      gap: 1.4rem;
       align-items: center;
     }
 
@@ -144,9 +158,56 @@
       background: rgba(16, 185, 129, 0.18);
     }
 
+    /* Mobile Hamburger Button & Menu */
+    .menu-toggle {
+      display: none;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 0.75rem 1.5rem 1.25rem;
+      background: rgba(6, 9, 19, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.65rem 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    .mobile-menu a:last-child {
+      border-bottom: none;
+      margin-top: 0.5rem;
+      text-align: center;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--text);
+    }
+
     /* Hero Section */
     .hero {
-      padding: 5.2rem 0 4rem;
+      padding: 5.2rem 0 3.2rem;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 3rem;
@@ -324,6 +385,50 @@
 
     @keyframes blink {
       50% { opacity: 0; }
+    }
+
+    /* Tech Stack Strip */
+    .tech-strip {
+      padding: 1.35rem 1.5rem;
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .tech-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .tech-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .tech-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      background: rgba(6, 9, 19, 0.75);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tech-badge:hover {
+      border-color: var(--accent);
+      color: #a7f3d0;
     }
 
     /* Sections */
@@ -622,6 +727,67 @@
       max-width: 600px;
     }
 
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .faq-item {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-item.open {
+      border-color: var(--border-hover);
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-align: left;
+      padding: 1.15rem 1.35rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .faq-icon {
+      color: var(--accent);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.2rem;
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-a p {
+      padding: 0 1.35rem 1.2rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
     /* Contact Section + Form */
     .contact-grid {
       display: grid;
@@ -772,6 +938,9 @@
       .nav-links {
         display: none;
       }
+      .menu-toggle {
+        display: inline-flex;
+      }
     }
   </style>
 </head>
@@ -789,10 +958,19 @@
         <a href="#services">Services</a>
         <a href="#process">How I Work</a>
         <a href="#projects">Projects</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
-        <!-- Upload avinaba_maity_cv.pdf to your GitHub repo root -->
         <a href="avinaba_maity_cv.pdf" download class="nav-cv">Download CV</a>
       </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#services" onclick="closeMobileMenu()">Services</a>
+      <a href="#process" onclick="closeMobileMenu()">How I Work</a>
+      <a href="#projects" onclick="closeMobileMenu()">Projects</a>
+      <a href="#faq" onclick="closeMobileMenu()">FAQ</a>
+      <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+      <a href="avinaba_maity_cv.pdf" download class="nav-cv" onclick="closeMobileMenu()">Download CV</a>
     </div>
   </nav>
 
@@ -816,7 +994,7 @@
           <!-- REPLACE THE LINKS BELOW WITH YOUR ACTUAL PROFILES -->
           <a href="https://github.com/devil-monarch" target="_blank" class="btn btn-secondary">GitHub</a>
           <a href="https://linkedin.com/in/avinaba-maity-251b7735a" target="_blank" class="btn btn-secondary">LinkedIn</a>
-          <a href="https://www.fiverr.com/s/RVBZVyx" target="_blank" class="btn btn-secondary">Fiverr</a>
+          <a href="https://www.fiverr.com/s/yed9Wwq" target="_blank" class="btn btn-secondary">Fiverr</a>
         </div>
       </div>
 
@@ -833,6 +1011,22 @@
         <div class="terminal-body" id="terminal-output"></div>
       </div>
     </section>
+
+    <!-- Tech Stack Strip -->
+    <div class="tech-strip reveal">
+      <span class="tech-label">Core Stack //</span>
+      <div class="tech-badges">
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">discord.py</span>
+        <span class="tech-badge">Render</span>
+        <span class="tech-badge">REST APIs</span>
+        <span class="tech-badge">Figma</span>
+        <span class="tech-badge">C / C++</span>
+        <span class="tech-badge">SQL</span>
+        <span class="tech-badge">Linux</span>
+        <span class="tech-badge">Git & GitHub</span>
+      </div>
+    </div>
 
     <!-- Services + Starting Prices -->
     <section id="services" class="reveal">
@@ -916,7 +1110,7 @@
       </div>
     </section>
 
-    <!-- Featured Projects (With Media Slots & GitHub Links) -->
+    <!-- Featured Projects -->
     <section id="projects" class="reveal">
       <div class="section-head">
         <div>
@@ -934,8 +1128,7 @@
       <div class="grid">
         <div class="card spotlight project-card" data-category="automation">
           <div class="project-media">
-            <!-- TO ADD A SCREENSHOT/GIF: Replace the two <div> lines below with:
-                 <img src="images/discord-bot.gif" alt="Custom Discord Bot Demo" /> -->
+            <!-- Replace with <img src="images/discord-bot.gif" alt="Custom Discord Bot Demo" /> -->
             <div class="media-placeholder-title">[ Discord Bot Demo / GIF ]</div>
             <div class="media-placeholder-sub">Slash commands • Cloud keep-alive</div>
           </div>
@@ -947,13 +1140,13 @@
             <span class="pill">UptimeRobot</span>
           </div>
           <div class="project-links">
-            <a href="https://github.com/YOUR_USERNAME" target="_blank" class="project-link">View on GitHub →</a>
+            <a href="https://github.com/devil-monarch" target="_blank" class="project-link">View on GitHub →</a>
           </div>
         </div>
 
         <div class="card spotlight project-card" data-category="design">
           <div class="project-media">
-            <!-- TO ADD A SCREENSHOT: Replace with <img src="images/figma-ui.png" alt="Figma UI Preview" /> -->
+            <!-- Replace with <img src="images/figma-ui.png" alt="Figma UI Preview" /> -->
             <div class="media-placeholder-title">[ Figma Prototype Preview ]</div>
             <div class="media-placeholder-sub">Wireframes • Typography & Color System</div>
           </div>
@@ -971,7 +1164,7 @@
 
         <div class="card spotlight project-card" data-category="systems">
           <div class="project-media">
-            <!-- TO ADD A SCREENSHOT: Replace with <img src="images/systems.png" alt="Systems Architecture" /> -->
+            <!-- Replace with <img src="images/systems.png" alt="Systems Architecture" /> -->
             <div class="media-placeholder-title">[ Systems & Low-Level Lab ]</div>
             <div class="media-placeholder-sub">OS Kernels • Virtualization • Debugging</div>
           </div>
@@ -989,7 +1182,7 @@
       </div>
     </section>
 
-    <!-- Client Reviews (Ready to Expand) -->
+    <!-- Client Reviews -->
     <section id="reviews" class="reveal">
       <div class="section-head">
         <div>
@@ -1005,27 +1198,65 @@
         </div>
         <a href="#contact" class="btn btn-secondary">Book a Starter Slot</a>
       </div>
+    </section>
 
-      <!--
-      WHEN YOU GET YOUR FIRST 2-3 REVIEWS, DELETE THE .review-banner ABOVE AND UNCOMMENT THIS GRID:
-      <div class="grid">
-        <div class="card">
-          <p>"Avinaba built our custom Discord ticket bot in 2 days and set up 24/7 hosting without a single hiccup."</p>
-          <div class="pills"><span class="pill">★★★★★ • Fiverr Client</span></div>
-        </div>
-        <div class="card">
-          <p>"Super clean Python scraper with clear documentation. Saved our team hours every week."</p>
-          <div class="pills"><span class="pill">★★★★★ • Upwork Client</span></div>
+    <!-- FAQ Accordion -->
+    <section id="faq" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-label">05 // Common Questions</div>
+          <h2>Frequently Asked Questions</h2>
         </div>
       </div>
-      -->
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">
+            How do payments work?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>For Fiverr or Upwork orders, payments are handled securely through the platform's escrow. For direct projects, I take 50% upfront via UPI (India) or PayPal/Wise (international), demo the working solution live, and deliver the final code once the remaining 50% clears.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            Do I have to pay separately for Discord bot hosting?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>For lightweight bots, I can deploy your bot on a free cloud tier (like Render with UptimeRobot monitoring) at zero monthly cost. For high-traffic servers or heavy databases, I'll recommend an affordable $5–$7/month VPS and set it up for you.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            How fast do you deliver?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Most starter Python scripts, web scrapers, and custom Discord bots are delivered within 2 to 5 days depending on complexity. You'll get a clear delivery date before we start.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            Are revisions and bug fixes included?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Yes—every project includes 2 rounds of reasonable revisions within the agreed scope, plus 7 days of free bug-fix support after handover to make sure everything runs smoothly.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Contact + Working Form -->
     <section id="contact" class="reveal">
       <div class="contact-grid">
         <div class="contact-info">
-          <div class="section-label">05 // Get In Touch</div>
+          <div class="section-label">06 // Get In Touch</div>
           <h2>Need a bot, script, or prototype?</h2>
           <p>Tell me what you want built and your rough timeline. I’ll reply directly to your email with a clear plan and fair quote.</p>
           <div class="contact-meta">
@@ -1074,7 +1305,21 @@
   <div class="toast" id="toast">Email copied to clipboard!</div>
 
   <script>
-    // 1. Live Animated Terminal
+    // 1. Mobile Navigation Toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mobileMenu.classList.toggle("open");
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove("open");
+      menuToggle.textContent = "☰";
+    }
+
+    // 2. Live Animated Terminal
     const terminalLines = [
       { html: '<span class="t-prompt">$</span> python3 deploy_bot.py --region singapore' },
       { html: '<span class="t-muted">[INFO]</span> Loading discord.py slash commands...' },
@@ -1099,7 +1344,7 @@
     }
     setTimeout(renderNextLine, 350);
 
-    // 2. Cursor-Tracking Spotlight on Cards
+    // 3. Cursor-Tracking Spotlight on Cards
     document.querySelectorAll(".spotlight").forEach((card) => {
       card.addEventListener("mousemove", (e) => {
         const rect = card.getBoundingClientRect();
@@ -1108,7 +1353,7 @@
       });
     });
 
-    // 3. Scroll-Triggered Reveal
+    // 4. Scroll-Triggered Reveal
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -1121,7 +1366,7 @@
     );
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-    // 4. Project Filter Tabs
+    // 5. Project Filter Tabs
     const tabBtns = document.querySelectorAll(".tab-btn");
     const projectCards = document.querySelectorAll(".project-card");
 
@@ -1141,7 +1386,26 @@
       });
     });
 
-    // 5. Toast Helper & One-Click Email Copy
+    // 6. FAQ Accordion
+    document.querySelectorAll(".faq-item").forEach((item) => {
+      const btn = item.querySelector(".faq-q");
+      const answer = item.querySelector(".faq-a");
+
+      btn.addEventListener("click", () => {
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach((other) => {
+          other.classList.remove("open");
+          other.querySelector(".faq-a").style.maxHeight = null;
+        });
+
+        if (!isOpen) {
+          item.classList.add("open");
+          answer.style.maxHeight = answer.scrollHeight + "px";
+        }
+      });
+    });
+
+    // 7. Toast Helper & One-Click Email Copy
     function showToast(message) {
       const toast = document.getElementById("toast");
       toast.textContent = message;
@@ -1155,7 +1419,7 @@
       });
     }
 
-    // 6. Contact Form Submission (Web3Forms AJAX)
+    // 8. Contact Form Submission (Web3Forms AJAX)
     const form = document.getElementById("contactForm");
     const submitBtn = document.getElementById("submitBtn");
     const formStatus = document.getElementById("formStatus");
@@ -1164,7 +1428,7 @@
       e.preventDefault();
       const formData = new FormData(form);
 
-      if (formData.get("access_key") === "YOUR_WEB3FORMS_ACCESS_KEY") {
+      if (formData.get("access_key") === "13112e7a-50a3-44fb-9487-5772eabdbd51") {
         formStatus.textContent = "Form not activated yet — please email avinaba.maity0@gmail.com directly.";
         return;
       }
