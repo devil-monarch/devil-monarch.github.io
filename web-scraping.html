@@ -5,16 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Python Web Scraping & Data Extraction | Avinaba Maity</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060913'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2310b981' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2310b981'%3EAM%3C/text%3E%3C/svg%3E" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <div class="bg-grid"></div>
-  <div class="bg-glow"></div>
+<body class="cinematic-body">
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
 
-  <nav>
+  <div class="edge-label edge-left" aria-hidden="true">SERVICE 02 // WEB SCRAPING</div>
+  <div class="edge-label edge-right" aria-hidden="true">PLAYWRIGHT • PANDAS</div>
+
+  <nav class="cine-nav">
     <div class="container nav-inner">
-      <a href="index.html" class="logo"><span class="logo-dot"></span>Avinaba Maity</a>
+      <a href="index.html" class="logo"><span class="logo-dot"></span>AVINABA</a>
       <div class="nav-links">
         <a href="index.html">Home</a>
         <a href="discord-bots.html">Discord Bots</a>
@@ -31,22 +36,40 @@
       <a href="web-scraping.html" class="active" onclick="closeMobileMenu()">Web Scraping</a>
       <a href="ui-ux.html" onclick="closeMobileMenu()">UI/UX</a>
       <a href="index.html#contact" onclick="closeMobileMenu()">Contact</a>
+      <a href="avinaba_maity_cv.pdf" download class="nav-cv" onclick="closeMobileMenu()">Download CV</a>
     </div>
   </nav>
 
-  <main class="container">
-    <div class="page-hero reveal">
-      <div class="breadcrumb"><a href="index.html">← Back to Home</a> / <span>Web Scraping</span></div>
-      <h1>Automated <span class="gradient-text">Python Web Scraping</span> Into Clean Excel & CSV</h1>
-      <p class="hero-sub">
-        Turn messy websites, product catalogs, and directories into clean, deduplicated spreadsheets—built with BeautifulSoup, Playwright, Selenium, and Pandas.
-      </p>
-      <div class="btn-row">
-        <a href="https://www.fiverr.com/s/BbwZWvb" target="_blank" class="btn btn-primary">Order on Fiverr</a>
-        <a href="index.html#contact" class="btn btn-secondary">Send Target URL for Quote</a>
-      </div>
+  <!-- Cinematic 3D Parallax Sub-Hero -->
+  <header class="scene-hero" style="min-height: 74vh;">
+    <div class="scene-bg-wrap" id="sceneBgWrap">
+      <img src="images/web-scraping.png" alt="" class="scene-bg-img" style="filter: brightness(0.42) contrast(1.12);" />
+      <div class="scene-tint" style="background: radial-gradient(circle at 50% 30%, rgba(16, 185, 129, 0.2), transparent 65%);"></div>
+      <div class="scene-vignette"></div>
     </div>
 
+    <div class="scene-title-layer" id="sceneTitleLayer" style="top: 32%;">
+      <span class="scene-kicker">02 // BEAUTIFULSOUP • PLAYWRIGHT • PANDAS</span>
+      <h1 class="scene-giant-title" style="font-size: clamp(3rem, 10vw, 8.5rem);">DATA EXTRACTION</h1>
+    </div>
+
+    <div class="scene-fog"></div>
+
+    <div class="container scene-hud">
+      <div class="scene-info">
+        <div class="breadcrumb"><a href="index.html">← Back to Home</a> / <span>Web Scraping</span></div>
+        <p class="scene-desc">
+          Turn messy websites, product catalogs, and directories into clean, deduplicated Excel, CSV, JSON, or Google Sheets datasets.
+        </p>
+        <div class="btn-row">
+          <a href="https://www.fiverr.com/s/L3vgPRa" target="_blank" class="btn btn-primary">Order on Fiverr</a>
+          <a href="index.html#contact" class="btn btn-secondary">Send Target URL for Quote</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="position: relative; z-index: 4;">
     <!-- Sample Output Preview -->
     <section class="reveal">
       <div class="section-head">
@@ -75,7 +98,7 @@
       </div>
     </section>
 
-    <!-- Packages (Matches your Fiverr $30 / $60 / $100 tiers) -->
+    <!-- Packages -->
     <section class="reveal">
       <div class="section-head">
         <div>
@@ -94,7 +117,7 @@
             <li>Delivered in Excel (.xlsx), CSV, or JSON</li>
             <li>Optional reusable Python script (+$15)</li>
           </ul>
-          <a href="https://www.fiverr.com/s/BbwZWvb" target="_blank" class="btn btn-secondary">Order Basic</a>
+          <a href="https://www.fiverr.com/s/L3vgPRa" target="_blank" class="btn btn-secondary">Order Basic</a>
         </div>
 
         <div class="card spotlight card-featured">
@@ -107,7 +130,7 @@
             <li>Reusable Python source code + README</li>
             <li>Excel, CSV, JSON, or Google Sheets</li>
           </ul>
-          <a href="https://www.fiverr.com/s/BbwZWvb" target="_blank" class="btn btn-primary">Order Standard</a>
+          <a href="https://www.fiverr.com/s/L3vgPRa" target="_blank" class="btn btn-primary">Order Standard</a>
         </div>
 
         <div class="card spotlight">
@@ -137,10 +160,17 @@
 
     <footer>
       <span>© 2026 Avinaba Maity • Python Web Scraping & Automation</span>
-      <a href="index.html" class="project-link">← Back to Portfolio</a>
+      <div class="footer-links">
+        <a href="index.html">← Home</a>
+        <a href="https://github.com/devil-monarch" target="_blank">GitHub</a>
+        <a href="https://www.fiverr.com/s/L3vgPRa" target="_blank">Fiverr</a>
+      </div>
     </footer>
   </main>
 
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
