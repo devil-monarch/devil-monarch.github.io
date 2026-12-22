@@ -16,145 +16,176 @@ function closeMobileMenu() {
   }
 }
 
-// 2. Live Studio Terminal
-const terminalEl = document.getElementById("terminal-output");
-if (terminalEl) {
-  const lines = [
-    { html: '<span class="t-prompt">$</span> python3 deploy.py --env production' },
-    { html: '<span class="t-muted">[OK]</span> discord.py slash commands synced (12)' },
-    { html: '<span class="t-muted">[OK]</span> playwright headless scraper ready' },
-    { html: '<span class="t-cyan">[NET]</span> Render keep-alive active • 99.9% uptime' },
-    { html: '<span class="t-ok">[READY]</span> Accepting new freelance builds<span class="cursor"></span>' }
-  ];
-  let i = 0;
-  const tick = () => {
-    if (i < lines.length) {
-      const div = document.createElement("div");
-      div.className = "t-line";
-      div.innerHTML = lines[i++].html;
-      terminalEl.appendChild(div);
-      setTimeout(tick, 380);
-    }
-  };
-  setTimeout(tick, 250);
-}
+// 2. Custom Magnetic Cursor + Magnetic Buttons (Desktop)
+const cursorDot = document.getElementById("cursorDot");
+const cursorRing = document.getElementById("cursorRing");
 
-// 3. Interactive Service Studio Switcher (Zero Extra Scrolling)
-const servicesData = {
-  discord: {
-    index: "SERVICE 01",
-    price: "From $30 / ₹2,500",
-    title: "Custom Python Discord Bots",
-    desc: "Modern slash commands, interactive buttons & modals, private ticket systems, moderation logs, and external API integrations—hosted 24/7 on Render.",
-    badge: "DISCORD.PY • RENDER CLOUD",
-    img: "images/discord-bot.png",
-    url: "discord-bots.html",
-    list: [
-      "Slash commands, custom embeds & dropdown menus",
-      "Auto-roles, verification, tickets & audit logs",
-      "SQLite / API integrations + 24/7 cloud deployment"
-    ]
-  },
-  scraping: {
-    index: "SERVICE 02",
-    price: "From $30 / ₹2,500",
-    title: "Python Web Scraping Pipelines",
-    desc: "Automated scrapers for static and JavaScript-heavy websites that collect clean, deduplicated datasets directly into Excel, CSV, JSON, or Google Sheets.",
-    badge: "PLAYWRIGHT • BEAUTIFULSOUP • PANDAS",
-    img: "images/web-scraping.png",
-    url: "web-scraping.html",
-    list: [
-      "Handles dynamic JavaScript, pagination & search filters",
-      "Deduplicated, formatted Excel (.xlsx), CSV, or JSON",
-      "Reusable Python source code + clear README setup guide"
-    ]
-  },
-  uiux: {
-    index: "SERVICE 03",
-    price: "From $25 / ₹2,000",
-    title: "Figma UI/UX Prototyping",
-    desc: "Structured wireframes, cohesive dark/light design systems, and clickable prototypes crafted in Figma so you can validate your product before writing code.",
-    badge: "FIGMA • WIREFRAMES • DESIGN SYSTEMS",
-    img: "images/hero-scene.png",
-    url: "ui-ux.html",
-    list: [
-      "Clean web & mobile screens with clear visual hierarchy",
-      "Interactive clickable Figma prototype for user testing",
-      "Reusable typography, color & spacing style guide"
-    ]
+if (cursorDot && cursorRing && window.matchMedia("(pointer: fine)").matches) {
+  let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+  let rx = mx, ry = my;
+
+  window.addEventListener("mousemove", (e) => {
+    mx = e.clientX; my = e.clientY;
+    cursorDot.style.left = `${mx}px`;
+    cursorDot.style.top = `${my}px`;
+  });
+
+  function loopCursor() {
+    rx += (mx - rx) * 0.16;
+    ry += (my - ry) * 0.16;
+    cursorRing.style.left = `${rx}px`;
+    cursorRing.style.top = `${ry}px`;
+    requestAnimationFrame(loopCursor);
   }
-};
+  loopCursor();
 
-const studioTabs = document.querySelectorAll(".studio-tab");
-const stageImg = document.getElementById("stageImg");
-const stageBadge = document.getElementById("stageBadge");
-const detailIndex = document.getElementById("detailIndex");
-const detailPrice = document.getElementById("detailPrice");
-const detailTitle = document.getElementById("detailTitle");
-const detailDesc = document.getElementById("detailDesc");
-const detailList = document.getElementById("detailList");
-const detailPageBtn = document.getElementById("detailPageBtn");
+  document.querySelectorAll("a, button, .stage-item").forEach((el) => {
+    el.addEventListener("mouseenter", () => cursorRing.classList.add("hovering"));
+    el.addEventListener("mouseleave", () => cursorRing.classList.remove("hovering"));
+  });
 
-if (studioTabs.length && stageImg) {
-  studioTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const data = servicesData[tab.dataset.service];
-      if (!data) return;
-
-      studioTabs.forEach((t) => t.classList.remove("active"));
-      tab.classList.add("active");
-
-      stageImg.style.opacity = "0.2";
-      setTimeout(() => {
-        stageImg.src = data.img;
-        stageBadge.textContent = data.badge;
-        detailIndex.textContent = data.index;
-        detailPrice.textContent = data.price;
-        detailTitle.textContent = data.title;
-        detailDesc.textContent = data.desc;
-        detailPageBtn.href = data.url;
-        detailList.innerHTML = data.list.map((item) => `<li>${item}</li>`).join("");
-        stageImg.style.opacity = "1";
-      }, 160);
+  // Subtle magnetic pull on buttons
+  document.querySelectorAll(".magnetic").forEach((btn) => {
+    btn.addEventListener("mousemove", (e) => {
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - r.left - r.width / 2) * 0.18;
+      const dy = (e.clientY - r.top - r.height / 2) * 0.22;
+      btn.style.transform = `translate(${dx}px, ${dy}px)`;
+    });
+    btn.addEventListener("mouseleave", () => {
+      btn.style.transform = "translate(0px, 0px)";
     });
   });
 }
 
-// 4. Subtle 3D Tilt on Studio Cards & Stage (Desktop)
+// 3. Interactive 01-04 Live Scene Switcher (Swaps Real Studio Photos)
+const scenes = [
+  {
+    kicker: "01 // PYTHON SYSTEMS & AUTOMATION",
+    title: "MONARCH",
+    desc: "Engineering 24/7 Python Discord bots, automated web scraping pipelines, and conversion-focused Figma prototypes.",
+    img: "images/hero-scene.png",
+    tint: "radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.12), transparent 65%)"
+  },
+  {
+    kicker: "02 // DISCORD.PY • 24/7 RENDER CLOUD",
+    title: "AUTOMATE",
+    desc: "Slash commands, ticket systems, moderation logs, and external API integrations deployed with UptimeRobot keep-alive.",
+    img: "images/discord-studio.png",
+    tint: "radial-gradient(circle at 50% 35%, rgba(6, 182, 212, 0.16), transparent 65%)"
+  },
+  {
+    kicker: "03 // PLAYWRIGHT • PANDAS • EXCEL",
+    title: "EXTRACT",
+    desc: "Turn dynamic JavaScript websites and directories into clean, deduplicated Excel, CSV, and JSON datasets.",
+    img: "images/scraping-studio.png",
+    tint: "radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.18), transparent 65%)"
+  },
+  {
+    kicker: "04 // FIGMA • INTERACTIVE PROTOTYPES",
+    title: "DESIGN",
+    desc: "Dark-mode UI systems, wireframes, and clickable user flows engineered for conversion and developer handoff.",
+    img: "images/uiux-studio.png",
+    tint: "radial-gradient(circle at 50% 35%, rgba(148, 163, 184, 0.16), transparent 65%)"
+  }
+];
+
+const switchBtns = document.querySelectorAll(".switch-btn");
+const sceneKicker = document.getElementById("sceneKicker");
+const sceneGiantTitle = document.getElementById("sceneGiantTitle");
+const sceneDesc = document.getElementById("sceneDesc");
+const sceneTint = document.getElementById("sceneTint");
+const sceneBgImg = document.getElementById("sceneBgImg");
+
+if (switchBtns.length && sceneGiantTitle && sceneBgImg) {
+  switchBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const s = scenes[parseInt(btn.dataset.scene, 10)];
+      if (!s) return;
+
+      switchBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      sceneGiantTitle.style.opacity = "0";
+      sceneGiantTitle.style.transform = "translateY(14px)";
+      sceneBgImg.style.opacity = "0.2";
+
+      setTimeout(() => {
+        sceneKicker.textContent = s.kicker;
+        sceneGiantTitle.textContent = s.title;
+        sceneDesc.textContent = s.desc;
+        sceneTint.style.background = s.tint;
+        sceneBgImg.src = s.img;
+        sceneGiantTitle.style.opacity = "1";
+        sceneGiantTitle.style.transform = "translateY(0)";
+        sceneBgImg.style.opacity = "1";
+      }, 200);
+    });
+  });
+}
+
+// 4. 3D Mouse Parallax on Hero & Tilt Cards
 if (window.matchMedia("(pointer: fine)").matches) {
+  const sceneBgWrap = document.getElementById("sceneBgWrap");
+  const sceneTitleLayer = document.getElementById("sceneTitleLayer");
+  if (sceneBgWrap && sceneTitleLayer) {
+    window.addEventListener("mousemove", (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 2;
+      const y = (e.clientY / window.innerHeight - 0.5) * 2;
+      sceneBgWrap.style.transform = `translate3d(${x * -16}px, ${y * -10}px, 0) scale(1.04)`;
+      sceneTitleLayer.style.transform = `translate(calc(-50% + ${x * 16}px), calc(-50% + ${y * 10}px))`;
+    });
+  }
+
   document.querySelectorAll(".tilt-card").forEach((card) => {
     card.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(900px) rotateX(${y * -5}deg) rotateY(${x * 5}deg)`;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(950px) rotateX(${y * -5}deg) rotateY(${x * 5}deg)`;
     });
     card.addEventListener("mouseleave", () => {
-      card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+      card.style.transform = "perspective(950px) rotateX(0deg) rotateY(0deg)";
     });
   });
-
-  // Subtle Hero Backdrop Parallax
-  const heroBg = document.getElementById("sceneBgWrap");
-  if (heroBg) {
-    window.addEventListener("mousemove", (e) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * -14;
-      const y = (e.clientY / window.innerHeight - 0.5) * -10;
-      heroBg.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1.03)`;
-    });
-  }
 }
 
-// 5. Linear-Style Mouse Spotlight on Cards
+// 5. Interactive Split-Screen Showcase
+const stageItems = document.querySelectorAll(".stage-item");
+const stageImg = document.getElementById("stageImg");
+const stageTag = document.getElementById("stageTag");
+const stageTitle = document.getElementById("stageTitle");
+const stagePrice = document.getElementById("stagePrice");
+
+if (stageItems.length && stageImg) {
+  stageItems.forEach((item) => {
+    const activate = () => {
+      stageItems.forEach((i) => i.classList.remove("active"));
+      item.classList.add("active");
+      stageImg.style.opacity = "0.2";
+      setTimeout(() => {
+        stageImg.src = item.dataset.img;
+        stageTag.textContent = item.dataset.tag;
+        stageTitle.textContent = item.dataset.title;
+        stagePrice.textContent = item.dataset.price;
+        stageImg.style.opacity = "1";
+      }, 150);
+    };
+    item.addEventListener("mouseenter", activate);
+    item.addEventListener("focus", activate);
+  });
+}
+
+// 6. Mouse Spotlight on Cards
 document.querySelectorAll(".spotlight").forEach((el) => {
   el.addEventListener("mousemove", (e) => {
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
-    el.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mouse-x", `${e.clientX - r.left}px`);
+    el.style.setProperty("--mouse-y", `${e.clientY - r.top}px`);
   });
 });
 
-// 6. Subtle Ambient Dust Particles
+// 7. Ambient Floating Embers Canvas
 const canvas = document.getElementById("particle-canvas");
 if (canvas) {
   const ctx = canvas.getContext("2d");
@@ -162,50 +193,67 @@ if (canvas) {
   resize();
   window.addEventListener("resize", resize);
 
-  const count = window.innerWidth < 768 ? 16 : 28;
-  const dots = Array.from({ length: count }, () => ({
+  const count = window.innerWidth < 768 ? 18 : 34;
+  const embers = Array.from({ length: count }, () => ({
     x: Math.random() * canvas.width,
     y: Math.random() * canvas.height,
-    r: Math.random() * 1.4 + 0.5,
-    vy: -(Math.random() * 0.28 + 0.08),
-    a: Math.random() * 0.28 + 0.08
+    r: Math.random() * 1.5 + 0.5,
+    vy: -(Math.random() * 0.35 + 0.12),
+    vx: (Math.random() - 0.5) * 0.18,
+    a: Math.random() * 0.35 + 0.12
   }));
 
-  function loop() {
+  function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    dots.forEach((d) => {
-      d.y += d.vy;
-      if (d.y < -10) { d.y = canvas.height + 10; d.x = Math.random() * canvas.width; }
+    embers.forEach((p) => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
       ctx.beginPath();
-      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${d.a})`;
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(226, 232, 240, ${p.a})`;
       ctx.fill();
     });
-    requestAnimationFrame(loop);
+    requestAnimationFrame(draw);
   }
-  loop();
+  draw();
 }
 
-// 7. Scroll Progress & Floating Dock Active State
+// 8. Crisp, Effortless Lenis Smooth Scroll (No Pinned Scroll Traps)
+const hasLenis = typeof Lenis !== "undefined";
+const hasGSAP = typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
+
+if (hasLenis) {
+  const lenis = new Lenis({ duration: 0.85, wheelMultiplier: 1.15, smoothWheel: true });
+  if (hasGSAP) {
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  } else {
+    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
+}
+
+// 9. Scroll Progress Bar & Floating Dock Active State
 const progressBar = document.getElementById("scrollProgress");
 const dockLinks = document.querySelectorAll(".dock-link");
 
 window.addEventListener("scroll", () => {
-  const scrollTop = window.scrollY;
+  const top = window.scrollY;
   const docH = document.documentElement.scrollHeight - window.innerHeight;
-  if (progressBar && docH > 0) progressBar.style.width = `${(scrollTop / docH) * 100}%`;
+  if (progressBar && docH > 0) progressBar.style.width = `${(top / docH) * 100}%`;
 
   if (dockLinks.length) {
     let active = "top";
-    ["studio", "contact"].forEach((id) => {
+    ["showcase", "contact"].forEach((id) => {
       const sec = document.getElementById(id);
-      if (sec && scrollTop >= sec.offsetTop - 260) active = id;
+      if (sec && top >= sec.offsetTop - 260) active = id;
     });
     dockLinks.forEach((l) => l.classList.toggle("active", l.dataset.section === active));
   }
 });
 
-// 8. FAQ Accordion (Subpages)
+// 10. FAQ Accordion (Subpages)
 document.querySelectorAll(".faq-item").forEach((item) => {
   const btn = item.querySelector(".faq-q");
   const answer = item.querySelector(".faq-a");
@@ -222,7 +270,7 @@ document.querySelectorAll(".faq-item").forEach((item) => {
   });
 });
 
-// 9. Copy Email & Toast
+// 11. Copy Email & Toast
 function showToast(msg) {
   const toast = document.getElementById("toast");
   if (!toast) return;
@@ -235,7 +283,7 @@ function copyEmail() {
   navigator.clipboard.writeText("avinaba.maity0@gmail.com").then(() => showToast("Email copied to clipboard!"));
 }
 
-// 10. Web3Forms Submission
+// 12. Web3Forms Submission
 const form = document.getElementById("contactForm");
 if (form) {
   const submitBtn = document.getElementById("submitBtn");
