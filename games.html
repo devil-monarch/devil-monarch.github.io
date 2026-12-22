@@ -15,20 +15,22 @@
   <!-- Tailwind CSS CDN & Custom Font/Color Tokens -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          },
-          colors: {
-            obsidian: '#050507',
-            panel: '#0b0c12',
+    if (typeof tailwind !== "undefined") {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+              mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+            colors: {
+              obsidian: '#050507',
+              panel: '#0b0c12',
+            }
           }
         }
-      }
-    };
+      };
+    }
   </script>
 </head>
 <body class="bg-obsidian text-zinc-100 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col selection:bg-red-600/30 selection:text-white">
@@ -296,7 +298,7 @@
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
               <h2 class="text-2xl font-extrabold tracking-tight text-white">CRIMSON SPINDLE</h2>
-              <span class="font-mono text-xs text-amber-300">Mouse + KB • Solo KB</span>
+              <span class="font-mono text-xs text-amber-300">Mouse + KB • Solo KB • Touch</span>
             </div>
             <p class="text-sm text-zinc-400 leading-relaxed mb-5">
               Fast-paced 2D gothic action-platformer inspired by Silksong. Ascend 4 atmospheric chambers with Dive-Pogo vaults, Perfect Parry &amp; Crimson Ripostes, Thread Storm, Scarlet Overdrive, and a 2-phase Matriarch boss duel.
@@ -472,7 +474,7 @@
           ]
         },
         spindle: {
-          kicker: "2D ACTION-PLATFORMER • MOUSE + KB OR SOLO KB",
+          kicker: "2D ACTION-PLATFORMER • PC HYBRID & MOBILE TOUCH",
           title: "CRIMSON SPINDLE",
           href: "crimson_spindle.html",
           items: [
@@ -483,7 +485,8 @@
             ["RMB / K / X", "Tap: Perfect Parry (+30 Silk) • Hold: Block"],
             ["Shift / L / C", "Shadow-Cut Dash (slices through enemies)"],
             ["MMB / Q / U  •  F / I  •  V / O", "Silk Spear • Thread Storm • Scarlet Overdrive"],
-            ["R / H  •  E", "Mid-Air Bind Heal (+2 Masks) • Talk / Rest"]
+            ["R / H  •  E", "Mid-Air Bind Heal (+2 Masks) • Talk / Rest"],
+            ["Mobile Touch", "Virtual Stick + Jump / Slash / Parry / Arts"]
           ]
         }
       };
