@@ -283,8 +283,63 @@ function copyEmail() {
   navigator.clipboard.writeText("avinaba.maity0@gmail.com").then(() => showToast("Email copied to clipboard!"));
 }
 
-// 12. Web3Forms Submission
+// 12. Interactive Contact Studio (Live IST Clock, Scope Pills & Success Morph)
+const liveClock = document.getElementById("liveClock");
+if (liveClock) {
+  const updateClock = () => {
+    const now = new Date().toLocaleTimeString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
+    });
+    liveClock.textContent = `KOLKATA • ${now.toUpperCase()} IST`;
+  };
+  updateClock();
+  setInterval(updateClock, 30000);
+}
+
+const estimateCard = document.getElementById("estimateCard");
+const estService = document.getElementById("estService");
+const estTime = document.getElementById("estTime");
+const estBudget = document.getElementById("estBudget");
+const inputService = document.getElementById("inputService");
+const inputBudget = document.getElementById("inputBudget");
+
+function pulseEstimate() {
+  if (!estimateCard) return;
+  estimateCard.classList.remove("pulse-update");
+  void estimateCard.offsetWidth;
+  estimateCard.classList.add("pulse-update");
+  setTimeout(() => estimateCard.classList.remove("pulse-update"), 450);
+}
+
+document.querySelectorAll("#servicePills .choice-pill").forEach((pill) => {
+  pill.addEventListener("click", () => {
+    document.querySelectorAll("#servicePills .choice-pill").forEach((p) => p.classList.remove("active"));
+    pill.classList.add("active");
+    if (estService) estService.textContent = pill.dataset.val;
+    if (estTime) estTime.textContent = pill.dataset.time;
+    if (inputService) inputService.value = pill.dataset.val;
+    pulseEstimate();
+  });
+});
+
+document.querySelectorAll("#budgetPills .choice-pill").forEach((pill) => {
+  pill.addEventListener("click", () => {
+    document.querySelectorAll("#budgetPills .choice-pill").forEach((p) => p.classList.remove("active"));
+    pill.classList.add("active");
+    if (estBudget) estBudget.textContent = pill.dataset.val;
+    if (inputBudget) inputBudget.value = pill.dataset.val;
+    pulseEstimate();
+  });
+});
+
+// Web3Forms Submission with Animated Success Card
 const form = document.getElementById("contactForm");
+const contactSuccess = document.getElementById("contactSuccess");
+const resetFormBtn = document.getElementById("resetFormBtn");
+
 if (form) {
   const submitBtn = document.getElementById("submitBtn");
   const formStatus = document.getElementById("formStatus");
@@ -300,8 +355,11 @@ if (form) {
       const data = await res.json();
       if (data.success) {
         form.reset();
-        formStatus.textContent = "Message sent! I'll reply within 12–24 hours.";
-        showToast("Inquiry sent!");
+        if (contactSuccess) {
+          form.hidden = true;
+          contactSuccess.hidden = false;
+        }
+        showToast("Inquiry sent successfully!");
       } else {
         formStatus.textContent = "Something went wrong. Please email avinaba.maity0@gmail.com.";
       }
@@ -312,4 +370,11 @@ if (form) {
       submitBtn.textContent = "Send Inquiry →";
     }
   });
+
+  if (resetFormBtn && contactSuccess) {
+    resetFormBtn.addEventListener("click", () => {
+      contactSuccess.hidden = true;
+      form.hidden = false;
+    });
+  }
 }
