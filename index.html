@@ -203,56 +203,114 @@
   <!-- =========================================================
        CHAPTER 02: DIRECT CONTACT STUDIO
        ========================================================= -->
+ <!-- =========================================================
+       CHAPTER 02: INTERACTIVE CONTACT & BRIEF STUDIO
+       ========================================================= -->
   <section class="studio-section container" id="contact">
     <div class="contact-shell spotlight">
       <div class="contact-left">
-        <span class="eyebrow">02 // START A PROJECT</span>
+        <div class="contact-status-row">
+          <span class="eyebrow">02 // START A PROJECT</span>
+          <span class="live-clock" id="liveClock">KOLKATA • --:-- IST</span>
+        </div>
+
         <h2>Ready to build something reliable?</h2>
-        <p>Send a quick brief below or order directly through Fiverr. Average reply time is under 12 hours.</p>
+        <p>Configure your project brief on the right for an instant timeline estimate, or reach out directly below.</p>
+
+        <!-- Live Dynamic Estimate Card -->
+        <div class="estimate-card" id="estimateCard">
+          <div class="estimate-row">
+            <span class="est-label">SELECTED SCOPE</span>
+            <strong id="estService">Discord Bot</strong>
+          </div>
+          <div class="estimate-row">
+            <span class="est-label">EST. DELIVERY</span>
+            <strong id="estTime">2–4 Days</strong>
+          </div>
+          <div class="estimate-row">
+            <span class="est-label">BUDGET TIER</span>
+            <strong id="estBudget">$30 – $60</strong>
+          </div>
+        </div>
 
         <div class="contact-links">
-          <button class="contact-chip" onclick="copyEmail()">
+          <button class="contact-chip magnetic" onclick="copyEmail()">
             <span>Email</span>
             <strong>avinaba.maity0@gmail.com ❐</strong>
           </button>
-          <a href="https://www.fiverr.com/s/L3vgPRa" target="_blank" class="contact-chip">
+          <a href="https://www.fiverr.com/s/L3vgPRa" target="_blank" class="contact-chip magnetic">
             <span>Fiverr</span>
             <strong>Order via Escrow ↗</strong>
           </a>
-          <a href="https://www.linkedin.com/in/avinaba-maity-251b7735a" target="_blank" class="contact-chip">
+          <a href="https://www.linkedin.com/in/avinaba-maity-251b7735a" target="_blank" class="contact-chip magnetic">
             <span>LinkedIn</span>
             <strong>Avinaba Maity ↗</strong>
           </a>
-          <a href="https://github.com/devil-monarch" target="_blank" class="contact-chip">
+          <a href="https://github.com/devil-monarch" target="_blank" class="contact-chip magnetic">
             <span>GitHub</span>
             <strong>@devil-monarch ↗</strong>
           </a>
         </div>
       </div>
 
-      <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="13112e7a-50a3-44fb-9487-5772eabdbd51" />
-        <input type="hidden" name="subject" value="New Portfolio Inquiry for Avinaba Maity" />
+      <!-- Right: Interactive Form + Animated Success State -->
+      <div class="contact-right">
+        <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="13112e7a-50a3-44fb-9487-5772eabdbd51" />
+          <input type="hidden" name="subject" value="New Portfolio Inquiry for Avinaba Maity" />
+          <input type="hidden" name="selected_service" id="inputService" value="Discord Bot" />
+          <input type="hidden" name="selected_budget" id="inputBudget" value="$30 – $60" />
 
-        <div class="form-row">
+          <!-- Interactive Service Pills -->
           <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Alex" required />
+            <label>What are we building?</label>
+            <div class="choice-pills" id="servicePills">
+              <button type="button" class="choice-pill active" data-val="Discord Bot" data-time="2–4 Days">Discord Bot</button>
+              <button type="button" class="choice-pill" data-val="Web Scraping" data-time="2–4 Days">Web Scraping</button>
+              <button type="button" class="choice-pill" data-val="UI/UX Design" data-time="3–5 Days">UI/UX Design</button>
+              <button type="button" class="choice-pill" data-val="Custom Build" data-time="4–7 Days">Custom Build</button>
+            </div>
           </div>
+
+          <!-- Interactive Budget Pills -->
           <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="alex@company.com" required />
+            <label>Estimated Budget</label>
+            <div class="choice-pills" id="budgetPills">
+              <button type="button" class="choice-pill" data-val="$25 – $30">$25 – $30</button>
+              <button type="button" class="choice-pill active" data-val="$30 – $60">$30 – $60</button>
+              <button type="button" class="choice-pill" data-val="$60 – $100">$60 – $100</button>
+              <button type="button" class="choice-pill" data-val="$100+">$100+</button>
+            </div>
           </div>
-        </div>
 
-        <div class="form-group">
-          <label for="message">Project Brief</label>
-          <textarea id="message" name="message" placeholder="Tell me about your Discord bot, target website URL, or UI/UX project..." required></textarea>
-        </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Alex" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="alex@company.com" required />
+            </div>
+          </div>
 
-        <button type="submit" class="btn btn-primary magnetic" id="submitBtn">Send Inquiry →</button>
-        <div class="form-status" id="formStatus"></div>
-      </form>
+          <div class="form-group">
+            <label for="message">Project Brief</label>
+            <textarea id="message" name="message" placeholder="Share your server idea, target website URL, or design goals..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary magnetic" id="submitBtn">Send Inquiry →</button>
+          <div class="form-status" id="formStatus"></div>
+        </form>
+
+        <!-- Animated Success State (Hidden until sent) -->
+        <div class="contact-success" id="contactSuccess" hidden>
+          <div class="success-icon">✓</div>
+          <h3>Inquiry Received</h3>
+          <p>Thanks for reaching out. I’ll review your brief and reply to your email within 12–24 hours.</p>
+          <button type="button" class="btn btn-glass" id="resetFormBtn">Send Another Brief</button>
+        </div>
+      </div>
     </div>
 
     <footer class="studio-footer">
