@@ -573,7 +573,7 @@
 <body>
   <canvas id="gameCanvas"></canvas>
   <div class="vignette" aria-hidden="true"></div>
-  <a href="games.html" class="back-link" id="backLink">← GAMES</a>
+  <a href="index.html" class="back-link" id="backLink">← PORTFOLIO</a>
 
   <!-- Silksong Diegetic HUD -->
   <div class="hud" id="hud">
@@ -586,10 +586,10 @@
         <div class="vitals-col">
           <div class="masks-row" id="masksRow"></div>
           <div class="ability-hints">
-            <span class="ab-chip" id="chipParry">[K/X] PARRY / BLOCK</span>
-            <span class="ab-chip" id="chipSpear">[U/Q] SPEAR</span>
-            <span class="ab-chip" id="chipStorm">[I/F] THREAD STORM</span>
-            <span class="ab-chip" id="chipOverdrive">[O/V] OVERDRIVE</span>
+            <span class="ab-chip" id="chipParry">[RMB / K] PARRY / BLOCK</span>
+            <span class="ab-chip" id="chipSpear">[MMB / Q] SPEAR</span>
+            <span class="ab-chip" id="chipStorm">[I / F] THREAD STORM</span>
+            <span class="ab-chip" id="chipOverdrive">[O / V] OVERDRIVE</span>
             <span class="ab-chip" id="chipBind">[R] BIND</span>
           </div>
         </div>
@@ -640,7 +640,7 @@
   <!-- Title Overlay -->
   <div class="overlay show" id="titleOverlay">
     <div class="modal">
-      <span class="kicker">PURE KEYBOARD • 2D SILKEN ACTION-PLATFORMER</span>
+      <span class="kicker">HYBRID CONTROLS (MOUSE + KB OR SOLO KB) • 2D ACTION-PLATFORMER</span>
       <h1 class="title-serif">CRIMSON SPINDLE</h1>
       <p class="lore-blurb">
         High within the fallen Gilded Spire, the Silken Choir spun dying souls into endless scarlet threads. You awaken as <strong>Kaelis, the Severed Needle</strong> — armed with lethal Silken Arts, razor-sharp Parries, and blazing Scarlet Overdrive.
@@ -649,13 +649,13 @@
       <div class="ctrl-grid">
         <span class="ctrl-pill"><b>A / D or ← / →</b> Run</span>
         <span class="ctrl-pill"><b>W / Space / ↑</b> Jump &amp; Silk Vault</span>
-        <span class="ctrl-pill"><b>J / Z</b> 3-Hit Slash &amp; Riposte</span>
-        <span class="ctrl-pill"><b>S + J (Air)</b> Dive-Pogo Bounce</span>
-        <span class="ctrl-pill"><b>K / X</b> Tap: Perfect Parry • Hold: Block</span>
-        <span class="ctrl-pill"><b>L / Shift / C</b> Shadow-Cut Dash</span>
-        <span class="ctrl-pill"><b>U / Q</b> Silk Spear</span>
-        <span class="ctrl-pill"><b>I / F</b> Thread Storm (AoE)</span>
-        <span class="ctrl-pill"><b>O / V</b> Scarlet Overdrive</span>
+        <span class="ctrl-pill"><b>LMB / J / Z</b> 3-Hit Slash &amp; Riposte</span>
+        <span class="ctrl-pill"><b>S + LMB / J (Air)</b> Dive-Pogo Bounce</span>
+        <span class="ctrl-pill"><b>RMB / K / X</b> Tap: Perfect Parry • Hold: Block</span>
+        <span class="ctrl-pill"><b>Shift / L / C</b> Shadow-Cut Dash</span>
+        <span class="ctrl-pill"><b>MMB / Q / U</b> Silk Spear</span>
+        <span class="ctrl-pill"><b>F / I</b> Thread Storm (AoE)</span>
+        <span class="ctrl-pill"><b>V / O</b> Scarlet Overdrive</span>
         <span class="ctrl-pill"><b>R / H</b> Mid-Air Bind (+2 Masks)</span>
         <span class="ctrl-pill"><b>E</b> Talk / Read / Rest</span>
       </div>
@@ -670,7 +670,7 @@
       <span class="kicker">THREAD SUSPENDED</span>
       <h2 class="title-serif" style="font-size: 2rem;">PAUSED</h2>
       <p class="lore-blurb" style="margin-bottom: 18px;">
-        Tap <strong>[K / X]</strong> right before impact for a <strong>Perfect Parry</strong> (+30 Silk &amp; instant <strong>Crimson Riposte</strong>), or hold to Block. Unleash <strong>Thread Storm [I / F]</strong> and <strong>Scarlet Overdrive [O / V]</strong> when your Spool glows!
+        Tap <strong>[RMB / K / X]</strong> right before impact for a <strong>Perfect Parry</strong> (+30 Silk &amp; instant <strong>Crimson Riposte</strong>), or hold to Block. Unleash <strong>Thread Storm [F / I]</strong> and <strong>Scarlet Overdrive [V / O]</strong> when your Spool glows!
       </p>
       <button class="btn-primary" id="resumeBtn">RESUME ASCENT</button>
       <button class="btn-ghost" id="restartBtn">RESTART FROM SHRINE</button>
@@ -1147,6 +1147,7 @@
     let cam = { x: 240, y: 420 };
 
     const keys = {};
+    const mouse = { x: W / 2, y: H / 2, rightDown: false };
 
     let platforms = [];
     let player = null;
@@ -1356,10 +1357,18 @@
     }
 
     /* =========================================================================
-       7. PLAYER ACTIONS (EMPOWERED KEYBOARD SILKSONG MOVESET + BLOCK/PARRY)
+       7. PLAYER ACTIONS (HYBRID MOUSE + KB & SOLO KEYBOARD SILKSONG MOVESET)
        ========================================================================= */
-    function doParryPress() {
+    function faceMouseCursor() {
+      const playerScreenX = W / 2 + (player.x + player.w / 2 - cam.x);
+      if (Math.abs(mouse.x - playerScreenX) > 6) {
+        player.facing = mouse.x >= playerScreenX ? 1 : -1;
+      }
+    }
+
+    function doParryPress(fromMouse = false) {
       if (player.bindTimer > 0 || player.stormTimer > 0) return;
+      if (fromMouse) faceMouseCursor();
       player.blocking = true;
       player.diveTimer = 0;
       if (player.parryCd <= 0) {
@@ -1443,8 +1452,9 @@
       spawnParticles(player.x + player.w / 2, player.y + player.h / 2, inOD ? "#fde68a" : "#ef4444", 12, 200, 3.2);
     }
 
-    function doSlash() {
+    function doSlash(fromMouse = false) {
       if (player.attackCd > 0 || player.bindTimer > 0 || player.stormTimer > 0) return;
+      if (fromMouse) faceMouseCursor();
       player.blocking = false;
 
       const inOD = player.overdriveTimer > 0;
@@ -1630,8 +1640,9 @@
       }
     }
 
-    function doSilkSpear() {
+    function doSilkSpear(fromMouse = false) {
       if (player.silk < 28 || player.bindTimer > 0 || player.stormTimer > 0) return;
+      if (fromMouse) faceMouseCursor();
       player.blocking = false;
       player.silk -= 28;
       player.vx = -player.facing * 150;
@@ -2192,7 +2203,7 @@
           spawnParticles(player.x + player.w / 2, player.y + player.h * 0.5, Math.random() < 0.4 ? "#fde68a" : "#ef4444", 1, 90, 2.4);
         }
       }
-      player.blocking = Boolean((keys.KeyK || keys.KeyX) && player.dashTimer <= 0 && player.bindTimer <= 0 && player.stormTimer <= 0 && player.attackTimer <= 0);
+      player.blocking = Boolean((keys.KeyK || keys.KeyX || mouse.rightDown) && player.dashTimer <= 0 && player.bindTimer <= 0 && player.stormTimer <= 0 && player.attackTimer <= 0);
       player.squashX = damp(player.squashX, 1, 14, dt);
       player.squashY = damp(player.squashY, 1, 14, dt);
       if (Math.abs(player.spinAngle) > 0.05) player.spinAngle = damp(player.spinAngle, 0, 14, dt);
@@ -2584,7 +2595,7 @@
       ui.silkSpool.classList.toggle("bind-ready", player.silk >= 55 || player.overdriveTimer > 0);
       ui.chipParry.classList.toggle("gold", player.riposteTimer > 0 || player.parryTimer > 0);
       ui.chipParry.classList.toggle("ready", player.blocking && player.riposteTimer <= 0);
-      ui.chipParry.textContent = player.riposteTimer > 0 ? "[J/Z] RIPOSTE READY!" : "[K/X] PARRY / BLOCK";
+      ui.chipParry.textContent = player.riposteTimer > 0 ? "[LMB / J] RIPOSTE READY!" : "[RMB / K] PARRY / BLOCK";
       ui.chipSpear.classList.toggle("ready", player.silk >= 28);
       ui.chipStorm.classList.toggle("ready", player.silk >= 40);
       ui.chipOverdrive.classList.toggle("overdrive", player.overdriveTimer > 0);
@@ -3421,7 +3432,49 @@
       setScreen("playing");
     }
 
-    // 100% Pure Keyboard Combat & Traversal Controls
+    // Hybrid Controls: Works seamlessly with Mouse + Keyboard OR Solo Keyboard
+    window.addEventListener("mousemove", (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    canvas.addEventListener("mousedown", (e) => {
+      sfx.unlock();
+      if (gameState === "dialogue") {
+        if (e.button === 0) advanceDialogue();
+        return;
+      }
+      if (gameState !== "playing") return;
+
+      if (e.button === 0) {
+        // Left Click: 3-Hit Needle Slash, Crimson Riposte, or Dive-Pogo (with S in air)
+        doSlash(true);
+      } else if (e.button === 2) {
+        // Right Click: Tap for Perfect Parry, Hold for Silken Block
+        mouse.rightDown = true;
+        doParryPress(true);
+      } else if (e.button === 1) {
+        // Middle Click: Silk Spear
+        e.preventDefault();
+        doSilkSpear(true);
+      }
+    });
+
+    window.addEventListener("mouseup", (e) => {
+      if (e.button === 2) {
+        mouse.rightDown = false;
+        if (player && !keys.KeyK && !keys.KeyX) player.blocking = false;
+      }
+    });
+
+    canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+
+    window.addEventListener("blur", () => {
+      mouse.rightDown = false;
+      Object.keys(keys).forEach((k) => { keys[k] = false; });
+      if (player) player.blocking = false;
+    });
+
     window.addEventListener("keydown", (e) => {
       if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) e.preventDefault();
       const fresh = !keys[e.code];
@@ -3474,7 +3527,7 @@
 
     window.addEventListener("keyup", (e) => {
       keys[e.code] = false;
-      if ((e.code === "KeyK" || e.code === "KeyX") && player && !keys.KeyK && !keys.KeyX) {
+      if ((e.code === "KeyK" || e.code === "KeyX") && player && !keys.KeyK && !keys.KeyX && !mouse.rightDown) {
         player.blocking = false;
       }
     });
