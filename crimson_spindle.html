@@ -568,6 +568,166 @@
       .modal { padding: 22px 18px; }
       .stat-grid { grid-template-columns: 1fr; }
     }
+
+    /* =========================================================================
+       5. MOBILE MULTI-TOUCH CONTROLS (AUTO-SHOWN ON TOUCH DEVICES)
+       ========================================================================= */
+    .touch-controls {
+      position: fixed;
+      inset: auto 0 14px 0;
+      z-index: 30;
+      display: none;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+    body.is-touch .touch-controls.active {
+      display: flex;
+    }
+    body.is-touch .ability-hints {
+      display: none;
+    }
+    body.is-touch .boss-bar-wrap {
+      margin-bottom: 138px;
+    }
+
+    .joy-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .joy-base {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: rgba(9, 11, 18, 0.56);
+      border: 1.5px solid rgba(239, 233, 220, 0.24);
+      position: relative;
+      pointer-events: auto;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+    }
+    .joy-knob {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ef4444, #991b1b);
+      border: 1.5px solid rgba(253, 164, 175, 0.8);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      box-shadow: 0 0 16px rgba(220, 38, 38, 0.55);
+    }
+
+    .t-interact-btn {
+      pointer-events: auto;
+      display: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(245, 158, 11, 0.8);
+      background: rgba(15, 12, 18, 0.88);
+      color: #fde68a;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.35);
+    }
+    .t-interact-btn.show {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .touch-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .touch-arts {
+      display: flex;
+      gap: 7px;
+      pointer-events: auto;
+    }
+    .t-art-btn {
+      min-width: 48px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(239, 233, 220, 0.22);
+      background: rgba(9, 11, 18, 0.72);
+      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      backdrop-filter: blur(8px);
+      opacity: 0.58;
+      transition: all 0.16s ease;
+    }
+    .t-art-btn.ready {
+      opacity: 1;
+      color: #fecaca;
+      border-color: var(--border-red);
+      background: rgba(220, 38, 38, 0.24);
+    }
+    .t-art-btn.gold {
+      opacity: 1;
+      color: #fef3c7;
+      border-color: rgba(245, 158, 11, 0.85);
+      background: rgba(245, 158, 11, 0.28);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
+    }
+
+    .touch-main {
+      display: grid;
+      grid-template-columns: repeat(2, 62px);
+      gap: 10px;
+      pointer-events: auto;
+    }
+    .t-btn {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(239, 233, 220, 0.34);
+      background: rgba(9, 11, 18, 0.78);
+      color: var(--ivory);
+      font-family: "Cinzel", serif;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+    }
+    .t-btn.slash {
+      border-color: var(--crimson-bright);
+      background: rgba(185, 28, 28, 0.38);
+      box-shadow: 0 0 18px rgba(220, 38, 38, 0.4);
+    }
+    .t-btn.parry {
+      border-color: var(--gold-soft);
+      color: #fef3c7;
+      background: rgba(245, 158, 11, 0.22);
+    }
+    .t-btn.riposte {
+      border-color: #fde68a;
+      background: rgba(245, 158, 11, 0.48);
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.7);
+    }
+    .t-btn.dash {
+      border-color: var(--silk-pink);
+      color: #fecaca;
+    }
+    .t-btn:active {
+      transform: scale(0.92);
+    }
   </style>
 </head>
 <body>
@@ -640,7 +800,7 @@
   <!-- Title Overlay -->
   <div class="overlay show" id="titleOverlay">
     <div class="modal">
-      <span class="kicker">HYBRID CONTROLS (MOUSE + KB OR SOLO KB) • 2D ACTION-PLATFORMER</span>
+      <span class="kicker">PC (MOUSE + KB / SOLO KB) &amp; MOBILE TOUCH • 2D ACTION-PLATFORMER</span>
       <h1 class="title-serif">CRIMSON SPINDLE</h1>
       <p class="lore-blurb">
         High within the fallen Gilded Spire, the Silken Choir spun dying souls into endless scarlet threads. You awaken as <strong>Kaelis, the Severed Needle</strong> — armed with lethal Silken Arts, razor-sharp Parries, and blazing Scarlet Overdrive.
@@ -658,6 +818,7 @@
         <span class="ctrl-pill"><b>V / O</b> Scarlet Overdrive</span>
         <span class="ctrl-pill"><b>R / H</b> Mid-Air Bind (+2 Masks)</span>
         <span class="ctrl-pill"><b>E</b> Talk / Read / Rest</span>
+        <span class="ctrl-pill"><b>Mobile</b> Virtual Stick + Touch Arts</span>
       </div>
 
       <button class="btn-primary" id="startBtn">ASCEND THE SPIRE [SPACE]</button>
@@ -704,6 +865,28 @@
 
       <button class="btn-primary" id="playAgainBtn">SPEEDRUN AGAIN</button>
       <button class="btn-ghost" id="vicMenuBtn">RETURN TO TITLE</button>
+    </div>
+  </div>
+
+  <!-- Mobile Multi-Touch Controls -->
+  <div class="touch-controls" id="touchControls">
+    <div class="joy-zone">
+      <button type="button" class="t-interact-btn" id="tInteract">TALK / REST</button>
+      <div class="joy-base" id="joyBase"><div class="joy-knob" id="joyKnob"></div></div>
+    </div>
+    <div class="touch-right">
+      <div class="touch-arts">
+        <button type="button" class="t-art-btn" id="tSpear">SPEAR</button>
+        <button type="button" class="t-art-btn" id="tStorm">STORM</button>
+        <button type="button" class="t-art-btn" id="tOverdrive">OVER</button>
+        <button type="button" class="t-art-btn" id="tBind">BIND</button>
+      </div>
+      <div class="touch-main">
+        <button type="button" class="t-btn parry" id="tParry">PARRY</button>
+        <button type="button" class="t-btn dash" id="tDash">DASH</button>
+        <button type="button" class="t-btn slash" id="tSlash">SLASH</button>
+        <button type="button" class="t-btn" id="tJump">JUMP</button>
+      </div>
     </div>
   </div>
 
@@ -789,7 +972,19 @@
       restartBtn: $("restartBtn"),
       menuBtn: $("menuBtn"),
       playAgainBtn: $("playAgainBtn"),
-      vicMenuBtn: $("vicMenuBtn")
+      vicMenuBtn: $("vicMenuBtn"),
+      touchControls: $("touchControls"),
+      joyBase: $("joyBase"),
+      joyKnob: $("joyKnob"),
+      tInteract: $("tInteract"),
+      tSpear: $("tSpear"),
+      tStorm: $("tStorm"),
+      tOverdrive: $("tOverdrive"),
+      tBind: $("tBind"),
+      tParry: $("tParry"),
+      tDash: $("tDash"),
+      tSlash: $("tSlash"),
+      tJump: $("tJump")
     };
 
     const MASK_SVG = `<svg viewBox="0 0 28 34" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1148,6 +1343,11 @@
 
     const keys = {};
     const mouse = { x: W / 2, y: H / 2, rightDown: false };
+    const touchInput = {
+      joyActive: false, joyId: null, joyCx: 0, joyCy: 0,
+      dx: 0, dy: 0,
+      jumpHeld: false, parryHeld: false
+    };
 
     let platforms = [];
     let player = null;
@@ -1156,40 +1356,33 @@
     let projectiles = [];
     let slashArcs = [];
     let particles = [];
-    let silkMotives = [];
     let threadTraps = [];
     let afterimages = [];
     let floatTexts = [];
+    let silkMotives = [];
     let activeDialogue = null;
 
     function createPlayer(x, y) {
-      // 6-node flowing crimson cloak ribbon attached to shoulders
-      const cloak = Array.from({ length: 6 }, (_, i) => ({ x: x - i * 6, y: y + i * 3 }));
       return {
-        x, y, w: 28, h: 48,
+        x, y, w: 28, h: 50,
         vx: 0, vy: 0,
         facing: 1,
         hp: 6, maxHp: 6,
-        silk: 80, maxSilk: 100,
-        onGround: false,
-        onWall: 0, // -1 left wall, 1 right wall
-        coyote: 0,
-        jumpBuf: 0,
-        canDoubleJump: true,
-        canAirDash: true,
+        silk: 50, maxSilk: 100,
+        onGround: false, onWall: 0,
+        coyote: 0, jumpBuf: 0,
+        canDoubleJump: true, canAirDash: true,
         dashTimer: 0, dashCd: 0, dashDir: 1, dashHitSet: new Set(),
-        attackTimer: 0, attackCd: 0, attackDir: "fwd", comboFlip: 1,
-        comboStep: 0, comboResetTimer: 0,
+        attackTimer: 0, attackCd: 0, attackDir: "fwd",
+        comboFlip: 1, comboStep: 0, comboResetTimer: 0,
+        diveTimer: 0,
         parryTimer: 0, parryCd: 0, blocking: false, riposteTimer: 0,
         stormTimer: 0, stormTick: 0,
         overdriveTimer: 0,
-        diveTimer: 0,
         bindTimer: 0,
         invuln: 0,
-        spinAngle: 0,
-        runCycle: 0,
-        squashX: 1, squashY: 1,
-        cloak
+        squashX: 1, squashY: 1, spinAngle: 0, runCycle: 0,
+        cloak: Array.from({ length: 6 }, (_, i) => ({ x: x + 14 - i * 5, y: y + 16 + i * 3 }))
       };
     }
 
@@ -1459,8 +1652,8 @@
 
       const inOD = player.overdriveTimer > 0;
       const isRiposte = player.riposteTimer > 0;
-      const holdDown = keys.KeyS || keys.ArrowDown;
-      const holdUp = keys.KeyW || keys.ArrowUp;
+      const holdDown = keys.KeyS || keys.ArrowDown || touchInput.dy > 0.45;
+      const holdUp = keys.KeyW || keys.ArrowUp || touchInput.dy < -0.45;
 
       player.attackCd = inOD ? 0.12 : 0.175;
       player.attackTimer = 0.15;
@@ -2203,7 +2396,7 @@
           spawnParticles(player.x + player.w / 2, player.y + player.h * 0.5, Math.random() < 0.4 ? "#fde68a" : "#ef4444", 1, 90, 2.4);
         }
       }
-      player.blocking = Boolean((keys.KeyK || keys.KeyX || mouse.rightDown) && player.dashTimer <= 0 && player.bindTimer <= 0 && player.stormTimer <= 0 && player.attackTimer <= 0);
+      player.blocking = Boolean((keys.KeyK || keys.KeyX || mouse.rightDown || touchInput.parryHeld) && player.dashTimer <= 0 && player.bindTimer <= 0 && player.stormTimer <= 0 && player.attackTimer <= 0);
       player.squashX = damp(player.squashX, 1, 14, dt);
       player.squashY = damp(player.squashY, 1, 14, dt);
       if (Math.abs(player.spinAngle) > 0.05) player.spinAngle = damp(player.spinAngle, 0, 14, dt);
@@ -2273,6 +2466,9 @@
         let moveX = 0;
         if (keys.KeyA || keys.ArrowLeft) moveX -= 1;
         if (keys.KeyD || keys.ArrowRight) moveX += 1;
+        if (touchInput.joyActive && Math.abs(touchInput.dx) > 0.16) {
+          moveX = touchInput.dx > 0 ? 1 : -1;
+        }
 
         if (player.diveTimer <= 0) {
           const topSpd = player.blocking ? 145 : (player.overdriveTimer > 0 ? 520 : 455);
@@ -2286,8 +2482,8 @@
           }
         }
 
-        // Variable jump height cut on key release
-        if (!(keys.Space || keys.KeyW || keys.ArrowUp) && player.vy < -280) {
+        // Variable jump height cut on key/touch release
+        if (!(keys.Space || keys.KeyW || keys.ArrowUp || touchInput.jumpHeld) && player.vy < -280) {
           player.vy *= 0.85;
         }
 
@@ -2619,81 +2815,97 @@
         ui.bossFill.style.width = `${(boss.hp / boss.maxHp) * 100}%`;
         ui.bossGhost.style.width = `${(boss.displayHp / boss.maxHp) * 100}%`;
       }
+
+      // Sync Mobile Touch Controls Ready & Contextual Interact States
+      ui.tSpear.classList.toggle("ready", player.silk >= 28);
+      ui.tStorm.classList.toggle("ready", player.silk >= 40);
+      ui.tOverdrive.classList.toggle("gold", player.overdriveTimer > 0 || player.silk >= 85);
+      ui.tBind.classList.toggle("ready", player.silk >= 55 && player.hp < player.maxHp);
+      ui.tSlash.classList.toggle("riposte", player.riposteTimer > 0);
+      ui.tSlash.textContent = player.riposteTimer > 0 ? "RIPOSTE" : "SLASH";
+
+      const px = player.x + player.w / 2;
+      const py = player.y + player.h / 2;
+      let nearInteract = null;
+      for (const it of INTERACTABLES) {
+        if (!it.collected && Math.hypot(px - it.x, py - (it.y - 24)) < 68) {
+          nearInteract = it;
+          break;
+        }
+      }
+      ui.tInteract.classList.toggle("show", Boolean(nearInteract));
+      if (nearInteract) {
+        ui.tInteract.textContent = nearInteract.type === "bench" ? "REST" :
+          nearInteract.type === "shard" ? "CLAIM" :
+          nearInteract.type === "lore" ? "READ" : "TALK";
+      }
     }
 
     /* =========================================================================
-       11. PAINTERLY GOTHIC WORLD & CHARACTER RENDERER
+       11. PAINTERLY GOTHIC PARALLAX RENDERER
        ========================================================================= */
     function drawParallaxBackground() {
-      const zone = ZONES[Math.max(0, currentZoneId)] || ZONES[0];
+      const zone = ZONES[clamp(currentZoneId, 0, ZONES.length - 1)] || ZONES[0];
 
-      // Deep cathedral twilight gradient
-      const bg = ctx.createLinearGradient(0, 0, 0, H);
-      bg.addColorStop(0, "#05060b");
-      bg.addColorStop(0.55, zone.tint);
-      bg.addColorStop(1, "#07080e");
-      ctx.fillStyle = bg;
+      // Deep gothic chamber sky gradient
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, "#04050a");
+      bgGrad.addColorStop(0.55, zone.tint);
+      bgGrad.addColorStop(1, "#07080e");
+      ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // Layer 1 (0.15x Parallax): Colossal Gothic Cathedral Arches & Volumetric Light Shafts
-      const p1 = cam.x * 0.15;
+      // Far parallax cathedral silhouettes (0.18x)
+      const farStep = 280;
+      const farOffset = -((cam.x * 0.18) % farStep);
       ctx.save();
-      for (let i = -1; i < 9; i++) {
-        const ax = i * 320 - (p1 % 320);
-        // Volumetric moonbeam shaft
-        const beam = ctx.createLinearGradient(ax + 120, 0, ax + 40, H);
-        beam.addColorStop(0, "rgba(239, 233, 220, 0.055)");
-        beam.addColorStop(0.7, "rgba(220, 38, 38, 0.02)");
-        beam.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = beam;
+      ctx.fillStyle = "rgba(8, 9, 16, 0.72)";
+      ctx.strokeStyle = "rgba(239, 233, 220, 0.045)";
+      ctx.lineWidth = 2;
+      for (let sx = farOffset - farStep; sx < W + farStep; sx += farStep) {
         ctx.beginPath();
-        ctx.moveTo(ax + 80, 0);
-        ctx.lineTo(ax + 185, 0);
-        ctx.lineTo(ax + 95, H);
-        ctx.lineTo(ax - 25, H);
+        ctx.moveTo(sx, H);
+        ctx.lineTo(sx, H * 0.24);
+        ctx.quadraticCurveTo(sx + farStep * 0.5, H * 0.04, sx + farStep, H * 0.24);
+        ctx.lineTo(sx + farStep, H);
         ctx.closePath();
         ctx.fill();
-
-        // Monumental silhouetted stone arch
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.045)";
-        ctx.lineWidth = 22;
-        ctx.beginPath();
-        ctx.moveTo(ax, H);
-        ctx.lineTo(ax, H * 0.32);
-        ctx.quadraticCurveTo(ax + 160, H * 0.02, ax + 320, H * 0.32);
-        ctx.lineTo(ax + 320, H);
         ctx.stroke();
+
+        // Subtle stained rose window glow
+        ctx.strokeStyle = "rgba(220, 38, 38, 0.09)";
+        ctx.beginPath();
+        ctx.arc(sx + farStep * 0.5, H * 0.3, 38, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(239, 233, 220, 0.045)";
       }
       ctx.restore();
 
-      // Layer 2 (0.35x Parallax): Distant Hanging Spindles & Stretched Scarlet Silk Threads
-      const p2 = cam.x * 0.35;
+      // Midground fluted pillars & taut scarlet silk cords (0.42x)
+      const midStep = 360;
+      const midOffset = -((cam.x * 0.42) % midStep);
       ctx.save();
-      for (let i = -1; i < 12; i++) {
-        const sx = i * 240 - (p2 % 240);
-        ctx.strokeStyle = "rgba(220, 38, 38, 0.12)";
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.moveTo(sx + 60, 0);
-        ctx.lineTo(sx + 60, H * 0.72);
-        ctx.stroke();
+      for (let sx = midOffset - midStep; sx < W + midStep; sx += midStep) {
+        ctx.fillStyle = "rgba(10, 11, 18, 0.55)";
+        ctx.fillRect(sx, 0, 42, H);
+        ctx.fillStyle = "rgba(239, 233, 220, 0.04)";
+        ctx.fillRect(sx + 40, 0, 2, H);
 
-        // Distant cathedral bell silhouette
-        ctx.fillStyle = "rgba(10, 12, 20, 0.75)";
+        // Diagonal silken threads in background
+        ctx.strokeStyle = "rgba(239, 68, 68, 0.12)";
+        ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(sx + 60, H * 0.25);
-        ctx.quadraticCurveTo(sx + 88, H * 0.36, sx + 94, H * 0.44);
-        ctx.lineTo(sx + 26, H * 0.44);
-        ctx.quadraticCurveTo(sx + 32, H * 0.36, sx + 60, H * 0.25);
-        ctx.fill();
+        ctx.moveTo(sx + 42, 0);
+        ctx.lineTo(sx + midStep * 0.65, H);
+        ctx.stroke();
       }
       ctx.restore();
 
-      // Drifting luminous silk motes
+      // Drifting ambient silk motes
       for (const m of silkMotives) {
-        ctx.fillStyle = m.crimson ? `rgba(239, 68, 68, ${m.a})` : `rgba(239, 233, 220, ${m.a})`;
+        ctx.fillStyle = m.crimson ? `rgba(239, 68, 68, ${m.a})` : `rgba(239, 233, 220, ${m.a * 0.7})`;
         ctx.beginPath();
-        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.arc(m.x % (W + 80), m.y % (H + 80), m.r, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -3424,6 +3636,7 @@
       const inWorld = name === "playing" || name === "dialogue" || name === "paused";
       ui.hud.classList.toggle("active", inWorld);
       ui.backLink.classList.toggle("hidden", name === "playing" || name === "dialogue");
+      ui.touchControls.classList.toggle("active", name === "playing");
     }
 
     function startNewGame() {
@@ -3440,6 +3653,7 @@
 
     canvas.addEventListener("mousedown", (e) => {
       sfx.unlock();
+      if (document.body.classList.contains("is-touch")) return;
       if (gameState === "dialogue") {
         if (e.button === 0) advanceDialogue();
         return;
@@ -3471,24 +3685,152 @@
 
     window.addEventListener("blur", () => {
       mouse.rightDown = false;
+      touchInput.joyActive = false;
+      touchInput.dx = 0;
+      touchInput.dy = 0;
+      touchInput.jumpHeld = false;
+      touchInput.parryHeld = false;
+      ui.joyKnob.style.transform = "translate(-50%, -50%)";
       Object.keys(keys).forEach((k) => { keys[k] = false; });
       if (player) player.blocking = false;
     });
 
+    // Mobile Multi-Touch Support (Virtual Joystick + Ergonomic Combat Cluster)
+    window.addEventListener("touchstart", () => {
+      document.body.classList.add("is-touch");
+      if (gameState === "playing") ui.touchControls.classList.add("active");
+    }, { once: true, passive: true });
+
+    ui.dialogueBox.addEventListener("touchstart", (e) => {
+      if (gameState === "dialogue") {
+        e.preventDefault();
+        sfx.unlock();
+        advanceDialogue();
+      }
+    }, { passive: false });
+
+    ui.joyBase.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      sfx.unlock();
+      const t = e.changedTouches[0];
+      const r = ui.joyBase.getBoundingClientRect();
+      touchInput.joyActive = true;
+      touchInput.joyId = t.identifier;
+      touchInput.joyCx = r.left + r.width / 2;
+      touchInput.joyCy = r.top + r.height / 2;
+    }, { passive: false });
+
+    ui.joyBase.addEventListener("touchmove", (e) => {
+      e.preventDefault();
+      if (!touchInput.joyActive) return;
+      const t = Array.from(e.changedTouches).find((c) => c.identifier === touchInput.joyId);
+      if (!t) return;
+      const maxR = 40;
+      let dx = t.clientX - touchInput.joyCx;
+      let dy = t.clientY - touchInput.joyCy;
+      const d = Math.hypot(dx, dy);
+      if (d > maxR) { dx = (dx / d) * maxR; dy = (dy / d) * maxR; }
+      touchInput.dx = dx / maxR;
+      touchInput.dy = dy / maxR;
+      ui.joyKnob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+    }, { passive: false });
+
+    const resetTouchJoy = (e) => {
+      const ended = Array.from(e.changedTouches).some((c) => c.identifier === touchInput.joyId);
+      if (!ended) return;
+      touchInput.joyActive = false;
+      touchInput.joyId = null;
+      touchInput.dx = 0;
+      touchInput.dy = 0;
+      ui.joyKnob.style.transform = "translate(-50%, -50%)";
+    };
+    ui.joyBase.addEventListener("touchend", resetTouchJoy);
+    ui.joyBase.addEventListener("touchcancel", resetTouchJoy);
+
+    ui.tJump.addEventListener("touchstart", (e) => {
+      e.preventDefault(); sfx.unlock();
+      if (gameState !== "playing") return;
+      touchInput.jumpHeld = true;
+      player.jumpBuf = 0.12;
+      doJump();
+    }, { passive: false });
+    const releaseJump = () => { touchInput.jumpHeld = false; };
+    ui.tJump.addEventListener("touchend", releaseJump);
+    ui.tJump.addEventListener("touchcancel", releaseJump);
+
+    ui.tSlash.addEventListener("touchstart", (e) => {
+      e.preventDefault(); sfx.unlock();
+      if (gameState === "playing") doSlash(false);
+    }, { passive: false });
+
+    ui.tParry.addEventListener("touchstart", (e) => {
+      e.preventDefault(); sfx.unlock();
+      if (gameState !== "playing") return;
+      touchInput.parryHeld = true;
+      doParryPress(false);
+    }, { passive: false });
+    const releaseParry = () => {
+      touchInput.parryHeld = false;
+      if (player && !keys.KeyK && !keys.KeyX && !mouse.rightDown) player.blocking = false;
+    };
+    ui.tParry.addEventListener("touchend", releaseParry);
+    ui.tParry.addEventListener("touchcancel", releaseParry);
+
+    ui.tDash.addEventListener("touchstart", (e) => {
+      e.preventDefault(); sfx.unlock();
+      if (gameState === "playing") doDash();
+    }, { passive: false });
+
+    ui.tSpear.addEventListener("touchstart", (e) => {
+      e.preventDefault(); sfx.unlock();
+      if (gameState === "playing") doSilkSpear(false);
+    }, { passive: false });
+
+    ui.tStorm.addEventListener("touchstart", (e) => {
+      e.preventDefault(); sfx.unlock();
+      if (gameState === "playing") doThreadStorm();
+    }, { passive: false });
+
+    ui.tOverdrive.addEventListener("touchstart", (e) => {
+      e.preventDefault(); sfx.unlock();
+      if (gameState === "playing") doOverdrive();
+    }, { passive: false });
+
+    ui.tBind.addEventListener("touchstart", (e) => {
+      e.preventDefault(); sfx.unlock();
+      if (gameState === "playing") doBindHeal();
+    }, { passive: false });
+
+    ui.tInteract.addEventListener("touchstart", (e) => {
+      e.preventDefault(); sfx.unlock();
+      if (gameState === "playing") doInteract();
+    }, { passive: false });
+
+    // Keyboard Controls (Works alongside Mouse + Keyboard OR Solo Keyboard)
     window.addEventListener("keydown", (e) => {
-      if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) e.preventDefault();
-      const fresh = !keys[e.code];
+      if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) {
+        e.preventDefault();
+      }
+      const wasDown = Boolean(keys[e.code]);
       keys[e.code] = true;
-      if (!fresh) return;
+      if (wasDown) return;
+
+      sfx.unlock();
 
       if (e.code === "KeyM") {
-        sfx.unlock();
         ui.muteBtn.textContent = sfx.toggleMute() ? "×" : "♪";
         return;
       }
 
+      if (gameState === "title") {
+        if (e.code === "Space" || e.code === "Enter") startNewGame();
+        return;
+      }
+
       if (gameState === "dialogue") {
-        if (["Space", "KeyE", "Enter", "KeyJ", "KeyZ"].includes(e.code)) advanceDialogue();
+        if (e.code === "Space" || e.code === "Enter" || e.code === "KeyE" || e.code === "KeyJ" || e.code === "KeyZ") {
+          advanceDialogue();
+        }
         return;
       }
 
@@ -3498,25 +3840,22 @@
         return;
       }
 
-      if (gameState === "title" && (e.code === "Space" || e.code === "Enter")) { startNewGame(); return; }
-      if (gameState === "victory" && (e.code === "Space" || e.code === "Enter")) { startNewGame(); return; }
       if (gameState !== "playing") return;
 
-      sfx.unlock();
       if (e.code === "Space" || e.code === "KeyW" || e.code === "ArrowUp") {
         player.jumpBuf = 0.12;
         doJump();
       } else if (e.code === "KeyJ" || e.code === "KeyZ") {
-        doSlash();
+        doSlash(false);
       } else if (e.code === "KeyK" || e.code === "KeyX") {
-        doParryPress();
-      } else if (e.code === "KeyL" || e.code === "ShiftLeft" || e.code === "ShiftRight" || e.code === "KeyC") {
+        doParryPress(false);
+      } else if (e.code === "ShiftLeft" || e.code === "ShiftRight" || e.code === "KeyL" || e.code === "KeyC") {
         doDash();
-      } else if (e.code === "KeyU" || e.code === "KeyQ") {
-        doSilkSpear();
-      } else if (e.code === "KeyI" || e.code === "KeyF") {
+      } else if (e.code === "KeyQ" || e.code === "KeyU") {
+        doSilkSpear(false);
+      } else if (e.code === "KeyF" || e.code === "KeyI") {
         doThreadStorm();
-      } else if (e.code === "KeyO" || e.code === "KeyV") {
+      } else if (e.code === "KeyV" || e.code === "KeyO") {
         doOverdrive();
       } else if (e.code === "KeyR" || e.code === "KeyH") {
         doBindHeal();
@@ -3527,31 +3866,39 @@
 
     window.addEventListener("keyup", (e) => {
       keys[e.code] = false;
-      if ((e.code === "KeyK" || e.code === "KeyX") && player && !keys.KeyK && !keys.KeyX && !mouse.rightDown) {
+      if ((e.code === "KeyK" || e.code === "KeyX") && player && !keys.KeyK && !keys.KeyX && !mouse.rightDown && !touchInput.parryHeld) {
         player.blocking = false;
       }
     });
 
     // UI Button Listeners
     ui.startBtn.addEventListener("click", startNewGame);
-    ui.playAgainBtn.addEventListener("click", startNewGame);
-    ui.restartBtn.addEventListener("click", startNewGame);
     ui.resumeBtn.addEventListener("click", () => setScreen("playing"));
+    ui.restartBtn.addEventListener("click", startNewGame);
     ui.menuBtn.addEventListener("click", () => setScreen("title"));
+    ui.playAgainBtn.addEventListener("click", startNewGame);
     ui.vicMenuBtn.addEventListener("click", () => setScreen("title"));
-    ui.pauseBtn.addEventListener("click", () => { if (gameState === "playing") setScreen("paused"); });
+    ui.dlgNextBtn.addEventListener("click", advanceDialogue);
+    ui.pauseBtn.addEventListener("click", () => {
+      if (gameState === "playing") setScreen("paused");
+      else if (gameState === "paused") setScreen("playing");
+    });
     ui.muteBtn.addEventListener("click", () => {
       sfx.unlock();
       ui.muteBtn.textContent = sfx.toggleMute() ? "×" : "♪";
     });
-    ui.dlgNextBtn.addEventListener("click", advanceDialogue);
 
+    // Main Animation Loop (Started on Window Load)
     let lastTs = 0;
     function gameLoop(ts) {
-      const dt = Math.min(0.04, (ts - lastTs) / 1000 || 0.016);
-      lastTs = ts;
-      update(dt);
-      render();
+      try {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+        lastTs = ts;
+        update(dt);
+        render();
+      } catch (err) {
+        console.error("Game loop error:", err);
+      }
       requestAnimationFrame(gameLoop);
     }
 
@@ -3559,6 +3906,7 @@
       resize();
       initAmbientMotes();
       resetWorld();
+      setScreen("title");
       lastTs = performance.now();
       requestAnimationFrame(gameLoop);
     };
