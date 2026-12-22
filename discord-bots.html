@@ -5,16 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Custom Python Discord Bots | Avinaba Maity</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060913'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2310b981' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2310b981'%3EAM%3C/text%3E%3C/svg%3E" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <div class="bg-grid"></div>
-  <div class="bg-glow"></div>
+<body class="cinematic-body">
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
 
-  <nav>
+  <div class="edge-label edge-left" aria-hidden="true">SERVICE 01 // DISCORD.PY</div>
+  <div class="edge-label edge-right" aria-hidden="true">24/7 RENDER CLOUD</div>
+
+  <nav class="cine-nav">
     <div class="container nav-inner">
-      <a href="index.html" class="logo"><span class="logo-dot"></span>Avinaba Maity</a>
+      <a href="index.html" class="logo"><span class="logo-dot"></span>AVINABA</a>
       <div class="nav-links">
         <a href="index.html">Home</a>
         <a href="discord-bots.html" class="active">Discord Bots</a>
@@ -31,27 +36,45 @@
       <a href="web-scraping.html" onclick="closeMobileMenu()">Web Scraping</a>
       <a href="ui-ux.html" onclick="closeMobileMenu()">UI/UX</a>
       <a href="index.html#contact" onclick="closeMobileMenu()">Contact</a>
+      <a href="avinaba_maity_cv.pdf" download class="nav-cv" onclick="closeMobileMenu()">Download CV</a>
     </div>
   </nav>
 
-  <main class="container">
-    <div class="page-hero reveal">
-      <div class="breadcrumb"><a href="index.html">← Back to Home</a> / <span>Discord Bots</span></div>
-      <h1>Custom <span class="gradient-text">Python Discord Bots</span> Built for 24/7 Uptime</h1>
-      <p class="hero-sub">
-        From clean moderation and ticket panels to database-backed economy, verification, and API integrations—engineered in <code>discord.py</code> and deployed ready to run.
-      </p>
-      <div class="btn-row">
-        <a href="https://www.fiverr.com/s/lr3QmZe" target="_blank" class="btn btn-primary">Order on Fiverr</a>
-        <a href="index.html#contact" class="btn btn-secondary">Request Custom Quote</a>
-      </div>
+  <!-- Cinematic 3D Parallax Sub-Hero -->
+  <header class="scene-hero" style="min-height: 74vh;">
+    <div class="scene-bg-wrap" id="sceneBgWrap">
+      <img src="images/discord-bot.png" alt="" class="scene-bg-img" style="filter: brightness(0.45) contrast(1.1);" />
+      <div class="scene-tint" style="background: radial-gradient(circle at 50% 30%, rgba(6, 182, 212, 0.2), transparent 65%);"></div>
+      <div class="scene-vignette"></div>
     </div>
 
-    <!-- What I Build -->
+    <div class="scene-title-layer" id="sceneTitleLayer" style="top: 32%;">
+      <span class="scene-kicker">01 // PYTHON • DISCORD.PY • 24/7 HOSTING</span>
+      <h1 class="scene-giant-title" style="font-size: clamp(3rem, 10vw, 8.5rem);">DISCORD BOTS</h1>
+    </div>
+
+    <div class="scene-fog"></div>
+
+    <div class="container scene-hud">
+      <div class="scene-info">
+        <div class="breadcrumb"><a href="index.html">← Back to Home</a> / <span>Discord Bots</span></div>
+        <p class="scene-desc">
+          Slash commands, buttons/menus, ticket systems, moderation logs, and external API integrations—engineered in Python and deployed for 24/7 uptime.
+        </p>
+        <div class="btn-row">
+          <a href="https://www.fiverr.com/s/L3vgPRa" target="_blank" class="btn btn-primary">Order on Fiverr</a>
+          <a href="index.html#contact" class="btn btn-secondary">Request Custom Quote</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="position: relative; z-index: 4;">
+    <!-- Features -->
     <section class="reveal">
       <div class="section-head">
         <div>
-          <div class="section-label">01 // Features</div>
+          <div class="section-label">01 // Capabilities</div>
           <h2>What Your Bot Can Do</h2>
         </div>
       </div>
@@ -68,7 +91,7 @@
         </div>
         <div class="card spotlight">
           <h3>APIs, Databases & 24/7 Hosting</h3>
-          <p>Persistent SQLite/PostgreSQL storage, external REST API hooks (webhooks, live alerts, crypto/game stats), and Render cloud deployment.</p>
+          <p>Persistent SQLite/PostgreSQL storage, external REST API hooks (webhooks, live alerts, game/crypto stats), and Render cloud deployment.</p>
           <div class="pills"><span class="pill">SQLite</span><span class="pill">REST APIs</span><span class="pill">Render</span></div>
         </div>
       </div>
@@ -93,7 +116,7 @@
             <li>Clean Python source code + README</li>
             <li>Free cloud hosting setup guide</li>
           </ul>
-          <a href="https://www.fiverr.com/s/lr3QmZe" target="_blank" class="btn btn-secondary">Order Basic</a>
+          <a href="https://www.fiverr.com/s/L3vgPRa" target="_blank" class="btn btn-secondary">Order Basic</a>
         </div>
 
         <div class="card spotlight card-featured">
@@ -106,7 +129,7 @@
             <li>Database integration (SQLite / JSON)</li>
             <li>Full 24/7 cloud hosting deployment</li>
           </ul>
-          <a href="https://www.fiverr.com/s/lr3QmZe" target="_blank" class="btn btn-primary">Order Standard</a>
+          <a href="https://www.fiverr.com/s/L3vgPRa" target="_blank" class="btn btn-primary">Order Standard</a>
         </div>
 
         <div class="card spotlight">
@@ -146,10 +169,17 @@
 
     <footer>
       <span>© 2026 Avinaba Maity • Python Discord Bot Developer</span>
-      <a href="index.html" class="project-link">← Back to Portfolio</a>
+      <div class="footer-links">
+        <a href="index.html">← Home</a>
+        <a href="https://github.com/devil-monarch" target="_blank">GitHub</a>
+        <a href="https://www.fiverr.com/s/L3vgPRa" target="_blank">Fiverr</a>
+      </div>
     </footer>
   </main>
 
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
