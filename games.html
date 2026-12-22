@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Games Arcade // Avinaba Maity</title>
+  <meta name="description" content="Playable browser games built in HTML5 Canvas and procedural Web Audio by Avinaba Maity — Crimson Drift and Crimson Spindle." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Cpolygon points='32,12 52,32 32,52 12,32' fill='none' stroke='%23dc2626' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ef4444'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter (Primary UI) & JetBrains Mono (Technical Accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN & Custom Font/Color Tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            obsidian: '#050507',
+            panel: '#0b0c12',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col selection:bg-red-600/30 selection:text-white">
+
+  <!-- Ambient Atmospheric Background Glows (Pointer-Events Disabled) -->
+  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[78vw] max-w-4xl h-96 rounded-full bg-red-600/15 blur-3xl"></div>
+    <div class="absolute bottom-0 -right-24 w-96 h-96 rounded-full bg-red-900/15 blur-3xl"></div>
+    <div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-amber-600/10 blur-3xl"></div>
+  </div>
+
+  <!-- =========================================================================
+       STICKY NAVIGATION BAR (MATCHES PORTFOLIO STRUCTURE)
+       ========================================================================= -->
+  <header class="sticky top-0 z-40 bg-obsidian/80 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand / Back to Portfolio -->
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-red-600/15 border border-red-500/40 flex items-center justify-center group-hover:bg-red-600/25 transition">
+          <svg class="w-4 h-4 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="12 2 22 12 12 22 2 12"></polygon>
+            <circle cx="12" cy="12" r="2.5" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <span class="font-bold tracking-tight text-base sm:text-lg text-white">
+          Avinaba<span class="text-red-500">.</span>
+          <span class="hidden sm:inline font-mono text-xs font-medium text-zinc-400 ml-1.5 tracking-widest uppercase">// Arcade</span>
+        </span>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-400" aria-label="Primary">
+        <a href="index.html" class="hover:text-white transition">Home</a>
+        <a href="discord-bots.html" class="hover:text-white transition">Discord Bots</a>
+        <a href="web-scraping.html" class="hover:text-white transition">Web Scraping</a>
+        <a href="ui-ux.html" class="hover:text-white transition">UI/UX</a>
+        <a href="games.html" class="text-white px-3 py-1.5 rounded-full bg-red-600/15 border border-red-500/40" aria-current="page">Games</a>
+      </nav>
+
+      <!-- Desktop CTA & Mobile Menu Toggle -->
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider px-3.5 py-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/25 text-zinc-200 transition">
+          ← Portfolio
+        </a>
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-xl border border-white/10 bg-white/5 text-zinc-200 hover:bg-white/10 transition" aria-label="Toggle Navigation" aria-expanded="false">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-panel/95 backdrop-blur-xl px-4 py-3 space-y-1">
+      <a href="index.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Home</a>
+      <a href="discord-bots.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Discord Bots</a>
+      <a href="web-scraping.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Web Scraping</a>
+      <a href="ui-ux.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">UI/UX</a>
+      <a href="games.html" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-red-400 bg-red-600/10 border border-red-500/25">Games (Active)</a>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN CONTENT: HERO + FILTER BAR + GAME CARDS
+       ========================================================================= -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+    <!-- Hero Header -->
+    <section class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/10 border border-red-500/30 font-mono text-xs tracking-widest uppercase text-red-300 mb-5">
+        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+        Browser Arcade • Zero Downloads
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
+        Choose Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-red-500 to-amber-400">Arena</span>
+      </h1>
+      <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+        Fast-paced interactive games crafted from scratch in HTML5 Canvas &amp; procedural Web Audio. Pick a title below to play instantly in your browser.
+      </p>
+
+      <!-- Category Filter Pills -->
+      <div class="mt-7 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-panel/80 border border-white/10" role="tablist" aria-label="Filter games by genre">
+        <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-red-600 text-white shadow-lg shadow-red-600/25 transition">
+          All Games (2)
+        </button>
+        <button type="button" data-filter="arcade" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
+          Arcade Boss Rush
+        </button>
+        <button type="button" data-filter="platformer" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
+          2D Action-Platformer
+        </button>
+      </div>
+    </section>
+
+    <!-- Games Selection Grid -->
+    <section id="gamesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+
+      <!-- =====================================================================
+           GAME CARD 01: CRIMSON DRIFT
+           ===================================================================== -->
+      <article data-genre="arcade" class="game-card group relative rounded-3xl bg-panel/90 border border-white/10 hover:border-red-500/50 overflow-hidden shadow-2xl shadow-black/60 flex flex-col transition duration-300 hover:-translate-y-1">
+        <!-- Custom Vector Cover Art -->
+        <a href="crimson_drift.html" class="block relative aspect-[16/9] w-full overflow-hidden bg-obsidian border-b border-white/10">
+          <svg class="w-full h-full object-cover transition duration-500 group-hover:scale-105" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crimson Drift game preview illustration">
+            <defs>
+              <radialGradient id="cdGlow" cx="62%" cy="48%" r="55%">
+                <stop offset="0%" stop-color="#dc2626" stop-opacity="0.42" />
+                <stop offset="60%" stop-color="#450a0a" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#050507" stop-opacity="1" />
+              </radialGradient>
+              <linearGradient id="cdSlash" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#dc2626" stop-opacity="0" />
+                <stop offset="45%" stop-color="#ef4444" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="1" />
+              </linearGradient>
+            </defs>
+            <rect width="640" height="360" fill="#050507" />
+            <rect width="640" height="360" fill="url(#cdGlow)" />
+            <!-- Subtle Arena Grid -->
+            <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+              <path d="M80 0 V360 M160 0 V360 M240 0 V360 M320 0 V360 M400 0 V360 M480 0 V360 M560 0 V360" />
+              <path d="M0 60 H640 M0 120 H640 M0 180 H640 M0 240 H640 M0 300 H640" />
+            </g>
+            <!-- Expanding Boss Shockwave Rings -->
+            <circle cx="425" cy="175" r="112" fill="none" stroke="#dc2626" stroke-opacity="0.28" stroke-width="2" />
+            <circle cx="425" cy="175" r="78" fill="none" stroke="#ef4444" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="48 22" />
+            <!-- Obsidian Warden Boss Core -->
+            <circle cx="425" cy="175" r="42" fill="#0b0c12" stroke="#ef4444" stroke-width="3" />
+            <circle cx="425" cy="175" r="16" fill="#fbbf24" />
+            <circle cx="425" cy="175" r="7" fill="#ffffff" />
+            <!-- High-Velocity Dash-Slash Ribbon -->
+            <path d="M80 285 Q245 215 415 165" fill="none" stroke="url(#cdSlash)" stroke-width="14" stroke-linecap="round" />
+            <path d="M90 282 Q245 215 418 164" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Player Sleek Chevron -->
+            <g transform="translate(215 228) rotate(-20)">
+              <polygon points="24,0 -16,13 -8,0 -16,-13" fill="#ffffff" stroke="#dc2626" stroke-width="2.5" />
+            </g>
+            <!-- Floating XP Shards -->
+            <rect x="305" y="95" width="9" height="9" transform="rotate(45 305 95)" fill="#fde68a" />
+            <rect x="520" y="110" width="8" height="8" transform="rotate(45 520 110)" fill="#fca5a5" />
+            <rect x="485" y="255" width="10" height="10" transform="rotate(45 485 255)" fill="#ef4444" />
+          </svg>
+
+          <!-- Floating Badges over Cover -->
+          <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold tracking-wider text-zinc-200 backdrop-blur-md">
+              01 // V1.1
+            </span>
+            <span class="px-2.5 py-1 rounded-full bg-red-600/90 font-mono text-[11px] font-semibold tracking-wider text-white">
+              BOSS RUSH
+            </span>
+          </div>
+          <!-- Live Saved Best Score Chip (Populated via JS if present) -->
+          <div id="driftBestBadge" class="hidden absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full bg-obsidian/90 border border-amber-500/40 font-mono text-[11px] font-semibold text-amber-300 backdrop-blur-md">
+            BEST: 0
+          </div>
+        </a>
+
+        <!-- Card Body -->
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h2 class="text-2xl font-extrabold tracking-tight text-white">CRIMSON DRIFT</h2>
+              <span class="font-mono text-xs text-red-400">Mouse + KB • Touch</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              High-velocity top-down arcade dash-slash. Slice through geometric waves to refund dash charges, harvest Blood Shards for mid-run 3-card XP upgrades, and duel cycling bosses after every wave.
+            </p>
+
+            <!-- Feature Tags -->
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">9 Stackable Upgrades</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">3 Cycling Bosses</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Blood Nova Ultimate</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="crimson_drift.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm tracking-wide shadow-lg shadow-red-600/30 transition">
+              Play Crimson Drift
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <button type="button" data-modal="drift" class="open-modal-btn px-4 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 hover:border-white/30 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">
+              Controls
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- =====================================================================
+           GAME CARD 02: CRIMSON SPINDLE
+           ===================================================================== -->
+      <article data-genre="platformer" class="game-card group relative rounded-3xl bg-panel/90 border border-white/10 hover:border-red-500/50 overflow-hidden shadow-2xl shadow-black/60 flex flex-col transition duration-300 hover:-translate-y-1">
+        <!-- Custom Vector Cover Art -->
+        <a href="crimson_spindle.html" class="block relative aspect-[16/9] w-full overflow-hidden bg-obsidian border-b border-white/10">
+          <svg class="w-full h-full object-cover transition duration-500 group-hover:scale-105" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crimson Spindle game preview illustration">
+            <defs>
+              <linearGradient id="csBg" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#05060b" />
+                <stop offset="60%" stop-color="#1e1320" />
+                <stop offset="100%" stop-color="#08090f" />
+              </linearGradient>
+              <radialGradient id="csBellGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fde68a" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="#dc2626" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#csBg)" />
+            <!-- Gothic Cathedral Arches -->
+            <g fill="none" stroke="#efe9dc" stroke-opacity="0.08" stroke-width="14">
+              <path d="M40 360 V135 Q160 25 280 135 V360" />
+              <path d="M360 360 V135 Q480 25 600 135 V360" />
+            </g>
+            <!-- Stretched Scarlet Silk Threads -->
+            <g stroke="#ef4444" stroke-opacity="0.35" stroke-width="1.5">
+              <line x1="150" y1="0" x2="210" y2="360" />
+              <line x1="485" y1="0" x2="485" y2="130" />
+              <line x1="540" y1="0" x2="430" y2="360" />
+            </g>
+            <!-- Hanging Golden-Crimson Silk Bell -->
+            <circle cx="485" cy="145" r="56" fill="url(#csBellGlow)" />
+            <path d="M485 118 Q507 136 510 158 L460 158 Q463 136 485 118 Z" fill="#991b1b" stroke="#efe9dc" stroke-width="2" />
+            <circle cx="485" cy="162" r="5" fill="#fde68a" />
+            <!-- Golden Parry Crescent Shockwave -->
+            <path d="M295 140 A78 78 0 0 1 295 268" fill="none" stroke="#fde68a" stroke-width="10" stroke-linecap="round" opacity="0.9" />
+            <path d="M300 150 A68 68 0 0 1 300 258" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Kaelis Silhouette (Cloak + Crescent Horned Ivory Mask + Needle) -->
+            <g transform="translate(228 212)">
+              <!-- Crimson Cloak -->
+              <path d="M-8 -16 Q-55 -8 -84 22 Q-42 30 10 22 Z" fill="#b91c1c" stroke="#fda4af" stroke-width="1.5" />
+              <!-- Tunic -->
+              <path d="M-8 -12 L8 -12 L20 22 Q0 28 -20 22 Z" fill="#dc2626" />
+              <!-- Bone Needle -->
+              <line x1="-24" y1="4" x2="66" y2="-10" stroke="#efe9dc" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="-28" cy="5" r="5" fill="none" stroke="#fda4af" stroke-width="2" />
+              <!-- Ivory Crescent-Horned Mask -->
+              <path d="M-15 -42 Q-20 -20 -14 -12 Q-4 -4 8 -5 Q18 -8 16 -20 Q15 -32 8 -44 Q2 -30 -3 -28 Q-9 -30 -15 -42 Z" fill="#efe9dc" stroke="#991b1b" stroke-width="1.5" />
+              <ellipse cx="8" cy="-18" rx="3" ry="4.5" fill="#06070c" />
+              <ellipse cx="-2" cy="-18" rx="2.5" ry="4" fill="#06070c" />
+            </g>
+            <!-- Stone Cathedral Ledge -->
+            <rect x="0" y="295" width="640" height="65" fill="#12141e" />
+            <rect x="0" y="295" width="640" height="3" fill="#efe9dc" fill-opacity="0.3" />
+          </svg>
+
+          <!-- Floating Badges over Cover -->
+          <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold tracking-wider text-zinc-200 backdrop-blur-md">
+              02 // NEW
+            </span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-600/90 font-mono text-[11px] font-semibold tracking-wider text-white">
+              ACTION-PLATFORMER
+            </span>
+          </div>
+        </a>
+
+        <!-- Card Body -->
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h2 class="text-2xl font-extrabold tracking-tight text-white">CRIMSON SPINDLE</h2>
+              <span class="font-mono text-xs text-amber-300">Pure Keyboard</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              Fast-paced 2D gothic action-platformer inspired by Silksong. Ascend 4 atmospheric chambers with Dive-Pogo vaults, Perfect Parry &amp; Crimson Ripostes, Thread Storm, Scarlet Overdrive, and a 2-phase Matriarch boss duel.
+            </p>
+
+            <!-- Feature Tags -->
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Block &amp; Perfect Parry</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">4 Chambers &amp; Lore</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Scarlet Overdrive</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="crimson_spindle.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm tracking-wide shadow-lg shadow-red-600/30 transition">
+              Play Crimson Spindle
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <button type="button" data-modal="spindle" class="open-modal-btn px-4 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 hover:border-white/30 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">
+              Controls
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Bottom Portfolio & Freelance Callout -->
+    <section class="mt-12 sm:mt-16 rounded-3xl bg-gradient-to-br from-panel via-panel to-red-950/25 border border-white/10 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest text-red-400">Built by Avinaba Maity</span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">Want a custom web prototype, UI/UX, or Python bot?</h3>
+        <p class="text-sm text-zinc-400 mt-1.5 max-w-xl">
+          Every game above runs in a single self-contained HTML file with zero external assets. Explore my full engineering portfolio or reach out for custom builds.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href="index.html" class="px-5 py-3 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-sm font-semibold text-white transition">
+          View Portfolio
+        </a>
+        <a href="https://github.com/devil-monarch" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full bg-white text-obsidian hover:bg-zinc-200 text-sm font-bold transition">
+          GitHub Profile ↗
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-white/10 py-6 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 font-mono">
+      <span>© 2026 Avinaba Maity // Devil-Monarch Arcade</span>
+      <div class="flex items-center gap-5">
+        <a href="crimson_drift.html" class="hover:text-zinc-200 transition">Crimson Drift</a>
+        <a href="crimson_spindle.html" class="hover:text-zinc-200 transition">Crimson Spindle</a>
+        <a href="index.html" class="hover:text-zinc-200 transition">Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       CONTROLS & DETAILS MODAL (CUSTOM ACCESSIBLE DIALOG, NO ALERT())
+       ========================================================================= -->
+  <div id="controlsModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="w-full max-w-lg rounded-3xl bg-panel border border-white/15 p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span id="modalKicker" class="font-mono text-[11px] uppercase tracking-widest text-red-400">Controls</span>
+          <h3 id="modalTitle" class="text-2xl font-extrabold text-white mt-0.5">Game Title</h3>
+        </div>
+        <button id="closeModalBtn" type="button" class="p-2 rounded-xl border border-white/10 bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10 transition" aria-label="Close modal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Dynamic Controls List -->
+      <div id="modalControlsList" class="space-y-2.5 mb-6"></div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a id="modalLaunchLink" href="crimson_drift.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-red-600 hover:bg-red-500 text-white font-semibold text-sm transition">
+          Launch Game →
+        </a>
+        <button id="modalDismissBtn" type="button" class="px-5 py-3 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-300 font-mono text-xs uppercase tracking-wider transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       INTERACTIVE HUB LOGIC (FILTERS, CONTROLS MODAL, BEST SCORE SYNC)
+       ========================================================================= -->
+  <script>
+    (() => {
+      "use strict";
+
+      /* -----------------------------------------------------------------------
+         1. MOBILE MENU TOGGLE
+         ----------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener("click", () => {
+          const isHidden = mobileMenu.classList.toggle("hidden");
+          mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         2. READ LOCAL BEST SCORE FOR CRIMSON DRIFT (SAFE TRY/CATCH)
+         ----------------------------------------------------------------------- */
+      try {
+        const bestDrift = parseInt(localStorage.getItem("crimson_drift_best_v1") || "0", 10);
+        const badge = document.getElementById("driftBestBadge");
+        if (badge && bestDrift > 0) {
+          badge.textContent = `BEST: ${bestDrift.toLocaleString()}`;
+          badge.classList.remove("hidden");
+        }
+      } catch {
+        // Ignore storage restrictions inside sandboxed iframes
+      }
+
+      /* -----------------------------------------------------------------------
+         3. GENRE FILTER PILLS
+         ----------------------------------------------------------------------- */
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const gameCards = document.querySelectorAll(".game-card");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-filter");
+
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("bg-red-600", active);
+            b.classList.toggle("text-white", active);
+            b.classList.toggle("font-semibold", active);
+            b.classList.toggle("shadow-lg", active);
+            b.classList.toggle("shadow-red-600/25", active);
+            b.classList.toggle("text-zinc-400", !active);
+            b.classList.toggle("font-medium", !active);
+          });
+
+          gameCards.forEach((card) => {
+            const genre = card.getAttribute("data-genre");
+            const show = target === "all" || genre === target;
+            card.classList.toggle("hidden", !show);
+          });
+        });
+      });
+
+      /* -----------------------------------------------------------------------
+         4. CONTROLS PREVIEW MODAL
+         ----------------------------------------------------------------------- */
+      const CONTROLS_DATA = {
+        drift: {
+          kicker: "ARCADE BOSS RUSH • MOUSE + KB / TOUCH",
+          title: "CRIMSON DRIFT",
+          href: "crimson_drift.html",
+          items: [
+            ["WASD / Arrows", "Move across the obsidian arena"],
+            ["Left Click / Space / Shift", "High-velocity Dash-Slash (refunds on kills)"],
+            ["Right Click / E", "Unleash Blood Nova at 100% charge"],
+            ["1 / 2 / 3", "Pick XP Level-Up cards mid-run"],
+            ["P / Esc / M", "Pause menu & Audio Mute"]
+          ]
+        },
+        spindle: {
+          kicker: "2D ACTION-PLATFORMER • PURE KEYBOARD",
+          title: "CRIMSON SPINDLE",
+          href: "crimson_spindle.html",
+          items: [
+            ["A / D or ← / →", "Run & Wall-Slide"],
+            ["W / Space / ↑", "Jump, Wall-Jump & Mid-Air Silk Vault"],
+            ["J / Z", "3-Hit Needle Combo & Crimson Riposte"],
+            ["S + J (Mid-Air)", "Dive-Pogo off Silk-Bells, spikes & foes"],
+            ["K / X", "Tap: Perfect Parry (+30 Silk) • Hold: Block"],
+            ["L / Shift / C", "Shadow-Cut Dash (slices through enemies)"],
+            ["U / Q  •  I / F  •  O / V", "Silk Spear • Thread Storm • Scarlet Overdrive"],
+            ["R / H  •  E", "Mid-Air Bind Heal (+2 Masks) • Talk / Rest"]
+          ]
+        }
+      };
+
+      const modal = document.getElementById("controlsModal");
+      const modalKicker = document.getElementById("modalKicker");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalList = document.getElementById("modalControlsList");
+      const modalLaunch = document.getElementById("modalLaunchLink");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const modalDismissBtn = document.getElementById("modalDismissBtn");
+
+      function openControlsModal(key) {
+        const data = CONTROLS_DATA[key];
+        if (!data || !modal) return;
+        modalKicker.textContent = data.kicker;
+        modalTitle.textContent = data.title;
+        modalLaunch.setAttribute("href", data.href);
+        modalList.innerHTML = data.items
+          .map(([keysLabel, desc]) => `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+              <span class="font-mono text-xs font-semibold text-red-400">${keysLabel}</span>
+              <span class="text-xs text-zinc-300">${desc}</span>
+            </div>
+          `)
+          .join("");
+        modal.classList.remove("hidden");
+      }
+
+      function closeControlsModal() {
+        if (modal) modal.classList.add("hidden");
+      }
+
+      document.querySelectorAll(".open-modal-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openControlsModal(btn.getAttribute("data-modal")));
+      });
+
+      if (closeModalBtn) closeModalBtn.addEventListener("click", closeControlsModal);
+      if (modalDismissBtn) modalDismissBtn.addEventListener("click", closeControlsModal);
+      if (modal) {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeControlsModal();
+        });
+      }
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeControlsModal();
+      });
+    })();
+  </script>
+</body>
+</html>
