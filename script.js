@@ -65,28 +65,28 @@ const scenes = [
     title: "MONARCH",
     desc: "Engineering 24/7 Python Discord bots, automated web scraping pipelines, and conversion-focused Figma prototypes.",
     img: "images/hero-scene.png",
-    tint: "radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.12), transparent 65%)"
+    tint: "radial-gradient(circle at 50% 35%, rgba(220, 38, 38, 0.16), transparent 65%)"
   },
   {
     kicker: "02 // DISCORD.PY • 24/7 RENDER CLOUD",
     title: "AUTOMATE",
     desc: "Slash commands, ticket systems, moderation logs, and external API integrations deployed with UptimeRobot keep-alive.",
     img: "images/discord-studio.png",
-    tint: "radial-gradient(circle at 50% 35%, rgba(6, 182, 212, 0.16), transparent 65%)"
+    tint: "radial-gradient(circle at 50% 35%, rgba(185, 28, 28, 0.22), transparent 65%)"
   },
   {
     kicker: "03 // PLAYWRIGHT • PANDAS • EXCEL",
     title: "EXTRACT",
     desc: "Turn dynamic JavaScript websites and directories into clean, deduplicated Excel, CSV, and JSON datasets.",
     img: "images/scraping-studio.png",
-    tint: "radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.18), transparent 65%)"
+    tint: "radial-gradient(circle at 50% 35%, rgba(220, 38, 38, 0.18), transparent 65%)"
   },
   {
     kicker: "04 // FIGMA • INTERACTIVE PROTOTYPES",
     title: "DESIGN",
     desc: "Dark-mode UI systems, wireframes, and clickable user flows engineered for conversion and developer handoff.",
     img: "images/uiux-studio.png",
-    tint: "radial-gradient(circle at 50% 35%, rgba(148, 163, 184, 0.16), transparent 65%)"
+    tint: "radial-gradient(circle at 50% 35%, rgba(153, 27, 27, 0.22), transparent 65%)"
   }
 ];
 
