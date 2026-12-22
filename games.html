@@ -296,7 +296,7 @@
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
               <h2 class="text-2xl font-extrabold tracking-tight text-white">CRIMSON SPINDLE</h2>
-              <span class="font-mono text-xs text-amber-300">Pure Keyboard</span>
+              <span class="font-mono text-xs text-amber-300">Mouse + KB • Solo KB</span>
             </div>
             <p class="text-sm text-zinc-400 leading-relaxed mb-5">
               Fast-paced 2D gothic action-platformer inspired by Silksong. Ascend 4 atmospheric chambers with Dive-Pogo vaults, Perfect Parry &amp; Crimson Ripostes, Thread Storm, Scarlet Overdrive, and a 2-phase Matriarch boss duel.
@@ -472,64 +472,100 @@
           ]
         },
         spindle: {
-          kicker: "2D ACTION-PLATFORMER • PURE KEYBOARD",
+          kicker: "2D ACTION-PLATFORMER • MOUSE + KB OR SOLO KB",
           title: "CRIMSON SPINDLE",
           href: "crimson_spindle.html",
           items: [
             ["A / D or ← / →", "Run & Wall-Slide"],
             ["W / Space / ↑", "Jump, Wall-Jump & Mid-Air Silk Vault"],
-            ["J / Z", "3-Hit Needle Combo & Crimson Riposte"],
-            ["S + J (Mid-Air)", "Dive-Pogo off Silk-Bells, spikes & foes"],
-            ["K / X", "Tap: Perfect Parry (+30 Silk) • Hold: Block"],
-            ["L / Shift / C", "Shadow-Cut Dash (slices through enemies)"],
-            ["U / Q  •  I / F  •  O / V", "Silk Spear • Thread Storm • Scarlet Overdrive"],
+            ["LMB / J / Z", "3-Hit Needle Combo & Crimson Riposte"],
+            ["S + LMB / J (Air)", "Dive-Pogo off Silk-Bells, spikes & foes"],
+            ["RMB / K / X", "Tap: Perfect Parry (+30 Silk) • Hold: Block"],
+            ["Shift / L / C", "Shadow-Cut Dash (slices through enemies)"],
+            ["MMB / Q / U  •  F / I  •  V / O", "Silk Spear • Thread Storm • Scarlet Overdrive"],
             ["R / H  •  E", "Mid-Air Bind Heal (+2 Masks) • Talk / Rest"]
           ]
         }
       };
 
-      const modal = document.getElementById("controlsModal");
+      const controlsModal = document.getElementById("controlsModal");
       const modalKicker = document.getElementById("modalKicker");
       const modalTitle = document.getElementById("modalTitle");
-      const modalList = document.getElementById("modalControlsList");
-      const modalLaunch = document.getElementById("modalLaunchLink");
+      const modalControlsList = document.getElementById("modalControlsList");
+      const modalLaunchLink = document.getElementById("modalLaunchLink");
       const closeModalBtn = document.getElementById("closeModalBtn");
       const modalDismissBtn = document.getElementById("modalDismissBtn");
+      const openModalBtns = document.querySelectorAll(".open-modal-btn");
 
-      function openControlsModal(key) {
-        const data = CONTROLS_DATA[key];
-        if (!data || !modal) return;
-        modalKicker.textContent = data.kicker;
-        modalTitle.textContent = data.title;
-        modalLaunch.setAttribute("href", data.href);
-        modalList.innerHTML = data.items
-          .map(([keysLabel, desc]) => `
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10">
-              <span class="font-mono text-xs font-semibold text-red-400">${keysLabel}</span>
-              <span class="text-xs text-zinc-300">${desc}</span>
-            </div>
-          `)
-          .join("");
-        modal.classList.remove("hidden");
+      /**
+       * Populates and opens the accessible Controls modal for the chosen game.
+       * @param {string} gameKey - Key inside CONTROLS_DATA ("drift" | "spindle")
+       */
+      function openModal(gameKey) {
+        try {
+          const data = CONTROLS_DATA[gameKey];
+          if (!data || !controlsModal) return;
+
+          modalKicker.textContent = data.kicker;
+          modalTitle.textContent = data.title;
+          modalLaunchLink.setAttribute("href", data.href);
+
+          // Render control rows cleanly using DOM nodes
+          modalControlsList.innerHTML = "";
+          data.items.forEach(([keysLabel, actionLabel]) => {
+            const row = document.createElement("div");
+            row.className = "flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10";
+
+            const keySpan = document.createElement("span");
+            keySpan.className = "font-mono text-xs font-semibold text-red-300";
+            keySpan.textContent = keysLabel;
+
+            const descSpan = document.createElement("span");
+            descSpan.className = "text-xs sm:text-sm text-zinc-300 sm:text-right";
+            descSpan.textContent = actionLabel;
+
+            row.appendChild(keySpan);
+            row.appendChild(descSpan);
+            modalControlsList.appendChild(row);
+          });
+
+          controlsModal.classList.remove("hidden");
+        } catch (err) {
+          console.error("Failed to open controls modal:", err);
+        }
       }
 
-      function closeControlsModal() {
-        if (modal) modal.classList.add("hidden");
+      /**
+       * Closes the Controls modal.
+       */
+      function closeModal() {
+        if (controlsModal) {
+          controlsModal.classList.add("hidden");
+        }
       }
 
-      document.querySelectorAll(".open-modal-btn").forEach((btn) => {
-        btn.addEventListener("click", () => openControlsModal(btn.getAttribute("data-modal")));
+      openModalBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-modal");
+          if (key) openModal(key);
+        });
       });
 
-      if (closeModalBtn) closeModalBtn.addEventListener("click", closeControlsModal);
-      if (modalDismissBtn) modalDismissBtn.addEventListener("click", closeControlsModal);
-      if (modal) {
-        modal.addEventListener("click", (e) => {
-          if (e.target === modal) closeControlsModal();
+      if (closeModalBtn) closeModalBtn.addEventListener("click", closeModal);
+      if (modalDismissBtn) modalDismissBtn.addEventListener("click", closeModal);
+
+      // Dismiss modal when clicking outside the dialog card
+      if (controlsModal) {
+        controlsModal.addEventListener("click", (e) => {
+          if (e.target === controlsModal) closeModal();
         });
       }
+
+      // Dismiss modal on Escape key
       window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeControlsModal();
+        if (e.key === "Escape" && controlsModal && !controlsModal.classList.contains("hidden")) {
+          closeModal();
+        }
       });
     })();
   </script>
