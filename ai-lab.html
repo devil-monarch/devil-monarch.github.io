@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI &amp; ML Mini-Lab // Avinaba Maity</title>
+  <meta name="description" content="Interactive browser-based AI & Machine Learning sandbox by Avinaba Maity (B.Tech CSE AI & ML) — Neural Network Decision Boundary Classifier, A* Pathfinding Visualizer, and K-Means Clustering." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Cpolygon points='32,12 52,32 32,52 12,32' fill='none' stroke='%23dc2626' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ef4444'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== "undefined") {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+              mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+            colors: {
+              obsidian: '#050507',
+              panel: '#0b0c12',
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <style>
+    canvas.lab-canvas {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col selection:bg-red-600/30 selection:text-white">
+
+  <!-- Ambient Atmospheric Glows -->
+  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[78vw] max-w-4xl h-96 rounded-full bg-red-600/15 blur-3xl"></div>
+    <div class="absolute bottom-0 -right-24 w-96 h-96 rounded-full bg-cyan-600/10 blur-3xl"></div>
+    <div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-amber-600/10 blur-3xl"></div>
+  </div>
+
+  <!-- =========================================================================
+       STICKY NAVIGATION BAR
+       ========================================================================= -->
+  <header class="sticky top-0 z-40 bg-obsidian/80 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-red-600/15 border border-red-500/40 flex items-center justify-center group-hover:bg-red-600/25 transition">
+          <svg class="w-4 h-4 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="12 2 22 12 12 22 2 12"></polygon>
+            <circle cx="12" cy="12" r="2.5" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <span class="font-bold tracking-tight text-base sm:text-lg text-white">
+          Avinaba<span class="text-red-500">.</span>
+          <span class="hidden sm:inline font-mono text-xs font-medium text-zinc-400 ml-1.5 tracking-widest uppercase">// AI Lab</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-zinc-400" aria-label="Primary">
+        <a href="index.html" class="hover:text-white transition">Home</a>
+        <a href="discord-bots.html" class="hover:text-white transition">Discord Bots</a>
+        <a href="web-scraping.html" class="hover:text-white transition">Web Scraping</a>
+        <a href="ui-ux.html" class="hover:text-white transition">UI/UX</a>
+        <a href="ai-lab.html" class="text-white px-3 py-1.5 rounded-full bg-red-600/15 border border-red-500/40" aria-current="page">AI Lab</a>
+        <a href="studio.html" class="hover:text-white transition">Studio</a>
+        <a href="games.html" class="hover:text-white transition">Games</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="studio.html#estimator" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider px-3.5 py-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-zinc-200 transition">
+          Hire / Quote →
+        </a>
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-xl border border-white/10 bg-white/5 text-zinc-200 hover:bg-white/10 transition" aria-label="Toggle Navigation" aria-expanded="false">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-panel/95 backdrop-blur-xl px-4 py-3 space-y-1">
+      <a href="index.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Home</a>
+      <a href="discord-bots.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Discord Bots</a>
+      <a href="web-scraping.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Web Scraping</a>
+      <a href="ui-ux.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">UI/UX</a>
+      <a href="ai-lab.html" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-red-400 bg-red-600/10 border border-red-500/25">AI &amp; ML Lab (Active)</a>
+      <a href="studio.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Client Studio</a>
+      <a href="games.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Games</a>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN CONTENT: HERO + 3 LIVE BROWSER AI/ML SANDBOXES
+       ========================================================================= -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+
+    <!-- Hero Header -->
+    <section class="text-center max-w-3xl mx-auto mb-9">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/10 border border-red-500/30 font-mono text-xs tracking-widest uppercase text-red-300 mb-4">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        B.Tech CSE (AI &amp; ML) • 100% Client-Side Canvas
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-3 leading-tight">
+        Interactive <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-red-500 to-amber-400">AI &amp; ML Mini-Lab</span>
+      </h1>
+      <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+        Watch core machine learning and heuristic search algorithms compute live in your browser—built from scratch in pure JavaScript and HTML5 Canvas with zero external ML libraries.
+      </p>
+
+      <!-- Lab Switcher Tabs -->
+      <div class="mt-7 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-panel/90 border border-white/10" role="tablist" aria-label="Select AI/ML Experiment">
+        <button type="button" data-lab="nn" class="lab-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-red-600 text-white shadow-lg shadow-red-600/25 transition">
+          01 // Neural Network
+        </button>
+        <button type="button" data-lab="astar" class="lab-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
+          02 // A* Pathfinding
+        </button>
+        <button type="button" data-lab="kmeans" class="lab-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
+          03 // K-Means Clustering
+        </button>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         LAB 01: NEURAL NETWORK LIVE DECISION BOUNDARY CLASSIFIER
+         ======================================================================= -->
+    <section id="panel-nn" class="lab-panel rounded-3xl bg-panel/90 border border-white/10 p-5 sm:p-7 shadow-2xl shadow-black/60">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 pb-4 border-b border-white/10">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-red-400">Multi-Layer Perceptron (2 → 6 → 6 → 1 • tanh + Sigmoid)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Live Backpropagation Decision Boundary</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="px-3 py-1.5 rounded-xl bg-obsidian border border-white/10 font-mono text-xs">
+            <span class="text-zinc-400">Epoch:</span> <strong id="nnEpoch" class="text-white">0</strong>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-obsidian border border-white/10 font-mono text-xs">
+            <span class="text-zinc-400">BCE Loss:</span> <strong id="nnLoss" class="text-amber-300">0.693</strong>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-obsidian border border-white/10 font-mono text-xs">
+            <span class="text-zinc-400">Acc:</span> <strong id="nnAcc" class="text-emerald-400">50%</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Decision Boundary Canvas (7 cols) -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-obsidian">
+            <canvas id="nnCanvas" width="520" height="420" class="lab-canvas w-full h-auto block cursor-crosshair"></canvas>
+            <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[10px] text-zinc-300 pointer-events-none">
+              Click canvas to add Class A (Crimson) • Right-click / Shift+Click for Class B (Cyan)
+            </div>
+          </div>
+
+          <!-- Controls Toolbar -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="nnTrainBtn" type="button" class="px-5 py-2.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-red-600/25 transition">
+              ⏸ Pause Training
+            </button>
+            <button id="nnStepBtn" type="button" class="px-4 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs transition">
+              +10 Epochs
+            </button>
+            <button id="nnResetBtn" type="button" class="px-4 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs transition">
+              Reset Weights
+            </button>
+
+            <div class="ml-auto flex items-center gap-2">
+              <label for="nnDatasetSelect" class="font-mono text-[11px] text-zinc-400">Dataset:</label>
+              <select id="nnDatasetSelect" class="px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-xs font-mono text-white focus:border-red-500 focus:outline-none">
+                <option value="circle">Concentric Circles</option>
+                <option value="xor">XOR Quadrants</option>
+                <option value="spiral">Twin Spirals</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Weight Topology & Hyperparameters (5 cols) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="rounded-2xl bg-obsidian border border-white/10 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">Live Network Weights</span>
+              <span class="font-mono text-[10px] text-zinc-500">Crimson (+w) / Cyan (-w)</span>
+            </div>
+            <canvas id="nnTopoCanvas" width="380" height="230" class="w-full h-auto block"></canvas>
+          </div>
+
+          <div class="rounded-2xl bg-obsidian border border-white/10 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <label for="nnLrSlider" class="font-mono text-xs text-zinc-300">Learning Rate (η)</label>
+              <span id="nnLrVal" class="font-mono text-xs font-bold text-amber-300">0.08</span>
+            </div>
+            <input id="nnLrSlider" type="range" min="0.01" max="0.25" step="0.01" value="0.08" class="w-full accent-red-500" />
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Implements forward propagation, binary cross-entropy gradients, and L2-regularized backpropagation in real time—showing how non-linear hidden activations bend the 2D decision manifold.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         LAB 02: A* HEURISTIC PATHFINDING VISUALIZER
+         ======================================================================= -->
+    <section id="panel-astar" class="lab-panel hidden rounded-3xl bg-panel/90 border border-white/10 p-5 sm:p-7 shadow-2xl shadow-black/60">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 pb-4 border-b border-white/10">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-amber-400">f(n) = g(n) + h(n) • Heuristic Graph Search</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">A* Pathfinding Engine</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="px-3 py-1.5 rounded-xl bg-obsidian border border-white/10 font-mono text-xs">
+            <span class="text-zinc-400">Visited:</span> <strong id="astarVisited" class="text-red-400">0</strong>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-obsidian border border-white/10 font-mono text-xs">
+            <span class="text-zinc-400">Path Length:</span> <strong id="astarPathLen" class="text-amber-300">0</strong>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-obsidian border border-white/10 font-mono text-xs">
+            <span class="text-zinc-400">Status:</span> <strong id="astarStatus" class="text-emerald-400">Ready</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div class="rounded-2xl overflow-hidden border border-white/15 bg-obsidian">
+          <canvas id="astarCanvas" width="960" height="440" class="lab-canvas w-full h-auto block cursor-crosshair"></canvas>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="astarRunBtn" type="button" class="px-5 py-2.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-red-600/25 transition">
+            ▶ Run A* Search
+          </button>
+          <button id="astarMazeBtn" type="button" class="px-4 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs transition">
+            Generate Maze
+          </button>
+          <button id="astarClearBtn" type="button" class="px-4 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs transition">
+            Clear Walls
+          </button>
+
+          <div class="flex items-center gap-2 ml-auto">
+            <label for="astarHeuristic" class="font-mono text-[11px] text-zinc-400">Heuristic:</label>
+            <select id="astarHeuristic" class="px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-xs font-mono text-white focus:border-red-500 focus:outline-none">
+              <option value="manhattan">Manhattan (4-Dir)</option>
+              <option value="euclidean">Euclidean (8-Dir)</option>
+              <option value="dijkstra">Dijkstra (h = 0)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-zinc-400 pt-1">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-400"></span>Start (Drag)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-red-500"></span>Goal (Drag)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-zinc-700 border border-zinc-500"></span>Wall (Draw/Erase)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-red-900/80 border border-red-500/50"></span>Explored Set</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span>Optimal Path</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         LAB 03: K-MEANS UNSUPERVISED CLUSTERING VISUALIZER
+         ======================================================================= -->
+    <section id="panel-kmeans" class="lab-panel hidden rounded-3xl bg-panel/90 border border-white/10 p-5 sm:p-7 shadow-2xl shadow-black/60">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 pb-4 border-b border-white/10">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-cyan-400">Unsupervised Learning • Voronoi Decision Partitions</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">K-Means Clustering Playground</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="px-3 py-1.5 rounded-xl bg-obsidian border border-white/10 font-mono text-xs">
+            <span class="text-zinc-400">Iteration:</span> <strong id="kmIter" class="text-white">0</strong>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-obsidian border border-white/10 font-mono text-xs">
+            <span class="text-zinc-400">Inertia (WCSS):</span> <strong id="kmInertia" class="text-amber-300">0</strong>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-obsidian border border-white/10 font-mono text-xs">
+            <span class="text-zinc-400">Points:</span> <strong id="kmCount" class="text-emerald-400">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-obsidian">
+          <canvas id="kmeansCanvas" width="960" height="430" class="lab-canvas w-full h-auto block cursor-crosshair"></canvas>
+          <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[10px] text-zinc-300 pointer-events-none">
+            Click anywhere on the canvas to plot new data points
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="kmStepBtn" type="button" class="px-5 py-2.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-red-600/25 transition">
+            Step Centroids →
+          </button>
+          <button id="kmConvergeBtn" type="button" class="px-4 py-2.5 rounded-full border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 font-mono text-xs transition">
+            Auto-Converge
+          </button>
+          <button id="kmBlobsBtn" type="button" class="px-4 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs transition">
+            New Gaussian Blobs
+          </button>
+          <button id="kmUniformBtn" type="button" class="px-4 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs transition">
+            Uniform Scatter
+          </button>
+
+          <div class="flex items-center gap-2 ml-auto">
+            <span class="font-mono text-xs text-zinc-400">Clusters (K):</span>
+            <div class="inline-flex gap-1 p-1 rounded-xl bg-obsidian border border-white/10">
+              <button type="button" data-k="2" class="km-k-btn px-2.5 py-1 rounded-lg font-mono text-xs text-zinc-400 hover:text-white">2</button>
+              <button type="button" data-k="3" class="km-k-btn px-2.5 py-1 rounded-lg font-mono text-xs bg-red-600 text-white font-bold">3</button>
+              <button type="button" data-k="4" class="km-k-btn px-2.5 py-1 rounded-lg font-mono text-xs text-zinc-400 hover:text-white">4</button>
+              <button type="button" data-k="5" class="km-k-btn px-2.5 py-1 rounded-lg font-mono text-xs text-zinc-400 hover:text-white">5</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic & Engineering Footer Banner -->
+    <section class="mt-10 rounded-3xl bg-gradient-to-br from-panel via-panel to-red-950/25 border border-white/10 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest text-red-400">Techno India University • B.Tech CSE (AI &amp; ML)</span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">Looking for an AI/ML or Python Automation Engineer?</h3>
+        <p class="text-sm text-zinc-400 mt-1.5 max-w-xl">
+          Download my CV for internships, test my live Discord Bot &amp; Quote Estimator in the Client Studio, or press <code class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs text-red-300">&gt;_ CLI</code> in the corner to explore my Linux terminal.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href="avinaba_maity_cv.pdf" download class="px-5 py-3 rounded-full bg-gradient-to-r from-red-700 to-red-500 hover:brightness-110 text-sm font-bold text-white shadow-lg shadow-red-600/25 transition">
+          Download CV ↓
+        </a>
+        <a href="studio.html" class="px-5 py-3 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-sm font-semibold text-white transition">
+          Client Studio →
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-6 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 font-mono">
+      <span>© 2026 Avinaba Maity // Interactive AI &amp; ML Sandbox</span>
+      <div class="flex items-center gap-5">
+        <a href="index.html" class="hover:text-zinc-200 transition">Portfolio</a>
+        <a href="studio.html" class="hover:text-zinc-200 transition">Client Studio</a>
+        <a href="games.html" class="hover:text-zinc-200 transition">Games Arcade</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       PURE JAVASCRIPT AI & ML ALGORITHMS (NN BACKPROP, A*, K-MEANS)
+       ========================================================================= -->
+  <script>
+    (() => {
+      "use strict";
+
+      /* -----------------------------------------------------------------------
+         MOBILE MENU & LAB TAB SWITCHING
+         ----------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener("click", () => {
+          const isHidden = mobileMenu.classList.toggle("hidden");
+          mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+        });
+      }
+
+      let activeLab = "nn";
+      const labTabs = document.querySelectorAll(".lab-tab");
+      const labPanels = {
+        nn: document.getElementById("panel-nn"),
+        astar: document.getElementById("panel-astar"),
+        kmeans: document.getElementById("panel-kmeans")
+      };
+
+      labTabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeLab = btn.getAttribute("data-lab") || "nn";
+          labTabs.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("bg-red-600", on);
+            b.classList.toggle("text-white", on);
+            b.classList.toggle("font-semibold", on);
+            b.classList.toggle("shadow-lg", on);
+            b.classList.toggle("shadow-red-600/25", on);
+            b.classList.toggle("text-zinc-400", !on);
+            b.classList.toggle("font-medium", !on);
+          });
+          Object.entries(labPanels).forEach(([k, el]) => {
+            if (el) el.classList.toggle("hidden", k !== activeLab);
+          });
+          if (activeLab === "astar") drawAStar();
+          if (activeLab === "kmeans") drawKMeans();
+        });
+      });
+
+      /* =======================================================================
+         LAB 01: NEURAL NETWORK (2 -> 6 -> 6 -> 1) WITH LIVE BACKPROPAGATION
+         ======================================================================= */
+      const nnCanvas = document.getElementById("nnCanvas");
+      const nnCtx = nnCanvas.getContext("2d");
+      const nnTopoCanvas = document.getElementById("nnTopoCanvas");
+      const nnTopoCtx = nnTopoCanvas.getContext("2d");
+      const nnEpochEl = document.getElementById("nnEpoch");
+      const nnLossEl = document.getElementById("nnLoss");
+      const nnAccEl = document.getElementById("nnAcc");
+      const nnTrainBtn = document.getElementById("nnTrainBtn");
+      const nnStepBtn = document.getElementById("nnStepBtn");
+      const nnResetBtn = document.getElementById("nnResetBtn");
+      const nnDatasetSelect = document.getElementById("nnDatasetSelect");
+      const nnLrSlider = document.getElementById("nnLrSlider");
+      const nnLrVal = document.getElementById("nnLrVal");
+
+      const ARCH = [2, 6, 6, 1];
+      let nnWeights = [];
+      let nnBiases = [];
+      let nnData = [];
+      let nnEpoch = 0;
+      let nnTraining = true;
+      let nnLr = 0.08;
+
+      function randn() {
+        return (Math.random() + Math.random() + Math.random() - 1.5) * 1.15;
+      }
+
+      function initNNWeights() {
+        nnWeights = [];
+        nnBiases = [];
+        for (let l = 0; l < ARCH.length - 1; l++) {
+          const rows = ARCH[l + 1];
+          const cols = ARCH[l];
+          const scale = Math.sqrt(2 / (cols + rows));
+          const W = [];
+          const b = new Float64Array(rows);
+          for (let r = 0; r < rows; r++) {
+            const row = new Float64Array(cols);
+            for (let c = 0; c < cols; c++) row[c] = randn() * scale;
+            W.push(row);
+          }
+          nnWeights.push(W);
+          nnBiases.push(b);
+        }
+        nnEpoch = 0;
+      }
+
+      function generateNNDataset(kind) {
+        nnData = [];
+        const N = 120;
+        if (kind === "circle") {
+          for (let i = 0; i < N; i++) {
+            const cls = i < N / 2 ? 1 : 0;
+            const r = cls === 1 ? Math.random() * 0.42 : 0.58 + Math.random() * 0.34;
+            const a = Math.random() * Math.PI * 2;
+            nnData.push({ x: Math.cos(a) * r, y: Math.sin(a) * r, yTrue: cls });
+          }
+        } else if (kind === "xor") {
+          for (let i = 0; i < N; i++) {
+            const qx = Math.random() < 0.5 ? -1 : 1;
+            const qy = Math.random() < 0.5 ? -1 : 1;
+            const x = qx * (0.2 + Math.random() * 0.68);
+            const y = qy * (0.2 + Math.random() * 0.68);
+            nnData.push({ x, y, yTrue: qx * qy > 0 ? 1 : 0 });
+          }
+        } else {
+          // Twin Spirals
+          const half = N / 2;
+          for (let i = 0; i < half; i++) {
+            const r = (i / half) * 0.85 + 0.08;
+            const t = (i / half) * 2.6 * Math.PI + (Math.random() - 0.5) * 0.22;
+            nnData.push({ x: Math.cos(t) * r, y: Math.sin(t) * r, yTrue: 1 });
+            nnData.push({ x: Math.cos(t + Math.PI) * r, y: Math.sin(t + Math.PI) * r, yTrue: 0 });
+          }
+        }
+      }
+
+      function sigmoid(z) {
+        return 1 / (1 + Math.exp(-Math.max(-18, Math.min(18, z))));
+      }
+
+      function forwardNN(x, y) {
+        const acts = [[x, y]];
+        let cur = [x, y];
+        for (let l = 0; l < nnWeights.length; l++) {
+          const W = nnWeights[l];
+          const b = nnBiases[l];
+          const next = new Array(W.length);
+          const isOut = l === nnWeights.length - 1;
+          for (let r = 0; r < W.length; r++) {
+            let sum = b[r];
+            const row = W[r];
+            for (let c = 0; c < cur.length; c++) sum += row[c] * cur[c];
+            next[r] = isOut ? sigmoid(sum) : Math.tanh(sum);
+          }
+          acts.push(next);
+          cur = next;
+        }
+        return acts;
+      }
+
+      function trainNNEpochs(count) {
+        if (!nnData.length) return;
+        const n = nnData.length;
+        const l2 = 0.0005;
+        let lastLoss = 0;
+        let lastCorrect = 0;
+
+        for (let ep = 0; ep < count; ep++) {
+          const dW = nnWeights.map((W) => W.map((row) => new Float64Array(row.length)));
+          const dB = nnBiases.map((b) => new Float64Array(b.length));
+          let loss = 0;
+          let correct = 0;
+
+          for (let i = 0; i < n; i++) {
+            const pt = nnData[i];
+            const acts = forwardNN(pt.x, pt.y);
+            const pred = acts[acts.length - 1][0];
+            const yT = pt.yTrue;
+            const eps = 1e-6;
+            loss -= yT * Math.log(pred + eps) + (1 - yT) * Math.log(1 - pred + eps);
+            if ((pred >= 0.5 ? 1 : 0) === yT) correct++;
+
+            // Backpropagation
+            let delta = [pred - yT];
+            for (let l = nnWeights.length - 1; l >= 0; l--) {
+              const prevA = acts[l];
+              const W = nnWeights[l];
+              for (let r = 0; r < W.length; r++) {
+                dB[l][r] += delta[r];
+                for (let c = 0; c < prevA.length; c++) {
+                  dW[l][r][c] += delta[r] * prevA[c];
+                }
+              }
+              if (l > 0) {
+                const nextDelta = new Array(prevA.length).fill(0);
+                for (let c = 0; c < prevA.length; c++) {
+                  let acc = 0;
+                  for (let r = 0; r < W.length; r++) acc += W[r][c] * delta[r];
+                  nextDelta[c] = acc * (1 - prevA[c] * prevA[c]); // tanh'
+                }
+                delta = nextDelta;
+              }
+            }
+          }
+
+          // Gradient step
+          for (let l = 0; l < nnWeights.length; l++) {
+            for (let r = 0; r < nnWeights[l].length; r++) {
+              nnBiases[l][r] -= (nnLr * dB[l][r]) / n;
+              for (let c = 0; c < nnWeights[l][r].length; c++) {
+                nnWeights[l][r][c] -= nnLr * (dW[l][r][c] / n + l2 * nnWeights[l][r][c]);
+              }
+            }
+          }
+
+          nnEpoch++;
+          lastLoss = loss / n;
+          lastCorrect = correct;
+        }
+
+        nnEpochEl.textContent = String(nnEpoch);
+        nnLossEl.textContent = lastLoss.toFixed(3);
+        nnAccEl.textContent = `${Math.round((lastCorrect / n) * 100)}%`;
+      }
+
+      function drawNN() {
+        const W = nnCanvas.width;
+        const H = nnCanvas.height;
+        const step = 10;
+
+        // Render 2D Decision Boundary Heatmap
+        for (let py = 0; py < H; py += step) {
+          const ny = 1 - (py / H) * 2;
+          for (let px = 0; px < W; px += step) {
+            const nx = (px / W) * 2 - 1;
+            const acts = forwardNN(nx, ny);
+            const p = acts[acts.length - 1][0];
+            // Blend Cyan (#06b6d4) -> Obsidian -> Crimson (#dc2626)
+            const r = Math.round(12 + p * 185);
+            const g = Math.round(24 + (1 - p) * 110 + (0.5 - Math.abs(p - 0.5)) * 18);
+            const b = Math.round(36 + (1 - p) * 145);
+            nnCtx.fillStyle = `rgb(${r},${g},${b})`;
+            nnCtx.fillRect(px, py, step, step);
+          }
+        }
+
+        // Subtle coordinate axes
+        nnCtx.strokeStyle = "rgba(255,255,255,0.12)";
+        nnCtx.lineWidth = 1;
+        nnCtx.beginPath();
+        nnCtx.moveTo(W / 2, 0); nnCtx.lineTo(W / 2, H);
+        nnCtx.moveTo(0, H / 2); nnCtx.lineTo(W, H / 2);
+        nnCtx.stroke();
+
+        // Draw Data Points
+        for (const pt of nnData) {
+          const cx = ((pt.x + 1) / 2) * W;
+          const cy = ((1 - pt.y) / 2) * H;
+          nnCtx.beginPath();
+          nnCtx.arc(cx, cy, 5.2, 0, Math.PI * 2);
+          nnCtx.fillStyle = pt.yTrue === 1 ? "#ef4444" : "#22d3ee";
+          nnCtx.fill();
+          nnCtx.lineWidth = 1.6;
+          nnCtx.strokeStyle = "#050507";
+          nnCtx.stroke();
+        }
+
+        // Render Live Topology Graph
+        const tw = nnTopoCanvas.width;
+        const th = nnTopoCanvas.height;
+        nnTopoCtx.clearRect(0, 0, tw, th);
+        const coords = [];
+        for (let l = 0; l < ARCH.length; l++) {
+          const x = 36 + (l / (ARCH.length - 1)) * (tw - 72);
+          const count = ARCH[l];
+          const layerCoords = [];
+          for (let i = 0; i < count; i++) {
+            const y = count === 1 ? th / 2 : 30 + (i / (count - 1)) * (th - 60);
+            layerCoords.push({ x, y });
+          }
+          coords.push(layerCoords);
+        }
+
+        for (let l = 0; l < nnWeights.length; l++) {
+          for (let r = 0; r < nnWeights[l].length; r++) {
+            for (let c = 0; c < nnWeights[l][r].length; c++) {
+              const w = nnWeights[l][r][c];
+              const a = Math.min(0.9, Math.abs(w) * 0.45 + 0.08);
+              nnTopoCtx.strokeStyle = w >= 0 ? `rgba(239,68,68,${a})` : `rgba(34,211,238,${a})`;
+              nnTopoCtx.lineWidth = Math.min(3.5, Math.abs(w) * 1.15 + 0.4);
+              nnTopoCtx.beginPath();
+              nnTopoCtx.moveTo(coords[l][c].x, coords[l][c].y);
+              nnTopoCtx.lineTo(coords[l + 1][r].x, coords[l + 1][r].y);
+              nnTopoCtx.stroke();
+            }
+          }
+        }
+
+        for (let l = 0; l < coords.length; l++) {
+          for (const nd of coords[l]) {
+            nnTopoCtx.beginPath();
+            nnTopoCtx.arc(nd.x, nd.y, 7, 0, Math.PI * 2);
+            nnTopoCtx.fillStyle = l === 0 ? "#e2e8f0" : l === coords.length - 1 ? "#f59e0b" : "#18181b";
+            nnTopoCtx.fill();
+            nnTopoCtx.lineWidth = 2;
+            nnTopoCtx.strokeStyle = l === coords.length - 1 ? "#fde68a" : "#ef4444";
+            nnTopoCtx.stroke();
+          }
+        }
+      }
+
+      nnCanvas.addEventListener("contextmenu", (e) => e.preventDefault());
+      nnCanvas.addEventListener("mousedown", (e) => {
+        const rect = nnCanvas.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const ny = 1 - ((e.clientY - rect.top) / rect.height) * 2;
+        const cls = (e.button === 2 || e.shiftKey) ? 0 : 1;
+        nnData.push({ x: nx, y: ny, yTrue: cls });
+        drawNN();
+      });
+
+      nnTrainBtn.addEventListener("click", () => {
+        nnTraining = !nnTraining;
+        nnTrainBtn.textContent = nnTraining ? "⏸ Pause Training" : "▶ Resume Training";
+      });
+      nnStepBtn.addEventListener("click", () => {
+        trainNNEpochs(10);
+        drawNN();
+      });
+      nnResetBtn.addEventListener("click", () => {
+        initNNWeights();
+        drawNN();
+      });
+      nnDatasetSelect.addEventListener("change", () => {
+        generateNNDataset(nnDatasetSelect.value);
+        initNNWeights();
+        drawNN();
+      });
+      nnLrSlider.addEventListener("input", () => {
+        nnLr = parseFloat(nnLrSlider.value);
+        nnLrVal.textContent = nnLr.toFixed(2);
+      });
+
+      /* =======================================================================
+         LAB 02: A* HEURISTIC PATHFINDING ENGINE
+         ======================================================================= */
+      const astarCanvas = document.getElementById("astarCanvas");
+      const astarCtx = astarCanvas.getContext("2d");
+      const astarVisitedEl = document.getElementById("astarVisited");
+      const astarPathLenEl = document.getElementById("astarPathLen");
+      const astarStatusEl = document.getElementById("astarStatus");
+      const astarHeuristicEl = document.getElementById("astarHeuristic");
+
+      const COLS = 38;
+      const ROWS = 17;
+      let gridWalls = [];
+      let startNode = { c: 4, r: 8 };
+      let goalNode = { c: 33, r: 8 };
+      let astarSteps = [];
+      let astarAnimIdx = 0;
+      let astarFinalPath = [];
+      let astarRunning = false;
+      let astarDragMode = null; // "wall" | "erase" | "start" | "goal"
+
+      function resetAStarGrid(withMaze = true) {
+        gridWalls = Array.from({ length: ROWS }, () => new Uint8Array(COLS));
+        astarSteps = [];
+        astarFinalPath = [];
+        astarAnimIdx = 0;
+        astarRunning = false;
+        astarVisitedEl.textContent = "0";
+        astarPathLenEl.textContent = "0";
+        astarStatusEl.textContent = "Ready";
+
+        if (withMaze) {
+          for (let r = 0; r < ROWS; r++) {
+            for (let c = 0; c < COLS; c++) {
+              if ((c === startNode.c && r === startNode.r) || (c === goalNode.c && r === goalNode.r)) continue;
+              if (Math.random() < 0.26) gridWalls[r][c] = 1;
+            }
+          }
+          // Carve a couple of vertical corridors with gaps for classic A* detours
+          for (let r = 1; r < ROWS - 1; r++) {
+            if (r !== 3 && r !== 13) gridWalls[r][13] = 1;
+            if (r !== 8 && r !== 14) gridWalls[r][24] = 1;
+          }
+        }
+        drawAStar();
+      }
+
+      function runAStar() {
+        const mode = astarHeuristicEl.value;
+        const key = (c, r) => `${c},${r}`;
+        const h = (c, r) => {
+          if (mode === "dijkstra") return 0;
+          const dx = Math.abs(c - goalNode.c);
+          const dy = Math.abs(r - goalNode.r);
+          return mode === "euclidean" ? Math.hypot(dx, dy) : dx + dy;
+        };
+
+        const dirs = mode === "euclidean"
+          ? [[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[-1,1,1.414],[1,-1,1.414],[-1,-1,1.414]]
+          : [[1,0,1],[-1,0,1],[0,1,1],[0,-1,1]];
+
+        const open = [{ c: startNode.c, r: startNode.r, g: 0, f: h(startNode.c, startNode.r) }];
+        const gScore = new Map([[key(startNode.c, startNode.r), 0]]);
+        const cameFrom = new Map();
+        const closed = new Set();
+
+        astarSteps = [];
+        astarFinalPath = [];
+        let found = false;
+
+        while (open.length > 0) {
+          open.sort((a, b) => a.f - b.f);
+          const cur = open.shift();
+          const ck = key(cur.c, cur.r);
+          if (closed.has(ck)) continue;
+          closed.add(ck);
+          astarSteps.push({ c: cur.c, r: cur.r });
+
+          if (cur.c === goalNode.c && cur.r === goalNode.r) {
+            found = true;
+            let k = ck;
+            while (cameFrom.has(k)) {
+              const [pc, pr] = k.split(",").map(Number);
+              astarFinalPath.unshift({ c: pc, r: pr });
+              k = cameFrom.get(k);
+            }
+            astarFinalPath.unshift({ c: startNode.c, r: startNode.r });
+            break;
+          }
+
+          for (const [dc, dr, cost] of dirs) {
+            const nc = cur.c + dc;
+            const nr = cur.r + dr;
+            if (nc < 0 || nc >= COLS || nr < 0 || nr >= ROWS) continue;
+            if (gridWalls[nr][nc]) continue;
+            const nk = key(nc, nr);
+            if (closed.has(nk)) continue;
+            const tentG = cur.g + cost;
+            if (tentG < (gScore.get(nk) ?? Infinity)) {
+              cameFrom.set(nk, ck);
+              gScore.set(nk, tentG);
+              open.push({ c: nc, r: nr, g: tentG, f: tentG + h(nc, nr) });
+            }
+          }
+        }
+
+        astarAnimIdx = 0;
+        astarRunning = true;
+        astarStatusEl.textContent = found ? "Searching..." : "No Path!";
+      }
+
+      function drawAStar() {
+        const W = astarCanvas.width;
+        const H = astarCanvas.height;
+        const cw = W / COLS;
+        const ch = H / ROWS;
+
+        astarCtx.fillStyle = "#06070c";
+        astarCtx.fillRect(0, 0, W, H);
+
+        // Draw Explored Nodes up to current animation frame
+        for (let i = 0; i < Math.min(astarAnimIdx, astarSteps.length); i++) {
+          const s = astarSteps[i];
+          const age = Math.min(1, (astarAnimIdx - i) / 30);
+          astarCtx.fillStyle = `rgba(220, 38, 38, ${0.18 + (1 - age) * 0.45})`;
+          astarCtx.fillRect(s.c * cw + 1, s.r * ch + 1, cw - 2, ch - 2);
+        }
+
+        // Draw Walls & Grid
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            if (gridWalls[r][c]) {
+              astarCtx.fillStyle = "#27272a";
+              astarCtx.fillRect(c * cw + 1.5, r * ch + 1.5, cw - 3, ch - 3);
+            }
+            astarCtx.strokeStyle = "rgba(255,255,255,0.05)";
+            astarCtx.lineWidth = 1;
+            astarCtx.strokeRect(c * cw, r * ch, cw, ch);
+          }
+        }
+
+        // Draw Optimal Path when search completes
+        if (!astarRunning && astarFinalPath.length > 1) {
+          astarCtx.strokeStyle = "#fbbf24";
+          astarCtx.lineWidth = 5;
+          astarCtx.lineCap = "round";
+          astarCtx.lineJoin = "round";
+          astarCtx.beginPath();
+          astarFinalPath.forEach((p, idx) => {
+            const x = (p.c + 0.5) * cw;
+            const y = (p.r + 0.5) * ch;
+            if (idx === 0) astarCtx.moveTo(x, y);
+            else astarCtx.lineTo(x, y);
+          });
+          astarCtx.stroke();
+        }
+
+        // Start & Goal Cells
+        astarCtx.fillStyle = "#10b981";
+        astarCtx.fillRect(startNode.c * cw + 3, startNode.r * ch + 3, cw - 6, ch - 6);
+        astarCtx.fillStyle = "#ef4444";
+        astarCtx.fillRect(goalNode.c * cw + 3, goalNode.r * ch + 3, cw - 6, ch - 6);
+      }
+
+      function getAStarCell(clientX, clientY) {
+        const rect = astarCanvas.getBoundingClientRect();
+        const c = Math.max(0, Math.min(COLS - 1, Math.floor(((clientX - rect.left) / rect.width) * COLS)));
+        const r = Math.max(0, Math.min(ROWS - 1, Math.floor(((clientY - rect.top) / rect.height) * ROWS)));
+        return { c, r };
+      }
+
+      function handleAStarPointerDown(clientX, clientY) {
+        const { c, r } = getAStarCell(clientX, clientY);
+        if (c === startNode.c && r === startNode.r) astarDragMode = "start";
+        else if (c === goalNode.c && r === goalNode.r) astarDragMode = "goal";
+        else {
+          astarDragMode = gridWalls[r][c] ? "erase" : "wall";
+          gridWalls[r][c] = astarDragMode === "wall" ? 1 : 0;
+        }
+        astarSteps = [];
+        astarFinalPath = [];
+        astarRunning = false;
+        drawAStar();
+      }
+
+      function handleAStarPointerMove(clientX, clientY) {
+        if (!astarDragMode) return;
+        const { c, r } = getAStarCell(clientX, clientY);
+        if (astarDragMode === "start" && !(c === goalNode.c && r === goalNode.r)) {
+          startNode = { c, r }; gridWalls[r][c] = 0;
+        } else if (astarDragMode === "goal" && !(c === startNode.c && r === startNode.r)) {
+          goalNode = { c, r }; gridWalls[r][c] = 0;
+        } else if (astarDragMode === "wall" && !(c === startNode.c && r === startNode.r) && !(c === goalNode.c && r === goalNode.r)) {
+          gridWalls[r][c] = 1;
+        } else if (astarDragMode === "erase") {
+          gridWalls[r][c] = 0;
+        }
+        drawAStar();
+      }
+
+      astarCanvas.addEventListener("mousedown", (e) => handleAStarPointerDown(e.clientX, e.clientY));
+      window.addEventListener("mousemove", (e) => handleAStarPointerMove(e.clientX, e.clientY));
+      window.addEventListener("mouseup", () => { astarDragMode = null; });
+      astarCanvas.addEventListener("touchstart", (e) => {
+        if (e.touches.length) handleAStarPointerDown(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      astarCanvas.addEventListener("touchmove", (e) => {
+        if (e.touches.length) handleAStarPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      window.addEventListener("touchend", () => { astarDragMode = null; });
+
+      document.getElementById("astarRunBtn").addEventListener("click", runAStar);
+      document.getElementById("astarMazeBtn").addEventListener("click", () => resetAStarGrid(true));
+      document.getElementById("astarClearBtn").addEventListener("click", () => resetAStarGrid(false));
+
+      /* =======================================================================
+         LAB 03: K-MEANS CLUSTERING WITH VORONOI DECISION REGIONS
+         ======================================================================= */
+      const kmCanvas = document.getElementById("kmeansCanvas");
+      const kmCtx = kmCanvas.getContext("2d");
+      const kmIterEl = document.getElementById("kmIter");
+      const kmInertiaEl = document.getElementById("kmInertia");
+      const kmCountEl = document.getElementById("kmCount");
+
+      const KM_COLORS = [
+        { hex: "#ef4444", rgb: [239, 68, 68] },
+        { hex: "#22d3ee", rgb: [34, 211, 238] },
+        { hex: "#f59e0b", rgb: [245, 158, 11] },
+        { hex: "#a855f7", rgb: [168, 85, 247] },
+        { hex: "#10b981", rgb: [16, 185, 129] }
+      ];
+
+      let kmK = 3;
+      let kmPoints = [];
+      let kmCentroids = [];
+      let kmIter = 0;
+
+      function initKMeansCentroids() {
+        kmCentroids = [];
+        kmIter = 0;
+        for (let i = 0; i < kmK; i++) {
+          kmCentroids.push({
+            x: 110 + Math.random() * (kmCanvas.width - 220),
+            y: 70 + Math.random() * (kmCanvas.height - 140)
+          });
+        }
+        assignKMeans();
+      }
+
+      function generateKMeansData(mode) {
+        kmPoints = [];
+        if (mode === "blobs") {
+          const centers = Array.from({ length: kmK }, () => ({
+            x: 130 + Math.random() * (kmCanvas.width - 260),
+            y: 80 + Math.random() * (kmCanvas.height - 160)
+          }));
+          for (let i = 0; i < 165; i++) {
+            const c = centers[i % centers.length];
+            const a = Math.random() * Math.PI * 2;
+            const r = (Math.random() + Math.random()) * 58;
+            kmPoints.push({
+              x: Math.max(20, Math.min(kmCanvas.width - 20, c.x + Math.cos(a) * r)),
+              y: Math.max(20, Math.min(kmCanvas.height - 20, c.y + Math.sin(a) * r)),
+              cluster: 0
+            });
+          }
+        } else {
+          for (let i = 0; i < 150; i++) {
+            kmPoints.push({
+              x: 24 + Math.random() * (kmCanvas.width - 48),
+              y: 24 + Math.random() * (kmCanvas.height - 48),
+              cluster: 0
+            });
+          }
+        }
+        initKMeansCentroids();
+        drawKMeans();
+      }
+
+      function assignKMeans() {
+        let inertia = 0;
+        for (const p of kmPoints) {
+          let bestIdx = 0;
+          let bestDist = Infinity;
+          for (let k = 0; k < kmCentroids.length; k++) {
+            const dx = p.x - kmCentroids[k].x;
+            const dy = p.y - kmCentroids[k].y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < bestDist) {
+              bestDist = d2;
+              bestIdx = k;
+            }
+          }
+          p.cluster = bestIdx;
+          inertia += bestDist;
+        }
+        kmIterEl.textContent = String(kmIter);
+        kmInertiaEl.textContent = Math.round(inertia / 100).toLocaleString();
+        kmCountEl.textContent = String(kmPoints.length);
+      }
+
+      function stepKMeans() {
+        const sums = Array.from({ length: kmK }, () => ({ x: 0, y: 0, n: 0 }));
+        for (const p of kmPoints) {
+          sums[p.cluster].x += p.x;
+          sums[p.cluster].y += p.y;
+          sums[p.cluster].n++;
+        }
+        let moved = 0;
+        for (let k = 0; k < kmK; k++) {
+          if (sums[k].n > 0) {
+            const nx = sums[k].x / sums[k].n;
+            const ny = sums[k].y / sums[k].n;
+            moved += Math.hypot(nx - kmCentroids[k].x, ny - kmCentroids[k].y);
+            kmCentroids[k].x = nx;
+            kmCentroids[k].y = ny;
+          }
+        }
+        kmIter++;
+        assignKMeans();
+        drawKMeans();
+        return moved > 0.5;
+      }
+
+      function drawKMeans() {
+        const W = kmCanvas.width;
+        const H = kmCanvas.height;
+        const step = 12;
+
+        // Soft Voronoi Decision Regions
+        for (let y = 0; y < H; y += step) {
+          for (let x = 0; x < W; x += step) {
+            let bestK = 0;
+            let bestD = Infinity;
+            for (let k = 0; k < kmCentroids.length; k++) {
+              const dx = x - kmCentroids[k].x;
+              const dy = y - kmCentroids[k].y;
+              const d = dx * dx + dy * dy;
+              if (d < bestD) { bestD = d; bestK = k; }
+            }
+            const [r, g, b] = KM_COLORS[bestK % KM_COLORS.length].rgb;
+            kmCtx.fillStyle = `rgba(${r},${g},${b},0.14)`;
+            kmCtx.fillRect(x, y, step, step);
+          }
+        }
+
+        // Points
+        for (const p of kmPoints) {
+          const col = KM_COLORS[p.cluster % KM_COLORS.length].hex;
+          kmCtx.beginPath();
+          kmCtx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+          kmCtx.fillStyle = col;
+          kmCtx.fill();
+        }
+
+        // Centroids (Glowing Crosshair Diamonds)
+        kmCentroids.forEach((c, idx) => {
+          const col = KM_COLORS[idx % KM_COLORS.length].hex;
+          kmCtx.save();
+          kmCtx.translate(c.x, c.y);
+          kmCtx.rotate(Math.PI / 4);
+          kmCtx.fillStyle = "#ffffff";
+          kmCtx.strokeStyle = col;
+          kmCtx.lineWidth = 3.5;
+          kmCtx.fillRect(-8, -8, 16, 16);
+          kmCtx.strokeRect(-8, -8, 16, 16);
+          kmCtx.restore();
+        });
+      }
+
+      kmCanvas.addEventListener("mousedown", (e) => {
+        const rect = kmCanvas.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * kmCanvas.width;
+        const y = ((e.clientY - rect.top) / rect.height) * kmCanvas.height;
+        kmPoints.push({ x, y, cluster: 0 });
+        assignKMeans();
+        drawKMeans();
+      });
+
+      document.getElementById("kmStepBtn").addEventListener("click", stepKMeans);
+      document.getElementById("kmConvergeBtn").addEventListener("click", () => {
+        let safety = 0;
+        while (stepKMeans() && safety < 25) safety++;
+      });
+      document.getElementById("kmBlobsBtn").addEventListener("click", () => generateKMeansData("blobs"));
+      document.getElementById("kmUniformBtn").addEventListener("click", () => generateKMeansData("uniform"));
+
+      document.querySelectorAll(".km-k-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          kmK = parseInt(btn.getAttribute("data-k"), 10) || 3;
+          document.querySelectorAll(".km-k-btn").forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("bg-red-600", on);
+            b.classList.toggle("text-white", on);
+            b.classList.toggle("font-bold", on);
+            b.classList.toggle("text-zinc-400", !on);
+          });
+          initKMeansCentroids();
+          drawKMeans();
+        });
+      });
+
+      /* -----------------------------------------------------------------------
+         MAIN ANIMATION LOOP
+         ----------------------------------------------------------------------- */
+      function loop() {
+        try {
+          if (activeLab === "nn" && nnTraining) {
+            trainNNEpochs(4);
+            drawNN();
+          }
+          if (activeLab === "astar" && astarRunning) {
+            astarAnimIdx += 5;
+            astarVisitedEl.textContent = String(Math.min(astarAnimIdx, astarSteps.length));
+            if (astarAnimIdx >= astarSteps.length) {
+              astarRunning = false;
+              astarPathLenEl.textContent = astarFinalPath.length ? String(astarFinalPath.length - 1) : "0";
+              astarStatusEl.textContent = astarFinalPath.length ? "Optimal Path Found" : "Blocked (No Path)";
+            }
+            drawAStar();
+          }
+        } catch (err) {
+          console.error("AI Lab render loop error:", err);
+        }
+        requestAnimationFrame(loop);
+      }
+
+      window.onload = function () {
+        generateNNDataset("circle");
+        initNNWeights();
+        drawNN();
+        resetAStarGrid(true);
+        generateKMeansData("blobs");
+        requestAnimationFrame(loop);
+      };
+    })();
+  </script>
+  <script src="concierge.js" defer></script>
+</body>
+</html>
