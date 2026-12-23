@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Studio // Avinaba Maity — Quote Estimator &amp; Live Bot Demo</title>
+  <meta name="description" content="Estimate your custom Discord bot, Python web scraper, or Figma UI/UX project scope and test an interactive live Discord bot simulator." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Cpolygon points='32,12 52,32 32,52 12,32' fill='none' stroke='%23dc2626' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ef4444'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== "undefined") {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+              mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+            colors: {
+              obsidian: '#050507',
+              panel: '#0b0c12',
+              discordBg: '#313338',
+              discordSide: '#2b2d31',
+              discordDark: '#1e1f22',
+              discordBlurple: '#5865F2'
+            }
+          }
+        }
+      };
+    }
+  </script>
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col selection:bg-red-600/30 selection:text-white">
+
+  <!-- Ambient Glows -->
+  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[78vw] max-w-4xl h-96 rounded-full bg-red-600/15 blur-3xl"></div>
+    <div class="absolute bottom-0 -right-24 w-96 h-96 rounded-full bg-indigo-600/10 blur-3xl"></div>
+    <div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-amber-600/10 blur-3xl"></div>
+  </div>
+
+  <!-- =========================================================================
+       STICKY NAVIGATION BAR (CONSISTENT WITH PORTFOLIO & GAMES HUB)
+       ========================================================================= -->
+  <header class="sticky top-0 z-40 bg-obsidian/80 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-red-600/15 border border-red-500/40 flex items-center justify-center group-hover:bg-red-600/25 transition">
+          <svg class="w-4 h-4 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="12 2 22 12 12 22 2 12"></polygon>
+            <circle cx="12" cy="12" r="2.5" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <span class="font-bold tracking-tight text-base sm:text-lg text-white">
+          Avinaba<span class="text-red-500">.</span>
+          <span class="hidden sm:inline font-mono text-xs font-medium text-zinc-400 ml-1.5 tracking-widest uppercase">// Studio</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-400" aria-label="Primary">
+        <a href="index.html" class="hover:text-white transition">Home</a>
+        <a href="discord-bots.html" class="hover:text-white transition">Discord Bots</a>
+        <a href="web-scraping.html" class="hover:text-white transition">Web Scraping</a>
+        <a href="ui-ux.html" class="hover:text-white transition">UI/UX</a>
+        <a href="studio.html" class="text-white px-3 py-1.5 rounded-full bg-red-600/15 border border-red-500/40" aria-current="page">Client Studio</a>
+        <a href="games.html" class="hover:text-white transition">Games</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="games.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider px-3.5 py-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-zinc-200 transition">
+          Arcade Hub →
+        </a>
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-xl border border-white/10 bg-white/5 text-zinc-200 hover:bg-white/10 transition" aria-label="Toggle Navigation" aria-expanded="false">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-panel/95 backdrop-blur-xl px-4 py-3 space-y-1">
+      <a href="index.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Home</a>
+      <a href="discord-bots.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Discord Bots</a>
+      <a href="web-scraping.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Web Scraping</a>
+      <a href="ui-ux.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">UI/UX</a>
+      <a href="studio.html" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-red-400 bg-red-600/10 border border-red-500/25">Client Studio (Active)</a>
+      <a href="games.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Games</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16">
+
+    <!-- Page Hero -->
+    <section class="text-center max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/10 border border-red-500/30 font-mono text-xs tracking-widest uppercase text-red-300 mb-5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Interactive Client Sandbox
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
+        Scope Your Build &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-red-500 to-amber-400">Test Live Demos</span>
+      </h1>
+      <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+        Calculate an instant project quote and delivery timeline below, or test my interactive Discord Bot Simulator right in your browser.
+      </p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a href="#estimator" class="px-5 py-2.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-sm font-semibold shadow-lg shadow-red-600/25 transition">
+          1. Quote Estimator ↓
+        </a>
+        <a href="#bot-demo" class="px-5 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 text-sm font-semibold transition">
+          2. Live Discord Bot Demo ↓
+        </a>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 1: INTERACTIVE PROJECT QUOTE & SCOPE ESTIMATOR
+         ======================================================================= -->
+    <section id="estimator" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-red-400">01 // Transparent Pricing</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Project Quote &amp; Scope Estimator</h2>
+        </div>
+
+        <!-- Currency Switcher (USD / INR) -->
+        <div class="inline-flex items-center p-1 rounded-full bg-panel border border-white/10 self-start">
+          <button type="button" data-currency="USD" class="curr-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-bold bg-red-600 text-white transition">USD ($)</button>
+          <button type="button" data-currency="INR" class="curr-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-medium text-zinc-400 hover:text-white transition">INR (₹)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Configurator (7 cols) -->
+        <div class="lg:col-span-7 rounded-3xl bg-panel/90 border border-white/10 p-5 sm:p-7 space-y-6 shadow-2xl shadow-black/50">
+          <!-- Step 1: Select Service -->
+          <div>
+            <span class="block font-mono text-xs uppercase tracking-wider text-zinc-400 mb-3">Step 1 — Choose Service</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="serviceGrid">
+              <button type="button" data-service="bot" class="service-card text-left p-4 rounded-2xl border border-red-500/60 bg-red-600/15 transition">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-white text-sm">Custom Discord Bot</span>
+                  <span class="font-mono text-xs text-red-300">discord.py</span>
+                </div>
+                <p class="text-xs text-zinc-400 mt-1">Slash commands, moderation, music, tickets &amp; 24/7 cloud hosting.</p>
+              </button>
+
+              <button type="button" data-service="scraper" class="service-card text-left p-4 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-white/25 transition">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-white text-sm">Web Scraper &amp; Automation</span>
+                  <span class="font-mono text-xs text-cyan-300">Python</span>
+                </div>
+                <p class="text-xs text-zinc-400 mt-1">Automated extraction to CSV/Excel/Sheets &amp; REST API workflows.</p>
+              </button>
+
+              <button type="button" data-service="uiux" class="service-card text-left p-4 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-white/25 transition">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-white text-sm">Figma UI/UX Prototype</span>
+                  <span class="font-mono text-xs text-amber-300">Figma</span>
+                </div>
+                <p class="text-xs text-zinc-400 mt-1">Interactive clickable flows, mobile/web wireframes &amp; design systems.</p>
+              </button>
+
+              <button type="button" data-service="game" class="service-card text-left p-4 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-white/25 transition">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-white text-sm">Interactive Web Prototype</span>
+                  <span class="font-mono text-xs text-rose-300">Canvas / 3D</span>
+                </div>
+                <p class="text-xs text-zinc-400 mt-1">Custom landing pages, mini-games, or interactive brand experiences.</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Toggle Scope Features -->
+          <div>
+            <span class="block font-mono text-xs uppercase tracking-wider text-zinc-400 mb-3">Step 2 — Select Features &amp; Add-ons</span>
+            <div id="featuresList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- Step 3: Delivery Pace & Notes -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-white/10">
+            <div>
+              <span class="block font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2">Delivery Speed</span>
+              <div class="flex gap-2">
+                <button type="button" data-pace="standard" class="pace-btn flex-1 px-3 py-2.5 rounded-xl border border-red-500/60 bg-red-600/15 text-xs font-semibold text-white transition">Standard</button>
+                <button type="button" data-pace="rush" class="pace-btn flex-1 px-3 py-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-medium text-zinc-300 hover:border-white/25 transition">Rush (+25%)</button>
+              </div>
+            </div>
+            <div>
+              <label for="projectNotes" class="block font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2">Quick Project Note (Optional)</label>
+              <input id="projectNotes" type="text" placeholder="e.g. For my 500-member gaming server..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-red-500 focus:outline-none text-xs text-white" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Live Quote Summary (5 cols) -->
+        <aside class="lg:col-span-5 lg:sticky lg:top-24 rounded-3xl bg-gradient-to-b from-panel via-panel to-red-950/20 border border-red-500/30 p-6 sm:p-7 shadow-2xl shadow-black/60">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs uppercase tracking-widest text-red-400">Live Estimate</span>
+            <span id="summaryServicePill" class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Custom Discord Bot</span>
+          </div>
+
+          <div class="mb-5">
+            <span class="block text-xs text-zinc-400 mb-1">Estimated Budget Range</span>
+            <div id="quotePriceRange" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">$45 – $65</div>
+            <div class="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 font-mono text-xs text-amber-300">
+              <span>Est. Delivery:</span>
+              <strong id="quoteTimeline">3 – 4 Days</strong>
+            </div>
+          </div>
+
+          <div class="border-t border-white/10 pt-4 mb-6">
+            <span class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-2.5">Included Deliverables</span>
+            <ul id="summaryDeliverables" class="space-y-2 text-xs sm:text-sm text-zinc-300"></ul>
+          </div>
+
+          <div class="space-y-2.5">
+            <a id="sendBriefMailto" href="mailto:avinaba.maity0@gmail.com" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm shadow-lg shadow-red-600/30 transition">
+              Send This Brief via Email →
+            </a>
+            <button id="copyBriefBtn" type="button" class="w-full px-5 py-3 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">
+              Copy Brief to Clipboard
+            </button>
+          </div>
+          <p class="text-[11px] text-zinc-500 font-mono mt-3 text-center">
+            No commitment — I reply within 24 hours with a tailored plan.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 2: LIVE DISCORD BOT SIMULATOR (INTERACTIVE DEMO)
+         ======================================================================= -->
+    <section id="bot-demo" class="scroll-mt-24">
+      <div class="mb-6">
+        <span class="font-mono text-xs uppercase tracking-widest text-indigo-400">02 // Interactive Sandbox</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Live Discord Bot Simulator</h2>
+        <p class="text-sm text-zinc-400 mt-1">Click a slash command below or type directly into the Discord channel to test rich embeds, music buttons, tickets, and live scraping alerts.</p>
+      </div>
+
+      <!-- Authentic Discord Dark-Mode App Frame -->
+      <div class="rounded-3xl overflow-hidden border border-white/15 shadow-2xl shadow-black/70 bg-discordDark flex flex-col md:flex-row min-h-[540px]">
+
+        <!-- Left Sidebar: Server & Channels -->
+        <aside class="w-full md:w-56 bg-discordSide border-b md:border-b-0 md:border-r border-black/30 flex flex-col shrink-0">
+          <div class="h-12 px-4 flex items-center justify-between border-b border-black/30 font-bold text-sm text-white">
+            <span class="truncate">Devil-Monarch Lab</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400" title="Bot Online"></span>
+          </div>
+
+          <div class="p-2 flex md:flex-col gap-1 overflow-x-auto">
+            <button type="button" data-channel="bot-playground" class="ch-btn flex items-center gap-2 px-2.5 py-2 rounded-lg bg-white/10 text-white text-xs font-semibold whitespace-nowrap transition">
+              <span class="text-zinc-400">#</span> bot-playground
+            </button>
+            <button type="button" data-channel="music-lounge" class="ch-btn flex items-center gap-2 px-2.5 py-2 rounded-lg text-zinc-400 hover:bg-white/5 hover:text-zinc-200 text-xs font-medium whitespace-nowrap transition">
+              <span class="text-zinc-500">#</span> music-lounge
+            </button>
+            <button type="button" data-channel="support-tickets" class="ch-btn flex items-center gap-2 px-2.5 py-2 rounded-lg text-zinc-400 hover:bg-white/5 hover:text-zinc-200 text-xs font-medium whitespace-nowrap transition">
+              <span class="text-zinc-500">#</span> support-tickets
+            </button>
+            <button type="button" data-channel="scraper-alerts" class="ch-btn flex items-center gap-2 px-2.5 py-2 rounded-lg text-zinc-400 hover:bg-white/5 hover:text-zinc-200 text-xs font-medium whitespace-nowrap transition">
+              <span class="text-zinc-500">#</span> scraper-alerts
+            </button>
+          </div>
+
+          <!-- Online Bot Status Footer -->
+          <div class="hidden md:flex mt-auto p-3 bg-[#232428] items-center gap-2.5 border-t border-black/30">
+            <div class="relative w-8 h-8 rounded-full bg-red-600 flex items-center justify-center font-bold text-xs text-white shrink-0">
+              AM
+              <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#232428]"></span>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">AvinabaBot</div>
+              <div class="text-[10px] font-mono text-emerald-400 truncate">Render SG • 31ms</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Center Chat Panel -->
+        <div class="flex-1 bg-discordBg flex flex-col min-w-0">
+          <!-- Channel Topbar -->
+          <div class="h-12 px-4 flex items-center justify-between border-b border-black/25 shrink-0">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-zinc-400 font-bold text-lg">#</span>
+              <span id="activeChannelName" class="font-bold text-sm text-white truncate">bot-playground</span>
+              <span class="hidden sm:inline text-xs text-zinc-400 border-l border-white/10 pl-2 truncate">Live discord.py 2.4 Interactive Demo</span>
+            </div>
+            <button id="clearChatBtn" type="button" class="text-[11px] font-mono text-zinc-400 hover:text-white px-2.5 py-1 rounded-md bg-black/20 hover:bg-black/35 transition">
+              Clear
+            </button>
+          </div>
+
+          <!-- Scrollable Chat Feed -->
+          <div id="discordFeed" class="flex-1 p-4 space-y-4 overflow-y-auto max-h-[380px]"></div>
+
+          <!-- Quick Slash Command Pills -->
+          <div class="px-4 pt-2 pb-1 flex flex-wrap items-center gap-1.5 border-t border-white/5 bg-discordBg">
+            <span class="font-mono text-[10px] uppercase text-zinc-400 mr-1">Try:</span>
+            <button type="button" data-cmd="/music play Crimson Theme" class="cmd-pill px-2.5 py-1 rounded-md bg-discordBlurple/20 hover:bg-discordBlurple/35 border border-discordBlurple/40 text-indigo-200 font-mono text-[11px] transition">/music</button>
+            <button type="button" data-cmd="/ticket create" class="cmd-pill px-2.5 py-1 rounded-md bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-500/35 text-emerald-200 font-mono text-[11px] transition">/ticket</button>
+            <button type="button" data-cmd="/serverinfo" class="cmd-pill px-2.5 py-1 rounded-md bg-amber-500/15 hover:bg-amber-500/30 border border-amber-500/35 text-amber-200 font-mono text-[11px] transition">/serverinfo</button>
+            <button type="button" data-cmd="/scrape demo" class="cmd-pill px-2.5 py-1 rounded-md bg-red-500/15 hover:bg-red-500/30 border border-red-500/35 text-red-200 font-mono text-[11px] transition">/scrape</button>
+            <button type="button" data-cmd="/help" class="cmd-pill px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/15 border border-white/15 text-zinc-300 font-mono text-[11px] transition">/help</button>
+          </div>
+
+          <!-- Message Input Bar -->
+          <form id="discordForm" class="p-3 pt-1.5 relative">
+            <div class="flex items-center gap-2 rounded-xl bg-[#383a40] px-3.5 py-2.5 border border-black/20 focus-within:border-discordBlurple/60">
+              <span class="w-6 h-6 rounded-full bg-zinc-500/40 text-zinc-200 flex items-center justify-center text-xs font-bold shrink-0">/</span>
+              <input id="discordInput" type="text" autocomplete="off" placeholder="Type /music, /ticket, /serverinfo, /scrape, or /help..." class="flex-1 bg-transparent text-sm text-zinc-100 placeholder-zinc-400 focus:outline-none min-w-0" />
+              <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-discordBlurple hover:brightness-110 text-white text-xs font-semibold transition shrink-0">
+                Run
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Members Sidebar (Desktop) -->
+        <aside class="hidden lg:flex w-48 bg-discordSide border-l border-black/30 p-3 flex-col gap-4 shrink-0">
+          <div>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-400">Bots — 1</span>
+            <div class="mt-2 flex items-center gap-2.5">
+              <div class="relative w-7 h-7 rounded-full bg-red-600 flex items-center justify-center text-[11px] font-bold text-white">
+                AB
+                <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-discordSide"></span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1">
+                  <span class="text-xs font-semibold text-red-300 truncate">AvinabaBot</span>
+                  <span class="px-1 py-0.2 rounded bg-discordBlurple text-[9px] font-bold text-white">APP</span>
+                </div>
+                <span class="text-[10px] text-zinc-400 block truncate">Listening to /help</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-400">Online — 2</span>
+            <div class="mt-2 space-y-2.5">
+              <div class="flex items-center gap-2.5">
+                <div class="relative w-7 h-7 rounded-full bg-amber-600 flex items-center justify-center text-[11px] font-bold text-white">
+                  DM
+                  <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-discordSide"></span>
+                </div>
+                <span class="text-xs font-medium text-amber-200 truncate">Avinaba (Dev)</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <div class="relative w-7 h-7 rounded-full bg-indigo-500 flex items-center justify-center text-[11px] font-bold text-white">
+                  YO
+                  <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-discordSide"></span>
+                </div>
+                <span class="text-xs font-medium text-zinc-200 truncate">Visitor (You)</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-white/10 py-6 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 font-mono">
+      <span>© 2026 Avinaba Maity // Devil-Monarch Client Studio</span>
+      <div class="flex items-center gap-5">
+        <a href="index.html" class="hover:text-zinc-200 transition">Portfolio</a>
+        <a href="games.html" class="hover:text-zinc-200 transition">Games Arcade</a>
+        <a href="mailto:avinaba.maity0@gmail.com" class="hover:text-zinc-200 transition">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Toast Notification (No alert()) -->
+  <div id="studioToast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-panel/95 border border-red-500/45 text-sm text-white shadow-2xl backdrop-blur-md" role="status" aria-live="polite">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="studioToastMsg">Copied!</span>
+  </div>
+
+  <!-- =========================================================================
+       INTERACTIVE ESTIMATOR & DISCORD BOT SIMULATOR SCRIPT
+       ========================================================================= -->
+  <script>
+    (() => {
+      "use strict";
+
+      const EMAIL = "avinaba.maity0@gmail.com";
+      const USD_TO_INR = 84;
+
+      /* -----------------------------------------------------------------------
+         1. MOBILE MENU & TOAST NOTIFICATION
+         ----------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const toastEl = document.getElementById("studioToast");
+      const toastMsg = document.getElementById("studioToastMsg");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toastEl.classList.remove("hidden");
+        toastEl.classList.add("flex");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add("hidden");
+          toastEl.classList.remove("flex");
+        }, 2800);
+      }
+
+      function copyToClipboard(text, successMsg) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(successMsg);
+        } catch {
+          showToast("Copy unavailable — please select text manually.");
+        }
+      }
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener("click", () => {
+          const isHidden = mobileMenu.classList.toggle("hidden");
+          mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         2. INTERACTIVE PROJECT QUOTE & SCOPE ESTIMATOR
+         ----------------------------------------------------------------------- */
+      const SERVICES = {
+        bot: {
+          name: "Custom Discord Bot",
+          baseUsd: 35,
+          baseDays: 2,
+          included: ["Clean modular discord.py 2.4 codebase", "Slash command tree & secure .env setup"],
+          addons: [
+            { id: "music", label: "Music & Audio Queue Engine", usd: 25, days: 1.5, defaultOn: true },
+            { id: "tickets", label: "Support Tickets & Mod Logging", usd: 20, days: 1, defaultOn: true },
+            { id: "hosting", label: "24/7 Render + UptimeRobot Setup", usd: 15, days: 0.5, defaultOn: true },
+            { id: "db", label: "Persistent Database (Economy / XP)", usd: 30, days: 2, defaultOn: false },
+            { id: "api", label: "External API / Webhook Alerts", usd: 20, days: 1, defaultOn: false },
+            { id: "roles", label: "Reaction Roles & Verification", usd: 15, days: 0.5, defaultOn: false }
+          ]
+        },
+        scraper: {
+          name: "Web Scraper & Automation",
+          baseUsd: 30,
+          baseDays: 2,
+          included: ["Clean Python script + usage README", "Structured CSV / JSON output"],
+          addons: [
+            { id: "sheets", label: "Live Google Sheets / Excel Sync", usd: 20, days: 1, defaultOn: true },
+            { id: "paging", label: "Multi-Page & Pagination Crawler", usd: 20, days: 1, defaultOn: true },
+            { id: "dynamic", label: "Dynamic JS Rendering (Playwright)", usd: 35, days: 1.5, defaultOn: false },
+            { id: "schedule", label: "Scheduled Cron / Cloud Automation", usd: 20, days: 1, defaultOn: false },
+            { id: "alerts", label: "Discord / Email Change Alerts", usd: 18, days: 0.5, defaultOn: false },
+            { id: "clean", label: "Deduplication & Data Cleaning", usd: 15, days: 0.5, defaultOn: false }
+          ]
+        },
+        uiux: {
+          name: "Figma UI/UX Prototype",
+          baseUsd: 40,
+          baseDays: 3,
+          included: ["Clean Figma source file & typography scale", "Desktop + mobile responsive frames"],
+          addons: [
+            { id: "screens", label: "Up to 8 Core App/Web Screens", usd: 30, days: 2, defaultOn: true },
+            { id: "proto", label: "Clickable Interactive User Flow", usd: 20, days: 1, defaultOn: true },
+            { id: "system", label: "Reusable Component Design System", usd: 25, days: 1.5, defaultOn: false },
+            { id: "dark", label: "Light & Dark Theme Variants", usd: 18, days: 1, defaultOn: false },
+            { id: "handoff", label: "Developer Handoff Specs & Tokens", usd: 15, days: 0.5, defaultOn: false }
+          ]
+        },
+        game: {
+          name: "Interactive Web Prototype",
+          baseUsd: 55,
+          baseDays: 4,
+          included: ["Single-file responsive HTML5 / Canvas build", "Mobile touch + Desktop keyboard support"],
+          addons: [
+            { id: "audio", label: "Procedural Web Audio SFX & Synth", usd: 20, days: 1, defaultOn: true },
+            { id: "three", label: "Three.js 3D Graphics / Shaders", usd: 45, days: 2.5, defaultOn: false },
+            { id: "scores", label: "High Scores, Ranks & Share Cards", usd: 25, days: 1, defaultOn: true },
+            { id: "deploy", label: "GitHub Pages / Custom Domain Setup", usd: 15, days: 0.5, defaultOn: false }
+          ]
+        }
+      };
+
+      let activeService = "bot";
+      let currency = "USD";
+      let pace = "standard";
+      const selectedAddons = new Set();
+
+      const serviceBtns = document.querySelectorAll(".service-card");
+      const currBtns = document.querySelectorAll(".curr-btn");
+      const paceBtns = document.querySelectorAll(".pace-btn");
+      const featuresList = document.getElementById("featuresList");
+      const projectNotes = document.getElementById("projectNotes");
+      const summaryServicePill = document.getElementById("summaryServicePill");
+      const quotePriceRange = document.getElementById("quotePriceRange");
+      const quoteTimeline = document.getElementById("quoteTimeline");
+      const summaryDeliverables = document.getElementById("summaryDeliverables");
+      const sendBriefMailto = document.getElementById("sendBriefMailto");
+      const copyBriefBtn = document.getElementById("copyBriefBtn");
+
+      function formatMoney(usdAmount) {
+        if (currency === "INR") {
+          const inr = Math.round((usdAmount * USD_TO_INR) / 100) * 100;
+          return `₹${inr.toLocaleString("en-IN")}`;
+        }
+        return `$${Math.round(usdAmount)}`;
+      }
+
+      function initServiceDefaults(key) {
+        activeService = key;
+        selectedAddons.clear();
+        SERVICES[key].addons.forEach((a) => {
+          if (a.defaultOn) selectedAddons.add(a.id);
+        });
+        renderServiceButtons();
+        renderAddonCards();
+        updateQuoteSummary();
+      }
+
+      function renderServiceButtons() {
+        serviceBtns.forEach((btn) => {
+          const isActive = btn.getAttribute("data-service") === activeService;
+          btn.classList.toggle("border-red-500/60", isActive);
+          btn.classList.toggle("bg-red-600/15", isActive);
+          btn.classList.toggle("border-white/10", !isActive);
+          btn.classList.toggle("bg-white/[0.03]", !isActive);
+        });
+      }
+
+      function renderAddonCards() {
+        const svc = SERVICES[activeService];
+        featuresList.innerHTML = "";
+        svc.addons.forEach((addon) => {
+          const checked = selectedAddons.has(addon.id);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = checked
+            ? "text-left p-3.5 rounded-xl border border-red-500/50 bg-red-600/10 flex items-center justify-between gap-3 transition"
+            : "text-left p-3.5 rounded-xl border border-white/10 bg-white/[0.025] hover:border-white/25 flex items-center justify-between gap-3 transition";
+
+          btn.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold shrink-0 ${checked ? "bg-red-600 text-white" : "border border-white/25 text-transparent"}">✓</span>
+              <span class="text-xs font-medium ${checked ? "text-white" : "text-zinc-300"} leading-snug">${addon.label}</span>
+            </div>
+            <span class="font-mono text-[11px] shrink-0 ${checked ? "text-amber-300" : "text-zinc-500"}">+${formatMoney(addon.usd)}</span>
+          `;
+
+          btn.addEventListener("click", () => {
+            if (selectedAddons.has(addon.id)) selectedAddons.delete(addon.id);
+            else selectedAddons.add(addon.id);
+            renderAddonCards();
+            updateQuoteSummary();
+          });
+          featuresList.appendChild(btn);
+        });
+      }
+
+      function buildProjectBriefText() {
+        const svc = SERVICES[activeService];
+        const chosen = svc.addons.filter((a) => selectedAddons.has(a.id));
+        const notes = projectNotes && projectNotes.value.trim() ? projectNotes.value.trim() : "None added yet";
+        return [
+          `Hi Avinaba,`,
+          ``,
+          `I'd like to discuss a ${svc.name} project:`,
+          `• Selected Features: ${chosen.length ? chosen.map((c) => c.label).join(", ") : "Core base build"}`,
+          `• Delivery Pace: ${pace === "rush" ? "Rush Priority" : "Standard"}`,
+          `• Estimator Range: ${quotePriceRange.textContent} (${quoteTimeline.textContent})`,
+          `• Notes: ${notes}`,
+          ``,
+          `Looking forward to your reply!`
+        ].join("\n");
+      }
+
+      function updateQuoteSummary() {
+        const svc = SERVICES[activeService];
+        let totalUsd = svc.baseUsd;
+        let totalDays = svc.baseDays;
+
+        const chosen = svc.addons.filter((a) => selectedAddons.has(a.id));
+        chosen.forEach((a) => {
+          totalUsd += a.usd;
+          totalDays += a.days;
+        });
+
+        if (pace === "rush") {
+          totalUsd *= 1.25;
+          totalDays = Math.max(1.5, totalDays * 0.65);
+        }
+
+        const lowUsd = totalUsd;
+        const highUsd = totalUsd * 1.28;
+        const minDays = Math.max(1, Math.floor(totalDays));
+        const maxDays = Math.max(minDays + 1, Math.ceil(totalDays + 1.2));
+
+        summaryServicePill.textContent = svc.name;
+        quotePriceRange.textContent = `${formatMoney(lowUsd)} – ${formatMoney(highUsd)}`;
+        quoteTimeline.textContent = `${minDays} – ${maxDays} Days`;
+
+        // Deliverables list
+        summaryDeliverables.innerHTML = "";
+        [...svc.included, ...chosen.map((c) => c.label)].forEach((line) => {
+          const li = document.createElement("li");
+          li.className = "flex items-start gap-2";
+          li.innerHTML = `<span class="text-emerald-400 font-bold">✓</span><span>${line}</span>`;
+          summaryDeliverables.appendChild(li);
+        });
+
+        // Update mailto link
+        const subject = encodeURIComponent(`Project Inquiry: ${svc.name} (${quotePriceRange.textContent})`);
+        const body = encodeURIComponent(buildProjectBriefText());
+        sendBriefMailto.setAttribute("href", `mailto:${EMAIL}?subject=${subject}&body=${body}`);
+      }
+
+      serviceBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-service");
+          if (key && SERVICES[key]) initServiceDefaults(key);
+        });
+      });
+
+      currBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currency = btn.getAttribute("data-currency") || "USD";
+          currBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("bg-red-600", on);
+            b.classList.toggle("text-white", on);
+            b.classList.toggle("font-bold", on);
+            b.classList.toggle("text-zinc-400", !on);
+          });
+          renderAddonCards();
+          updateQuoteSummary();
+        });
+      });
+
+      paceBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pace = btn.getAttribute("data-pace") || "standard";
+          paceBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("border-red-500/60", on);
+            b.classList.toggle("bg-red-600/15", on);
+            b.classList.toggle("text-white", on);
+            b.classList.toggle("border-white/10", !on);
+            b.classList.toggle("bg-white/5", !on);
+          });
+          updateQuoteSummary();
+        });
+      });
+
+      if (projectNotes) projectNotes.addEventListener("input", updateQuoteSummary);
+      if (copyBriefBtn) {
+        copyBriefBtn.addEventListener("click", () => {
+          copyToClipboard(buildProjectBriefText(), "Project brief copied to clipboard!");
+        });
+      }
+
+      initServiceDefaults("bot");
+
+      /* -----------------------------------------------------------------------
+         3. LIVE DISCORD BOT SIMULATOR (INTERACTIVE EMBEDS & BUTTONS)
+         ----------------------------------------------------------------------- */
+      const discordFeed = document.getElementById("discordFeed");
+      const discordForm = document.getElementById("discordForm");
+      const discordInput = document.getElementById("discordInput");
+      const activeChannelName = document.getElementById("activeChannelName");
+      const clearChatBtn = document.getElementById("clearChatBtn");
+      const chBtns = document.querySelectorAll(".ch-btn");
+      const cmdPills = document.querySelectorAll(".cmd-pill");
+
+      const TRACKS = [
+        { title: "Crimson Horizon (Synthwave Mix)", artist: "Devil-Monarch OST", len: "03:42" },
+        { title: "Obsidian Katana — Boss Theme", artist: "Parry // Zero", len: "02:58" },
+        { title: "Weeping Belfry — Silken Strings", artist: "Crimson Spindle", len: "04:15" }
+      ];
+      let trackIdx = 0;
+
+      function getNowStamp() {
+        const d = new Date();
+        return `Today at ${d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+      }
+
+      function scrollFeed() {
+        if (discordFeed) discordFeed.scrollTop = discordFeed.scrollHeight;
+      }
+
+      function appendUserMessage(text) {
+        const row = document.createElement("div");
+        row.className = "flex items-start gap-3";
+        row.innerHTML = `
+          <div class="w-9 h-9 rounded-full bg-indigo-500 flex items-center justify-center text-xs font-bold text-white shrink-0 mt-0.5">YO</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-baseline gap-2">
+              <span class="text-sm font-semibold text-white">Visitor</span>
+              <span class="text-[11px] text-zinc-400">${getNowStamp()}</span>
+            </div>
+            <p class="text-sm text-zinc-200 mt-0.5 break-words font-mono"></p>
+          </div>
+        `;
+        row.querySelector("p").textContent = text;
+        discordFeed.appendChild(row);
+        scrollFeed();
+      }
+
+      function appendBotEmbed({ slashLabel, color, title, desc, fields = [], footer = "AvinabaBot • discord.py 2.4 • Render SG", buttons = [] }) {
+        const row = document.createElement("div");
+        row.className = "flex items-start gap-3";
+
+        const fieldsHtml = fields.length
+          ? `<div class="grid grid-cols-2 gap-2.5 mt-3">${fields.map((f) => `
+              <div>
+                <div class="text-[11px] font-bold text-zinc-300">${f.name}</div>
+                <div class="text-xs text-zinc-400 font-mono mt-0.5">${f.value}</div>
+              </div>`).join("")}</div>`
+          : "";
+
+        row.innerHTML = `
+          <div class="w-9 h-9 rounded-full bg-red-600 flex items-center justify-center text-xs font-bold text-white shrink-0 mt-0.5">AB</div>
+          <div class="min-w-0 flex-1">
+            ${slashLabel ? `<div class="text-[11px] text-zinc-400 mb-1 flex items-center gap-1.5"><span class="text-indigo-300 font-mono">↳ Visitor used ${slashLabel}</span></div>` : ""}
+            <div class="flex items-center gap-1.5">
+              <span class="text-sm font-semibold text-red-300">AvinabaBot</span>
+              <span class="px-1.5 py-0.5 rounded bg-discordBlurple text-[10px] font-bold text-white leading-none">APP</span>
+              <span class="text-[11px] text-zinc-400 ml-1">${getNowStamp()}</span>
+            </div>
+            <div class="mt-1.5 rounded-lg bg-[#2b2d31] border-l-4 p-3.5 max-w-md shadow-md" style="border-left-color: ${color};">
+              <div class="text-sm font-bold text-white">${title}</div>
+              <div class="embed-desc text-xs text-zinc-300 mt-1 leading-relaxed">${desc}</div>
+              ${fieldsHtml}
+              <div class="text-[10px] text-zinc-500 font-mono mt-3 pt-2 border-t border-white/5">${footer}</div>
+            </div>
+            <div class="btn-row flex flex-wrap gap-2 mt-2"></div>
+          </div>
+        `;
+
+        const btnRow = row.querySelector(".btn-row");
+        const descEl = row.querySelector(".embed-desc");
+
+        buttons.forEach((b) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = b.style === "danger"
+            ? "px-3 py-1.5 rounded-md bg-red-600/80 hover:bg-red-500 text-white text-xs font-medium transition"
+            : b.style === "success"
+            ? "px-3 py-1.5 rounded-md bg-emerald-600/80 hover:bg-emerald-500 text-white text-xs font-medium transition"
+            : "px-3 py-1.5 rounded-md bg-[#4e5058] hover:bg-[#5c5f69] text-white text-xs font-medium transition";
+          btn.textContent = b.label;
+          btn.addEventListener("click", () => b.onClick({ btn, descEl, row }));
+          btnRow.appendChild(btn);
+        });
+
+        discordFeed.appendChild(row);
+        scrollFeed();
+        return row;
+      }
+
+      function executeBotCommand(rawCmd) {
+        const clean = rawCmd.trim();
+        if (!clean) return;
+        appendUserMessage(clean);
+        const lower = clean.toLowerCase();
+
+        if (lower.startsWith("/music")) {
+          const customSong = clean.slice(6).replace(/^play\s*/i, "").trim();
+          const t = customSong ? { title: customSong, artist: "Requested by Visitor", len: "03:24" } : TRACKS[trackIdx % TRACKS.length];
+          let paused = false;
+          let looping = false;
+
+          appendBotEmbed({
+            slashLabel: "/music",
+            color: "#ef4444",
+            title: `🎵 Now Playing — ${t.title}`,
+            desc: `Artist: **${t.artist}** • Status: <span class="text-emerald-400 font-mono">PLAYING</span><br/><span class="font-mono text-red-300">▰▰▰▰▰▱▱▱▱▱</span> <span class="font-mono text-zinc-400">01:18 / ${t.len}</span>`,
+            fields: [
+              { name: "Voice Channel", value: "🔊 Lounge #1" },
+              { name: "Audio Bitrate", value: "Opus 128kbps" }
+            ],
+            buttons: [
+              {
+                label: "⏸ Pause",
+                onClick: ({ btn, descEl }) => {
+                  paused = !paused;
+                  btn.textContent = paused ? "▶ Resume" : "⏸ Pause";
+                  descEl.innerHTML = `Artist: **${t.artist}** • Status: <span class="${paused ? "text-amber-300" : "text-emerald-400"} font-mono">${paused ? "PAUSED" : "PLAYING"}</span><br/><span class="font-mono text-red-300">▰▰▰▰▰▱▱▱▱▱</span> <span class="font-mono text-zinc-400">01:18 / ${t.len}</span>`;
+                }
+              },
+              {
+                label: "⏭ Skip",
+                onClick: () => {
+                  trackIdx = (trackIdx + 1) % TRACKS.length;
+                  executeBotCommand(`/music play ${TRACKS[trackIdx].title}`);
+                }
+              },
+              {
+                label: "🔁 Loop: OFF",
+                onClick: ({ btn }) => {
+                  looping = !looping;
+                  btn.textContent = looping ? "🔁 Loop: ON" : "🔁 Loop: OFF";
+                  showToast(looping ? "Track loop enabled" : "Track loop disabled");
+                }
+              }
+            ]
+          });
+        } else if (lower.startsWith("/ticket")) {
+          const ticketId = Math.floor(1000 + Math.random() * 9000);
+          appendBotEmbed({
+            slashLabel: "/ticket",
+            color: "#10b981",
+            title: `🎫 Support Ticket #${ticketId} Opened`,
+            desc: `Welcome <strong>Visitor</strong>! A private support thread has been created and staff have been notified.`,
+            fields: [
+              { name: "Status", value: "🟢 Open (Unclaimed)" },
+              { name: "Priority", value: "Normal" }
+            ],
+            buttons: [
+              {
+                label: "✋ Claim Ticket",
+                style: "success",
+                onClick: ({ btn, descEl }) => {
+                  btn.disabled = true;
+                  btn.textContent = "✓ Claimed by Avinaba";
+                  descEl.innerHTML = `Ticket <strong>#${ticketId}</strong> is now being handled by <span class="text-amber-300 font-semibold">@Avinaba (Dev)</span>.`;
+                }
+              },
+              {
+                label: "🔒 Close & Transcript",
+                style: "danger",
+                onClick: ({ btn, descEl }) => {
+                  btn.disabled = true;
+                  btn.textContent = "Closed";
+                  descEl.innerHTML = `Ticket <strong>#${ticketId}</strong> archived. HTML transcript saved to <span class="font-mono text-zinc-200">#mod-logs</span>.`;
+                }
+              }
+            ]
+          });
+        } else if (lower.startsWith("/serverinfo")) {
+          appendBotEmbed({
+            slashLabel: "/serverinfo",
+            color: "#f59e0b",
+            title: "📊 Devil-Monarch Lab — Live Telemetry",
+            desc: "Real-time cloud diagnostics powered by Python 3.12 &amp; Render Singapore.",
+            fields: [
+              { name: "Gateway Latency", value: "31 ms (Healthy)" },
+              { name: "UptimeRobot", value: "99.98% (30d)" },
+              { name: "Slash Commands", value: "14 Synced" },
+              { name: "Hosting Region", value: "Singapore (SG-1)" }
+            ]
+          });
+        } else if (lower.startsWith("/scrape")) {
+          const sampleJson = JSON.stringify([
+            { title: "RTX 4070 Super", price: "$589", stock: "In Stock" },
+            { title: "Mechanical 75% KB", price: "$79", stock: "In Stock" },
+            { title: "OLED 240Hz Monitor", price: "$649", stock: "Low Stock" }
+          ], null, 2);
+
+          appendBotEmbed({
+            slashLabel: "/scrape",
+            color: "#38bdf8",
+            title: "🕷️ Python Scraper Job Complete (0.42s)",
+            desc: `<pre class="mt-1 p-2.5 rounded bg-black/40 text-[11px] font-mono text-emerald-300 overflow-x-auto">PRODUCT              | PRICE | STATUS\nRTX 4070 Super       | $589  | In Stock\nMechanical 75% KB    | $79   | In Stock\nOLED 240Hz Monitor   | $649  | Low Stock</pre>`,
+            fields: [
+              { name: "Rows Extracted", value: "3 / 3 Verified" },
+              { name: "Export Format", value: "CSV / JSON / Sheets" }
+            ],
+            buttons: [
+              {
+                label: "📋 Copy Sample JSON",
+                onClick: () => copyToClipboard(sampleJson, "Scraped JSON copied to clipboard!")
+              },
+              {
+                label: "💰 Estimate a Scraper",
+                style: "success",
+                onClick: () => {
+                  initServiceDefaults("scraper");
+                  document.getElementById("estimator").scrollIntoView({ behavior: "smooth" });
+                }
+              }
+            ]
+          });
+        } else if (lower.startsWith("/help")) {
+          appendBotEmbed({
+            slashLabel: "/help",
+            color: "#5865F2",
+            title: "🤖 AvinabaBot — Command Directory",
+            desc: "Try any interactive slash command right inside this live preview:",
+            fields: [
+              { name: "/music [song]", value: "Interactive audio player" },
+              { name: "/ticket create", value: "Live support ticket flow" },
+              { name: "/serverinfo", value: "Cloud latency & uptime" },
+              { name: "/scrape demo", value: "Python scraper preview" }
+            ]
+          });
+        } else {
+          appendBotEmbed({
+            slashLabel: null,
+            color: "#71717a",
+            title: "Unknown Command",
+            desc: `Type <span class="font-mono text-indigo-300">/help</span> or click any command pill below (<span class="font-mono text-zinc-200">/music</span>, <span class="font-mono text-zinc-200">/ticket</span>, <span class="font-mono text-zinc-200">/serverinfo</span>, <span class="font-mono text-zinc-200">/scrape</span>).`
+          });
+        }
+      }
+
+      // Seed welcome message on boot
+      function seedWelcome(channelName) {
+        discordFeed.innerHTML = "";
+        appendBotEmbed({
+          slashLabel: null,
+          color: "#dc2626",
+          title: `Welcome to #${channelName} 👋`,
+          desc: "I'm <strong>AvinabaBot</strong> — a live browser simulation of the custom Python Discord bots Avinaba builds and deploys 24/7. Click any command pill below or type <span class='font-mono text-indigo-300'>/help</span> to test interactive embeds!"
+        });
+      }
+
+      chBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ch = btn.getAttribute("data-channel");
+          activeChannelName.textContent = ch;
+          chBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("bg-white/10", on);
+            b.classList.toggle("text-white", on);
+            b.classList.toggle("font-semibold", on);
+            b.classList.toggle("text-zinc-400", !on);
+          });
+          seedWelcome(ch);
+          if (ch === "music-lounge") executeBotCommand("/music play Crimson Horizon");
+          else if (ch === "support-tickets") executeBotCommand("/ticket create");
+          else if (ch === "scraper-alerts") executeBotCommand("/scrape demo");
+        });
+      });
+
+      cmdPills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          executeBotCommand(pill.getAttribute("data-cmd"));
+        });
+      });
+
+      if (discordForm && discordInput) {
+        discordForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const val = discordInput.value;
+          discordInput.value = "";
+          executeBotCommand(val);
+        });
+      }
+
+      if (clearChatBtn) {
+        clearChatBtn.addEventListener("click", () => seedWelcome(activeChannelName.textContent));
+      }
+
+      seedWelcome("bot-playground");
+    })();
+  </script>
+</body>
+</html>
