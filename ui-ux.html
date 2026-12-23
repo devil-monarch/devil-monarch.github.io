@@ -9,8 +9,7 @@
   <link rel="stylesheet" href="style.css" />
   <style>
     /* =========================================================================
-       SCOPED INTERACTIVE UI/UX SHOWCASE & CLIENT CONCIERGE STYLES
-       (Self-contained so everything looks crisp alongside style.css & on mobile)
+       SCOPED INTERACTIVE UI/UX SHOWCASE STYLES
        ========================================================================= */
     .ux-showcase-grid {
       display: flex;
@@ -690,263 +689,6 @@
       color: var(--ds-accent);
     }
 
-    /* --- 3. FLOATING "CLIENT CONCIERGE" QUICK-ASK WIDGET --- */
-    .concierge-root {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 9999;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-    .concierge-fab {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.78rem 1.15rem;
-      border-radius: 999px;
-      border: 1px solid rgba(254, 202, 202, 0.35);
-      background: linear-gradient(135deg, #b91c1c, #dc2626 55%, #ef4444);
-      color: #ffffff;
-      font-size: 0.84rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-      box-shadow: 0 14px 34px rgba(220, 38, 38, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .concierge-fab:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 40px rgba(220, 38, 38, 0.62);
-    }
-
-    .concierge-pulse {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 10px #34d399;
-      flex-shrink: 0;
-    }
-
-    .concierge-panel {
-      position: absolute;
-      right: 0;
-      bottom: 62px;
-      width: min(370px, calc(100vw - 28px));
-      background: rgba(10, 11, 18, 0.96);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-top: 1px solid rgba(239, 68, 68, 0.55);
-      border-radius: 22px;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.82), 0 0 40px rgba(220, 38, 38, 0.16);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      overflow: hidden;
-      display: none;
-      flex-direction: column;
-    }
-
-    .concierge-panel.open {
-      display: flex;
-      animation: conciergePop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes conciergePop {
-      from { opacity: 0; transform: translateY(12px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .concierge-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.95rem 1.1rem;
-      background: linear-gradient(135deg, rgba(220, 38, 38, 0.2), rgba(15, 17, 26, 0.95));
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .concierge-id {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .concierge-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #dc2626, #991b1b);
-      border: 1px solid rgba(254, 202, 202, 0.4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .concierge-name {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.15;
-    }
-
-    .concierge-status {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.64rem;
-      color: #6ee7b7;
-    }
-
-    .concierge-close {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.05);
-      color: #cbd5e1;
-      font-size: 1rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .concierge-close:hover {
-      background: rgba(220, 38, 38, 0.25);
-      color: #ffffff;
-    }
-
-    .concierge-log {
-      padding: 0.95rem 1rem;
-      max-height: 250px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
-
-    .c-msg {
-      max-width: 90%;
-      padding: 0.68rem 0.85rem;
-      border-radius: 14px;
-      font-size: 0.8rem;
-      line-height: 1.48;
-    }
-
-    .c-msg.bot {
-      align-self: flex-start;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      color: #e2e8f0;
-      border-bottom-left-radius: 4px;
-    }
-
-    .c-msg.user {
-      align-self: flex-end;
-      background: linear-gradient(135deg, #dc2626, #b91c1c);
-      color: #ffffff;
-      border-bottom-right-radius: 4px;
-      font-weight: 500;
-    }
-
-    .c-msg-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.55rem;
-    }
-
-    .c-action-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0.34rem 0.68rem;
-      border-radius: 999px;
-      background: rgba(220, 38, 38, 0.22);
-      border: 1px solid rgba(239, 68, 68, 0.5);
-      color: #fecaca;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.67rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .c-action-link:hover {
-      background: #dc2626;
-      color: #ffffff;
-    }
-
-    .concierge-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      padding: 0.6rem 0.9rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .c-chip {
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      background: rgba(255, 255, 255, 0.04);
-      color: #cbd5e1;
-      font-size: 0.71rem;
-      padding: 0.34rem 0.65rem;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .c-chip:hover {
-      border-color: #ef4444;
-      background: rgba(220, 38, 38, 0.18);
-      color: #ffffff;
-    }
-
-    .concierge-form {
-      display: flex;
-      gap: 0.45rem;
-      padding: 0.7rem 0.9rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      background: #07080e;
-    }
-
-    .concierge-input {
-      flex: 1;
-      min-width: 0;
-      padding: 0.55rem 0.8rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.05);
-      color: #ffffff;
-      font-size: 0.78rem;
-      outline: none;
-    }
-
-    .concierge-input:focus {
-      border-color: #ef4444;
-    }
-
-    .concierge-send {
-      padding: 0.55rem 0.95rem;
-      border-radius: 999px;
-      border: none;
-      background: #dc2626;
-      color: #ffffff;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .concierge-send:hover {
-      background: #ef4444;
-    }
-
     /* Responsive Adjustments */
     @media (max-width: 860px) {
       .ds-grid {
@@ -964,10 +706,6 @@
     @media (max-width: 520px) {
       .ux-panel {
         padding: 1.1rem;
-      }
-      .concierge-root {
-        right: 14px;
-        bottom: 14px;
       }
     }
   </style>
@@ -990,6 +728,7 @@
         <a href="discord-bots.html">Discord Bots</a>
         <a href="web-scraping.html">Web Scraping</a>
         <a href="ui-ux.html" class="active">UI/UX</a>
+        <a href="ai-lab.html">AI Lab</a>
         <a href="studio.html">Studio</a>
         <a href="games.html">Games</a>
         <a href="index.html#contact">Contact</a>
@@ -1002,6 +741,7 @@
       <a href="discord-bots.html" onclick="closeMobileMenu()">Discord Bots</a>
       <a href="web-scraping.html" onclick="closeMobileMenu()">Web Scraping</a>
       <a href="ui-ux.html" class="active" onclick="closeMobileMenu()">UI/UX</a>
+      <a href="ai-lab.html" onclick="closeMobileMenu()">AI Lab</a>
       <a href="studio.html" onclick="closeMobileMenu()">Studio</a>
       <a href="games.html" onclick="closeMobileMenu()">Games</a>
       <a href="index.html#contact" onclick="closeMobileMenu()">Contact</a>
@@ -1319,6 +1059,7 @@
       <span>© 2026 Avinaba Maity • UI/UX Prototyping</span>
       <div class="footer-links">
         <a href="index.html">← Home</a>
+        <a href="ai-lab.html">AI Lab</a>
         <a href="studio.html#estimator">Quote Estimator</a>
         <a href="https://github.com/devil-monarch" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.fiverr.com/s/L3vgPRa" target="_blank" rel="noopener noreferrer">Fiverr</a>
@@ -1330,49 +1071,12 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="script.js"></script>
+  <script src="concierge.js" defer></script>
 
-  <!-- Floating "Client Concierge" Quick-Ask Widget -->
-  <div class="concierge-root" id="conciergeRoot">
-    <div class="concierge-panel" id="conciergePanel" role="dialog" aria-label="Client Concierge Quick-Ask">
-      <div class="concierge-head">
-        <div class="concierge-id">
-          <div class="concierge-avatar">AM</div>
-          <div>
-            <div class="concierge-name">Client Concierge</div>
-            <div class="concierge-status">● Instant Answers • Replies &lt;24h</div>
-          </div>
-        </div>
-        <button type="button" class="concierge-close" id="conciergeClose" aria-label="Close concierge">×</button>
-      </div>
-
-      <div class="concierge-log" id="conciergeLog"></div>
-
-      <div class="concierge-chips" id="conciergeChips">
-        <button type="button" class="c-chip" data-q="How much for a Discord bot?">Discord bot pricing?</button>
-        <button type="button" class="c-chip" data-q="Can you host it 24/7?">24/7 hosting?</button>
-        <button type="button" class="c-chip" data-q="How do I pay?">How do I pay?</button>
-        <button type="button" class="c-chip" data-q="What's included in Figma UI/UX?">Figma deliverables?</button>
-        <button type="button" class="c-chip" data-q="How fast is delivery?">Delivery time?</button>
-      </div>
-
-      <form class="concierge-form" id="conciergeForm">
-        <input type="text" class="concierge-input" id="conciergeInput" placeholder="Ask about pricing, bots, Figma..." autocomplete="off" />
-        <button type="submit" class="concierge-send">Ask</button>
-      </form>
-    </div>
-
-    <button type="button" class="concierge-fab" id="conciergeFab" aria-expanded="false" aria-controls="conciergePanel">
-      <span class="concierge-pulse" aria-hidden="true"></span>
-      <span>Quick Ask</span>
-    </button>
-  </div>
-
-  <!-- Interactive UI/UX Showcase & Client Concierge Logic -->
+  <!-- Interactive UI/UX Showcase Logic -->
   <script>
     (function () {
       "use strict";
-
-      const EMAIL = "avinaba.maity0@gmail.com";
 
       function copyTextSafe(text, onDone) {
         try {
@@ -1609,172 +1313,6 @@
       }
 
       syncDesignSystem();
-
-      /* ---------------------------------------------------------------------
-         3. FLOATING "CLIENT CONCIERGE" QUICK-ASK WIDGET
-         --------------------------------------------------------------------- */
-      const conciergeFab = document.getElementById("conciergeFab");
-      const conciergePanel = document.getElementById("conciergePanel");
-      const conciergeClose = document.getElementById("conciergeClose");
-      const conciergeLog = document.getElementById("conciergeLog");
-      const conciergeForm = document.getElementById("conciergeForm");
-      const conciergeInput = document.getElementById("conciergeInput");
-      const conciergeChips = document.querySelectorAll(".c-chip");
-
-      function addConciergeMsg(role, text, actions) {
-        if (!conciergeLog) return;
-        const bubble = document.createElement("div");
-        bubble.className = "c-msg " + role;
-        const p = document.createElement("div");
-        p.textContent = text;
-        bubble.appendChild(p);
-
-        if (actions && actions.length) {
-          const row = document.createElement("div");
-          row.className = "c-msg-links";
-          actions.forEach((act) => {
-            if (act.copyEmail) {
-              const btn = document.createElement("button");
-              btn.type = "button";
-              btn.className = "c-action-link";
-              btn.textContent = act.label;
-              btn.addEventListener("click", () => {
-                copyTextSafe(EMAIL, () => {
-                  btn.textContent = "Copied Email ✓";
-                });
-              });
-              row.appendChild(btn);
-            } else {
-              const a = document.createElement("a");
-              a.className = "c-action-link";
-              a.href = act.href;
-              a.textContent = act.label;
-              if (act.external) {
-                a.target = "_blank";
-                a.rel = "noopener noreferrer";
-              }
-              row.appendChild(a);
-            }
-          });
-          bubble.appendChild(row);
-        }
-
-        conciergeLog.appendChild(bubble);
-        conciergeLog.scrollTop = conciergeLog.scrollHeight;
-      }
-
-      function getConciergeReply(query) {
-        const q = query.toLowerCase();
-        if (q.includes("bot") || q.includes("discord")) {
-          return {
-            text: "Custom Python Discord bots start at $30 (Basic: 5 slash commands), $60 (Standard: tickets, moderation, SQLite + 24/7 hosting), and $100+ for full server automation suites.",
-            actions: [
-              { label: "Try Live Bot Demo →", href: "studio.html#bot-demo" },
-              { label: "Estimate Bot Cost →", href: "studio.html#estimator" }
-            ]
-          };
-        }
-        if (q.includes("host") || q.includes("24/7") || q.includes("render") || q.includes("uptime")) {
-          return {
-            text: "Yes! Lightweight bots are deployed 24/7 on Render with an HTTP keep-alive endpoint and UptimeRobot monitoring ($0/month hosting). For high-traffic servers, I can also deploy to your VPS or Railway.",
-            actions: [
-              { label: "Open Quote Estimator →", href: "studio.html#estimator" }
-            ]
-          };
-        }
-        if (q.includes("pay") || q.includes("fiverr") || q.includes("upi") || q.includes("inr") || q.includes("usd")) {
-          return {
-            text: "You can order securely via Fiverr (escrow protected) or directly via email with USD / INR invoicing (switch between $ and ₹ inside the Quote Estimator!).",
-            actions: [
-              { label: "Order on Fiverr ↗", href: "https://www.fiverr.com/s/L3vgPRa", external: true },
-              { label: "Estimate in USD / INR →", href: "studio.html#estimator" }
-            ]
-          };
-        }
-        if (q.includes("figma") || q.includes("ui") || q.includes("ux") || q.includes("design") || q.includes("deliverable")) {
-          return {
-            text: "UI/UX tiers start at $25 (3 screens + organized Figma file) and $55 (up to 8 screens, clickable prototype, reusable style guide, and developer-ready spacing & exports).",
-            actions: [
-              { label: "Estimate Design Scope →", href: "studio.html#estimator" },
-              { label: "Email Avinaba →", href: "mailto:" + EMAIL + "?subject=Figma%20UI/UX%20Inquiry" }
-            ]
-          };
-        }
-        if (q.includes("scrap") || q.includes("data") || q.includes("excel") || q.includes("sheet")) {
-          return {
-            text: "Python web scrapers start at $30 for static sites (Excel/CSV/JSON) and $60 for dynamic JavaScript pages with Playwright & reusable Python scripts.",
-            actions: [
-              { label: "View Scraping Page →", href: "web-scraping.html" },
-              { label: "Get Instant Quote →", href: "studio.html#estimator" }
-            ]
-          };
-        }
-        if (q.includes("fast") || q.includes("time") || q.includes("deliver") || q.includes("long") || q.includes("rush")) {
-          return {
-            text: "Most Starter builds ship in 2–3 days and Standard packages in 4–5 days. Need it sooner? Toggle Rush Priority (+25%) inside the Quote Estimator.",
-            actions: [
-              { label: "Calculate Timeline →", href: "studio.html#estimator" }
-            ]
-          };
-        }
-        return {
-          text: "Great question! You can build a custom scope & instant price range in 30 seconds using my Quote Estimator, or email me directly and I'll reply within 24 hours.",
-          actions: [
-            { label: "Quote Estimator →", href: "studio.html#estimator" },
-            { label: "Email Me →", href: "mailto:" + EMAIL + "?subject=Portfolio%20Inquiry" },
-            { label: "Copy Email", copyEmail: true }
-          ]
-        };
-      }
-
-      function handleConciergeAsk(text) {
-        const clean = text.trim();
-        if (!clean) return;
-        addConciergeMsg("user", clean);
-        const reply = getConciergeReply(clean);
-        setTimeout(() => {
-          addConciergeMsg("bot", reply.text, reply.actions);
-        }, 160);
-      }
-
-      function setConciergeOpen(open) {
-        if (!conciergePanel || !conciergeFab) return;
-        conciergePanel.classList.toggle("open", open);
-        conciergeFab.setAttribute("aria-expanded", String(open));
-      }
-
-      if (conciergeFab) {
-        conciergeFab.addEventListener("click", () => {
-          const isOpen = conciergePanel.classList.contains("open");
-          setConciergeOpen(!isOpen);
-        });
-      }
-
-      if (conciergeClose) {
-        conciergeClose.addEventListener("click", () => setConciergeOpen(false));
-      }
-
-      conciergeChips.forEach((chip) => {
-        chip.addEventListener("click", () => {
-          handleConciergeAsk(chip.getAttribute("data-q") || chip.textContent);
-        });
-      });
-
-      if (conciergeForm && conciergeInput) {
-        conciergeForm.addEventListener("submit", (e) => {
-          e.preventDefault();
-          const val = conciergeInput.value;
-          conciergeInput.value = "";
-          handleConciergeAsk(val);
-        });
-      }
-
-      // Seed welcome message inside Client Concierge
-      addConciergeMsg(
-        "bot",
-        "Hi! I'm Avinaba's Quick-Ask Concierge. Tap any question below for instant answers on pricing, 24/7 hosting, or deliverables—or type your own!",
-        [{ label: "Instant Quote Estimator →", href: "studio.html#estimator" }]
-      );
     })();
   </script>
 </body>
