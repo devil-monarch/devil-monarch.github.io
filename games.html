@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Games Arcade // Avinaba Maity</title>
-  <meta name="description" content="Playable browser games built in HTML5 Canvas and procedural Web Audio by Avinaba Maity — Crimson Drift and Crimson Spindle." />
+  <meta name="description" content="Playable browser games built in HTML5 Canvas, Three.js, and procedural Web Audio by Avinaba Maity — Crimson Drift, Crimson Spindle, and Crimson Rush." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Cpolygon points='32,12 52,32 32,52 12,32' fill='none' stroke='%23dc2626' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ef4444'/%3E%3C/svg%3E" />
 
   <!-- Google Fonts: Inter (Primary UI) & JetBrains Mono (Technical Accents) -->
@@ -116,7 +116,7 @@
       <!-- Category Filter Pills -->
       <div class="mt-7 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-panel/80 border border-white/10" role="tablist" aria-label="Filter games by genre">
         <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-red-600 text-white shadow-lg shadow-red-600/25 transition">
-          All Games (2)
+          All Games (3)
         </button>
         <button type="button" data-filter="arcade" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
           Arcade Boss Rush
@@ -124,11 +124,14 @@
         <button type="button" data-filter="platformer" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
           2D Action-Platformer
         </button>
+        <button type="button" data-filter="runner" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
+          3D Endless Runner
+        </button>
       </div>
     </section>
 
     <!-- Games Selection Grid -->
-    <section id="gamesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+    <section id="gamesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
 
       <!-- =====================================================================
            GAME CARD 01: CRIMSON DRIFT
@@ -285,7 +288,7 @@
           <!-- Floating Badges over Cover -->
           <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
             <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold tracking-wider text-zinc-200 backdrop-blur-md">
-              02 // NEW
+              02 // V1.2
             </span>
             <span class="px-2.5 py-1 rounded-full bg-amber-600/90 font-mono text-[11px] font-semibold tracking-wider text-white">
               ACTION-PLATFORMER
@@ -328,6 +331,129 @@
         </div>
       </article>
 
+      <!-- =====================================================================
+           GAME CARD 03: CRIMSON RUSH
+           ===================================================================== -->
+      <article data-genre="runner" class="game-card group relative rounded-3xl bg-panel/90 border border-white/10 hover:border-red-500/50 overflow-hidden shadow-2xl shadow-black/60 flex flex-col transition duration-300 hover:-translate-y-1">
+        <!-- Custom 3D Viaduct Vector Cover Art -->
+        <a href="crimson_rush.html" class="block relative aspect-[16/9] w-full overflow-hidden bg-obsidian border-b border-white/10">
+          <svg class="w-full h-full object-cover transition duration-500 group-hover:scale-105" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crimson Rush 3D endless runner preview illustration">
+            <defs>
+              <linearGradient id="crSky" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#050509" />
+                <stop offset="52%" stop-color="#1a0910" />
+                <stop offset="100%" stop-color="#08090f" />
+              </linearGradient>
+              <radialGradient id="crMoon" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fecaca" stop-opacity="0.95" />
+                <stop offset="50%" stop-color="#ef4444" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="#dc2626" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="crRoad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#11121c" />
+                <stop offset="100%" stop-color="#06070c" />
+              </linearGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#crSky)" />
+            <!-- Horizon Blood Moon -->
+            <circle cx="320" cy="118" r="88" fill="url(#crMoon)" />
+            <circle cx="320" cy="118" r="46" fill="#ef4444" />
+            <circle cx="320" cy="118" r="38" fill="#fca5a5" />
+            <!-- Distant Gothic Skyline -->
+            <g fill="#0a0b12">
+              <rect x="24" y="96" width="46" height="140" />
+              <rect x="86" y="130" width="38" height="110" />
+              <rect x="518" y="118" width="42" height="125" />
+              <rect x="572" y="84" width="48" height="156" />
+            </g>
+            <!-- Perspective 3-Lane Obsidian Sky-Bridge -->
+            <polygon points="256,188 384,188 610,360 30,360" fill="url(#crRoad)" />
+            <g stroke="#ef4444" stroke-linecap="round">
+              <line x1="256" y1="188" x2="30" y2="360" stroke-width="5" />
+              <line x1="384" y1="188" x2="610" y2="360" stroke-width="5" />
+              <line x1="298" y1="188" x2="225" y2="360" stroke-width="2.5" stroke-opacity="0.65" />
+              <line x1="342" y1="188" x2="415" y2="360" stroke-width="2.5" stroke-opacity="0.65" />
+            </g>
+            <!-- Torii Viaduct Arch -->
+            <g fill="#161824" stroke="#991b1b" stroke-width="2">
+              <rect x="148" y="96" width="18" height="190" />
+              <rect x="474" y="96" width="18" height="190" />
+              <rect x="116" y="82" width="408" height="20" fill="#991b1b" />
+              <rect x="136" y="116" width="368" height="10" />
+            </g>
+            <!-- Incoming Sky-Tram on Right Lane -->
+            <g>
+              <polygon points="354,196 426,196 462,262 368,262" fill="#181b28" stroke="#ef4444" stroke-width="2" />
+              <rect x="380" y="238" width="22" height="10" rx="3" fill="#fef08a" />
+              <rect x="424" y="238" width="22" height="10" rx="3" fill="#fef08a" />
+            </g>
+            <!-- Glowing Blood Shards Line on Center Lane -->
+            <g fill="#f59e0b" stroke="#fde68a" stroke-width="1.5">
+              <polygon points="320,204 328,214 320,224 312,214" />
+              <polygon points="320,236 330,248 320,260 310,248" />
+              <polygon points="320,274 332,288 320,302 308,288" />
+            </g>
+            <!-- Sprinting Cyber-Shinobi Runner Silhouette & Scarf -->
+            <g transform="translate(245 278)">
+              <path d="M-8,-22 Q-52,-12 -86,-26 Q-48,-2 -10,-6 Z" fill="#dc2626" />
+              <circle cx="0" cy="-34" r="11" fill="#262b3a" stroke="#ef4444" stroke-width="2" />
+              <rect x="-7" y="-37" width="14" height="4" rx="2" fill="#fde68a" />
+              <path d="M-12,-20 L12,-20 L16,14 L-14,14 Z" fill="#161924" stroke="#ef4444" stroke-width="1.8" />
+              <line x1="-8" y1="14" x2="-20" y2="42" stroke="#dc2626" stroke-width="6" stroke-linecap="round" />
+              <line x1="8" y1="14" x2="22" y2="38" stroke="#dc2626" stroke-width="6" stroke-linecap="round" />
+            </g>
+          </svg>
+
+          <!-- Floating Badges over Cover -->
+          <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold tracking-wider text-zinc-200 backdrop-blur-md">
+              03 // NEW
+            </span>
+            <span class="px-2.5 py-1 rounded-full bg-rose-600/90 font-mono text-[11px] font-semibold tracking-wider text-white">
+              3D RUNNER
+            </span>
+          </div>
+          <!-- Live Saved Best Score Chip (Populated via JS if present) -->
+          <div id="rushBestBadge" class="hidden absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full bg-obsidian/90 border border-amber-500/40 font-mono text-[11px] font-semibold text-amber-300 backdrop-blur-md">
+            BEST: 0
+          </div>
+        </a>
+
+        <!-- Card Body -->
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h2 class="text-2xl font-extrabold tracking-tight text-white">CRIMSON RUSH</h2>
+              <span class="font-mono text-xs text-rose-400">Swipe • Pads • KB</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              Mobile-first 3D endless runner on a moonlit obsidian sky-bridge. Swipe across 3 lanes to dodge Sky-Trams, board ramp rooftops, chain Close-Call grazes, and ignite Crimson Overdrive.
+            </p>
+
+            <!-- Feature Tags -->
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Three.js 3D Lanes</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Air Fast-Fall Slam</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Magnet &amp; Aegis</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="crimson_rush.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm tracking-wide shadow-lg shadow-red-600/30 transition">
+              Play Crimson Rush
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <button type="button" data-modal="rush" class="open-modal-btn px-4 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 hover:border-white/30 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">
+              Controls
+            </button>
+          </div>
+        </div>
+      </article>
+
     </section>
 
     <!-- Bottom Portfolio & Freelance Callout -->
@@ -357,6 +483,7 @@
       <div class="flex items-center gap-5">
         <a href="crimson_drift.html" class="hover:text-zinc-200 transition">Crimson Drift</a>
         <a href="crimson_spindle.html" class="hover:text-zinc-200 transition">Crimson Spindle</a>
+        <a href="crimson_rush.html" class="hover:text-zinc-200 transition">Crimson Rush</a>
         <a href="index.html" class="hover:text-zinc-200 transition">Home</a>
       </div>
     </div>
@@ -415,14 +542,21 @@
       }
 
       /* -----------------------------------------------------------------------
-         2. READ LOCAL BEST SCORE FOR CRIMSON DRIFT (SAFE TRY/CATCH)
+         2. READ LOCAL BEST SCORES FOR ARCADE TITLES (SAFE TRY/CATCH)
          ----------------------------------------------------------------------- */
       try {
         const bestDrift = parseInt(localStorage.getItem("crimson_drift_best_v1") || "0", 10);
-        const badge = document.getElementById("driftBestBadge");
-        if (badge && bestDrift > 0) {
-          badge.textContent = `BEST: ${bestDrift.toLocaleString()}`;
-          badge.classList.remove("hidden");
+        const driftBadge = document.getElementById("driftBestBadge");
+        if (driftBadge && bestDrift > 0) {
+          driftBadge.textContent = `BEST: ${bestDrift.toLocaleString()}`;
+          driftBadge.classList.remove("hidden");
+        }
+
+        const bestRush = parseInt(localStorage.getItem("crimson_rush_best_v1") || "0", 10);
+        const rushBadge = document.getElementById("rushBestBadge");
+        if (rushBadge && bestRush > 0) {
+          rushBadge.textContent = `BEST: ${bestRush.toLocaleString()}`;
+          rushBadge.classList.remove("hidden");
         }
       } catch {
         // Ignore storage restrictions inside sandboxed iframes
@@ -487,6 +621,19 @@
             ["MMB / Q / U  •  F / I  •  V / O", "Silk Spear • Thread Storm • Scarlet Overdrive"],
             ["R / H  •  E", "Mid-Air Bind Heal (+2 Masks) • Talk / Rest"],
             ["Mobile Touch", "Virtual Stick + Jump / Slash / Parry / Arts"]
+          ]
+        },
+        rush: {
+          kicker: "3D ENDLESS RUNNER • MOBILE SWIPE & KEYBOARD",
+          title: "CRIMSON RUSH",
+          href: "crimson_rush.html",
+          items: [
+            ["Swipe ← / →  •  A / D / Arrows", "Snap rapidly between the 3 viaduct lanes"],
+            ["Swipe ↑  •  W / ↑ / Space", "Jump barricades & vault onto Sky-Tram roofs"],
+            ["Swipe ↓  •  S / ↓", "Slide under laser gates or Mid-Air Fast-Fall Slam"],
+            ["Double-Tap  •  Shift / E", "Ignite Crimson Overdrive at 100% Surge"],
+            ["[PADS] Button (HUD)", "Toggle optional on-screen mobile thumb buttons"],
+            ["P / Esc / M", "Pause run & toggle procedural synth audio"]
           ]
         }
       };
