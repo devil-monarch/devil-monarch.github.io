@@ -7,6 +7,970 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060913'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23dc2626' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2310b981'%3EAM%3C/text%3E%3C/svg%3E" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* =========================================================================
+       SCOPED INTERACTIVE UI/UX SHOWCASE & CLIENT CONCIERGE STYLES
+       (Self-contained so everything looks crisp alongside style.css & on mobile)
+       ========================================================================= */
+    .ux-showcase-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    .ux-panel {
+      background: rgba(11, 13, 20, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 22px;
+      padding: 1.5rem;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .ux-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .ux-panel-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #f8fafc;
+      margin: 0;
+    }
+
+    .ux-panel-sub {
+      font-size: 0.86rem;
+      color: #94a3b8;
+      margin: 0.25rem 0 0;
+    }
+
+    .ux-preset-row {
+      display: inline-flex;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      padding: 0.25rem;
+    }
+
+    .ux-preset-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ux-preset-btn:hover,
+    .ux-preset-btn.active {
+      background: rgba(220, 38, 38, 0.22);
+      color: #fecaca;
+    }
+
+    /* --- 1. BEFORE / AFTER DRAG SLIDER --- */
+    .ba-stage {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      cursor: ew-resize;
+      background: #07080d;
+    }
+
+    .ba-layer {
+      position: absolute;
+      inset: 0;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* BEFORE: Cluttered Generic Wireframe */
+    .ba-before {
+      background: #e5e7eb;
+      color: #374151;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .ba-before-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid #cbd5e1;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #4b5563;
+    }
+
+    .ba-before-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      margin: 0.85rem 0;
+    }
+
+    .ba-before-box {
+      background: #d1d5db;
+      border: 1px solid #9ca3af;
+      padding: 0.65rem;
+      font-size: 0.74rem;
+    }
+
+    .ba-before-box strong {
+      display: block;
+      font-size: 1.05rem;
+      color: #1f2937;
+      margin-top: 0.2rem;
+    }
+
+    .ba-before-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.72rem;
+      background: #f3f4f6;
+      border: 1px solid #9ca3af;
+    }
+
+    .ba-before-table th,
+    .ba-before-table td {
+      border: 1px solid #cbd5e1;
+      padding: 0.38rem 0.5rem;
+      text-align: left;
+    }
+
+    .ba-before-table th {
+      background: #d1d5db;
+      color: #374151;
+    }
+
+    .ba-before-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .ba-before-btn {
+      background: #9ca3af;
+      color: #111827;
+      border: 1px solid #6b7280;
+      padding: 0.38rem 0.7rem;
+      font-size: 0.72rem;
+    }
+
+    /* AFTER: Polished Obsidian & Crimson UI */
+    .ba-after-clip {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 0 0 50%);
+      -webkit-clip-path: inset(0 0 0 50%);
+      will-change: clip-path;
+    }
+
+    .ba-after {
+      background: radial-gradient(circle at 85% 15%, rgba(220, 38, 38, 0.22), transparent 52%),
+                  linear-gradient(155deg, #0b0d14 0%, #05060a 100%);
+      color: #f8fafc;
+      font-family: "Inter", sans-serif;
+    }
+
+    .ba-after-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ba-after-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .ba-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.8);
+    }
+
+    .ba-after-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin: 0.9rem 0;
+    }
+
+    .ba-kpi-card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 0.75rem 0.85rem;
+    }
+
+    .ba-kpi-card.featured {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.16), rgba(15, 17, 26, 0.9));
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .ba-kpi-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+    }
+
+    .ba-kpi-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 0.2rem;
+      color: #ffffff;
+    }
+
+    .ba-kpi-delta {
+      display: inline-block;
+      margin-top: 0.2rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.65rem;
+      color: #34d399;
+    }
+
+    .ba-chart-box {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .ba-after-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.8rem;
+    }
+
+    .ba-pill-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.46rem 0.95rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.4);
+    }
+
+    .ba-tag {
+      position: absolute;
+      top: 12px;
+      z-index: 6;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      pointer-events: none;
+    }
+
+    .ba-tag-before {
+      left: 12px;
+      background: rgba(17, 24, 39, 0.82);
+      color: #e5e7eb;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .ba-tag-after {
+      right: 12px;
+      background: rgba(220, 38, 38, 0.9);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.45);
+    }
+
+    /* Draggable Vertical Divider & Handle */
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #ef4444;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.95);
+      z-index: 8;
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      border: 2px solid #fecaca;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 0 0 26px rgba(220, 38, 38, 0.75);
+    }
+
+    /* --- 2. LIVE DESIGN-SYSTEM PLAYGROUND --- */
+    .ds-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .ds-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .ds-label {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 0.45rem;
+    }
+
+    .ds-seg-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.45rem;
+    }
+
+    .ds-seg-group.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .ds-btn {
+      padding: 0.58rem 0.7rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+      color: #cbd5e1;
+      font-family: "Inter", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ds-btn:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+
+    .ds-btn.active {
+      border-color: #ef4444;
+      background: rgba(220, 38, 38, 0.18);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(220, 38, 38, 0.25);
+    }
+
+    .ds-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .ds-swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+      color: #cbd5e1;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ds-swatch.active {
+      border-color: #ffffff;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .ds-swatch-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .ds-code-box {
+      margin-top: auto;
+      background: #05060a;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 0.8rem 0.95rem;
+    }
+
+    .ds-code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.45rem;
+    }
+
+    .ds-copy-btn {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.66rem;
+      padding: 0.28rem 0.62rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .ds-copy-btn:hover {
+      border-color: #ef4444;
+      background: rgba(220, 38, 38, 0.22);
+    }
+
+    .ds-tokens-pre {
+      margin: 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      line-height: 1.55;
+      color: #a5f3fc;
+      white-space: pre-wrap;
+    }
+
+    /* Live Preview Surface */
+    .ds-preview-stage {
+      --ds-bg: #090b12;
+      --ds-card: #111522;
+      --ds-border: rgba(255, 255, 255, 0.12);
+      --ds-text: #f8fafc;
+      --ds-muted: #94a3b8;
+      --ds-accent: #dc2626;
+      --ds-accent-soft: rgba(220, 38, 38, 0.16);
+      --ds-radius: 14px;
+      --ds-btn-radius: 12px;
+      --ds-scale: 1;
+
+      background: var(--ds-bg);
+      color: var(--ds-text);
+      border: 1px solid var(--ds-border);
+      border-radius: 18px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .ds-preview-stage.light {
+      --ds-bg: #f1f5f9;
+      --ds-card: #ffffff;
+      --ds-border: rgba(15, 23, 42, 0.12);
+      --ds-text: #0f172a;
+      --ds-muted: #475569;
+    }
+
+    .ds-app-card {
+      background: var(--ds-card);
+      border: 1px solid var(--ds-border);
+      border-radius: var(--ds-radius);
+      padding: 1.25rem;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
+      transition: all 0.28s ease;
+    }
+
+    .ds-app-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .ds-app-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: var(--ds-btn-radius);
+      background: var(--ds-accent-soft);
+      color: var(--ds-accent);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .ds-app-tabs {
+      display: inline-flex;
+      gap: 0.25rem;
+      padding: 0.22rem;
+      border-radius: var(--ds-btn-radius);
+      background: rgba(148, 163, 184, 0.14);
+    }
+
+    .ds-app-tab {
+      border: none;
+      background: transparent;
+      color: var(--ds-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.3rem 0.62rem;
+      border-radius: calc(var(--ds-btn-radius) * 0.75);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ds-app-tab.active {
+      background: var(--ds-accent);
+      color: #ffffff;
+    }
+
+    .ds-app-title {
+      font-size: calc(1.22rem * var(--ds-scale));
+      font-weight: 800;
+      margin: 0 0 0.35rem;
+      color: var(--ds-text);
+    }
+
+    .ds-app-desc {
+      font-size: calc(0.84rem * var(--ds-scale));
+      color: var(--ds-muted);
+      line-height: 1.5;
+      margin: 0 0 1rem;
+    }
+
+    .ds-meter-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--ds-btn-radius);
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .ds-meter-fill {
+      height: 100%;
+      width: 78%;
+      background: var(--ds-accent);
+      border-radius: var(--ds-btn-radius);
+      transition: width 0.35s ease, background 0.25s ease;
+    }
+
+    .ds-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--ds-btn-radius);
+      border: 1px solid var(--ds-border);
+      margin-bottom: 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .ds-switch {
+      width: 42px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--ds-accent);
+      border: none;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .ds-switch[aria-checked="false"] {
+      background: rgba(148, 163, 184, 0.45);
+    }
+
+    .ds-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 21px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: left 0.2s ease;
+    }
+
+    .ds-switch[aria-checked="false"]::after {
+      left: 3px;
+    }
+
+    .ds-app-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .ds-cta-primary {
+      flex: 1;
+      border: none;
+      padding: 0.68rem 1rem;
+      border-radius: var(--ds-btn-radius);
+      background: var(--ds-accent);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, filter 0.16s ease, border-radius 0.25s ease;
+    }
+
+    .ds-cta-primary:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .ds-cta-ghost {
+      padding: 0.68rem 1rem;
+      border-radius: var(--ds-btn-radius);
+      border: 1px solid var(--ds-border);
+      background: transparent;
+      color: var(--ds-text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .ds-cta-ghost:hover {
+      border-color: var(--ds-accent);
+      color: var(--ds-accent);
+    }
+
+    /* --- 3. FLOATING "CLIENT CONCIERGE" QUICK-ASK WIDGET --- */
+    .concierge-root {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 9999;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .concierge-fab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.78rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid rgba(254, 202, 202, 0.35);
+      background: linear-gradient(135deg, #b91c1c, #dc2626 55%, #ef4444);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 14px 34px rgba(220, 38, 38, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .concierge-fab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(220, 38, 38, 0.62);
+    }
+
+    .concierge-pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 10px #34d399;
+      flex-shrink: 0;
+    }
+
+    .concierge-panel {
+      position: absolute;
+      right: 0;
+      bottom: 62px;
+      width: min(370px, calc(100vw - 28px));
+      background: rgba(10, 11, 18, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1px solid rgba(239, 68, 68, 0.55);
+      border-radius: 22px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.82), 0 0 40px rgba(220, 38, 38, 0.16);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+    }
+
+    .concierge-panel.open {
+      display: flex;
+      animation: conciergePop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes conciergePop {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .concierge-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.95rem 1.1rem;
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.2), rgba(15, 17, 26, 0.95));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .concierge-id {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .concierge-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      border: 1px solid rgba(254, 202, 202, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .concierge-name {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .concierge-status {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.64rem;
+      color: #6ee7b7;
+    }
+
+    .concierge-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .concierge-close:hover {
+      background: rgba(220, 38, 38, 0.25);
+      color: #ffffff;
+    }
+
+    .concierge-log {
+      padding: 0.95rem 1rem;
+      max-height: 250px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .c-msg {
+      max-width: 90%;
+      padding: 0.68rem 0.85rem;
+      border-radius: 14px;
+      font-size: 0.8rem;
+      line-height: 1.48;
+    }
+
+    .c-msg.bot {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #e2e8f0;
+      border-bottom-left-radius: 4px;
+    }
+
+    .c-msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+      font-weight: 500;
+    }
+
+    .c-msg-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+    }
+
+    .c-action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.34rem 0.68rem;
+      border-radius: 999px;
+      background: rgba(220, 38, 38, 0.22);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fecaca;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.67rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .c-action-link:hover {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .concierge-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.6rem 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .c-chip {
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-size: 0.71rem;
+      padding: 0.34rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .c-chip:hover {
+      border-color: #ef4444;
+      background: rgba(220, 38, 38, 0.18);
+      color: #ffffff;
+    }
+
+    .concierge-form {
+      display: flex;
+      gap: 0.45rem;
+      padding: 0.7rem 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: #07080e;
+    }
+
+    .concierge-input {
+      flex: 1;
+      min-width: 0;
+      padding: 0.55rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      font-size: 0.78rem;
+      outline: none;
+    }
+
+    .concierge-input:focus {
+      border-color: #ef4444;
+    }
+
+    .concierge-send {
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      border: none;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .concierge-send:hover {
+      background: #ef4444;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 860px) {
+      .ds-grid {
+        grid-template-columns: 1fr;
+      }
+      .ba-before-grid,
+      .ba-after-kpis {
+        grid-template-columns: 1fr;
+      }
+      .ba-stage {
+        min-height: 455px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .ux-panel {
+        padding: 1.1rem;
+      }
+      .concierge-root {
+        right: 14px;
+        bottom: 14px;
+      }
+    }
+  </style>
 </head>
 <body class="cinematic-body">
   <div class="cursor-dot" id="cursorDot"></div>
@@ -77,11 +1041,239 @@
   </header>
 
   <main class="container" style="position: relative; z-index: 4;">
+    <!-- Interactive UI/UX Showcase: Before/After Drag Slider & Live Design-System Playground -->
+    <section class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-label">01 // Interactive Showcase</div>
+          <h2>Experience the Craft Live</h2>
+        </div>
+      </div>
+
+      <div class="ux-showcase-grid">
+        <!-- 1. Before / After Redesign Drag Slider -->
+        <div class="ux-panel">
+          <div class="ux-panel-head">
+            <div>
+              <h3 class="ux-panel-title">Before / After Redesign Slider</h3>
+              <p class="ux-panel-sub">Drag the crimson handle left or right to compare a cluttered legacy wireframe against an obsidian-and-crimson Figma redesign.</p>
+            </div>
+            <div class="ux-preset-row" aria-label="Quick comparison presets">
+              <button type="button" class="ux-preset-btn" data-ba-pos="12">After</button>
+              <button type="button" class="ux-preset-btn active" data-ba-pos="50">50 / 50</button>
+              <button type="button" class="ux-preset-btn" data-ba-pos="88">Before</button>
+            </div>
+          </div>
+
+          <div class="ba-stage" id="baStage" role="slider" tabindex="0" aria-label="Before and after UI redesign comparison slider" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
+            <span class="ba-tag ba-tag-before">BEFORE // GENERIC WIREFRAME</span>
+            <span class="ba-tag ba-tag-after">AFTER // REDESIGNED UI</span>
+
+            <!-- BEFORE Layer: Cluttered Flat Wireframe -->
+            <div class="ba-layer ba-before" aria-hidden="true">
+              <div class="ba-before-bar" style="margin-top: 1.8rem;">
+                <span>Admin_Panel_v1.2 (Old)</span>
+                <span>User: Guest | Settings | Logout</span>
+              </div>
+              <div class="ba-before-grid">
+                <div class="ba-before-box">Total Sales Rev:<strong>$48920.00</strong></div>
+                <div class="ba-before-box">Active Users Now:<strong>1248</strong></div>
+                <div class="ba-before-box">Conv. Rate %:<strong>4.82%</strong></div>
+              </div>
+              <table class="ba-before-table">
+                <thead>
+                  <tr><th>ID</th><th>Client</th><th>Status</th><th>Amt</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>#091</td><td>Acme Corp</td><td>Pending</td><td>$1200</td></tr>
+                  <tr><td>#092</td><td>Nova Labs</td><td>Paid</td><td>$2450</td></tr>
+                  <tr><td>#093</td><td>Orbit Studio</td><td>Review</td><td>$890</td></tr>
+                </tbody>
+              </table>
+              <div class="ba-before-actions">
+                <span class="ba-before-btn">Export CSV</span>
+                <span class="ba-before-btn">Refresh Data</span>
+                <span class="ba-before-btn">Help (?)</span>
+              </div>
+            </div>
+
+            <!-- AFTER Layer: Polished Obsidian & Crimson Redesign -->
+            <div class="ba-after-clip" id="baAfterClip">
+              <div class="ba-layer ba-after">
+                <div class="ba-after-bar" style="margin-top: 1.8rem;">
+                  <div class="ba-after-brand">
+                    <span class="ba-dot"></span>
+                    <span>Crimson Analytics</span>
+                  </div>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:#94a3b8;">LIVE • Q4 TELEMETRY</span>
+                </div>
+
+                <div class="ba-after-kpis">
+                  <div class="ba-kpi-card featured">
+                    <div class="ba-kpi-label">Monthly Revenue</div>
+                    <div class="ba-kpi-val">$48,920</div>
+                    <span class="ba-kpi-delta">▲ +24.8% vs last mo</span>
+                  </div>
+                  <div class="ba-kpi-card">
+                    <div class="ba-kpi-label">Active Sessions</div>
+                    <div class="ba-kpi-val">1,248</div>
+                    <span class="ba-kpi-delta">▲ 99.9% uptime</span>
+                  </div>
+                  <div class="ba-kpi-card">
+                    <div class="ba-kpi-label">Conversion</div>
+                    <div class="ba-kpi-val">4.82%</div>
+                    <span class="ba-kpi-delta" style="color:#fde68a;">★ Top 5% tier</span>
+                  </div>
+                </div>
+
+                <div class="ba-chart-box">
+                  <div>
+                    <div class="ba-kpi-label">Growth Velocity</div>
+                    <div style="font-size:0.86rem;font-weight:700;margin-top:0.2rem;">Clean hierarchy &amp; 8pt grid rhythm</div>
+                  </div>
+                  <svg width="160" height="44" viewBox="0 0 160 44" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="uxSparkGrad" x1="0" y1="0" x2="0" y2="44" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#ef4444" stop-opacity="0.45" />
+                        <stop offset="100%" stop-color="#ef4444" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M2 36 L26 30 L52 32 L78 20 L104 22 L130 10 L158 5 L158 43 L2 43 Z" fill="url(#uxSparkGrad)" />
+                    <path d="M2 36 L26 30 L52 32 L78 20 L104 22 L130 10 L158 5" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="158" cy="5" r="3.5" fill="#fde68a" />
+                  </svg>
+                </div>
+
+                <div class="ba-after-actions">
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:#94a3b8;">3 invoices synced • WCAG AA contrast</span>
+                  <span class="ba-pill-cta">Ship Prototype →</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vertical Drag Handle -->
+            <div class="ba-divider" id="baDivider">
+              <div class="ba-handle" aria-hidden="true">◀ ▶</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Live Design-System Playground -->
+        <div class="ux-panel">
+          <div class="ux-panel-head">
+            <div>
+              <h3 class="ux-panel-title">Live Design-System Playground</h3>
+              <p class="ux-panel-sub">Toggle theme, brand accent, corner radius, and type scale to feel how reusable Figma tokens power your product.</p>
+            </div>
+          </div>
+
+          <div class="ds-grid">
+            <!-- Left: Token Controls -->
+            <div class="ds-controls">
+              <div>
+                <span class="ds-label">Surface Theme</span>
+                <div class="ds-seg-group">
+                  <button type="button" class="ds-btn active" data-ds-theme="dark">Obsidian Dark</button>
+                  <button type="button" class="ds-btn" data-ds-theme="light">Editorial Light</button>
+                </div>
+              </div>
+
+              <div>
+                <span class="ds-label">Accent Color</span>
+                <div class="ds-swatches">
+                  <button type="button" class="ds-swatch active" data-ds-accent="#dc2626" data-ds-soft="rgba(220,38,38,0.16)" data-ds-name="Crimson">
+                    <span class="ds-swatch-dot" style="background:#dc2626;"></span>Crimson
+                  </button>
+                  <button type="button" class="ds-swatch" data-ds-accent="#10b981" data-ds-soft="rgba(16,185,129,0.16)" data-ds-name="Emerald">
+                    <span class="ds-swatch-dot" style="background:#10b981;"></span>Emerald
+                  </button>
+                  <button type="button" class="ds-swatch" data-ds-accent="#6366f1" data-ds-soft="rgba(99,102,241,0.16)" data-ds-name="Indigo">
+                    <span class="ds-swatch-dot" style="background:#6366f1;"></span>Indigo
+                  </button>
+                  <button type="button" class="ds-swatch" data-ds-accent="#f59e0b" data-ds-soft="rgba(245,158,11,0.16)" data-ds-name="Amber">
+                    <span class="ds-swatch-dot" style="background:#f59e0b;"></span>Amber
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <span class="ds-label">Corner Radius</span>
+                <div class="ds-seg-group cols-3">
+                  <button type="button" class="ds-btn" data-ds-radius="4px" data-ds-btn-radius="4px">Sharp</button>
+                  <button type="button" class="ds-btn active" data-ds-radius="14px" data-ds-btn-radius="12px">Modern</button>
+                  <button type="button" class="ds-btn" data-ds-radius="24px" data-ds-btn-radius="999px">Pill</button>
+                </div>
+              </div>
+
+              <div>
+                <span class="ds-label">Typography Scale</span>
+                <div class="ds-seg-group cols-3">
+                  <button type="button" class="ds-btn" data-ds-scale="0.92">Compact</button>
+                  <button type="button" class="ds-btn active" data-ds-scale="1">Balanced</button>
+                  <button type="button" class="ds-btn" data-ds-scale="1.1">Expressive</button>
+                </div>
+              </div>
+
+              <!-- Live Generated Token Output -->
+              <div class="ds-code-box">
+                <div class="ds-code-head">
+                  <span class="ds-label" style="margin:0;">Live Figma / CSS Tokens</span>
+                  <button type="button" class="ds-copy-btn" id="dsCopyTokensBtn">Copy Tokens</button>
+                </div>
+                <pre class="ds-tokens-pre" id="dsTokensOutput"></pre>
+              </div>
+            </div>
+
+            <!-- Right: Interactive Mini App Card Preview -->
+            <div class="ds-preview-stage" id="dsPreviewStage">
+              <div class="ds-app-card">
+                <div class="ds-app-top">
+                  <span class="ds-app-pill" id="dsBadgeText">● LIVE PROTOTYPE</span>
+                  <div class="ds-app-tabs" role="tablist">
+                    <button type="button" class="ds-app-tab active" data-ds-tab="overview">Overview</button>
+                    <button type="button" class="ds-app-tab" data-ds-tab="handoff">Handoff</button>
+                  </div>
+                </div>
+
+                <h4 class="ds-app-title" id="dsPreviewTitle">Modular Product Component</h4>
+                <p class="ds-app-desc" id="dsPreviewDesc">
+                  Every button, card, and spacing rule maps 1-to-1 from Figma Variables into clean developer CSS—cutting engineering time in half.
+                </p>
+
+                <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--ds-muted);margin-bottom:0.35rem;">
+                  <span id="dsMeterLabel">Design System Readiness</span>
+                  <strong id="dsMeterPct" style="color:var(--ds-text);">78%</strong>
+                </div>
+                <div class="ds-meter-track">
+                  <div class="ds-meter-fill" id="dsMeterFill"></div>
+                </div>
+
+                <div class="ds-toggle-row">
+                  <span>Auto-Layout &amp; Responsive Frames</span>
+                  <button type="button" class="ds-switch" id="dsAutoLayoutSwitch" role="switch" aria-checked="true" aria-label="Toggle auto-layout preview"></button>
+                </div>
+
+                <div class="ds-app-actions">
+                  <button type="button" class="ds-cta-primary" id="dsSimActionBtn">Simulate Click Flow</button>
+                  <a href="studio.html#estimator" class="ds-cta-ghost">Quote System →</a>
+                </div>
+              </div>
+
+              <div style="margin-top:0.85rem;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--ds-muted);">
+                <span>Interactive Figma Variable Preview</span>
+                <span id="dsLiveStatus">Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Prototyping & Design Packages -->
     <section class="reveal">
       <div class="section-head">
         <div>
-          <div class="section-label">01 // Packages</div>
+          <div class="section-label">02 // Packages</div>
           <h2>Prototyping &amp; Design Tiers</h2>
         </div>
       </div>
@@ -138,5 +1330,452 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="script.js"></script>
+
+  <!-- Floating "Client Concierge" Quick-Ask Widget -->
+  <div class="concierge-root" id="conciergeRoot">
+    <div class="concierge-panel" id="conciergePanel" role="dialog" aria-label="Client Concierge Quick-Ask">
+      <div class="concierge-head">
+        <div class="concierge-id">
+          <div class="concierge-avatar">AM</div>
+          <div>
+            <div class="concierge-name">Client Concierge</div>
+            <div class="concierge-status">● Instant Answers • Replies &lt;24h</div>
+          </div>
+        </div>
+        <button type="button" class="concierge-close" id="conciergeClose" aria-label="Close concierge">×</button>
+      </div>
+
+      <div class="concierge-log" id="conciergeLog"></div>
+
+      <div class="concierge-chips" id="conciergeChips">
+        <button type="button" class="c-chip" data-q="How much for a Discord bot?">Discord bot pricing?</button>
+        <button type="button" class="c-chip" data-q="Can you host it 24/7?">24/7 hosting?</button>
+        <button type="button" class="c-chip" data-q="How do I pay?">How do I pay?</button>
+        <button type="button" class="c-chip" data-q="What's included in Figma UI/UX?">Figma deliverables?</button>
+        <button type="button" class="c-chip" data-q="How fast is delivery?">Delivery time?</button>
+      </div>
+
+      <form class="concierge-form" id="conciergeForm">
+        <input type="text" class="concierge-input" id="conciergeInput" placeholder="Ask about pricing, bots, Figma..." autocomplete="off" />
+        <button type="submit" class="concierge-send">Ask</button>
+      </form>
+    </div>
+
+    <button type="button" class="concierge-fab" id="conciergeFab" aria-expanded="false" aria-controls="conciergePanel">
+      <span class="concierge-pulse" aria-hidden="true"></span>
+      <span>Quick Ask</span>
+    </button>
+  </div>
+
+  <!-- Interactive UI/UX Showcase & Client Concierge Logic -->
+  <script>
+    (function () {
+      "use strict";
+
+      const EMAIL = "avinaba.maity0@gmail.com";
+
+      function copyTextSafe(text, onDone) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (onDone) onDone(true);
+        } catch (err) {
+          if (onDone) onDone(false);
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         1. BEFORE / AFTER REDESIGN DRAG SLIDER (MOUSE + TOUCH + KEYBOARD)
+         --------------------------------------------------------------------- */
+      const baStage = document.getElementById("baStage");
+      const baAfterClip = document.getElementById("baAfterClip");
+      const baDivider = document.getElementById("baDivider");
+      const baPresetBtns = document.querySelectorAll("[data-ba-pos]");
+      let baPercent = 50;
+      let baDragging = false;
+
+      function setBaPosition(pct) {
+        baPercent = Math.max(5, Math.min(95, pct));
+        if (baAfterClip) {
+          const clipVal = `inset(0 0 0 ${baPercent}%)`;
+          baAfterClip.style.clipPath = clipVal;
+          baAfterClip.style.webkitClipPath = clipVal;
+        }
+        if (baDivider) {
+          baDivider.style.left = baPercent + "%";
+        }
+        if (baStage) {
+          baStage.setAttribute("aria-valuenow", String(Math.round(baPercent)));
+        }
+        baPresetBtns.forEach((btn) => {
+          const target = Number(btn.getAttribute("data-ba-pos"));
+          btn.classList.toggle("active", Math.abs(target - baPercent) < 4);
+        });
+      }
+
+      function updateBaFromClientX(clientX) {
+        if (!baStage) return;
+        const rect = baStage.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const pct = ((clientX - rect.left) / rect.width) * 100;
+        setBaPosition(pct);
+      }
+
+      if (baStage) {
+        baStage.addEventListener("mousedown", (e) => {
+          baDragging = true;
+          updateBaFromClientX(e.clientX);
+        });
+        window.addEventListener("mousemove", (e) => {
+          if (!baDragging) return;
+          updateBaFromClientX(e.clientX);
+        });
+        window.addEventListener("mouseup", () => {
+          baDragging = false;
+        });
+
+        baStage.addEventListener("touchstart", (e) => {
+          if (!e.touches.length) return;
+          baDragging = true;
+          updateBaFromClientX(e.touches[0].clientX);
+        }, { passive: true });
+        baStage.addEventListener("touchmove", (e) => {
+          if (!baDragging || !e.touches.length) return;
+          updateBaFromClientX(e.touches[0].clientX);
+        }, { passive: true });
+        window.addEventListener("touchend", () => {
+          baDragging = false;
+        });
+
+        baStage.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            setBaPosition(baPercent - 5);
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            setBaPosition(baPercent + 5);
+          }
+        });
+      }
+
+      baPresetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setBaPosition(Number(btn.getAttribute("data-ba-pos") || 50));
+        });
+      });
+
+      setBaPosition(50);
+
+      /* ---------------------------------------------------------------------
+         2. LIVE DESIGN-SYSTEM PLAYGROUND
+         --------------------------------------------------------------------- */
+      const dsStage = document.getElementById("dsPreviewStage");
+      const dsTokensOutput = document.getElementById("dsTokensOutput");
+      const dsCopyTokensBtn = document.getElementById("dsCopyTokensBtn");
+      const dsAutoLayoutSwitch = document.getElementById("dsAutoLayoutSwitch");
+      const dsMeterFill = document.getElementById("dsMeterFill");
+      const dsMeterPct = document.getElementById("dsMeterPct");
+      const dsMeterLabel = document.getElementById("dsMeterLabel");
+      const dsPreviewTitle = document.getElementById("dsPreviewTitle");
+      const dsPreviewDesc = document.getElementById("dsPreviewDesc");
+      const dsSimActionBtn = document.getElementById("dsSimActionBtn");
+      const dsLiveStatus = document.getElementById("dsLiveStatus");
+
+      const dsState = {
+        theme: "dark",
+        accent: "#dc2626",
+        soft: "rgba(220,38,38,0.16)",
+        accentName: "Crimson",
+        radius: "14px",
+        btnRadius: "12px",
+        scale: "1",
+        autoLayout: true,
+        simClicks: 0
+      };
+
+      function syncDesignSystem() {
+        if (!dsStage) return;
+        dsStage.classList.toggle("light", dsState.theme === "light");
+        dsStage.style.setProperty("--ds-accent", dsState.accent);
+        dsStage.style.setProperty("--ds-accent-soft", dsState.soft);
+        dsStage.style.setProperty("--ds-radius", dsState.radius);
+        dsStage.style.setProperty("--ds-btn-radius", dsState.btnRadius);
+        dsStage.style.setProperty("--ds-scale", dsState.scale);
+
+        if (dsTokensOutput) {
+          dsTokensOutput.textContent = [
+            `:root {`,
+            `  --surface: ${dsState.theme === "light" ? "#f1f5f9" : "#090b12"};`,
+            `  --accent:  ${dsState.accent}; /* ${dsState.accentName} */`,
+            `  --radius:  ${dsState.radius};`,
+            `  --scale:   ${dsState.scale};`,
+            `}`
+          ].join("\n");
+        }
+      }
+
+      document.querySelectorAll("[data-ds-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          dsState.theme = btn.getAttribute("data-ds-theme") || "dark";
+          document.querySelectorAll("[data-ds-theme]").forEach((b) => b.classList.toggle("active", b === btn));
+          syncDesignSystem();
+        });
+      });
+
+      document.querySelectorAll("[data-ds-accent]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          dsState.accent = btn.getAttribute("data-ds-accent") || "#dc2626";
+          dsState.soft = btn.getAttribute("data-ds-soft") || "rgba(220,38,38,0.16)";
+          dsState.accentName = btn.getAttribute("data-ds-name") || "Crimson";
+          document.querySelectorAll("[data-ds-accent]").forEach((b) => b.classList.toggle("active", b === btn));
+          syncDesignSystem();
+        });
+      });
+
+      document.querySelectorAll("[data-ds-radius]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          dsState.radius = btn.getAttribute("data-ds-radius") || "14px";
+          dsState.btnRadius = btn.getAttribute("data-ds-btn-radius") || "12px";
+          document.querySelectorAll("[data-ds-radius]").forEach((b) => b.classList.toggle("active", b === btn));
+          syncDesignSystem();
+        });
+      });
+
+      document.querySelectorAll("[data-ds-scale]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          dsState.scale = btn.getAttribute("data-ds-scale") || "1";
+          document.querySelectorAll("[data-ds-scale]").forEach((b) => b.classList.toggle("active", b === btn));
+          syncDesignSystem();
+        });
+      });
+
+      document.querySelectorAll("[data-ds-tab]").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const key = tab.getAttribute("data-ds-tab");
+          document.querySelectorAll("[data-ds-tab]").forEach((t) => t.classList.toggle("active", t === tab));
+          if (key === "handoff") {
+            dsPreviewTitle.textContent = "Developer-Ready Specs";
+            dsPreviewDesc.textContent = "Includes named Figma components, spacing annotations, SVG icon exports, and copy-paste CSS design tokens.";
+            dsMeterLabel.textContent = "Dev Handoff Coverage";
+            dsMeterFill.style.width = "96%";
+            dsMeterPct.textContent = "96%";
+          } else {
+            dsPreviewTitle.textContent = "Modular Product Component";
+            dsPreviewDesc.textContent = "Every button, card, and spacing rule maps 1-to-1 from Figma Variables into clean developer CSS—cutting engineering time in half.";
+            dsMeterLabel.textContent = "Design System Readiness";
+            dsMeterFill.style.width = dsState.autoLayout ? "78%" : "42%";
+            dsMeterPct.textContent = dsState.autoLayout ? "78%" : "42%";
+          }
+        });
+      });
+
+      if (dsAutoLayoutSwitch) {
+        dsAutoLayoutSwitch.addEventListener("click", () => {
+          dsState.autoLayout = !dsState.autoLayout;
+          dsAutoLayoutSwitch.setAttribute("aria-checked", String(dsState.autoLayout));
+          dsMeterFill.style.width = dsState.autoLayout ? "78%" : "42%";
+          dsMeterPct.textContent = dsState.autoLayout ? "78%" : "42%";
+          dsLiveStatus.textContent = dsState.autoLayout ? "Auto-Layout: ON" : "Auto-Layout: OFF";
+        });
+      }
+
+      if (dsSimActionBtn) {
+        dsSimActionBtn.addEventListener("click", () => {
+          dsState.simClicks += 1;
+          dsLiveStatus.textContent = `Prototype click #${dsState.simClicks} verified ✓`;
+          dsSimActionBtn.textContent = "Flow Validated ✓";
+          setTimeout(() => {
+            dsSimActionBtn.textContent = "Simulate Click Flow";
+          }, 1200);
+        });
+      }
+
+      if (dsCopyTokensBtn && dsTokensOutput) {
+        dsCopyTokensBtn.addEventListener("click", () => {
+          copyTextSafe(dsTokensOutput.textContent, (ok) => {
+            dsCopyTokensBtn.textContent = ok ? "Copied ✓" : "Select Text";
+            setTimeout(() => {
+              dsCopyTokensBtn.textContent = "Copy Tokens";
+            }, 1600);
+          });
+        });
+      }
+
+      syncDesignSystem();
+
+      /* ---------------------------------------------------------------------
+         3. FLOATING "CLIENT CONCIERGE" QUICK-ASK WIDGET
+         --------------------------------------------------------------------- */
+      const conciergeFab = document.getElementById("conciergeFab");
+      const conciergePanel = document.getElementById("conciergePanel");
+      const conciergeClose = document.getElementById("conciergeClose");
+      const conciergeLog = document.getElementById("conciergeLog");
+      const conciergeForm = document.getElementById("conciergeForm");
+      const conciergeInput = document.getElementById("conciergeInput");
+      const conciergeChips = document.querySelectorAll(".c-chip");
+
+      function addConciergeMsg(role, text, actions) {
+        if (!conciergeLog) return;
+        const bubble = document.createElement("div");
+        bubble.className = "c-msg " + role;
+        const p = document.createElement("div");
+        p.textContent = text;
+        bubble.appendChild(p);
+
+        if (actions && actions.length) {
+          const row = document.createElement("div");
+          row.className = "c-msg-links";
+          actions.forEach((act) => {
+            if (act.copyEmail) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "c-action-link";
+              btn.textContent = act.label;
+              btn.addEventListener("click", () => {
+                copyTextSafe(EMAIL, () => {
+                  btn.textContent = "Copied Email ✓";
+                });
+              });
+              row.appendChild(btn);
+            } else {
+              const a = document.createElement("a");
+              a.className = "c-action-link";
+              a.href = act.href;
+              a.textContent = act.label;
+              if (act.external) {
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+              }
+              row.appendChild(a);
+            }
+          });
+          bubble.appendChild(row);
+        }
+
+        conciergeLog.appendChild(bubble);
+        conciergeLog.scrollTop = conciergeLog.scrollHeight;
+      }
+
+      function getConciergeReply(query) {
+        const q = query.toLowerCase();
+        if (q.includes("bot") || q.includes("discord")) {
+          return {
+            text: "Custom Python Discord bots start at $30 (Basic: 5 slash commands), $60 (Standard: tickets, moderation, SQLite + 24/7 hosting), and $100+ for full server automation suites.",
+            actions: [
+              { label: "Try Live Bot Demo →", href: "studio.html#bot-demo" },
+              { label: "Estimate Bot Cost →", href: "studio.html#estimator" }
+            ]
+          };
+        }
+        if (q.includes("host") || q.includes("24/7") || q.includes("render") || q.includes("uptime")) {
+          return {
+            text: "Yes! Lightweight bots are deployed 24/7 on Render with an HTTP keep-alive endpoint and UptimeRobot monitoring ($0/month hosting). For high-traffic servers, I can also deploy to your VPS or Railway.",
+            actions: [
+              { label: "Open Quote Estimator →", href: "studio.html#estimator" }
+            ]
+          };
+        }
+        if (q.includes("pay") || q.includes("fiverr") || q.includes("upi") || q.includes("inr") || q.includes("usd")) {
+          return {
+            text: "You can order securely via Fiverr (escrow protected) or directly via email with USD / INR invoicing (switch between $ and ₹ inside the Quote Estimator!).",
+            actions: [
+              { label: "Order on Fiverr ↗", href: "https://www.fiverr.com/s/L3vgPRa", external: true },
+              { label: "Estimate in USD / INR →", href: "studio.html#estimator" }
+            ]
+          };
+        }
+        if (q.includes("figma") || q.includes("ui") || q.includes("ux") || q.includes("design") || q.includes("deliverable")) {
+          return {
+            text: "UI/UX tiers start at $25 (3 screens + organized Figma file) and $55 (up to 8 screens, clickable prototype, reusable style guide, and developer-ready spacing & exports).",
+            actions: [
+              { label: "Estimate Design Scope →", href: "studio.html#estimator" },
+              { label: "Email Avinaba →", href: "mailto:" + EMAIL + "?subject=Figma%20UI/UX%20Inquiry" }
+            ]
+          };
+        }
+        if (q.includes("scrap") || q.includes("data") || q.includes("excel") || q.includes("sheet")) {
+          return {
+            text: "Python web scrapers start at $30 for static sites (Excel/CSV/JSON) and $60 for dynamic JavaScript pages with Playwright & reusable Python scripts.",
+            actions: [
+              { label: "View Scraping Page →", href: "web-scraping.html" },
+              { label: "Get Instant Quote →", href: "studio.html#estimator" }
+            ]
+          };
+        }
+        if (q.includes("fast") || q.includes("time") || q.includes("deliver") || q.includes("long") || q.includes("rush")) {
+          return {
+            text: "Most Starter builds ship in 2–3 days and Standard packages in 4–5 days. Need it sooner? Toggle Rush Priority (+25%) inside the Quote Estimator.",
+            actions: [
+              { label: "Calculate Timeline →", href: "studio.html#estimator" }
+            ]
+          };
+        }
+        return {
+          text: "Great question! You can build a custom scope & instant price range in 30 seconds using my Quote Estimator, or email me directly and I'll reply within 24 hours.",
+          actions: [
+            { label: "Quote Estimator →", href: "studio.html#estimator" },
+            { label: "Email Me →", href: "mailto:" + EMAIL + "?subject=Portfolio%20Inquiry" },
+            { label: "Copy Email", copyEmail: true }
+          ]
+        };
+      }
+
+      function handleConciergeAsk(text) {
+        const clean = text.trim();
+        if (!clean) return;
+        addConciergeMsg("user", clean);
+        const reply = getConciergeReply(clean);
+        setTimeout(() => {
+          addConciergeMsg("bot", reply.text, reply.actions);
+        }, 160);
+      }
+
+      function setConciergeOpen(open) {
+        if (!conciergePanel || !conciergeFab) return;
+        conciergePanel.classList.toggle("open", open);
+        conciergeFab.setAttribute("aria-expanded", String(open));
+      }
+
+      if (conciergeFab) {
+        conciergeFab.addEventListener("click", () => {
+          const isOpen = conciergePanel.classList.contains("open");
+          setConciergeOpen(!isOpen);
+        });
+      }
+
+      if (conciergeClose) {
+        conciergeClose.addEventListener("click", () => setConciergeOpen(false));
+      }
+
+      conciergeChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          handleConciergeAsk(chip.getAttribute("data-q") || chip.textContent);
+        });
+      });
+
+      if (conciergeForm && conciergeInput) {
+        conciergeForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const val = conciergeInput.value;
+          conciergeInput.value = "";
+          handleConciergeAsk(val);
+        });
+      }
+
+      // Seed welcome message inside Client Concierge
+      addConciergeMsg(
+        "bot",
+        "Hi! I'm Avinaba's Quick-Ask Concierge. Tap any question below for instant answers on pricing, 24/7 hosting, or deliverables—or type your own!",
+        [{ label: "Instant Quote Estimator →", href: "studio.html#estimator" }]
+      );
+    })();
+  </script>
 </body>
 </html>
