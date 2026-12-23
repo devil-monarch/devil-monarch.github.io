@@ -32,6 +32,28 @@
       };
     }
   </script>
+  <style>
+    /* Live Arcade Jukebox Equalizer Bars */
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      width: 2.5px;
+      height: 12px;
+      border-radius: 99px;
+      background: #71717a;
+      transform-origin: bottom;
+      transition: background 0.2s ease;
+    }
+    .eq-playing .eq-bar {
+      background: #ef4444;
+      animation: eqBounce 0.65s ease-in-out infinite;
+    }
+    .eq-playing .eq-bar:nth-child(2) { animation-delay: 0.14s; animation-duration: 0.52s; }
+    .eq-playing .eq-bar:nth-child(3) { animation-delay: 0.28s; animation-duration: 0.74s; }
+    .eq-playing .eq-bar:nth-child(4) { animation-delay: 0.08s; animation-duration: 0.58s; }
+  </style>
 </head>
 <body class="bg-obsidian text-zinc-100 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col selection:bg-red-600/30 selection:text-white">
 
@@ -62,22 +84,33 @@
       </a>
 
       <!-- Desktop Links -->
-      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-zinc-400" aria-label="Primary">
+      <nav class="hidden md:flex items-center gap-4 lg:gap-5 text-sm font-medium text-zinc-400" aria-label="Primary">
         <a href="index.html" class="hover:text-white transition">Home</a>
         <a href="discord-bots.html" class="hover:text-white transition">Discord Bots</a>
         <a href="web-scraping.html" class="hover:text-white transition">Web Scraping</a>
         <a href="ui-ux.html" class="hover:text-white transition">UI/UX</a>
         <a href="ai-lab.html" class="hover:text-white transition">AI Lab</a>
-        <a href="studio.html" class="hover:text-white transition">Client Studio</a>
+        <a href="systems-lab.html" class="hover:text-white transition">Systems Lab</a>
+        <a href="studio.html" class="hover:text-white transition">Studio</a>
         <a href="games.html" class="text-white px-3 py-1.5 rounded-full bg-red-600/15 border border-red-500/40" aria-current="page">Games</a>
       </nav>
 
-      <!-- Desktop CTA, Synth Toggle & Mobile Menu Toggle -->
+      <!-- Desktop CTA, Mini Arcade Jukebox + Equalizer & Mobile Menu Toggle -->
       <div class="flex items-center gap-2">
-        <button id="synthToggleBtn" type="button" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider px-3 py-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 hover:border-red-500/40 text-zinc-300 transition" aria-pressed="false" title="Toggle Ambient Arcade Synth & UI SFX">
-          <span id="synthDot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
-          <span id="synthLabel">Synth: OFF</span>
-        </button>
+        <div id="jukeboxGroup" class="inline-flex items-center rounded-full border border-white/10 bg-white/5 overflow-hidden transition">
+          <button id="synthToggleBtn" type="button" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider px-3 py-2 hover:bg-white/10 text-zinc-300 transition" aria-pressed="false" title="Toggle 4-Track Procedural Arcade Jukebox">
+            <span id="eqBars" class="inline-flex items-end gap-[2px] h-3" aria-hidden="true">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </span>
+            <span id="synthLabel" class="max-w-[110px] sm:max-w-none truncate">Jukebox: OFF</span>
+          </button>
+          <button id="synthNextBtn" type="button" class="px-2.5 py-2 border-l border-white/10 hover:bg-red-600/20 text-zinc-400 hover:text-white font-mono text-[11px] transition" title="Switch Jukebox Track">
+            ⏭
+          </button>
+        </div>
         <a href="index.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider px-3.5 py-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/25 text-zinc-200 transition">
           ← Portfolio
         </a>
@@ -98,6 +131,7 @@
       <a href="web-scraping.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Web Scraping</a>
       <a href="ui-ux.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">UI/UX</a>
       <a href="ai-lab.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">AI Lab</a>
+      <a href="systems-lab.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">OS &amp; Systems Lab</a>
       <a href="studio.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Client Studio (Estimator &amp; Bot Demo)</a>
       <a href="games.html" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-red-400 bg-red-600/10 border border-red-500/25">Games (Active)</a>
     </div>
@@ -135,6 +169,27 @@
         <button type="button" data-filter="runner" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
           3D Endless Runner
         </button>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         ZERO-BACKEND RIVAL CHALLENGE BANNER (ACTIVATES VIA ?rival=... URL)
+         ======================================================================= -->
+    <section id="rivalBanner" class="hidden mb-6 rounded-3xl bg-gradient-to-r from-amber-950/45 via-red-950/45 to-panel border border-amber-500/45 p-5 sm:px-6 shadow-2xl shadow-red-950/30">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-amber-300">⚔️ Rival Challenge Active</span>
+            <span id="rivalOverallBadge" class="px-2.5 py-0.5 rounded-full bg-red-600/25 border border-red-500/45 font-mono text-[10px] font-bold text-red-200">TRAILING</span>
+          </div>
+          <h2 id="rivalHeadline" class="text-lg sm:text-xl font-extrabold text-white mt-1">Beat SHADOW RUNNER's Arcade Scores</h2>
+          <div id="rivalCompareRow" class="mt-2.5 flex flex-wrap gap-2"></div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="dismissRivalBtn" type="button" class="px-4 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-300 font-mono text-xs uppercase tracking-wider transition">
+            Dismiss
+          </button>
+        </div>
       </div>
     </section>
 
@@ -178,6 +233,7 @@
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-mono text-[11px] uppercase tracking-widest text-zinc-400">Arcade Rank</span>
               <span id="rankTitleBadge" class="px-2.5 py-0.5 rounded-full bg-red-600/20 border border-red-500/40 font-mono text-[11px] font-bold text-red-300">INITIATE</span>
+              <span id="streakBadge" class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/40 font-mono text-[11px] font-bold text-amber-300" title="Consecutive Daily Play Streak">🔥 1d Streak</span>
               <span id="totalPlaytimeBadge" class="font-mono text-[11px] text-zinc-400">• 0m Played</span>
             </div>
             <div class="mt-2 w-full sm:w-72 h-2 rounded-full bg-white/10 overflow-hidden">
@@ -187,8 +243,8 @@
           </div>
         </div>
 
-        <!-- Quick Stats + Actions (Trophy Case Toggle & Shareable Score Card PNG) -->
-        <div class="flex flex-wrap items-center gap-2.5">
+        <!-- Quick Stats + Actions (Bounties, Trophy Case, Challenge Friend & Score Card) -->
+        <div class="flex flex-wrap items-center gap-2">
           <div class="px-3.5 py-2 rounded-2xl bg-white/5 border border-white/10 text-center">
             <span class="block font-mono text-[10px] uppercase tracking-wider text-zinc-400">Trophies</span>
             <span id="trophyCountText" class="font-mono text-sm font-bold text-amber-300">0 / 6</span>
@@ -197,8 +253,14 @@
             <span class="block font-mono text-[10px] uppercase tracking-wider text-zinc-400">Combined Best</span>
             <span id="combinedBestText" class="font-mono text-sm font-bold text-white">0</span>
           </div>
-          <button id="toggleTrophiesBtn" type="button" class="px-4 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">
+          <button id="toggleBountiesBtn" type="button" class="px-3.5 py-2.5 rounded-full border border-amber-500/35 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 font-mono text-xs uppercase tracking-wider transition">
+            Daily Bounties (0/3) ▾
+          </button>
+          <button id="toggleTrophiesBtn" type="button" class="px-3.5 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">
             Trophies ▾
+          </button>
+          <button id="challengeFriendBtn" type="button" class="px-3.5 py-2.5 rounded-full border border-red-500/40 bg-red-600/15 hover:bg-red-600/25 text-red-200 font-mono text-xs uppercase tracking-wider transition" title="Copy a Rival Challenge URL with your scores">
+            ⚔️ Challenge Friend
           </button>
           <button id="openShareCardBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 hover:brightness-110 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-red-600/25 transition">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -206,9 +268,18 @@
               <polyline points="7 10 12 15 17 10"></polyline>
               <line x1="12" y1="15" x2="12" y2="3"></line>
             </svg>
-            Share Score Card
+            Score Card
           </button>
         </div>
+      </div>
+
+      <!-- Expandable Daily Arcade Bounties Drawer (3 Rotating Missions Seeded by Date) -->
+      <div id="bountiesDrawer" class="hidden mt-5 pt-5 border-t border-white/10">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-amber-300">Daily Arcade Bounties • Resets Midnight</span>
+          <span id="bountyDateLabel" class="font-mono text-[11px] text-zinc-400"></span>
+        </div>
+        <div id="bountiesGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
       </div>
 
       <!-- Expandable 6-Trophy Achievements Grid -->
@@ -544,7 +615,10 @@
           Quote Estimator &amp; Bot Demo →
         </a>
         <a href="ai-lab.html" class="px-5 py-3 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-sm font-semibold text-white transition">
-          AI &amp; ML Lab
+          AI Lab
+        </a>
+        <a href="systems-lab.html" class="px-5 py-3 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-sm font-semibold text-white transition">
+          Systems Lab
         </a>
         <a href="https://github.com/devil-monarch" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full bg-white text-obsidian hover:bg-zinc-200 text-sm font-bold transition">
           GitHub ↗
@@ -557,11 +631,12 @@
   <footer class="border-t border-white/10 py-6 mt-auto">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 font-mono">
       <span>© 2026 Avinaba Maity // Devil-Monarch Arcade</span>
-      <div class="flex items-center gap-5">
+      <div class="flex flex-wrap items-center gap-5">
         <a href="crimson_drift.html" class="hover:text-zinc-200 transition">Crimson Drift</a>
         <a href="crimson_spindle.html" class="hover:text-zinc-200 transition">Crimson Spindle</a>
         <a href="crimson_rush.html" class="hover:text-zinc-200 transition">Crimson Rush</a>
         <a href="ai-lab.html" class="hover:text-zinc-200 transition">AI Lab</a>
+        <a href="systems-lab.html" class="hover:text-zinc-200 transition">Systems Lab</a>
         <a href="studio.html" class="hover:text-zinc-200 transition">Client Studio</a>
         <a href="index.html" class="hover:text-zinc-200 transition">Home</a>
       </div>
@@ -633,6 +708,9 @@
         <button id="downloadPngBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 hover:brightness-110 text-white font-semibold text-sm shadow-lg shadow-red-600/25 transition">
           Download PNG Card
         </button>
+        <button id="copyRivalFromModalBtn" type="button" class="px-5 py-3 rounded-full border border-red-500/45 bg-red-600/15 hover:bg-red-600/25 text-red-200 font-mono text-xs uppercase tracking-wider transition">
+          Copy Rival Link
+        </button>
         <button id="copyStatsTextBtn" type="button" class="px-5 py-3 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">
           Copy Discord Text
         </button>
@@ -654,24 +732,24 @@
       "use strict";
 
       /* -----------------------------------------------------------------------
-         1. MOBILE MENU TOGGLE & TOAST HELPER
+         1. MOBILE MENU & TOAST NOTIFICATIONS
          ----------------------------------------------------------------------- */
       const mobileMenuBtn = document.getElementById("mobileMenuBtn");
       const mobileMenu = document.getElementById("mobileMenu");
-      const arcadeToast = document.getElementById("arcadeToast");
-      const arcadeToastMsg = document.getElementById("arcadeToastMsg");
+      const toastEl = document.getElementById("arcadeToast");
+      const toastMsg = document.getElementById("arcadeToastMsg");
       let toastTimer = null;
 
       function showToast(msg) {
-        if (!arcadeToast || !arcadeToastMsg) return;
-        arcadeToastMsg.textContent = msg;
-        arcadeToast.classList.remove("hidden");
-        arcadeToast.classList.add("flex");
+        if (!toastEl || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toastEl.classList.remove("hidden");
+        toastEl.classList.add("flex");
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
-          arcadeToast.classList.add("hidden");
-          arcadeToast.classList.remove("flex");
-        }, 2800);
+          toastEl.classList.add("hidden");
+          toastEl.classList.remove("flex");
+        }, 2600);
       }
 
       if (mobileMenuBtn && mobileMenu) {
@@ -682,17 +760,57 @@
       }
 
       /* -----------------------------------------------------------------------
-         2. PROCEDURAL WEB AUDIO AMBIENT ARCADE SYNTH & UI SFX ENGINE
+         2. 4-TRACK PROCEDURAL WEB AUDIO ARCADE JUKEBOX & LIVE EQUALIZER
          ----------------------------------------------------------------------- */
-      class ArcadeSynth {
+      const JUKEBOX_TRACKS = [
+        {
+          name: "Obsidian Drift",
+          drone: [65.41, 98.0],
+          notes: [261.63, 311.13, 392.0, 466.16, 523.25, 392.0, 311.13, 293.66],
+          tempoMs: 410,
+          wave: "triangle",
+          perc: false
+        },
+        {
+          name: "Belfry Echo",
+          drone: [73.42, 110.0],
+          notes: [293.66, 349.23, 440.0, 587.33, 523.25, 440.0, 329.63, 293.66],
+          tempoMs: 520,
+          wave: "sine",
+          perc: false
+        },
+        {
+          name: "Viaduct Pulse",
+          drone: [87.31, 130.81],
+          notes: [349.23, 415.30, 523.25, 622.25, 523.25, 415.30, 392.0, 349.23],
+          tempoMs: 280,
+          wave: "sawtooth",
+          perc: true
+        },
+        {
+          name: "Shogun Taiko",
+          drone: [82.41, 123.47],
+          notes: [329.63, 369.99, 392.0, 493.88, 523.25, 493.88, 392.0, 329.63],
+          tempoMs: 360,
+          wave: "triangle",
+          perc: true
+        }
+      ];
+
+      class ArcadeJukebox {
         constructor() {
           this.ctx = null;
           this.active = false;
+          this.trackIdx = 0;
           this.masterGain = null;
           this.droneOsc1 = null;
           this.droneOsc2 = null;
           this.arpInterval = null;
           this.step = 0;
+        }
+
+        get currentTrack() {
+          return JUKEBOX_TRACKS[this.trackIdx % JUKEBOX_TRACKS.length];
         }
 
         ensureCtx() {
@@ -717,26 +835,38 @@
           }
         }
 
+        nextTrack() {
+          this.trackIdx = (this.trackIdx + 1) % JUKEBOX_TRACKS.length;
+          if (this.active) {
+            this.stop(true);
+            this.start();
+          } else {
+            this.toggle();
+          }
+          return this.currentTrack;
+        }
+
         start() {
           if (!this.ctx || this.active) return;
+          const tr = this.currentTrack;
           const now = this.ctx.currentTime;
           this.masterGain = this.ctx.createGain();
           this.masterGain.gain.setValueAtTime(0.001, now);
-          this.masterGain.gain.exponentialRampToValueAtTime(0.18, now + 0.9);
+          this.masterGain.gain.exponentialRampToValueAtTime(0.16, now + 0.6);
           this.masterGain.connect(this.ctx.destination);
 
           const lp = this.ctx.createBiquadFilter();
           lp.type = "lowpass";
-          lp.frequency.setValueAtTime(240, now);
-          lp.Q.value = 2.4;
+          lp.frequency.setValueAtTime(260, now);
+          lp.Q.value = 2.2;
           lp.connect(this.masterGain);
 
           this.droneOsc1 = this.ctx.createOscillator();
           this.droneOsc2 = this.ctx.createOscillator();
           this.droneOsc1.type = "sawtooth";
           this.droneOsc2.type = "triangle";
-          this.droneOsc1.frequency.setValueAtTime(65.41, now);
-          this.droneOsc2.frequency.setValueAtTime(98.0, now);
+          this.droneOsc1.frequency.setValueAtTime(tr.drone[0], now);
+          this.droneOsc2.frequency.setValueAtTime(tr.drone[1], now);
           const dGain = this.ctx.createGain();
           dGain.gain.value = 0.22;
           this.droneOsc1.connect(dGain);
@@ -745,57 +875,75 @@
           this.droneOsc1.start(now);
           this.droneOsc2.start(now);
 
-          const notes = [261.63, 311.13, 392.0, 466.16, 523.25, 392.0, 311.13, 293.66];
           this.step = 0;
           this.arpInterval = setInterval(() => {
             if (!this.active || !this.ctx || !this.masterGain) return;
             const t = this.ctx.currentTime;
-            const f = notes[this.step % notes.length];
-            this.step++;
+            const f = tr.notes[this.step % tr.notes.length];
 
             const osc = this.ctx.createOscillator();
             const filt = this.ctx.createBiquadFilter();
             const g = this.ctx.createGain();
-            osc.type = "triangle";
+            osc.type = tr.wave;
             osc.frequency.setValueAtTime(f, t);
             filt.type = "lowpass";
-            filt.frequency.setValueAtTime(1100, t);
-            filt.frequency.exponentialRampToValueAtTime(260, t + 0.36);
+            filt.frequency.setValueAtTime(tr.wave === "sawtooth" ? 950 : 1250, t);
+            filt.frequency.exponentialRampToValueAtTime(240, t + 0.34);
 
             g.gain.setValueAtTime(0.001, t);
-            g.gain.linearRampToValueAtTime(0.16, t + 0.03);
-            g.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+            g.gain.linearRampToValueAtTime(tr.wave === "sawtooth" ? 0.11 : 0.16, t + 0.025);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
 
             osc.connect(filt);
             filt.connect(g);
             g.connect(this.masterGain);
             osc.start(t);
-            osc.stop(t + 0.42);
-          }, 420);
+            osc.stop(t + 0.4);
+
+            // Optional Taiko / Pulse sub-kick on downbeats
+            if (tr.perc && this.step % 2 === 0) {
+              const kick = this.ctx.createOscillator();
+              const kg = this.ctx.createGain();
+              kick.type = "sine";
+              kick.frequency.setValueAtTime(this.step % 4 === 0 ? 115 : 85, t);
+              kick.frequency.exponentialRampToValueAtTime(34, t + 0.14);
+              kg.gain.setValueAtTime(0.28, t);
+              kg.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+              kick.connect(kg);
+              kg.connect(this.masterGain);
+              kick.start(t);
+              kick.stop(t + 0.17);
+            }
+            this.step++;
+          }, tr.tempoMs);
 
           this.active = true;
           this.playClick(true);
         }
 
-        stop() {
+        stop(immediate = false) {
           this.active = false;
           if (this.arpInterval) {
             clearInterval(this.arpInterval);
             this.arpInterval = null;
           }
           try {
-            if (this.masterGain && this.ctx) {
+            if (this.masterGain && this.ctx && !immediate) {
               const now = this.ctx.currentTime;
               this.masterGain.gain.cancelScheduledValues(now);
               this.masterGain.gain.setValueAtTime(Math.max(0.001, this.masterGain.gain.value), now);
-              this.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+              this.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
             }
-            setTimeout(() => {
-              try { if (this.droneOsc1) this.droneOsc1.stop(); } catch (_e) {}
-              try { if (this.droneOsc2) this.droneOsc2.stop(); } catch (_e) {}
-              this.droneOsc1 = null;
-              this.droneOsc2 = null;
-            }, 280);
+            const o1 = this.droneOsc1;
+            const o2 = this.droneOsc2;
+            this.droneOsc1 = null;
+            this.droneOsc2 = null;
+            const kill = () => {
+              try { if (o1) o1.stop(); } catch (_e) {}
+              try { if (o2) o2.stop(); } catch (_e) {}
+            };
+            if (immediate) kill();
+            else setTimeout(kill, 240);
           } catch (_err) {}
         }
 
@@ -832,22 +980,41 @@
         }
       }
 
-      const synth = new ArcadeSynth();
+      const synth = new ArcadeJukebox();
+      const jukeboxGroup = document.getElementById("jukeboxGroup");
       const synthToggleBtn = document.getElementById("synthToggleBtn");
-      const synthDot = document.getElementById("synthDot");
+      const synthNextBtn = document.getElementById("synthNextBtn");
+      const eqBars = document.getElementById("eqBars");
       const synthLabel = document.getElementById("synthLabel");
+
+      function updateJukeboxUI() {
+        const isOn = synth.active;
+        if (synthToggleBtn) synthToggleBtn.setAttribute("aria-pressed", String(isOn));
+        if (synthLabel) synthLabel.textContent = isOn ? synth.currentTrack.name : "Jukebox: OFF";
+        if (eqBars) eqBars.classList.toggle("eq-playing", isOn);
+        if (jukeboxGroup) {
+          jukeboxGroup.classList.toggle("border-red-500/50", isOn);
+          jukeboxGroup.classList.toggle("bg-red-600/15", isOn);
+        }
+      }
 
       if (synthToggleBtn) {
         synthToggleBtn.addEventListener("click", () => {
           const isOn = synth.toggle();
-          synthToggleBtn.setAttribute("aria-pressed", String(isOn));
-          synthLabel.textContent = isOn ? "Synth: ON" : "Synth: OFF";
-          synthDot.className = isOn
-            ? "w-2 h-2 rounded-full bg-red-500 animate-pulse"
-            : "w-2 h-2 rounded-full bg-zinc-500";
-          synthToggleBtn.classList.toggle("border-red-500/50", isOn);
-          synthToggleBtn.classList.toggle("bg-red-600/15", isOn);
-          synthToggleBtn.classList.toggle("text-red-200", isOn);
+          updateJukeboxUI();
+          if (isOn) {
+            markDailyAction("synthUsed");
+            showToast(`Now Playing: ${synth.currentTrack.name}`);
+          }
+        });
+      }
+
+      if (synthNextBtn) {
+        synthNextBtn.addEventListener("click", () => {
+          const tr = synth.nextTrack();
+          updateJukeboxUI();
+          markDailyAction("synthUsed");
+          showToast(`Track switched → ${tr.name}`);
         });
       }
 
@@ -857,7 +1024,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         3. UNIFIED PLAYER PROFILE, LAST PLAYED, PLAYTIME & ACHIEVEMENTS
+         3. UNIFIED PROFILE, DAILY STREAK, DAILY BOUNTIES, RIVAL LINKS & RANK
          ----------------------------------------------------------------------- */
       const PROFILE_KEY = "crimson_arcade_profile_v1";
       const GAME_META = {
@@ -873,24 +1040,42 @@
         { level: 4, name: "CRIMSON MONARCH", minXp: 1200, nextXp: 1200 }
       ];
 
+      function getTodayKey() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+
+      function getYesterdayKey() {
+        const d = new Date(Date.now() - 86400000);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+
       function loadProfile() {
+        const today = getTodayKey();
         const fallback = {
           callsign: "SHADOW RUNNER",
           lastPlayed: null,
           pendingSession: null,
           plays: { drift: 0, spindle: 0, rush: 0 },
-          playtimeSec: { drift: 0, spindle: 0, rush: 0 }
+          playtimeSec: { drift: 0, spindle: 0, rush: 0 },
+          streak: { count: 1, lastDate: today },
+          daily: { date: today, plays: { drift: 0, spindle: 0, rush: 0 }, synthUsed: false, shared: false }
         };
         try {
           const raw = localStorage.getItem(PROFILE_KEY);
           if (!raw) return fallback;
           const parsed = JSON.parse(raw);
-          return {
+          const merged = {
             ...fallback,
             ...parsed,
             plays: { ...fallback.plays, ...(parsed.plays || {}) },
-            playtimeSec: { ...fallback.playtimeSec, ...(parsed.playtimeSec || {}) }
+            playtimeSec: { ...fallback.playtimeSec, ...(parsed.playtimeSec || {}) },
+            streak: { ...fallback.streak, ...(parsed.streak || {}) },
+            daily: parsed.daily && parsed.daily.date === today
+              ? { ...fallback.daily, ...parsed.daily, plays: { ...fallback.daily.plays, ...(parsed.daily.plays || {}) } }
+              : fallback.daily
           };
+          return merged;
         } catch (_err) {
           return fallback;
         }
@@ -900,6 +1085,107 @@
         try {
           localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
         } catch (_err) {}
+      }
+
+      function touchDailyStreak(p) {
+        const today = getTodayKey();
+        const yest = getYesterdayKey();
+        if (!p.streak || !p.streak.lastDate) {
+          p.streak = { count: 1, lastDate: today };
+        } else if (p.streak.lastDate === yest) {
+          p.streak = { count: (p.streak.count || 1) + 1, lastDate: today };
+        } else if (p.streak.lastDate !== today) {
+          p.streak = { count: 1, lastDate: today };
+        }
+        saveProfile(p);
+      }
+
+      function getDailyBounties(p, scores) {
+        const today = getTodayKey();
+        let seed = 0;
+        for (let i = 0; i < today.length; i++) seed = (seed * 31 + today.charCodeAt(i)) % 9973;
+
+        const dp = p.daily.plays;
+        const distinctToday = [dp.drift, dp.spindle, dp.rush].filter((n) => n > 0).length;
+        const totalToday = dp.drift + dp.spindle + dp.rush;
+
+        const pool = [
+          {
+            id: "warmup",
+            title: "Arena Warmup",
+            desc: "Launch any 1 game today",
+            xp: 75,
+            done: totalToday >= 1,
+            prog: `${Math.min(1, totalToday)}/1`
+          },
+          {
+            id: "hopper",
+            title: "Arena Hopper",
+            desc: "Play 2 different arenas today",
+            xp: 120,
+            done: distinctToday >= 2,
+            prog: `${Math.min(2, distinctToday)}/2`
+          },
+          {
+            id: "rush_run",
+            title: "Sky-Bridge Dash",
+            desc: "Log 1 run in Crimson Rush today",
+            xp: 90,
+            done: dp.rush >= 1,
+            prog: `${Math.min(1, dp.rush)}/1`
+          },
+          {
+            id: "drift_run",
+            title: "Obsidian Slash",
+            desc: "Log 1 run in Crimson Drift today",
+            xp: 90,
+            done: dp.drift >= 1,
+            prog: `${Math.min(1, dp.drift)}/1`
+          },
+          {
+            id: "jukebox",
+            title: "Soundcheck",
+            desc: "Ignite the Arcade Jukebox synth",
+            xp: 60,
+            done: Boolean(p.daily.synthUsed),
+            prog: p.daily.synthUsed ? "1/1" : "0/1"
+          },
+          {
+            id: "social",
+            title: "Send a Challenge",
+            desc: "Share your Score Card or Rival Link",
+            xp: 80,
+            done: Boolean(p.daily.shared),
+            prog: p.daily.shared ? "1/1" : "0/1"
+          },
+          {
+            id: "high_roller",
+            title: "Score Hunter",
+            desc: "Hold 2,000+ Combined Best Score",
+            xp: 110,
+            done: scores.bestDrift + scores.bestRush >= 2000,
+            prog: scores.bestDrift + scores.bestRush >= 2000 ? "Done" : `${scores.bestDrift + scores.bestRush}/2k`
+          }
+        ];
+
+        // Deterministically pick 3 unique bounties for today
+        const picked = [];
+        let cursor = seed % pool.length;
+        while (picked.length < 3) {
+          const item = pool[cursor % pool.length];
+          if (!picked.some((x) => x.id === item.id)) picked.push(item);
+          cursor += 2;
+        }
+        return picked;
+      }
+
+      function markDailyAction(field) {
+        if (!profile.daily) return;
+        if (!profile.daily[field]) {
+          profile.daily[field] = true;
+          saveProfile(profile);
+          syncArcadeProfileUI();
+        }
       }
 
       function readArcadeScores() {
@@ -978,11 +1264,13 @@
         ];
       }
 
-      function getRankState(profile, scores, achievements) {
+      function getRankState(profile, scores, achievements, bounties = []) {
         const achXp = achievements.reduce((acc, a) => acc + (a.unlocked ? a.xp : 0), 0);
+        const bountyXp = bounties.reduce((acc, b) => acc + (b.done ? b.xp : 0), 0);
+        const streakXp = Math.min(150, ((profile.streak && profile.streak.count) || 1) * 15);
         const scoreXp = Math.min(450, Math.floor((scores.bestDrift + scores.bestRush) / 45));
         const playXp = Math.min(180, (profile.plays.drift + profile.plays.spindle + profile.plays.rush) * 20);
-        const xp = achXp + scoreXp + playXp;
+        const xp = achXp + bountyXp + streakXp + scoreXp + playXp;
 
         let current = RANKS[0];
         for (const r of RANKS) {
@@ -996,6 +1284,7 @@
       }
 
       let profile = loadProfile();
+      touchDailyStreak(profile);
 
       function settlePendingSession() {
         if (profile.pendingSession && profile.pendingSession.id && profile.pendingSession.startedAt) {
@@ -1013,9 +1302,84 @@
         const meta = GAME_META[gameId];
         if (!meta) return;
         profile.plays[gameId] = (profile.plays[gameId] || 0) + 1;
+        if (profile.daily && profile.daily.plays) {
+          profile.daily.plays[gameId] = (profile.daily.plays[gameId] || 0) + 1;
+        }
         profile.lastPlayed = { id: gameId, title: meta.title, href: meta.href, timestamp: Date.now() };
         profile.pendingSession = { id: gameId, startedAt: Date.now() };
         saveProfile(profile);
+      }
+
+      function buildRivalLink() {
+        const scores = readArcadeScores();
+        const base = window.location.protocol.startsWith("http")
+          ? `${window.location.origin}${window.location.pathname}`
+          : "https://devil-monarch.github.io/games.html";
+        const params = new URLSearchParams({
+          rival: (profile.callsign || "SHADOW RUNNER").toUpperCase(),
+          drift: String(scores.bestDrift),
+          rush: String(scores.bestRush),
+          spindle: String(profile.plays.spindle || 0)
+        });
+        return `${base}?${params.toString()}`;
+      }
+
+      function copyTextReliable(text, toastMsg) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(toastMsg);
+        } catch (_err) {
+          showToast("Could not copy automatically.");
+        }
+      }
+
+      function renderRivalChallenge(scores) {
+        const banner = document.getElementById("rivalBanner");
+        if (!banner) return;
+        const params = new URLSearchParams(window.location.search);
+        const rivalName = (params.get("rival") || "").trim();
+        if (!rivalName) return;
+
+        const rDrift = parseInt(params.get("drift") || "0", 10) || 0;
+        const rRush = parseInt(params.get("rush") || "0", 10) || 0;
+        const rSpindle = parseInt(params.get("spindle") || "0", 10) || 0;
+
+        const beatDrift = scores.bestDrift > rDrift;
+        const beatRush = scores.bestRush > rRush;
+        const beatTotal = (scores.bestDrift + scores.bestRush) > (rDrift + rRush);
+
+        document.getElementById("rivalHeadline").textContent = `Beat ${rivalName.toUpperCase()}'s Arcade Scores`;
+        const overall = document.getElementById("rivalOverallBadge");
+        overall.textContent = beatTotal ? "VICTORY — CROWN CLAIMED ★" : "TRAILING — BEAT THEIR RECORD";
+        overall.className = beatTotal
+          ? "px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 font-mono text-[10px] font-bold text-emerald-300"
+          : "px-2.5 py-0.5 rounded-full bg-red-600/25 border border-red-500/45 font-mono text-[10px] font-bold text-red-200";
+
+        const chips = [
+          { label: "Crimson Drift", mine: scores.bestDrift.toLocaleString(), theirs: rDrift.toLocaleString(), won: beatDrift },
+          { label: "Crimson Rush", mine: scores.bestRush.toLocaleString(), theirs: rRush.toLocaleString(), won: beatRush },
+          { label: "Spindle Runs", mine: String(profile.plays.spindle || 0), theirs: String(rSpindle), won: (profile.plays.spindle || 0) >= rSpindle }
+        ];
+
+        const row = document.getElementById("rivalCompareRow");
+        row.innerHTML = chips.map((c) => `
+          <div class="px-3 py-1.5 rounded-xl border ${c.won ? "border-emerald-500/40 bg-emerald-500/10" : "border-white/15 bg-obsidian/70"} font-mono text-xs">
+            <span class="text-zinc-400">${c.label}:</span>
+            <strong class="${c.won ? "text-emerald-300" : "text-white"} ml-1">${c.mine}</strong>
+            <span class="text-zinc-500 mx-1">vs</span>
+            <span class="text-amber-300">${c.theirs}</span>
+          </div>
+        `).join("");
+
+        banner.classList.remove("hidden");
       }
 
       function syncArcadeProfileUI() {
@@ -1023,7 +1387,10 @@
         settlePendingSession();
         const scores = readArcadeScores();
         const achievements = computeAchievements(profile, scores);
-        const rank = getRankState(profile, scores, achievements);
+        const bounties = getDailyBounties(profile, scores);
+        const rank = getRankState(profile, scores, achievements, bounties);
+
+        renderRivalChallenge(scores);
 
         const driftBadge = document.getElementById("driftBestBadge");
         if (driftBadge && scores.bestDrift > 0) {
@@ -1050,8 +1417,13 @@
 
         const totalSec = profile.playtimeSec.drift + profile.playtimeSec.spindle + profile.playtimeSec.rush;
         const unlockedCount = achievements.filter((a) => a.unlocked).length;
+        const doneBounties = bounties.filter((b) => b.done).length;
+        const streakDays = (profile.streak && profile.streak.count) || 1;
+
         document.getElementById("rankTierNum").textContent = `LVL ${rank.current.level}`;
         document.getElementById("rankTitleBadge").textContent = rank.current.name;
+        const streakBadge = document.getElementById("streakBadge");
+        if (streakBadge) streakBadge.textContent = `🔥 ${streakDays}d Streak`;
         document.getElementById("totalPlaytimeBadge").textContent = `• ${formatDuration(totalSec)} Played`;
         document.getElementById("rankXpBar").style.width = `${rank.pct}%`;
         document.getElementById("rankXpHint").textContent = rank.nextRank
@@ -1059,6 +1431,38 @@
           : `${rank.xp} XP — Maximum Arcade Rank Achieved!`;
         document.getElementById("trophyCountText").textContent = `${unlockedCount} / ${achievements.length}`;
         document.getElementById("combinedBestText").textContent = (scores.bestDrift + scores.bestRush).toLocaleString();
+
+        const toggleBountiesBtn = document.getElementById("toggleBountiesBtn");
+        const bountiesDrawer = document.getElementById("bountiesDrawer");
+        if (toggleBountiesBtn && bountiesDrawer) {
+          const isOpen = !bountiesDrawer.classList.contains("hidden");
+          toggleBountiesBtn.textContent = `Daily Bounties (${doneBounties}/3) ${isOpen ? "▴" : "▾"}`;
+        }
+
+        const bountyDateLabel = document.getElementById("bountyDateLabel");
+        if (bountyDateLabel) bountyDateLabel.textContent = `Cycle: ${getTodayKey()}`;
+
+        const bountiesGrid = document.getElementById("bountiesGrid");
+        if (bountiesGrid) {
+          bountiesGrid.innerHTML = "";
+          bounties.forEach((b) => {
+            const card = document.createElement("div");
+            card.className = b.done
+              ? "p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/40 flex items-start justify-between gap-3"
+              : "p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 flex items-start justify-between gap-3";
+            card.innerHTML = `
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold ${b.done ? "text-emerald-300" : "text-white"}">${b.done ? "✓ " : ""}${b.title}</span>
+                  <span class="font-mono text-[10px] text-amber-300">+${b.xp} XP</span>
+                </div>
+                <p class="text-[11px] text-zinc-400 mt-0.5 leading-snug">${b.desc}</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-md font-mono text-[10px] shrink-0 ${b.done ? "bg-emerald-500/20 text-emerald-300" : "bg-white/5 text-zinc-400"}">${b.prog}</span>
+            `;
+            bountiesGrid.appendChild(card);
+          });
+        }
 
         const drawer = document.getElementById("trophyDrawer");
         if (drawer) {
@@ -1104,6 +1508,34 @@
         });
       }
 
+      const toggleBountiesBtn = document.getElementById("toggleBountiesBtn");
+      const bountiesDrawer = document.getElementById("bountiesDrawer");
+      if (toggleBountiesBtn && bountiesDrawer) {
+        toggleBountiesBtn.addEventListener("click", () => {
+          bountiesDrawer.classList.toggle("hidden");
+          syncArcadeProfileUI();
+        });
+      }
+
+      const challengeFriendBtn = document.getElementById("challengeFriendBtn");
+      if (challengeFriendBtn) {
+        challengeFriendBtn.addEventListener("click", () => {
+          markDailyAction("shared");
+          copyTextReliable(buildRivalLink(), "⚔️ Rival Challenge link copied! Send it to a friend.");
+        });
+      }
+
+      const dismissRivalBtn = document.getElementById("dismissRivalBtn");
+      if (dismissRivalBtn) {
+        dismissRivalBtn.addEventListener("click", () => {
+          const banner = document.getElementById("rivalBanner");
+          if (banner) banner.classList.add("hidden");
+          try {
+            window.history.replaceState({}, document.title, window.location.pathname);
+          } catch (_e) {}
+        });
+      }
+
       syncArcadeProfileUI();
       window.addEventListener("pageshow", syncArcadeProfileUI);
 
@@ -1125,8 +1557,10 @@
         const H = 630;
         const scores = readArcadeScores();
         const achievements = computeAchievements(profile, scores);
-        const rank = getRankState(profile, scores, achievements);
+        const bounties = getDailyBounties(profile, scores);
+        const rank = getRankState(profile, scores, achievements, bounties);
         const unlocked = achievements.filter((a) => a.unlocked).length;
+        const streakDays = (profile.streak && profile.streak.count) || 1;
         const totalSec = profile.playtimeSec.drift + profile.playtimeSec.spindle + profile.playtimeSec.rush;
         const callsign = (profile.callsign || "SHADOW RUNNER").toUpperCase();
 
@@ -1197,7 +1631,7 @@
         ctx.font = "500 20px 'JetBrains Mono', monospace";
         ctx.fillStyle = "#a1a1aa";
         ctx.fillText(
-          `TROPHIES: ${unlocked}/${achievements.length}   •   TOTAL XP: ${rank.xp}   •   PLAYTIME: ${formatDuration(totalSec)}`,
+          `STREAK: ${streakDays}d 🔥   •   TROPHIES: ${unlocked}/${achievements.length}   •   XP: ${rank.xp}   •   PLAYTIME: ${formatDuration(totalSec)}`,
           64,
           230
         );
@@ -1300,6 +1734,7 @@
       if (downloadPngBtn) {
         downloadPngBtn.addEventListener("click", () => {
           try {
+            markDailyAction("shared");
             renderScoreCardCanvas();
             const link = document.createElement("a");
             link.download = `crimson-arcade-${(profile.callsign || "player").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
@@ -1315,32 +1750,34 @@
         });
       }
 
+      const copyRivalFromModalBtn = document.getElementById("copyRivalFromModalBtn");
+      if (copyRivalFromModalBtn) {
+        copyRivalFromModalBtn.addEventListener("click", () => {
+          markDailyAction("shared");
+          copyTextReliable(buildRivalLink(), "⚔️ Rival Challenge URL copied!");
+        });
+      }
+
       if (copyStatsTextBtn) {
         copyStatsTextBtn.addEventListener("click", () => {
           try {
+            markDailyAction("shared");
             const scores = readArcadeScores();
             const achievements = computeAchievements(profile, scores);
-            const rank = getRankState(profile, scores, achievements);
+            const bounties = getDailyBounties(profile, scores);
+            const rank = getRankState(profile, scores, achievements, bounties);
             const unlocked = achievements.filter((a) => a.unlocked).length;
+            const streakDays = (profile.streak && profile.streak.count) || 1;
             const summary = [
               `⚔️ **DEVIL-MONARCH ARCADE CARD** — ${profile.callsign.toUpperCase()}`,
-              `🏆 Rank: **${rank.current.name}** (LVL ${rank.current.level}) | Trophies: ${unlocked}/${achievements.length}`,
+              `🏆 Rank: **${rank.current.name}** (LVL ${rank.current.level}) | 🔥 ${streakDays}d Streak | Trophies: ${unlocked}/${achievements.length}`,
               `• Crimson Drift Best: ${scores.bestDrift.toLocaleString()}`,
               `• Crimson Rush Best: ${scores.bestRush.toLocaleString()}`,
               `• Crimson Spindle Runs: ${profile.plays.spindle}`,
-              `Play free: https://devil-monarch.github.io/games.html`
+              `Beat my scores: ${buildRivalLink()}`
             ].join("\n");
 
-            const ta = document.createElement("textarea");
-            ta.value = summary;
-            ta.setAttribute("readonly", "");
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            document.body.removeChild(ta);
-            showToast("Arcade stats copied for Discord!");
+            copyTextReliable(summary, "Arcade stats & Rival Link copied for Discord!");
           } catch (_err) {
             showToast("Copy failed — try downloading PNG instead.");
           }
