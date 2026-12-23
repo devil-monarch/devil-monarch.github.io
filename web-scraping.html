@@ -7,6 +7,321 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060913'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23dc2626' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2310b981'%3EAM%3C/text%3E%3C/svg%3E" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* =========================================================================
+       INTERACTIVE WEB SCRAPING SANDBOX & CLICKABLE ARCHITECTURE BLUEPRINT
+       ========================================================================= */
+    .ws-shell {
+      background: rgba(11, 13, 20, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-top: 1px solid rgba(239, 68, 68, 0.42);
+      border-radius: 22px;
+      padding: 1.5rem;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+    }
+
+    .ws-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ws-target-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .ws-pill-btn {
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ws-pill-btn:hover {
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #ffffff;
+    }
+
+    .ws-pill-btn.active {
+      background: rgba(220, 38, 38, 0.22);
+      border-color: #ef4444;
+      color: #fecaca;
+      box-shadow: 0 0 14px rgba(220, 38, 38, 0.25);
+    }
+
+    .ws-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .ws-run-btn {
+      padding: 0.54rem 1.15rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #b91c1c, #dc2626 55%, #ef4444);
+      color: #ffffff;
+      font-family: "Inter", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(220, 38, 38, 0.38);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .ws-run-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .ws-export-btn {
+      padding: 0.5rem 0.88rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .ws-export-btn:hover:not(:disabled) {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.16);
+      color: #a7f3d0;
+    }
+
+    .ws-export-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .ws-split {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .ws-pane {
+      background: #06070d;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .ws-pane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.65rem 0.95rem;
+      background: rgba(255, 255, 255, 0.035);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      color: #94a3b8;
+    }
+
+    .ws-dom-list {
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .ws-dom-card {
+      padding: 0.72rem 0.85rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.025);
+      transition: all 0.22s ease;
+    }
+
+    .ws-dom-card.scanning {
+      border-color: #ef4444;
+      background: rgba(220, 38, 38, 0.18);
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.35);
+      transform: translateX(4px);
+    }
+
+    .ws-dom-card.scraped {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    .ws-dom-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .ws-dom-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.35rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.66rem;
+      color: #94a3b8;
+    }
+
+    .ws-sel-tag {
+      padding: 0.12rem 0.42rem;
+      border-radius: 5px;
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+    }
+
+    .ws-selector-bar {
+      padding: 0.65rem 0.95rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      color: #a5f3fc;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .ws-table-scroll {
+      overflow-x: auto;
+      padding: 0.65rem;
+    }
+
+    .ws-table-scroll table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+    }
+
+    .ws-table-scroll th {
+      text-align: left;
+      padding: 0.55rem 0.65rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.66rem;
+      color: #fca5a5;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .ws-table-scroll td {
+      padding: 0.55rem 0.65rem;
+      color: #e2e8f0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .ws-row-enter {
+      animation: wsRowFade 0.28s ease;
+    }
+
+    @keyframes wsRowFade {
+      from { opacity: 0; transform: translateY(6px); background: rgba(220, 38, 38, 0.2); }
+      to { opacity: 1; transform: translateY(0); background: transparent; }
+    }
+
+    /* --- CLICKABLE SYSTEM ARCHITECTURE BLUEPRINT --- */
+    .arch-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .arch-node {
+      flex: 1 1 135px;
+      padding: 0.85rem 0.9rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+      color: #e2e8f0;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .arch-node:hover {
+      border-color: rgba(239, 68, 68, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .arch-node.active {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.22), rgba(15, 17, 26, 0.95));
+      border-color: #ef4444;
+      box-shadow: 0 0 22px rgba(220, 38, 38, 0.28);
+    }
+
+    .arch-node-step {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.62rem;
+      color: #f87171;
+      margin-bottom: 0.2rem;
+    }
+
+    .arch-node-name {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .arch-arrow {
+      font-family: "JetBrains Mono", monospace;
+      color: #ef4444;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .arch-inspector {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 1.15rem;
+      padding: 1.15rem;
+      border-radius: 16px;
+      background: #06070d;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .arch-code {
+      margin: 0;
+      padding: 0.9rem;
+      border-radius: 12px;
+      background: #0b0d16;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      line-height: 1.55;
+      color: #a5f3fc;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    @media (max-width: 860px) {
+      .ws-split,
+      .arch-inspector {
+        grid-template-columns: 1fr;
+      }
+      .arch-arrow {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body class="cinematic-body">
   <div class="cursor-dot" id="cursorDot"></div>
@@ -26,6 +341,7 @@
         <a href="discord-bots.html">Discord Bots</a>
         <a href="web-scraping.html" class="active">Web Scraping</a>
         <a href="ui-ux.html">UI/UX</a>
+        <a href="ai-lab.html">AI Lab</a>
         <a href="studio.html">Studio</a>
         <a href="games.html">Games</a>
         <a href="index.html#contact">Contact</a>
@@ -38,6 +354,7 @@
       <a href="discord-bots.html" onclick="closeMobileMenu()">Discord Bots</a>
       <a href="web-scraping.html" class="active" onclick="closeMobileMenu()">Web Scraping</a>
       <a href="ui-ux.html" onclick="closeMobileMenu()">UI/UX</a>
+      <a href="ai-lab.html" onclick="closeMobileMenu()">AI Lab</a>
       <a href="studio.html" onclick="closeMobileMenu()">Studio</a>
       <a href="games.html" onclick="closeMobileMenu()">Games</a>
       <a href="index.html#contact" onclick="closeMobileMenu()">Contact</a>
@@ -77,31 +394,103 @@
   </header>
 
   <main class="container" style="position: relative; z-index: 4;">
-    <!-- Sample Output Preview -->
+    <!-- 01: Interactive Live DOM-to-CSV Web Scraping Sandbox -->
     <section class="reveal">
       <div class="section-head">
         <div>
-          <div class="section-label">01 // Clean Output Example</div>
-          <h2>From Raw Webpages to Ready-to-Use Data</h2>
+          <div class="section-label">01 // Interactive Scraping Sandbox</div>
+          <h2>Live DOM-to-CSV / JSON Extractor</h2>
         </div>
       </div>
-      <div class="data-table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Product_Name</th>
-              <th>Category</th>
-              <th>Price_USD</th>
-              <th>Rating</th>
-              <th>Stock_Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Mechanical Keyboard 75%</td><td>Peripherals</td><td>$89.99</td><td>4.8 (312)</td><td>In Stock</td></tr>
-            <tr><td>USB-C Docking Station</td><td>Accessories</td><td>$49.50</td><td>4.6 (184)</td><td>In Stock</td></tr>
-            <tr><td>27" 144Hz IPS Monitor</td><td>Displays</td><td>$219.00</td><td>4.9 (520)</td><td>Low Stock</td></tr>
-          </tbody>
-        </table>
+
+      <div class="ws-shell">
+        <div class="ws-toolbar">
+          <div class="ws-target-pills" role="tablist" aria-label="Choose mock scraping target">
+            <button type="button" class="ws-pill-btn active" data-ws-target="ecommerce">E-Commerce Store</button>
+            <button type="button" class="ws-pill-btn" data-ws-target="jobs">Tech Job Board</button>
+            <button type="button" class="ws-pill-btn" data-ws-target="crypto">Crypto Prices</button>
+          </div>
+          <div class="ws-action-row">
+            <button type="button" class="ws-run-btn" id="wsRunBtn">▶ Run Live Scraper</button>
+            <button type="button" class="ws-export-btn" id="wsDownloadCsvBtn" disabled>Download .CSV</button>
+            <button type="button" class="ws-export-btn" id="wsDownloadJsonBtn" disabled>Download .JSON</button>
+          </div>
+        </div>
+
+        <div class="ws-split">
+          <!-- Left: Simulated Target Webpage DOM -->
+          <div class="ws-pane">
+            <div class="ws-pane-head">
+              <span id="wsMockUrl">https://store.demo/catalog?page=1</span>
+              <span id="wsDomStatus" style="color:#6ee7b7;">DOM Ready</span>
+            </div>
+            <div class="ws-dom-list" id="wsDomList"></div>
+            <div class="ws-selector-bar" id="wsSelectorBar">Active CSS Selector: waiting for run...</div>
+          </div>
+
+          <!-- Right: Live Pandas-Cleaned Output Table -->
+          <div class="ws-pane">
+            <div class="ws-pane-head">
+              <span>Structured Dataset Preview</span>
+              <span id="wsRowCounter" style="color:#fde68a;">0 rows extracted</span>
+            </div>
+            <div class="ws-table-scroll">
+              <table>
+                <thead id="wsTableHead"></thead>
+                <tbody id="wsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: Clickable System Architecture Blueprint -->
+    <section class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-label">02 // Architecture Blueprint</div>
+          <h2>Click Any Pipeline Stage to Inspect</h2>
+        </div>
+      </div>
+
+      <div class="ws-shell">
+        <div class="arch-flow" id="wsArchFlow">
+          <button type="button" class="arch-node active" data-arch="target">
+            <span class="arch-node-step">NODE 01</span>
+            <span class="arch-node-name">Target Website</span>
+          </button>
+          <span class="arch-arrow" aria-hidden="true">→</span>
+          <button type="button" class="arch-node" data-arch="extractor">
+            <span class="arch-node-step">NODE 02</span>
+            <span class="arch-node-name">Playwright / BS4</span>
+          </button>
+          <span class="arch-arrow" aria-hidden="true">→</span>
+          <button type="button" class="arch-node" data-arch="pandas">
+            <span class="arch-node-step">NODE 03</span>
+            <span class="arch-node-name">Pandas Cleaner</span>
+          </button>
+          <span class="arch-arrow" aria-hidden="true">→</span>
+          <button type="button" class="arch-node" data-arch="export">
+            <span class="arch-node-step">NODE 04</span>
+            <span class="arch-node-name">CSV / Sheets Export</span>
+          </button>
+          <span class="arch-arrow" aria-hidden="true">→</span>
+          <button type="button" class="arch-node" data-arch="schedule">
+            <span class="arch-node-step">NODE 05</span>
+            <span class="arch-node-name">Cron &amp; Alerts</span>
+          </button>
+        </div>
+
+        <div class="arch-inspector">
+          <div>
+            <span id="wsArchBadge" class="ws-sel-tag" style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;">STAGE 01 // RECONNAISSANCE</span>
+            <h3 id="wsArchTitle" style="margin:0.55rem 0 0.45rem;font-size:1.12rem;color:#fff;">Structure Audit &amp; Rate-Limit Respect</h3>
+            <p id="wsArchDesc" style="margin:0 0 0.85rem;font-size:0.86rem;line-height:1.6;color:#94a3b8;"></p>
+            <div id="wsArchMeta" style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:#6ee7b7;"></div>
+          </div>
+          <pre class="arch-code" id="wsArchCode"></pre>
+        </div>
       </div>
     </section>
 
@@ -109,7 +498,7 @@
     <section class="reveal">
       <div class="section-head">
         <div>
-          <div class="section-label">02 // Packages</div>
+          <div class="section-label">03 // Packages</div>
           <h2>Scraping &amp; Automation Tiers</h2>
         </div>
       </div>
@@ -182,5 +571,270 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="script.js"></script>
   <script src="concierge.js" defer></script>
+
+  <!-- Interactive Web Scraping Sandbox & Architecture Blueprint Logic -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------------------------------------------------------------------
+         1. LIVE DOM-TO-CSV / JSON SCRAPING SANDBOX
+         --------------------------------------------------------------------- */
+      const TARGETS = {
+        ecommerce: {
+          url: "https://store.demo/catalog?page=1",
+          selector: "article.product-card → [.title, .cat, .price, .stock]",
+          columns: ["Product_Name", "Category", "Price_USD", "Stock_Status"],
+          rows: [
+            ["Mechanical Keyboard 75%", "Peripherals", "$89.99", "In Stock"],
+            ["USB-C 100W Docking Hub", "Accessories", "$49.50", "In Stock"],
+            ["27\" 144Hz IPS Monitor", "Displays", "$219.00", "Low Stock"],
+            ["Ergonomic Wireless Mouse", "Peripherals", "$39.00", "In Stock"],
+            ["Noise-Canceling Studio Mic", "Audio", "$119.00", "In Stock"]
+          ]
+        },
+        jobs: {
+          url: "https://boards.demo/remote-engineering",
+          selector: "div.job-listing → [h3.role, .company, .salary, .mode]",
+          columns: ["Role_Title", "Company", "Comp_Range", "Work_Mode"],
+          rows: [
+            ["Python Automation Engineer", "NovaStack", "$75k–$95k", "Remote"],
+            ["Junior AI / ML Developer", "Orbit Labs", "$68k–$88k", "Remote"],
+            ["Backend Discord Systems Dev", "PulseGG", "$60k–$82k", "Hybrid"],
+            ["Data Pipeline Specialist", "Veridian AI", "$85k–$110k", "Remote"],
+            ["UI/UX Systems Designer", "Kuro Studio", "$65k–$85k", "Remote"]
+          ]
+        },
+        crypto: {
+          url: "https://markets.demo/api/v2/spot-tickers",
+          selector: "tr.ticker-row → [.symbol, .price, .change24h, .volume]",
+          columns: ["Asset", "Spot_USD", "24h_Delta", "Volume_24h"],
+          rows: [
+            ["BTC / USDT", "$96,420.10", "+2.84%", "$34.2B"],
+            ["ETH / USDT", "$3,418.55", "+1.92%", "$18.7B"],
+            ["SOL / USDT", "$218.40", "+5.14%", "$6.9B"],
+            ["LINK / USDT", "$24.85", "+3.20%", "$1.1B"],
+            ["AVAX / USDT", "$42.10", "-0.65%", "$890M"]
+          ]
+        }
+      };
+
+      let currentTarget = "ecommerce";
+      let extractedRows = [];
+      let isScraping = false;
+      let scrapeTimers = [];
+
+      function clearScrapeTimers() {
+        scrapeTimers.forEach((id) => clearTimeout(id));
+        scrapeTimers = [];
+      }
+
+      const domList = document.getElementById("wsDomList");
+      const mockUrlEl = document.getElementById("wsMockUrl");
+      const domStatusEl = document.getElementById("wsDomStatus");
+      const selectorBar = document.getElementById("wsSelectorBar");
+      const tableHead = document.getElementById("wsTableHead");
+      const tableBody = document.getElementById("wsTableBody");
+      const rowCounter = document.getElementById("wsRowCounter");
+      const runBtn = document.getElementById("wsRunBtn");
+      const csvBtn = document.getElementById("wsDownloadCsvBtn");
+      const jsonBtn = document.getElementById("wsDownloadJsonBtn");
+
+      function renderMockTarget(key) {
+        clearScrapeTimers();
+        currentTarget = key;
+        extractedRows = [];
+        isScraping = false;
+        const cfg = TARGETS[key];
+        mockUrlEl.textContent = cfg.url;
+        domStatusEl.textContent = "DOM Ready";
+        selectorBar.textContent = "CSS Selector: " + cfg.selector;
+        rowCounter.textContent = "0 rows extracted";
+        if (runBtn) runBtn.textContent = "▶ Run Live Scraper";
+        csvBtn.disabled = true;
+        jsonBtn.disabled = true;
+
+        domList.innerHTML = "";
+        cfg.rows.forEach((r, idx) => {
+          const card = document.createElement("div");
+          card.className = "ws-dom-card";
+          card.id = "wsDomCard-" + idx;
+          card.innerHTML = `
+            <div class="ws-dom-title">${r[0]}</div>
+            <div class="ws-dom-meta">
+              <span class="ws-sel-tag">${cfg.columns[1]}: ${r[1]}</span>
+              <span class="ws-sel-tag">${cfg.columns[2]}: ${r[2]}</span>
+              <span class="ws-sel-tag">${cfg.columns[3]}: ${r[3]}</span>
+            </div>
+          `;
+          domList.appendChild(card);
+        });
+
+        tableHead.innerHTML = "<tr>" + cfg.columns.map((c) => `<th>${c}</th>`).join("") + "</tr>";
+        tableBody.innerHTML = `<tr><td colspan="${cfg.columns.length}" style="color:#64748b;font-family:'JetBrains Mono',monospace;padding:1.2rem 0.65rem;">Click "Run Live Scraper" to extract &amp; deduplicate rows...</td></tr>`;
+      }
+
+      function runLiveScrape() {
+        if (isScraping) return;
+        clearScrapeTimers();
+        const cfg = TARGETS[currentTarget];
+        isScraping = true;
+        extractedRows = [];
+        tableBody.innerHTML = "";
+        csvBtn.disabled = true;
+        jsonBtn.disabled = true;
+        runBtn.textContent = "Scraping DOM...";
+        domStatusEl.textContent = "Scanning...";
+
+        document.querySelectorAll(".ws-dom-card").forEach((c) => c.classList.remove("scanning", "scraped"));
+
+        cfg.rows.forEach((row, idx) => {
+          const outerId = setTimeout(() => {
+            const card = document.getElementById("wsDomCard-" + idx);
+            if (card) card.classList.add("scanning");
+            selectorBar.textContent = `Parsing node [${idx + 1}/${cfg.rows.length}] → ${cfg.selector}`;
+
+            const innerId = setTimeout(() => {
+              if (card) {
+                card.classList.remove("scanning");
+                card.classList.add("scraped");
+              }
+              extractedRows.push(row);
+              const tr = document.createElement("tr");
+              tr.className = "ws-row-enter";
+              tr.innerHTML = row.map((cell) => `<td>${cell}</td>`).join("");
+              tableBody.appendChild(tr);
+              rowCounter.textContent = `${extractedRows.length} / ${cfg.rows.length} rows extracted`;
+
+              if (idx === cfg.rows.length - 1) {
+                isScraping = false;
+                runBtn.textContent = "▶ Re-Run Scraper";
+                domStatusEl.textContent = "200 OK • Cleaned";
+                selectorBar.textContent = "Pandas deduplication complete — ready for .CSV / .JSON export!";
+                csvBtn.disabled = false;
+                jsonBtn.disabled = false;
+              }
+            }, 190);
+            scrapeTimers.push(innerId);
+          }, idx * 320);
+          scrapeTimers.push(outerId);
+        });
+      }
+
+      function triggerDownload(filename, content, mime) {
+        try {
+          const blob = new Blob([content], { type: mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } catch (err) {
+          console.error("Export error:", err);
+        }
+      }
+
+      document.querySelectorAll("[data-ws-target]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-ws-target]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderMockTarget(btn.getAttribute("data-ws-target"));
+        });
+      });
+
+      if (runBtn) runBtn.addEventListener("click", runLiveScrape);
+
+      if (csvBtn) {
+        csvBtn.addEventListener("click", () => {
+          const cfg = TARGETS[currentTarget];
+          const esc = (v) => `"${String(v).replace(/"/g, '""')}"`;
+          const csv = [cfg.columns.map(esc).join(","), ...extractedRows.map((r) => r.map(esc).join(","))].join("\n");
+          triggerDownload(`avinaba-scrape-${currentTarget}.csv`, csv, "text/csv;charset=utf-8");
+        });
+      }
+
+      if (jsonBtn) {
+        jsonBtn.addEventListener("click", () => {
+          const cfg = TARGETS[currentTarget];
+          const objects = extractedRows.map((r) => {
+            const o = {};
+            cfg.columns.forEach((col, i) => { o[col] = r[i]; });
+            return o;
+          });
+          triggerDownload(`avinaba-scrape-${currentTarget}.json`, JSON.stringify(objects, null, 2), "application/json");
+        });
+      }
+
+      renderMockTarget("ecommerce");
+
+      /* ---------------------------------------------------------------------
+         2. CLICKABLE SYSTEM ARCHITECTURE BLUEPRINT (SCRAPING PIPELINE)
+         --------------------------------------------------------------------- */
+      const ARCH_NODES = {
+        target: {
+          badge: "STAGE 01 // RECONNAISSANCE",
+          title: "Target Audit & Network Inspection",
+          desc: "Inspects DOM selectors, pagination parameters, hidden XHR/JSON APIs, and robots.txt rules first—so we pick the fastest, cleanest extraction strategy before writing code.",
+          meta: "Latency Target: <300ms per page • Public Data Only",
+          code: `# Check if target exposes a clean JSON API before launching browser\nimport httpx\n\nresp = httpx.get("https://api.target.com/catalog?page=1",\n                 headers={"User-Agent": "AvinabaScraper/2.0"}, timeout=15)\nresp.raise_for_status()\npayload = resp.json()`
+        },
+        extractor: {
+          badge: "STAGE 02 // EXTRACTION ENGINE",
+          title: "BeautifulSoup4 (Static) or Playwright (Dynamic JS)",
+          desc: "Lightweight HTML pages are parsed with BeautifulSoup + lxml for blazing speed. Infinite-scroll React/Next.js storefronts run inside headless Playwright with smart waits and retries.",
+          meta: "Auto-Retries: Exponential Backoff • Selector Resilient",
+          code: `from playwright.sync_api import sync_playwright\n\nwith sync_playwright() as p:\n    page = p.chromium.launch(headless=True).new_page()\n    page.goto(url, wait_until="networkidle")\n    cards = page.locator("article.product-card").all()\n    rows = [parse_card(c) for c in cards]`
+        },
+        pandas: {
+          badge: "STAGE 03 // DATA HYGIENE",
+          title: "Pandas Cleaning, Typing & Deduplication",
+          desc: "Raw scraped strings are normalized with Pandas—stripping whitespace, casting currency strings to floats, removing duplicate SKUs, and validating every required column.",
+          meta: "Zero Duplicate Rows • Schema-Validated Output",
+          code: `import pandas as pd\n\ndf = pd.DataFrame(rows)\ndf["price_usd"] = df["price"].str.replace(r"[^0-9.]", "", regex=True).astype(float)\ndf = df.drop_duplicates(subset=["product_name"]).reset_index(drop=True)`
+        },
+        export: {
+          badge: "STAGE 04 // DELIVERY",
+          title: "Excel (.xlsx), CSV, JSON & Google Sheets Sync",
+          desc: "Exports cleanly formatted Excel workbooks with auto-fitted column widths, lightweight CSV/JSON feeds, or pushes live rows straight into your Google Sheet via gspread.",
+          meta: "Ready for Pivot Tables, CRM Import & BI Dashboards",
+          code: `# Export multi-format deliverables automatically\ndf.to_excel("clean_dataset.xlsx", index=False)\ndf.to_csv("clean_dataset.csv", index=False)\ndf.to_json("clean_dataset.json", orient="records", indent=2)`
+        },
+        schedule: {
+          badge: "STAGE 05 // AUTOMATION",
+          title: "Scheduled Cron Runs & Discord / Email Alerts",
+          desc: "Runs daily or hourly via GitHub Actions or cloud cron, diffing new prices or job listings against yesterday's snapshot and pinging your Discord webhook immediately.",
+          meta: "Hands-Free Monitoring • Zero Manual Re-Runs",
+          code: `# Post price-drop alerts directly to Discord Webhook\nimport httpx\n\nif new_price < target_threshold:\n    httpx.post(WEBHOOK_URL, json={\n        "content": f"🔥 Price Drop: {title} is now \${new_price}!"\n    })`
+        }
+      };
+
+      const archBadge = document.getElementById("wsArchBadge");
+      const archTitle = document.getElementById("wsArchTitle");
+      const archDesc = document.getElementById("wsArchDesc");
+      const archMeta = document.getElementById("wsArchMeta");
+      const archCode = document.getElementById("wsArchCode");
+
+      function selectArchNode(key) {
+        const d = ARCH_NODES[key];
+        if (!d) return;
+        archBadge.textContent = d.badge;
+        archTitle.textContent = d.title;
+        archDesc.textContent = d.desc;
+        archMeta.textContent = d.meta;
+        archCode.textContent = d.code;
+        document.querySelectorAll("#wsArchFlow .arch-node").forEach((n) => {
+          n.classList.toggle("active", n.getAttribute("data-arch") === key);
+        });
+      }
+
+      document.querySelectorAll("#wsArchFlow .arch-node").forEach((btn) => {
+        btn.addEventListener("click", () => selectArchNode(btn.getAttribute("data-arch")));
+      });
+
+      selectArchNode("target");
+    })();
+  </script>
 </body>
 </html>
