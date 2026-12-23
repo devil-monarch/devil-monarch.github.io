@@ -10,6 +10,10 @@
 (function () {
   "use strict";
 
+  if (typeof window === "undefined" || typeof document === "undefined") {
+    return;
+  }
+
   const EMAIL = "avinaba.maity0@gmail.com";
   const FIVERR_URL = "https://www.fiverr.com/s/L3vgPRa";
   const GITHUB_URL = "https://github.com/devil-monarch";
@@ -940,6 +944,7 @@
             <button type="button" class="am-term-chip" data-tcmd="ls projects">ls projects</button>
             <button type="button" class="am-term-chip" data-tcmd="cat skills.json">cat skills.json</button>
             <button type="button" class="am-term-chip" data-tcmd="open ai-lab">open ai-lab</button>
+            <button type="button" class="am-term-chip" data-tcmd="open systems-lab">open systems-lab</button>
             <button type="button" class="am-term-chip" data-tcmd="play rush">play rush</button>
             <button type="button" class="am-term-chip" data-tcmd="sudo hire">sudo hire</button>
           </div>
@@ -1126,7 +1131,7 @@
             "  ls projects      -> List interactive pages, bots & systems projects",
             "  cat skills.json  -> Dump structured JSON of technical skills",
             "  play drift|spindle|rush -> Launch any Crimson Arcade browser game",
-            "  open ai-lab|studio|bots|scraping|uiux -> Navigate to page",
+            "  open ai-lab|systems-lab|studio|bots|scraping|uiux -> Navigate to page",
             "  book             -> Download 1-click Discovery Call (.ics)",
             "  sudo hire        -> Recruiter & freelance fast-track",
             "  clear / exit     -> Clear terminal or close shell"
