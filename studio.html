@@ -64,11 +64,12 @@
         </span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-400" aria-label="Primary">
+      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-zinc-400" aria-label="Primary">
         <a href="index.html" class="hover:text-white transition">Home</a>
         <a href="discord-bots.html" class="hover:text-white transition">Discord Bots</a>
         <a href="web-scraping.html" class="hover:text-white transition">Web Scraping</a>
         <a href="ui-ux.html" class="hover:text-white transition">UI/UX</a>
+        <a href="ai-lab.html" class="hover:text-white transition">AI Lab</a>
         <a href="studio.html" class="text-white px-3 py-1.5 rounded-full bg-red-600/15 border border-red-500/40" aria-current="page">Client Studio</a>
         <a href="games.html" class="hover:text-white transition">Games</a>
       </nav>
@@ -92,6 +93,7 @@
       <a href="discord-bots.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Discord Bots</a>
       <a href="web-scraping.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Web Scraping</a>
       <a href="ui-ux.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">UI/UX</a>
+      <a href="ai-lab.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">AI Lab</a>
       <a href="studio.html" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-red-400 bg-red-600/10 border border-red-500/25">Client Studio (Active)</a>
       <a href="games.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Games</a>
     </div>
@@ -373,6 +375,7 @@
       <span>© 2026 Avinaba Maity // Devil-Monarch Client Studio</span>
       <div class="flex items-center gap-5">
         <a href="index.html" class="hover:text-zinc-200 transition">Portfolio</a>
+        <a href="ai-lab.html" class="hover:text-zinc-200 transition">AI Lab</a>
         <a href="games.html" class="hover:text-zinc-200 transition">Games Arcade</a>
         <a href="mailto:avinaba.maity0@gmail.com" class="hover:text-zinc-200 transition">Email</a>
       </div>
@@ -428,7 +431,7 @@
           document.execCommand("copy");
           document.body.removeChild(ta);
           showToast(successMsg);
-        } catch {
+        } catch (_err) {
           showToast("Copy unavailable — please select text manually.");
         }
       }
@@ -790,7 +793,7 @@
             slashLabel: "/music",
             color: "#ef4444",
             title: `🎵 Now Playing — ${t.title}`,
-            desc: `Artist: **${t.artist}** • Status: <span class="text-emerald-400 font-mono">PLAYING</span><br/><span class="font-mono text-red-300">▰▰▰▰▰▱▱▱▱▱</span> <span class="font-mono text-zinc-400">01:18 / ${t.len}</span>`,
+            desc: `Artist: <strong>${t.artist}</strong> • Status: <span class="text-emerald-400 font-mono">PLAYING</span><br/><span class="font-mono text-red-300">▰▰▰▰▰▱▱▱▱▱</span> <span class="font-mono text-zinc-400">01:18 / ${t.len}</span>`,
             fields: [
               { name: "Voice Channel", value: "🔊 Lounge #1" },
               { name: "Audio Bitrate", value: "Opus 128kbps" }
@@ -801,7 +804,7 @@
                 onClick: ({ btn, descEl }) => {
                   paused = !paused;
                   btn.textContent = paused ? "▶ Resume" : "⏸ Pause";
-                  descEl.innerHTML = `Artist: **${t.artist}** • Status: <span class="${paused ? "text-amber-300" : "text-emerald-400"} font-mono">${paused ? "PAUSED" : "PLAYING"}</span><br/><span class="font-mono text-red-300">▰▰▰▰▰▱▱▱▱▱</span> <span class="font-mono text-zinc-400">01:18 / ${t.len}</span>`;
+                  descEl.innerHTML = `Artist: <strong>${t.artist}</strong> • Status: <span class="${paused ? "text-amber-300" : "text-emerald-400"} font-mono">${paused ? "PAUSED" : "PLAYING"}</span><br/><span class="font-mono text-red-300">▰▰▰▰▰▱▱▱▱▱</span> <span class="font-mono text-zinc-400">01:18 / ${t.len}</span>`;
                 }
               },
               {
