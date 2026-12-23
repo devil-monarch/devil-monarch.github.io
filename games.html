@@ -62,11 +62,12 @@
       </a>
 
       <!-- Desktop Links -->
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-400" aria-label="Primary">
+      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-zinc-400" aria-label="Primary">
         <a href="index.html" class="hover:text-white transition">Home</a>
         <a href="discord-bots.html" class="hover:text-white transition">Discord Bots</a>
         <a href="web-scraping.html" class="hover:text-white transition">Web Scraping</a>
         <a href="ui-ux.html" class="hover:text-white transition">UI/UX</a>
+        <a href="ai-lab.html" class="hover:text-white transition">AI Lab</a>
         <a href="studio.html" class="hover:text-white transition">Client Studio</a>
         <a href="games.html" class="text-white px-3 py-1.5 rounded-full bg-red-600/15 border border-red-500/40" aria-current="page">Games</a>
       </nav>
@@ -96,6 +97,7 @@
       <a href="discord-bots.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Discord Bots</a>
       <a href="web-scraping.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Web Scraping</a>
       <a href="ui-ux.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">UI/UX</a>
+      <a href="ai-lab.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">AI Lab</a>
       <a href="studio.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Client Studio (Estimator &amp; Bot Demo)</a>
       <a href="games.html" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-red-400 bg-red-600/10 border border-red-500/25">Games (Active)</a>
     </div>
@@ -351,14 +353,10 @@
             <path d="M300 150 A68 68 0 0 1 300 258" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
             <!-- Kaelis Silhouette (Cloak + Crescent Horned Ivory Mask + Needle) -->
             <g transform="translate(228 212)">
-              <!-- Crimson Cloak -->
               <path d="M-8 -16 Q-55 -8 -84 22 Q-42 30 10 22 Z" fill="#b91c1c" stroke="#fda4af" stroke-width="1.5" />
-              <!-- Tunic -->
               <path d="M-8 -12 L8 -12 L20 22 Q0 28 -20 22 Z" fill="#dc2626" />
-              <!-- Bone Needle -->
               <line x1="-24" y1="4" x2="66" y2="-10" stroke="#efe9dc" stroke-width="3.5" stroke-linecap="round" />
               <circle cx="-28" cy="5" r="5" fill="none" stroke="#fda4af" stroke-width="2" />
-              <!-- Ivory Crescent-Horned Mask -->
               <path d="M-15 -42 Q-20 -20 -14 -12 Q-4 -4 8 -5 Q18 -8 16 -20 Q15 -32 8 -44 Q2 -30 -3 -28 Q-9 -30 -15 -42 Z" fill="#efe9dc" stroke="#991b1b" stroke-width="1.5" />
               <ellipse cx="8" cy="-18" rx="3" ry="4.5" fill="#06070c" />
               <ellipse cx="-2" cy="-18" rx="2.5" ry="4" fill="#06070c" />
@@ -438,18 +436,15 @@
               </linearGradient>
             </defs>
             <rect width="640" height="360" fill="url(#crSky)" />
-            <!-- Horizon Blood Moon -->
             <circle cx="320" cy="118" r="88" fill="url(#crMoon)" />
             <circle cx="320" cy="118" r="46" fill="#ef4444" />
             <circle cx="320" cy="118" r="38" fill="#fca5a5" />
-            <!-- Distant Gothic Skyline -->
             <g fill="#0a0b12">
               <rect x="24" y="96" width="46" height="140" />
               <rect x="86" y="130" width="38" height="110" />
               <rect x="518" y="118" width="42" height="125" />
               <rect x="572" y="84" width="48" height="156" />
             </g>
-            <!-- Perspective 3-Lane Obsidian Sky-Bridge -->
             <polygon points="256,188 384,188 610,360 30,360" fill="url(#crRoad)" />
             <g stroke="#ef4444" stroke-linecap="round">
               <line x1="256" y1="188" x2="30" y2="360" stroke-width="5" />
@@ -457,26 +452,22 @@
               <line x1="298" y1="188" x2="225" y2="360" stroke-width="2.5" stroke-opacity="0.65" />
               <line x1="342" y1="188" x2="415" y2="360" stroke-width="2.5" stroke-opacity="0.65" />
             </g>
-            <!-- Torii Viaduct Arch -->
             <g fill="#161824" stroke="#991b1b" stroke-width="2">
               <rect x="148" y="96" width="18" height="190" />
               <rect x="474" y="96" width="18" height="190" />
               <rect x="116" y="82" width="408" height="20" fill="#991b1b" />
               <rect x="136" y="116" width="368" height="10" />
             </g>
-            <!-- Incoming Sky-Tram on Right Lane -->
             <g>
               <polygon points="354,196 426,196 462,262 368,262" fill="#181b28" stroke="#ef4444" stroke-width="2" />
               <rect x="380" y="238" width="22" height="10" rx="3" fill="#fef08a" />
               <rect x="424" y="238" width="22" height="10" rx="3" fill="#fef08a" />
             </g>
-            <!-- Glowing Blood Shards Line on Center Lane -->
             <g fill="#f59e0b" stroke="#fde68a" stroke-width="1.5">
               <polygon points="320,204 328,214 320,224 312,214" />
               <polygon points="320,236 330,248 320,260 310,248" />
               <polygon points="320,274 332,288 320,302 308,288" />
             </g>
-            <!-- Sprinting Cyber-Shinobi Runner Silhouette & Scarf -->
             <g transform="translate(245 278)">
               <path d="M-8,-22 Q-52,-12 -86,-26 Q-48,-2 -10,-6 Z" fill="#dc2626" />
               <circle cx="0" cy="-34" r="11" fill="#262b3a" stroke="#ef4444" stroke-width="2" />
@@ -545,15 +536,15 @@
         <span class="font-mono text-xs uppercase tracking-widest text-red-400">Built by Avinaba Maity</span>
         <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">Want a custom web prototype, UI/UX, or Python bot?</h3>
         <p class="text-sm text-zinc-400 mt-1.5 max-w-xl">
-          Test my live Discord Bot Simulator, estimate your custom project scope &amp; timeline in seconds, or explore my full portfolio.
+          Test my live Discord Bot Simulator, estimate your custom project scope &amp; timeline in seconds, or explore my interactive AI &amp; ML Mini-Lab.
         </p>
       </div>
       <div class="flex flex-wrap gap-3 shrink-0">
         <a href="studio.html" class="px-5 py-3 rounded-full bg-gradient-to-r from-red-700 to-red-500 hover:brightness-110 text-sm font-bold text-white shadow-lg shadow-red-600/25 transition">
           Quote Estimator &amp; Bot Demo →
         </a>
-        <a href="index.html" class="px-5 py-3 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-sm font-semibold text-white transition">
-          View Portfolio
+        <a href="ai-lab.html" class="px-5 py-3 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-sm font-semibold text-white transition">
+          AI &amp; ML Lab
         </a>
         <a href="https://github.com/devil-monarch" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full bg-white text-obsidian hover:bg-zinc-200 text-sm font-bold transition">
           GitHub ↗
@@ -570,6 +561,7 @@
         <a href="crimson_drift.html" class="hover:text-zinc-200 transition">Crimson Drift</a>
         <a href="crimson_spindle.html" class="hover:text-zinc-200 transition">Crimson Spindle</a>
         <a href="crimson_rush.html" class="hover:text-zinc-200 transition">Crimson Rush</a>
+        <a href="ai-lab.html" class="hover:text-zinc-200 transition">AI Lab</a>
         <a href="studio.html" class="hover:text-zinc-200 transition">Client Studio</a>
         <a href="index.html" class="hover:text-zinc-200 transition">Home</a>
       </div>
@@ -720,7 +712,7 @@
             if (this.active) this.stop();
             else this.start();
             return this.active;
-          } catch {
+          } catch (_err) {
             return false;
           }
         }
@@ -733,7 +725,6 @@
           this.masterGain.gain.exponentialRampToValueAtTime(0.18, now + 0.9);
           this.masterGain.connect(this.ctx.destination);
 
-          // Deep Dark-Synth Obsidian Drone (C2 + G2 through warm lowpass filter)
           const lp = this.ctx.createBiquadFilter();
           lp.type = "lowpass";
           lp.frequency.setValueAtTime(240, now);
@@ -744,8 +735,8 @@
           this.droneOsc2 = this.ctx.createOscillator();
           this.droneOsc1.type = "sawtooth";
           this.droneOsc2.type = "triangle";
-          this.droneOsc1.frequency.setValueAtTime(65.41, now); // C2
-          this.droneOsc2.frequency.setValueAtTime(98.0, now);  // G2
+          this.droneOsc1.frequency.setValueAtTime(65.41, now);
+          this.droneOsc2.frequency.setValueAtTime(98.0, now);
           const dGain = this.ctx.createGain();
           dGain.gain.value = 0.22;
           this.droneOsc1.connect(dGain);
@@ -754,7 +745,6 @@
           this.droneOsc1.start(now);
           this.droneOsc2.start(now);
 
-          // Atmospheric Dark Pentatonic Arpeggio
           const notes = [261.63, 311.13, 392.0, 466.16, 523.25, 392.0, 311.13, 293.66];
           this.step = 0;
           this.arpInterval = setInterval(() => {
@@ -801,12 +791,12 @@
               this.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
             }
             setTimeout(() => {
-              try { if (this.droneOsc1) this.droneOsc1.stop(); } catch {}
-              try { if (this.droneOsc2) this.droneOsc2.stop(); } catch {}
+              try { if (this.droneOsc1) this.droneOsc1.stop(); } catch (_e) {}
+              try { if (this.droneOsc2) this.droneOsc2.stop(); } catch (_e) {}
               this.droneOsc1 = null;
               this.droneOsc2 = null;
             }, 280);
-          } catch {}
+          } catch (_err) {}
         }
 
         playHover() {
@@ -861,7 +851,6 @@
         });
       }
 
-      // Attach subtle audio feedback to interactive UI controls when synth is enabled
       document.querySelectorAll("button, a.game-card, .filter-btn, .open-modal-btn").forEach((el) => {
         el.addEventListener("mouseenter", () => synth.playHover());
         el.addEventListener("click", () => synth.playClick(false));
@@ -902,7 +891,7 @@
             plays: { ...fallback.plays, ...(parsed.plays || {}) },
             playtimeSec: { ...fallback.playtimeSec, ...(parsed.playtimeSec || {}) }
           };
-        } catch {
+        } catch (_err) {
           return fallback;
         }
       }
@@ -910,7 +899,7 @@
       function saveProfile(p) {
         try {
           localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
-        } catch {}
+        } catch (_err) {}
       }
 
       function readArcadeScores() {
@@ -919,7 +908,7 @@
         try {
           bestDrift = parseInt(localStorage.getItem("crimson_drift_best_v1") || "0", 10) || 0;
           bestRush = parseInt(localStorage.getItem("crimson_rush_best_v1") || "0", 10) || 0;
-        } catch {}
+        } catch (_err) {}
         return { bestDrift, bestRush };
       }
 
@@ -1008,7 +997,6 @@
 
       let profile = loadProfile();
 
-      // Credit elapsed session playtime when player returns from a game
       function settlePendingSession() {
         if (profile.pendingSession && profile.pendingSession.id && profile.pendingSession.startedAt) {
           const elapsed = Math.floor((Date.now() - profile.pendingSession.startedAt) / 1000);
@@ -1037,7 +1025,6 @@
         const achievements = computeAchievements(profile, scores);
         const rank = getRankState(profile, scores, achievements);
 
-        // Update individual best score chips on cards
         const driftBadge = document.getElementById("driftBestBadge");
         if (driftBadge && scores.bestDrift > 0) {
           driftBadge.textContent = `BEST: ${scores.bestDrift.toLocaleString()}`;
@@ -1049,7 +1036,6 @@
           rushBadge.classList.remove("hidden");
         }
 
-        // Update Resume Strip
         const resumeStrip = document.getElementById("resumeStrip");
         if (resumeStrip && profile.lastPlayed) {
           const lp = profile.lastPlayed;
@@ -1062,7 +1048,6 @@
           resumeStrip.classList.remove("hidden");
         }
 
-        // Update Unified Rank Banner
         const totalSec = profile.playtimeSec.drift + profile.playtimeSec.spindle + profile.playtimeSec.rush;
         const unlockedCount = achievements.filter((a) => a.unlocked).length;
         document.getElementById("rankTierNum").textContent = `LVL ${rank.current.level}`;
@@ -1075,7 +1060,6 @@
         document.getElementById("trophyCountText").textContent = `${unlockedCount} / ${achievements.length}`;
         document.getElementById("combinedBestText").textContent = (scores.bestDrift + scores.bestRush).toLocaleString();
 
-        // Render Trophy Drawer
         const drawer = document.getElementById("trophyDrawer");
         if (drawer) {
           drawer.innerHTML = "";
@@ -1102,7 +1086,6 @@
         }
       }
 
-      // Track launches on all game links across cards, resume strip, modal & footer
       document.addEventListener("click", (e) => {
         const link = e.target.closest("a[href]");
         if (!link) return;
@@ -1147,7 +1130,6 @@
         const totalSec = profile.playtimeSec.drift + profile.playtimeSec.spindle + profile.playtimeSec.rush;
         const callsign = (profile.callsign || "SHADOW RUNNER").toUpperCase();
 
-        // Obsidian Background
         const bg = ctx.createLinearGradient(0, 0, W, H);
         bg.addColorStop(0, "#050507");
         bg.addColorStop(0.55, "#0d0a12");
@@ -1155,7 +1137,6 @@
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, W, H);
 
-        // Subtle Grid
         ctx.strokeStyle = "rgba(255,255,255,0.045)";
         ctx.lineWidth = 1;
         for (let x = 0; x <= W; x += 60) {
@@ -1165,7 +1146,6 @@
           ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
         }
 
-        // Crimson & Amber Atmospheric Glows
         const g1 = ctx.createRadialGradient(220, 120, 20, 220, 120, 420);
         g1.addColorStop(0, "rgba(220, 38, 38, 0.34)");
         g1.addColorStop(1, "rgba(220, 38, 38, 0)");
@@ -1178,12 +1158,10 @@
         ctx.fillStyle = g2;
         ctx.fillRect(0, 0, W, H);
 
-        // Outer Frame Border
         ctx.strokeStyle = "rgba(239, 68, 68, 0.45)";
         ctx.lineWidth = 3;
         ctx.strokeRect(26, 26, W - 52, H - 52);
 
-        // Brand Kicker + Diamond Emblem
         ctx.strokeStyle = "#ef4444";
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -1197,12 +1175,10 @@
         ctx.fillStyle = "#f87171";
         ctx.fillText("DEVIL-MONARCH ARCADE // OFFICIAL PLAYER CARD", 112, 92);
 
-        // Player Callsign
         ctx.font = "800 58px 'Inter', sans-serif";
         ctx.fillStyle = "#ffffff";
         ctx.fillText(callsign, 64, 186);
 
-        // Rank Pill on Top Right
         ctx.fillStyle = "rgba(220, 38, 38, 0.2)";
         ctx.strokeStyle = "#f59e0b";
         ctx.lineWidth = 2;
@@ -1218,7 +1194,6 @@
         ctx.fillStyle = "#ffffff";
         ctx.fillText(rank.current.name, 836, 184);
 
-        // Subtitle Stats Row
         ctx.font = "500 20px 'JetBrains Mono', monospace";
         ctx.fillStyle = "#a1a1aa";
         ctx.fillText(
@@ -1227,7 +1202,6 @@
           230
         );
 
-        // 3 Game Stat Cards
         const cards = [
           {
             num: "01",
@@ -1269,7 +1243,6 @@
           ctx.fill();
           ctx.stroke();
 
-          // Top Accent Bar
           ctx.fillStyle = c.color;
           ctx.fillRect(cx + 24, cy + 22, 42, 4);
 
@@ -1290,7 +1263,6 @@
           ctx.fillText(c.foot, cx + 24, cy + 196);
         });
 
-        // Footer Bar
         ctx.font = "600 17px 'JetBrains Mono', monospace";
         ctx.fillStyle = "#71717a";
         ctx.fillText("PLAY FREE IN BROWSER → devil-monarch.github.io/games.html", 64, 566);
@@ -1369,7 +1341,7 @@
             document.execCommand("copy");
             document.body.removeChild(ta);
             showToast("Arcade stats copied for Discord!");
-          } catch {
+          } catch (_err) {
             showToast("Copy failed — try downloading PNG instead.");
           }
         });
@@ -1493,7 +1465,6 @@
         });
       }
 
-      // Dismiss modals on Escape key
       window.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           if (controlsModal && !controlsModal.classList.contains("hidden")) closeModal();
