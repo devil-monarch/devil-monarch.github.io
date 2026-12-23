@@ -7,6 +7,117 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060913'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23dc2626' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2310b981'%3EAM%3C/text%3E%3C/svg%3E" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* =========================================================================
+       CLICKABLE SYSTEM ARCHITECTURE BLUEPRINT (DISCORD.PY -> RENDER -> UPTIME)
+       ========================================================================= */
+    .db-arch-shell {
+      background: rgba(11, 13, 20, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-top: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 22px;
+      padding: 1.5rem;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+    }
+
+    .db-arch-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .db-arch-node {
+      flex: 1 1 135px;
+      padding: 0.85rem 0.9rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+      color: #e2e8f0;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .db-arch-node:hover {
+      border-color: rgba(239, 68, 68, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .db-arch-node.active {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.22), rgba(15, 17, 26, 0.95));
+      border-color: #ef4444;
+      box-shadow: 0 0 22px rgba(220, 38, 38, 0.28);
+    }
+
+    .db-arch-step {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.62rem;
+      color: #f87171;
+      margin-bottom: 0.2rem;
+    }
+
+    .db-arch-name {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .db-arch-arrow {
+      font-family: "JetBrains Mono", monospace;
+      color: #ef4444;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .db-arch-inspector {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 1.15rem;
+      padding: 1.15rem;
+      border-radius: 16px;
+      background: #06070d;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .db-arch-tag {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+    }
+
+    .db-arch-code {
+      margin: 0;
+      padding: 0.9rem;
+      border-radius: 12px;
+      background: #0b0d16;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      line-height: 1.55;
+      color: #a5f3fc;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    @media (max-width: 860px) {
+      .db-arch-inspector {
+        grid-template-columns: 1fr;
+      }
+      .db-arch-arrow {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body class="cinematic-body">
   <div class="cursor-dot" id="cursorDot"></div>
@@ -26,6 +137,7 @@
         <a href="discord-bots.html" class="active">Discord Bots</a>
         <a href="web-scraping.html">Web Scraping</a>
         <a href="ui-ux.html">UI/UX</a>
+        <a href="ai-lab.html">AI Lab</a>
         <a href="studio.html">Studio</a>
         <a href="games.html">Games</a>
         <a href="index.html#contact">Contact</a>
@@ -38,6 +150,7 @@
       <a href="discord-bots.html" class="active" onclick="closeMobileMenu()">Discord Bots</a>
       <a href="web-scraping.html" onclick="closeMobileMenu()">Web Scraping</a>
       <a href="ui-ux.html" onclick="closeMobileMenu()">UI/UX</a>
+      <a href="ai-lab.html" onclick="closeMobileMenu()">AI Lab</a>
       <a href="studio.html" onclick="closeMobileMenu()">Studio</a>
       <a href="games.html" onclick="closeMobileMenu()">Games</a>
       <a href="index.html#contact" onclick="closeMobileMenu()">Contact</a>
@@ -104,11 +217,60 @@
       </div>
     </section>
 
+    <!-- 02: Clickable System Architecture Blueprint -->
+    <section class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-label">02 // System Architecture Blueprint</div>
+          <h2>Inspect the 24/7 Production Stack</h2>
+        </div>
+      </div>
+
+      <div class="db-arch-shell">
+        <div class="db-arch-flow" id="dbArchFlow">
+          <button type="button" class="db-arch-node active" data-db-arch="user">
+            <span class="db-arch-step">NODE 01</span>
+            <span class="db-arch-name">Discord User</span>
+          </button>
+          <span class="db-arch-arrow" aria-hidden="true">→</span>
+          <button type="button" class="db-arch-node" data-db-arch="bot">
+            <span class="db-arch-step">NODE 02</span>
+            <span class="db-arch-name">discord.py 2.4</span>
+          </button>
+          <span class="db-arch-arrow" aria-hidden="true">→</span>
+          <button type="button" class="db-arch-node" data-db-arch="db">
+            <span class="db-arch-step">NODE 03</span>
+            <span class="db-arch-name">SQLite / Async DB</span>
+          </button>
+          <span class="db-arch-arrow" aria-hidden="true">→</span>
+          <button type="button" class="db-arch-node" data-db-arch="render">
+            <span class="db-arch-step">NODE 04</span>
+            <span class="db-arch-name">Render SG Cloud</span>
+          </button>
+          <span class="db-arch-arrow" aria-hidden="true">→</span>
+          <button type="button" class="db-arch-node" data-db-arch="uptime">
+            <span class="db-arch-step">NODE 05</span>
+            <span class="db-arch-name">UptimeRobot 24/7</span>
+          </button>
+        </div>
+
+        <div class="db-arch-inspector">
+          <div>
+            <span id="dbArchTag" class="db-arch-tag">NODE 01 // INTERACTION GATEWAY</span>
+            <h3 id="dbArchTitle" style="margin:0.55rem 0 0.45rem;font-size:1.12rem;color:#fff;">Slash Commands, Modals &amp; Buttons</h3>
+            <p id="dbArchDesc" style="margin:0 0 0.85rem;font-size:0.86rem;line-height:1.6;color:#94a3b8;"></p>
+            <div id="dbArchMeta" style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:#6ee7b7;"></div>
+          </div>
+          <pre class="db-arch-code" id="dbArchCode"></pre>
+        </div>
+      </div>
+    </section>
+
     <!-- Packages -->
     <section class="reveal">
       <div class="section-head">
         <div>
-          <div class="section-label">02 // Packages</div>
+          <div class="section-label">03 // Packages</div>
           <h2>Transparent Pricing</h2>
         </div>
       </div>
@@ -158,7 +320,7 @@
     <section class="reveal">
       <div class="section-head">
         <div>
-          <div class="section-label">03 // FAQ</div>
+          <div class="section-label">04 // FAQ</div>
           <h2>Discord Bot Questions</h2>
         </div>
       </div>
@@ -190,5 +352,75 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="script.js"></script>
   <script src="concierge.js" defer></script>
+
+  <!-- Clickable Discord Bot System Architecture Blueprint Logic -->
+  <script>
+    (function () {
+      "use strict";
+
+      const DB_ARCH = {
+        user: {
+          tag: "NODE 01 // INTERACTION GATEWAY",
+          title: "Native Discord Slash Commands & UI Components",
+          desc: "Members interact through typed /slash commands, dropdown menus, persistent buttons, and modal popups—eliminating messy prefix typos and enforcing Discord role permissions cleanly.",
+          meta: "Protocol: Discord Gateway v10 • Ephemeral Private Replies",
+          code: `@bot.tree.command(name="ticket", description="Open a private support ticket")\nasync def ticket_cmd(interaction: discord.Interaction):\n    view = TicketControlView()\n    await interaction.response.send_message(\n        embed=build_ticket_embed(interaction.user),\n        view=view, ephemeral=True\n    )`
+        },
+        bot: {
+          tag: "NODE 02 // MODULAR COGS ENGINE",
+          title: "Async discord.py 2.4 with Clean Cog Architecture",
+          desc: "Commands, music queues, moderation logs, and webhooks live in isolated async Cogs. Manual guild command syncing keeps updates instantaneous while environment secrets stay safely in .env.",
+          meta: "Runtime: Python 3.12 AsyncIO • Zero Blocking Calls",
+          code: `class ModerationCog(commands.Cog):\n    def __init__(self, bot: commands.Bot):\n        self.bot = bot\n\n    @app_commands.checks.has_permissions(manage_messages=True)\n    @app_commands.command(name="purge")\n    async def purge(self, itx: discord.Interaction, amount: int):\n        deleted = await itx.channel.purge(limit=amount)\n        await itx.response.send_message(f"Cleared {len(deleted)} msgs.", ephemeral=True)`
+        },
+        db: {
+          tag: "NODE 03 // PERSISTENT STATE",
+          title: "Async SQLite (aiosqlite) / PostgreSQL Storage",
+          desc: "Server settings, ticket transcripts, economy balances, and leveling XP persist safely across bot restarts using non-blocking parameterized SQL queries.",
+          meta: "SQL Injection Safe • Automatic Table Migrations",
+          code: `import aiosqlite\n\nasync def log_ticket(guild_id: int, user_id: int, status: str):\n    async with aiosqlite.connect("bot_state.db") as db:\n        await db.execute(\n            "INSERT INTO tickets (guild_id, user_id, status) VALUES (?, ?, ?)",\n            (guild_id, user_id, status)\n        )\n        await db.commit()`
+        },
+        render: {
+          tag: "NODE 04 // CLOUD DEPLOYMENT",
+          title: "Render Singapore (SG-1) + Built-In Keep-Alive Server",
+          desc: "Hosted on Render's Singapore region for ultra-low ~35ms latency across Asia & global servers, paired with a lightweight aiohttp / Flask health endpoint.",
+          meta: "Region: Singapore (SG-1) • Auto-Deploy on Git Push",
+          code: `from aiohttp import web\n\nasync def health_check(_request):\n    return web.json_response({"status": "ok", "latency_ms": round(bot.latency * 1000)})\n\napp = web.Application()\napp.router.add_get("/health", health_check)`
+        },
+        uptime: {
+          tag: "NODE 05 // 24/7 MONITORING",
+          title: "UptimeRobot 5-Minute Heartbeat & Crash Alerts",
+          desc: "UptimeRobot pings the /health endpoint every 5 minutes to prevent cold sleeps and logs 99.98% uptime, firing instant outage alerts if Discord Gateway ever resets.",
+          meta: "Uptime SLA: 99.98% • $0/mo Lightweight Tier Supported",
+          code: `# UptimeRobot HTTP Monitor Config\nEndpoint : https://your-bot.onrender.com/health\nInterval : Every 5 minutes (288 checks / day)\nExpected : HTTP 200 OK {"status": "ok"}\nAlerting : Instant email + Discord webhook on downtime`
+        }
+      };
+
+      const tagEl = document.getElementById("dbArchTag");
+      const titleEl = document.getElementById("dbArchTitle");
+      const descEl = document.getElementById("dbArchDesc");
+      const metaEl = document.getElementById("dbArchMeta");
+      const codeEl = document.getElementById("dbArchCode");
+
+      function selectDbNode(key) {
+        const d = DB_ARCH[key];
+        if (!d) return;
+        tagEl.textContent = d.tag;
+        titleEl.textContent = d.title;
+        descEl.textContent = d.desc;
+        metaEl.textContent = d.meta;
+        codeEl.textContent = d.code;
+        document.querySelectorAll("#dbArchFlow .db-arch-node").forEach((n) => {
+          n.classList.toggle("active", n.getAttribute("data-db-arch") === key);
+        });
+      }
+
+      document.querySelectorAll("#dbArchFlow .db-arch-node").forEach((btn) => {
+        btn.addEventListener("click", () => selectDbNode(btn.getAttribute("data-db-arch")));
+      });
+
+      selectDbNode("user");
+    })();
+  </script>
 </body>
 </html>
