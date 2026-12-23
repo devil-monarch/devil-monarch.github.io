@@ -29,7 +29,7 @@
         return;
       }
       fallbackCopy(text, onDone);
-    } catch {
+    } catch (_err) {
       fallbackCopy(text, onDone);
     }
   }
@@ -46,7 +46,7 @@
       const ok = document.execCommand("copy");
       document.body.removeChild(ta);
       if (onDone) onDone(Boolean(ok));
-    } catch {
+    } catch (_err) {
       if (onDone) onDone(false);
     }
   }
@@ -68,9 +68,10 @@
       const istHourStr = new Intl.DateTimeFormat("en-US", {
         timeZone: "Asia/Kolkata",
         hour: "2-digit",
-        hourCycle: "h23"
+        hour12: false
       }).format(now);
-      const istHour24 = parseInt(istHourStr, 10) % 24;
+      const parsedHour = parseInt(istHourStr.replace(/\D/g, ""), 10);
+      const istHour24 = Number.isNaN(parsedHour) ? 12 : parsedHour % 24;
 
       const localTime = new Intl.DateTimeFormat("en-US", {
         hour: "2-digit",
@@ -88,7 +89,7 @@
           : `Off-Hours • Kolkata ${istTime} IST (Replies Tomorrow)`,
         subText: `Kolkata: ${istTime} IST  |  Your Time: ${localTime}`
       };
-    } catch {
+    } catch (_err) {
       return {
         isOnline: true,
         istTime: "IST",
@@ -105,6 +106,9 @@
    */
   function downloadDiscoveryCallICS() {
     try {
+      if (typeof Blob === "undefined" || typeof URL === "undefined" || !URL.createObjectURL) {
+        return false;
+      }
       const target = new Date(Date.now() + 24 * 60 * 60 * 1000);
       const yyyy = target.getUTCFullYear();
       const mm = String(target.getUTCMonth() + 1).padStart(2, "0");
@@ -138,7 +142,7 @@
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       return true;
-    } catch {
+    } catch (_err) {
       return false;
     }
   }
@@ -148,6 +152,19 @@
    */
   function getPageContext() {
     const path = (window.location.pathname || "").toLowerCase();
+
+    if (path.includes("systems-lab")) {
+      return {
+        greeting: "Testing the OS & Systems Lab? Inspect CPU scheduling (FCFS, SJF, SRTF, Round Robin) or Virtual Memory Paging, grab Avinaba's CV, or jump to the AI & ML Lab!",
+        primaryAction: { label: "Open AI & ML Lab →", href: "ai-lab.html" },
+        chips: [
+          { q: "Where can I download Avinaba's CV?", label: "Download CV" },
+          { q: "Tell me about the AI & ML Lab", label: "AI & ML Lab" },
+          { q: "Can we book a discovery call?", label: "Book Call (.ics)" },
+          { q: "What timezone is Avinaba in?", label: "IST Availability?" }
+        ]
+      };
+    }
 
     if (path.includes("ai-lab")) {
       return {
@@ -276,9 +293,20 @@
 
     if (q.includes("ai") || q.includes("ml") || q.includes("neural") || q.includes("lab") || q.includes("degree")) {
       return {
-        text: "Avinaba is pursuing B.Tech CSE (AI & ML) at Techno India University (7.87 CGPA). Try his live browser Neural Network, A* Pathfinding, and K-Means Clustering sandbox!",
+        text: "Avinaba is pursuing B.Tech CSE (AI & ML) at Techno India University (7.87 CGPA). Explore both his browser AI & ML Lab (Neural Net, A*, K-Means) and OS & Systems Lab (CPU Scheduler, Virtual Memory)!",
         actions: [
           { label: "Open AI & ML Lab →", href: "ai-lab.html" },
+          { label: "Open Systems Lab →", href: "systems-lab.html" },
+          { label: "Download CV ↓", href: CV_URL, download: true }
+        ]
+      };
+    }
+
+    if (q.includes("os") || q.includes("system") || q.includes("schedul") || q.includes("memory") || q.includes("paging") || q.includes("kernel")) {
+      return {
+        text: "Check out Avinaba's Interactive OS & Systems Lab featuring a live CPU Process Scheduler (FCFS, SJF, SRTF, Priority, Round Robin animated Gantt chart) and Virtual Memory Page Replacement (FIFO, LRU, Optimal)!",
+        actions: [
+          { label: "Open Systems Lab →", href: "systems-lab.html" },
           { label: "Download CV ↓", href: CV_URL, download: true }
         ]
       };
@@ -838,6 +866,10 @@
    */
   function mountConcierge() {
     try {
+      if (!document.body) {
+        setTimeout(mountConcierge, 50);
+        return;
+      }
       if (document.getElementById("amConciergeRoot")) return;
 
       injectStyles();
@@ -933,11 +965,12 @@
       const quickIcsBtn = document.getElementById("amQuickIcsBtn");
 
       function setOpen(open) {
+        if (!panel || !fab) return;
         panel.classList.toggle("open", open);
         fab.setAttribute("aria-expanded", String(open));
         if (open) {
           refreshClock();
-          setTimeout(() => input.focus(), 40);
+          setTimeout(() => { if (input) input.focus(); }, 40);
         }
       }
 
@@ -1058,6 +1091,7 @@
       }
 
       function setTermOpen(open) {
+        if (!termBackdrop || !termBody) return;
         termBackdrop.classList.toggle("open", open);
         if (open) {
           setOpen(false);
@@ -1065,7 +1099,7 @@
             termPrint("DEVIL-MONARCH OS v2.6 // Interactive Systems & AI/ML Shell", "am-term-out-gold");
             termPrint("Type 'help' or click any command chip below to inspect Avinaba's stack.", "am-term-out-muted");
           }
-          setTimeout(() => termInput.focus(), 40);
+          setTimeout(() => { if (termInput) termInput.focus(); }, 40);
         }
       }
 
@@ -1117,6 +1151,7 @@
         } else if (lower === "ls" || lower === "ls projects") {
           termPrint([
             "drwxr-xr-x  ai-lab.html        # Neural Net, A* Pathfinding & K-Means Canvas Lab",
+            "drwxr-xr-x  systems-lab.html   # CPU Scheduler (Gantt) & Virtual Memory Paging Lab",
             "drwxr-xr-x  studio.html        # Quote Estimator (USD/INR) & Live Bot Simulator",
             "drwxr-xr-x  discord-bots.html  # discord.py 2.4 + Render SG Architecture",
             "drwxr-xr-x  web-scraping.html  # Live DOM-to-CSV/JSON Playwright Sandbox",
@@ -1143,7 +1178,9 @@
         } else if (lower.startsWith("open ")) {
           const p = lower.split(/\s+/)[1];
           const map = {
-            "ai-lab": "ai-lab.html", lab: "ai-lab.html", studio: "studio.html",
+            "ai-lab": "ai-lab.html", lab: "ai-lab.html",
+            "systems-lab": "systems-lab.html", systems: "systems-lab.html", os: "systems-lab.html",
+            studio: "studio.html",
             bots: "discord-bots.html", scraping: "web-scraping.html",
             uiux: "ui-ux.html", games: "games.html", home: "index.html"
           };
@@ -1151,7 +1188,7 @@
             termPrint(`Navigating to ${map[p]}...`, "am-term-out-gold");
             setTimeout(() => { window.location.href = map[p]; }, 300);
           } else {
-            termPrint("Pages: ai-lab | studio | bots | scraping | uiux | games | home", "am-term-out-muted");
+            termPrint("Pages: ai-lab | systems-lab | studio | bots | scraping | uiux | games | home", "am-term-out-muted");
           }
         } else if (lower === "book") {
           downloadDiscoveryCallICS();
@@ -1202,16 +1239,17 @@
       });
 
       window.addEventListener("keydown", (e) => {
-        if (e.altKey && e.key.toLowerCase() === "t") {
+        const key = (e.key || "").toLowerCase();
+        if (e.altKey && key === "t") {
           e.preventDefault();
           setTermOpen(!termBackdrop.classList.contains("open"));
-        } else if (e.key === "Escape") {
+        } else if (key === "escape") {
           if (termBackdrop.classList.contains("open")) setTermOpen(false);
           else if (panel.classList.contains("open")) setOpen(false);
         }
       });
       document.addEventListener("click", (e) => {
-        if (panel.classList.contains("open") && !root.contains(e.target)) {
+        if (panel.classList.contains("open") && e.target instanceof Node && !root.contains(e.target)) {
           setOpen(false);
         }
       });
