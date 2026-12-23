@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OS &amp; Systems Lab // Avinaba Maity</title>
+  <meta name="description" content="Interactive Operating Systems & Low-Level Systems Lab by Avinaba Maity — Live CPU Process Scheduler (FCFS, SJF, SRTF, Priority, Round Robin animated Gantt chart) and Virtual Memory Page Replacement (FIFO, LRU, Optimal cache hit-rate visualizer)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Cpolygon points='32,12 52,32 32,52 12,32' fill='none' stroke='%23dc2626' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ef4444'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== "undefined") {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+              mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+            colors: {
+              obsidian: '#050507',
+              panel: '#0b0c12',
+            }
+          }
+        }
+      };
+    }
+  </script>
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col selection:bg-red-600/30 selection:text-white">
+
+  <!-- Ambient Atmospheric Glows -->
+  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[78vw] max-w-4xl h-96 rounded-full bg-red-600/15 blur-3xl"></div>
+    <div class="absolute bottom-0 -right-24 w-96 h-96 rounded-full bg-emerald-600/10 blur-3xl"></div>
+    <div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-amber-600/10 blur-3xl"></div>
+  </div>
+
+  <!-- =========================================================================
+       STICKY NAVIGATION BAR
+       ========================================================================= -->
+  <header class="sticky top-0 z-40 bg-obsidian/80 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-red-600/15 border border-red-500/40 flex items-center justify-center group-hover:bg-red-600/25 transition">
+          <svg class="w-4 h-4 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="12 2 22 12 12 22 2 12"></polygon>
+            <circle cx="12" cy="12" r="2.5" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <span class="font-bold tracking-tight text-base sm:text-lg text-white">
+          Avinaba<span class="text-red-500">.</span>
+          <span class="hidden sm:inline font-mono text-xs font-medium text-zinc-400 ml-1.5 tracking-widest uppercase">// OS Lab</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-4 lg:gap-5 text-sm font-medium text-zinc-400" aria-label="Primary">
+        <a href="index.html" class="hover:text-white transition">Home</a>
+        <a href="discord-bots.html" class="hover:text-white transition">Bots</a>
+        <a href="web-scraping.html" class="hover:text-white transition">Scraping</a>
+        <a href="ui-ux.html" class="hover:text-white transition">UI/UX</a>
+        <a href="ai-lab.html" class="hover:text-white transition">AI Lab</a>
+        <a href="systems-lab.html" class="text-white px-3 py-1.5 rounded-full bg-red-600/15 border border-red-500/40" aria-current="page">Systems Lab</a>
+        <a href="studio.html" class="hover:text-white transition">Studio</a>
+        <a href="games.html" class="hover:text-white transition">Games</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="ai-lab.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider px-3.5 py-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-zinc-200 transition">
+          AI Lab →
+        </a>
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-xl border border-white/10 bg-white/5 text-zinc-200 hover:bg-white/10 transition" aria-label="Toggle Navigation" aria-expanded="false">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-panel/95 backdrop-blur-xl px-4 py-3 space-y-1">
+      <a href="index.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Home</a>
+      <a href="discord-bots.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Discord Bots</a>
+      <a href="web-scraping.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Web Scraping</a>
+      <a href="ui-ux.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">UI/UX</a>
+      <a href="ai-lab.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">AI &amp; ML Lab</a>
+      <a href="systems-lab.html" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-red-400 bg-red-600/10 border border-red-500/25">OS &amp; Systems Lab (Active)</a>
+      <a href="studio.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Client Studio</a>
+      <a href="games.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Games Arcade</a>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN CONTENT: HERO + CPU SCHEDULER + VIRTUAL MEMORY PAGING VISUALIZER
+       ========================================================================= -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+
+    <!-- Hero Header -->
+    <section class="text-center max-w-3xl mx-auto mb-9">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/10 border border-red-500/30 font-mono text-xs tracking-widest uppercase text-red-300 mb-4">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Kernel Scheduling • Virtual Memory • Zero Backend
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-3 leading-tight">
+        Interactive <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-red-500 to-amber-400">OS &amp; Systems Lab</span>
+      </h1>
+      <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+        Inspect kernel process scheduling policies with an animated Gantt timeline, or benchmark Virtual Memory page replacement algorithms (FIFO, LRU, Optimal) including Belady's Anomaly live in your browser.
+      </p>
+
+      <!-- Module Switcher Tabs -->
+      <div class="mt-7 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-panel/90 border border-white/10" role="tablist" aria-label="Select OS Systems Simulator">
+        <button type="button" data-sys-tab="cpu" class="sys-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-red-600 text-white shadow-lg shadow-red-600/25 transition">
+          01 // CPU Process Scheduler
+        </button>
+        <button type="button" data-sys-tab="mem" class="sys-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
+          02 // Virtual Memory Paging
+        </button>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         MODULE 01: CPU PROCESS SCHEDULER (FCFS, SJF, SRTF, PRIORITY, RR)
+         ======================================================================= -->
+    <section id="sysPanel-cpu" class="sys-panel rounded-3xl bg-panel/90 border border-white/10 p-5 sm:p-7 shadow-2xl shadow-black/60 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/10">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-red-400">Kernel Dispatcher // Animated Gantt Chart</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">CPU Process Scheduler Simulator</h2>
+        </div>
+
+        <!-- Algorithm Selector Pills -->
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="CPU scheduling algorithm">
+          <button type="button" data-algo="FCFS" class="algo-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-red-600 text-white shadow-md shadow-red-600/25 transition">FCFS</button>
+          <button type="button" data-algo="SJF" class="algo-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">SJF</button>
+          <button type="button" data-algo="SRTF" class="algo-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">SRTF</button>
+          <button type="button" data-algo="PRIORITY" class="algo-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">Priority</button>
+          <button type="button" data-algo="RR" class="algo-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">Round Robin</button>
+        </div>
+      </div>
+
+      <!-- Controls Row: Presets, Quantum Slider & Animation Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="cpuPlayBtn" type="button" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-red-700 to-red-500 hover:brightness-110 text-white text-xs sm:text-sm font-bold shadow-lg shadow-red-600/25 transition">
+            ▶ Animate Gantt
+          </button>
+          <button id="cpuStepBtn" type="button" class="px-4 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs transition">
+            Step +1t
+          </button>
+          <button id="cpuInstantBtn" type="button" class="px-4 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs transition">
+            Show Full
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div id="rrQuantumWrap" class="hidden flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-obsidian border border-amber-500/40">
+            <label for="rrQuantumSlider" class="font-mono text-xs text-amber-300">Quantum (q):</label>
+            <input id="rrQuantumSlider" type="range" min="1" max="6" step="1" value="2" class="w-20 accent-red-500" />
+            <span id="rrQuantumVal" class="font-mono text-xs font-bold text-white w-4 text-center">2</span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <span class="font-mono text-[11px] text-zinc-400">Workload:</span>
+            <select id="cpuPresetSelect" class="px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-xs font-mono text-white focus:border-red-500 focus:outline-none">
+              <option value="balanced">Balanced Mix</option>
+              <option value="convoy">Convoy Effect (FCFS Stress)</option>
+              <option value="burst">Short Burst Flood</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Gantt Chart Canvas -->
+      <div class="rounded-2xl bg-obsidian border border-white/15 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+          <span id="cpuAlgoDesc" class="text-zinc-300">FCFS — First-Come, First-Served (Non-preemptive FIFO queue)</span>
+          <span class="text-amber-300">Clock: <strong id="cpuClockText">t = 0 / 0</strong></span>
+        </div>
+        <div class="w-full overflow-x-auto">
+          <canvas id="ganttCanvas" class="w-full h-36 sm:h-40 block rounded-xl"></canvas>
+        </div>
+        <!-- Live Ready Queue & Running CPU Core Status -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10 text-xs font-mono">
+          <div class="flex items-center gap-2">
+            <span class="text-zinc-400">CPU Core:</span>
+            <span id="cpuCoreBadge" class="px-2.5 py-0.5 rounded-md bg-red-600/20 border border-red-500/40 text-red-200 font-bold">IDLE</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-zinc-400">Ready Queue:</span>
+            <div id="cpuReadyQueue" class="flex flex-wrap gap-1.5"><span class="text-zinc-500">Empty</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Telemetry KPI Row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="rounded-2xl bg-obsidian border border-white/10 p-4">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">Avg Waiting Time</span>
+          <div id="kpiAvgWait" class="text-2xl font-extrabold font-mono text-amber-300 mt-1">0.00 ms</div>
+        </div>
+        <div class="rounded-2xl bg-obsidian border border-white/10 p-4">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">Avg Turnaround Time</span>
+          <div id="kpiAvgTat" class="text-2xl font-extrabold font-mono text-white mt-1">0.00 ms</div>
+        </div>
+        <div class="rounded-2xl bg-obsidian border border-white/10 p-4">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">CPU Utilization</span>
+          <div id="kpiUtil" class="text-2xl font-extrabold font-mono text-emerald-400 mt-1">100%</div>
+        </div>
+        <div class="rounded-2xl bg-obsidian border border-white/10 p-4">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">Context Switches</span>
+          <div id="kpiSwitches" class="text-2xl font-extrabold font-mono text-red-400 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Process Queue Editor + Per-Process Metrics & Cross-Algo Benchmark -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Editable Process Table (8 cols) -->
+        <div class="lg:col-span-8 rounded-2xl bg-obsidian border border-white/10 overflow-hidden">
+          <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2 bg-white/[0.02]">
+            <span class="font-mono text-xs font-bold text-zinc-200">Process Control Block (PCB) Table</span>
+            <button id="addProcBtn" type="button" class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-red-600/20 border border-white/15 hover:border-red-500/40 font-mono text-[11px] text-zinc-200 transition">
+              + Add Process
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs font-mono">
+              <thead>
+                <tr class="border-b border-white/10 text-zinc-400">
+                  <th class="py-2.5 px-3">PID</th>
+                  <th class="py-2.5 px-3">Arrival</th>
+                  <th class="py-2.5 px-3">Burst</th>
+                  <th class="py-2.5 px-3">Priority</th>
+                  <th class="py-2.5 px-3 text-emerald-300">Finish</th>
+                  <th class="py-2.5 px-3 text-amber-300">TAT</th>
+                  <th class="py-2.5 px-3 text-red-300">Wait</th>
+                  <th class="py-2.5 px-3"></th>
+                </tr>
+              </thead>
+              <tbody id="procTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Live Cross-Algorithm Comparison (4 cols) -->
+        <div class="lg:col-span-4 rounded-2xl bg-obsidian border border-white/10 p-4 space-y-3.5">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-red-400">Benchmark</span>
+            <h3 class="text-sm font-bold text-white mt-0.5">Avg Waiting Time Comparison</h3>
+            <p class="text-[11px] text-zinc-400 mt-0.5">Lower is faster for the current workload.</p>
+          </div>
+          <div id="cpuCompareBars" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         MODULE 02: VIRTUAL MEMORY PAGE REPLACEMENT (FIFO, LRU, OPTIMAL)
+         ======================================================================= -->
+    <section id="sysPanel-mem" class="sys-panel hidden rounded-3xl bg-panel/90 border border-white/10 p-5 sm:p-7 shadow-2xl shadow-black/60 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/10">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-emerald-400">MMU &amp; RAM Frames // Cache Hit-Rate Visualizer</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Virtual Memory Page Replacement</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Page replacement algorithm">
+          <button type="button" data-mem-algo="FIFO" class="mem-algo-btn px-4 py-2 rounded-xl font-mono text-xs font-bold bg-red-600 text-white shadow-md shadow-red-600/25 transition">FIFO</button>
+          <button type="button" data-mem-algo="LRU" class="mem-algo-btn px-4 py-2 rounded-xl font-mono text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">LRU (Least Recently Used)</button>
+          <button type="button" data-mem-algo="OPT" class="mem-algo-btn px-4 py-2 rounded-xl font-mono text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">Optimal (Belady)</button>
+        </div>
+      </div>
+
+      <!-- Input Reference String & Frame Controls -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+        <div class="lg:col-span-6">
+          <label for="memRefInput" class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">Page Reference String (Space or Comma Separated)</label>
+          <input id="memRefInput" type="text" value="7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-red-500 focus:outline-none font-mono text-xs sm:text-sm text-white" />
+        </div>
+
+        <div class="lg:col-span-3">
+          <label for="memPresetSelect" class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">Classic Presets</label>
+          <select id="memPresetSelect" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs font-mono text-white focus:border-red-500 focus:outline-none">
+            <option value="locality">Classic Locality</option>
+            <option value="belady">Belady's Anomaly (Try 3 vs 4 Frames!)</option>
+            <option value="thrash">Thrashing Loop</option>
+          </select>
+        </div>
+
+        <div class="lg:col-span-3">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="memFramesSlider" class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">RAM Frames</label>
+            <span id="memFramesVal" class="font-mono text-xs font-bold text-amber-300">3 Frames</span>
+          </div>
+          <input id="memFramesSlider" type="range" min="2" max="6" step="1" value="3" class="w-full accent-red-500" />
+        </div>
+      </div>
+
+      <!-- Playback Buttons -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="memPlayBtn" type="button" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-red-700 to-red-500 hover:brightness-110 text-white text-xs sm:text-sm font-bold shadow-lg shadow-red-600/25 transition">
+          ▶ Animate Accesses
+        </button>
+        <button id="memStepBtn" type="button" class="px-4 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs transition">
+          Step +1 →
+        </button>
+        <button id="memShowAllBtn" type="button" class="px-4 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs transition">
+          Show All Steps
+        </button>
+        <button id="memResetBtn" type="button" class="px-4 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs transition">
+          Reset
+        </button>
+        <span id="memEventBadge" class="ml-auto font-mono text-xs px-3 py-1.5 rounded-full bg-obsidian border border-white/10 text-zinc-300">Ready to simulate</span>
+      </div>
+
+      <!-- Live RAM Frame Inspection Slots -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-7 rounded-2xl bg-obsidian border border-white/15 p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-xs font-bold text-zinc-200">Active Physical RAM Frames</span>
+            <span id="memStepCounter" class="font-mono text-xs text-zinc-400">Step 0 / 0</span>
+          </div>
+          <div id="memLiveFrames" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 my-2"></div>
+          <p id="memStepExplain" class="font-mono text-[11px] text-zinc-400 mt-3 pt-2.5 border-t border-white/10">
+            Click "Animate Accesses" or "Step +1" to inspect page hits, misses, and victim evictions.
+          </p>
+        </div>
+
+        <!-- 3-Way Algorithm Benchmark (FIFO vs LRU vs OPT) -->
+        <div class="lg:col-span-5 rounded-2xl bg-obsidian border border-white/15 p-4 space-y-3">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-emerald-400">Side-by-Side Benchmark</span>
+            <h3 class="text-sm font-bold text-white mt-0.5">Hit Rate Comparison (Same Frames)</h3>
+          </div>
+          <div id="memCompareBars" class="space-y-3"></div>
+          <div id="beladyNote" class="hidden p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/35 font-mono text-[11px] text-amber-200">
+            Belady's Anomaly Detected: FIFO incurs MORE page faults with 4 frames than with 3 frames on this sequence!
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Metrics Row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="rounded-2xl bg-obsidian border border-white/10 p-4">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">Cache Hit Rate</span>
+          <div id="memHitRate" class="text-2xl font-extrabold font-mono text-emerald-400 mt-1">0.0%</div>
+        </div>
+        <div class="rounded-2xl bg-obsidian border border-white/10 p-4">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">Page Hits</span>
+          <div id="memHits" class="text-2xl font-extrabold font-mono text-white mt-1">0</div>
+        </div>
+        <div class="rounded-2xl bg-obsidian border border-white/10 p-4">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">Page Faults</span>
+          <div id="memFaults" class="text-2xl font-extrabold font-mono text-red-400 mt-1">0</div>
+        </div>
+        <div class="rounded-2xl bg-obsidian border border-white/10 p-4">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">Fault Rate</span>
+          <div id="memFaultRate" class="text-2xl font-extrabold font-mono text-amber-300 mt-1">0.0%</div>
+        </div>
+      </div>
+
+      <!-- Full Step-by-Step Page Matrix Table -->
+      <div class="rounded-2xl bg-obsidian border border-white/10 overflow-hidden">
+        <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
+          <span class="font-mono text-xs font-bold text-zinc-200">Step-by-Step Page Table Matrix</span>
+          <span class="font-mono text-[11px] text-zinc-400">Green = HIT • Red = FAULT</span>
+        </div>
+        <div class="overflow-x-auto p-3">
+          <table id="memMatrixTable" class="w-full text-center border-collapse font-mono text-xs"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Recruiter & Portfolio Callout -->
+    <section class="mt-10 rounded-3xl bg-gradient-to-br from-panel via-panel to-red-950/25 border border-white/10 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest text-red-400">Core CS Fundamentals • C / C++ / Linux / Python</span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">Explore Both Halves of My CSE (AI &amp; ML) Degree</h3>
+        <p class="text-sm text-zinc-400 mt-1.5 max-w-xl">
+          Jump into my AI &amp; ML Mini-Lab for live Neural Network backpropagation and A* Search, download my ATS-ready CV, or launch the interactive Linux CLI (<code class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs text-red-300">Alt + T</code>).
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href="ai-lab.html" class="px-5 py-3 rounded-full bg-gradient-to-r from-red-700 to-red-500 hover:brightness-110 text-sm font-bold text-white shadow-lg shadow-red-600/25 transition">
+          Open AI &amp; ML Lab →
+        </a>
+        <a href="avinaba_maity_cv.pdf" download class="px-5 py-3 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-sm font-semibold text-white transition">
+          Download CV ↓
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-6 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 font-mono">
+      <span>© 2026 Avinaba Maity // Interactive OS &amp; Systems Lab</span>
+      <div class="flex items-center gap-5">
+        <a href="index.html" class="hover:text-zinc-200 transition">Portfolio</a>
+        <a href="ai-lab.html" class="hover:text-zinc-200 transition">AI Lab</a>
+        <a href="studio.html" class="hover:text-zinc-200 transition">Client Studio</a>
+        <a href="games.html" class="hover:text-zinc-200 transition">Games Arcade</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       CPU SCHEDULER & VIRTUAL MEMORY PAGING SIMULATION ENGINE
+       ========================================================================= -->
+  <script>
+    (() => {
+      "use strict";
+
+      /* -----------------------------------------------------------------------
+         1. MOBILE MENU & MODULE TAB SWITCHING
+         ----------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener("click", () => {
+          const isHidden = mobileMenu.classList.toggle("hidden");
+          mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+        });
+      }
+
+      const sysTabs = document.querySelectorAll(".sys-tab");
+      const sysPanels = {
+        cpu: document.getElementById("sysPanel-cpu"),
+        mem: document.getElementById("sysPanel-mem")
+      };
+
+      sysTabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-sys-tab") || "cpu";
+          sysTabs.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("bg-red-600", on);
+            b.classList.toggle("text-white", on);
+            b.classList.toggle("font-semibold", on);
+            b.classList.toggle("shadow-lg", on);
+            b.classList.toggle("shadow-red-600/25", on);
+            b.classList.toggle("text-zinc-400", !on);
+            b.classList.toggle("font-medium", !on);
+          });
+          Object.entries(sysPanels).forEach(([k, el]) => {
+            if (el) el.classList.toggle("hidden", k !== target);
+          });
+          if (target === "cpu") {
+            resizeGanttCanvas();
+            drawGantt();
+          }
+        });
+      });
+
+      /* =======================================================================
+         2. MODULE 01 — CPU PROCESS SCHEDULER (FCFS, SJF, SRTF, PRIORITY, RR)
+         ======================================================================= */
+      const PROC_COLORS = [
+        "#ef4444", "#f59e0b", "#10b981", "#38bdf8",
+        "#a855f7", "#ec4899", "#14b8a6", "#f97316"
+      ];
+
+      const CPU_PRESETS = {
+        balanced: [
+          { pid: "P1", arrival: 0, burst: 5, priority: 2 },
+          { pid: "P2", arrival: 1, burst: 3, priority: 1 },
+          { pid: "P3", arrival: 2, burst: 6, priority: 3 },
+          { pid: "P4", arrival: 3, burst: 2, priority: 2 },
+          { pid: "P5", arrival: 5, burst: 4, priority: 1 }
+        ],
+        convoy: [
+          { pid: "P1", arrival: 0, burst: 12, priority: 3 },
+          { pid: "P2", arrival: 1, burst: 2, priority: 1 },
+          { pid: "P3", arrival: 2, burst: 1, priority: 1 },
+          { pid: "P4", arrival: 3, burst: 2, priority: 2 }
+        ],
+        burst: [
+          { pid: "P1", arrival: 0, burst: 4, priority: 2 },
+          { pid: "P2", arrival: 0, burst: 2, priority: 1 },
+          { pid: "P3", arrival: 1, burst: 3, priority: 3 },
+          { pid: "P4", arrival: 2, burst: 1, priority: 1 },
+          { pid: "P5", arrival: 4, burst: 5, priority: 2 },
+          { pid: "P6", arrival: 6, burst: 2, priority: 1 }
+        ]
+      };
+
+      const ALGO_DESCS = {
+        FCFS: "FCFS — First-Come, First-Served (Non-preemptive FIFO queue; prone to Convoy Effect)",
+        SJF: "SJF — Shortest Job First (Non-preemptive; minimizes average waiting time for non-preemptive runs)",
+        SRTF: "SRTF — Shortest Remaining Time First (Preemptive SJF; interrupts whenever a shorter job arrives)",
+        PRIORITY: "Priority — Non-preemptive Priority Scheduling (Lower number = higher kernel priority)",
+        RR: "Round Robin — Preemptive time-sliced fairness (Each process receives up to quantum q units)"
+      };
+
+      let processes = CPU_PRESETS.balanced.map((p) => ({ ...p }));
+      let currentAlgo = "FCFS";
+      let rrQuantum = 2;
+      let scheduleResult = null;
+      let cpuClock = 0;
+      let cpuAnimTimer = null;
+
+      const ganttCanvas = document.getElementById("ganttCanvas");
+      const ganttCtx = ganttCanvas.getContext("2d");
+      const cpuAlgoDesc = document.getElementById("cpuAlgoDesc");
+      const cpuClockText = document.getElementById("cpuClockText");
+      const cpuCoreBadge = document.getElementById("cpuCoreBadge");
+      const cpuReadyQueue = document.getElementById("cpuReadyQueue");
+      const kpiAvgWait = document.getElementById("kpiAvgWait");
+      const kpiAvgTat = document.getElementById("kpiAvgTat");
+      const kpiUtil = document.getElementById("kpiUtil");
+      const kpiSwitches = document.getElementById("kpiSwitches");
+      const procTableBody = document.getElementById("procTableBody");
+      const cpuCompareBars = document.getElementById("cpuCompareBars");
+      const rrQuantumWrap = document.getElementById("rrQuantumWrap");
+      const rrQuantumSlider = document.getElementById("rrQuantumSlider");
+      const rrQuantumVal = document.getElementById("rrQuantumVal");
+      const cpuPlayBtn = document.getElementById("cpuPlayBtn");
+
+      /**
+       * Discrete 1-tick kernel simulator supporting FCFS, SJF, SRTF, Priority, and Round Robin.
+       * Produces merged Gantt segments, per-tick ready queue snapshots, and per-process metrics.
+       */
+      function runScheduler(algo, procList, quantum) {
+        const list = procList.map((p, idx) => ({
+          pid: p.pid,
+          idx,
+          color: PROC_COLORS[idx % PROC_COLORS.length],
+          arrival: Math.max(0, Math.floor(Number(p.arrival) || 0)),
+          burst: Math.max(1, Math.floor(Number(p.burst) || 1)),
+          priority: Math.max(1, Math.floor(Number(p.priority) || 1)),
+          rem: Math.max(1, Math.floor(Number(p.burst) || 1)),
+          finish: 0,
+          started: false
+        }));
+
+        const n = list.length;
+        let completed = 0;
+        let t = 0;
+        const timeline = []; // per-tick PID or "IDLE"
+        const readySnapshots = []; // per-tick array of PIDs waiting
+        let rrQueue = [];
+        let rrCurrent = null;
+        let rrSliceLeft = 0;
+        let activeNonPreempt = null;
+        const arrivedSet = new Set();
+
+        const MAX_T = 220;
+        while (completed < n && t < MAX_T) {
+          // Enqueue newly arrived processes in PID order
+          const newlyArrived = list
+            .filter((p) => p.arrival === t && !arrivedSet.has(p.pid))
+            .sort((a, b) => a.idx - b.idx);
+          newlyArrived.forEach((p) => {
+            arrivedSet.add(p.pid);
+            rrQueue.push(p);
+          });
+
+          let chosen = null;
+
+          if (algo === "RR") {
+            if (rrCurrent && rrCurrent.rem > 0 && rrSliceLeft > 0) {
+              chosen = rrCurrent;
+            } else {
+              if (rrCurrent && rrCurrent.rem > 0) {
+                rrQueue.push(rrCurrent);
+              }
+              rrCurrent = rrQueue.length ? rrQueue.shift() : null;
+              rrSliceLeft = quantum;
+              chosen = rrCurrent;
+            }
+          } else {
+            const ready = list.filter((p) => p.arrival <= t && p.rem > 0);
+            if (algo === "SRTF") {
+              ready.sort((a, b) => a.rem - b.rem || a.arrival - b.arrival || a.idx - b.idx);
+              chosen = ready[0] || null;
+            } else {
+              if (activeNonPreempt && activeNonPreempt.rem > 0) {
+                chosen = activeNonPreempt;
+              } else if (ready.length) {
+                if (algo === "FCFS") {
+                  ready.sort((a, b) => a.arrival - b.arrival || a.idx - b.idx);
+                } else if (algo === "SJF") {
+                  ready.sort((a, b) => a.burst - b.burst || a.arrival - b.arrival || a.idx - b.idx);
+                } else if (algo === "PRIORITY") {
+                  ready.sort((a, b) => a.priority - b.priority || a.arrival - b.arrival || a.idx - b.idx);
+                }
+                activeNonPreempt = ready[0];
+                chosen = activeNonPreempt;
+              }
+            }
+          }
+
+          // Snapshot ready queue excluding currently executing process
+          const waitingPids = algo === "RR"
+            ? rrQueue.map((p) => p.pid)
+            : list.filter((p) => p.arrival <= t && p.rem > 0 && p !== chosen).map((p) => p.pid);
+          readySnapshots.push(waitingPids);
+
+          if (chosen) {
+            chosen.started = true;
+            chosen.rem -= 1;
+            if (algo === "RR") rrSliceLeft -= 1;
+            timeline.push({ pid: chosen.pid, color: chosen.color });
+            if (chosen.rem === 0) {
+              chosen.finish = t + 1;
+              completed++;
+              if (chosen === activeNonPreempt) activeNonPreempt = null;
+              if (chosen === rrCurrent) {
+                rrCurrent = null;
+                rrSliceLeft = 0;
+              }
+            }
+          } else {
+            timeline.push({ pid: "IDLE", color: "#27272a" });
+          }
+
+          t++;
+        }
+
+        // Compress consecutive ticks into Gantt blocks & count context switches
+        const segments = [];
+        let switches = 0;
+        let busyTicks = 0;
+        let prevPid = null;
+        for (let i = 0; i < timeline.length; i++) {
+          const item = timeline[i];
+          if (item.pid !== "IDLE") busyTicks++;
+          if (prevPid !== null && prevPid !== item.pid && item.pid !== "IDLE" && prevPid !== "IDLE") {
+            switches++;
+          }
+          prevPid = item.pid;
+
+          if (segments.length && segments[segments.length - 1].pid === item.pid) {
+            segments[segments.length - 1].end = i + 1;
+          } else {
+            segments.push({ pid: item.pid, color: item.color, start: i, end: i + 1 });
+          }
+        }
+
+        const totalTime = timeline.length || 1;
+        const metrics = list.map((p) => {
+          const tat = p.finish - p.arrival;
+          const wt = Math.max(0, tat - p.burst);
+          return { ...p, tat, wt };
+        });
+
+        const avgWait = metrics.reduce((s, m) => s + m.wt, 0) / (n || 1);
+        const avgTat = metrics.reduce((s, m) => s + m.tat, 0) / (n || 1);
+        const util = Math.round((busyTicks / totalTime) * 100);
+
+        return { segments, timeline, readySnapshots, metrics, totalTime, avgWait, avgTat, util, switches };
+      }
+
+      function resizeGanttCanvas() {
+        if (!ganttCanvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = ganttCanvas.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        ganttCanvas.width = Math.floor(rect.width * dpr);
+        ganttCanvas.height = Math.floor(rect.height * dpr);
+        ganttCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawGantt() {
+        if (!scheduleResult || !ganttCanvas) return;
+        const rect = ganttCanvas.getBoundingClientRect();
+        const W = rect.width;
+        const H = rect.height;
+        if (W <= 0 || H <= 0) return;
+
+        ganttCtx.clearRect(0, 0, W, H);
+        ganttCtx.fillStyle = "#06070c";
+        ganttCtx.fillRect(0, 0, W, H);
+
+        const padX = 18;
+        const barY = 26;
+        const barH = Math.max(54, H - 72);
+        const usableW = Math.max(120, W - padX * 2);
+        const total = Math.max(1, scheduleResult.totalTime);
+        const pxPerTick = usableW / total;
+
+        // Draw subtle background grid ticks
+        ganttCtx.strokeStyle = "rgba(255,255,255,0.06)";
+        ganttCtx.lineWidth = 1;
+        for (let tick = 0; tick <= total; tick++) {
+          const x = padX + tick * pxPerTick;
+          ganttCtx.beginPath();
+          ganttCtx.moveTo(x, barY - 6);
+          ganttCtx.lineTo(x, barY + barH + 8);
+          ganttCtx.stroke();
+        }
+
+        // Draw revealed Gantt segments up to cpuClock
+        for (const seg of scheduleResult.segments) {
+          if (seg.start >= cpuClock) break;
+          const visibleEnd = Math.min(seg.end, cpuClock);
+          const sx = padX + seg.start * pxPerTick;
+          const sw = Math.max(2, (visibleEnd - seg.start) * pxPerTick);
+
+          ganttCtx.save();
+          ganttCtx.fillStyle = seg.pid === "IDLE" ? "rgba(63, 63, 70, 0.45)" : seg.color;
+          ganttCtx.globalAlpha = seg.pid === "IDLE" ? 0.7 : 0.88;
+          ganttCtx.beginPath();
+          ganttCtx.roundRect(sx + 1, barY, Math.max(2, sw - 2), barH, 8);
+          ganttCtx.fill();
+
+          // Subtle top specular highlight
+          ganttCtx.fillStyle = "rgba(255,255,255,0.22)";
+          ganttCtx.fillRect(sx + 4, barY + 2, Math.max(0, sw - 8), 3);
+
+          // Segment label
+          if (sw > 24) {
+            ganttCtx.globalAlpha = 1;
+            ganttCtx.fillStyle = seg.pid === "IDLE" ? "#a1a1aa" : "#ffffff";
+            ganttCtx.font = "700 12px 'JetBrains Mono', monospace";
+            ganttCtx.textAlign = "center";
+            ganttCtx.textBaseline = "middle";
+            ganttCtx.fillText(seg.pid, sx + sw / 2, barY + barH / 2 - 4);
+            if (sw > 42) {
+              ganttCtx.font = "500 10px 'JetBrains Mono', monospace";
+              ganttCtx.fillStyle = "rgba(255,255,255,0.8)";
+              ganttCtx.fillText(`${visibleEnd - seg.start}t`, sx + sw / 2, barY + barH / 2 + 12);
+            }
+          }
+          ganttCtx.restore();
+        }
+
+        // Current time cursor line
+        const curX = padX + Math.min(cpuClock, total) * pxPerTick;
+        ganttCtx.strokeStyle = "#fde68a";
+        ganttCtx.lineWidth = 2;
+        ganttCtx.beginPath();
+        ganttCtx.moveTo(curX, barY - 10);
+        ganttCtx.lineTo(curX, barY + barH + 12);
+        ganttCtx.stroke();
+
+        // Time axis labels
+        const stepLabel = total > 24 ? 4 : total > 14 ? 2 : 1;
+        ganttCtx.fillStyle = "#94a3b8";
+        ganttCtx.font = "500 10px 'JetBrains Mono', monospace";
+        ganttCtx.textAlign = "center";
+        ganttCtx.textBaseline = "top";
+        for (let tick = 0; tick <= total; tick += stepLabel) {
+          ganttCtx.fillText(String(tick), padX + tick * pxPerTick, barY + barH + 14);
+        }
+        if (total % stepLabel !== 0) {
+          ganttCtx.fillText(String(total), padX + total * pxPerTick, barY + barH + 14);
+        }
+
+        // Update live CPU Core & Ready Queue badges
+        cpuClockText.textContent = `t = ${cpuClock} / ${total}`;
+        const activeTick = cpuClock > 0 ? scheduleResult.timeline[Math.min(cpuClock - 1, total - 1)] : null;
+        if (activeTick && activeTick.pid !== "IDLE") {
+          cpuCoreBadge.textContent = `RUNNING ${activeTick.pid}`;
+          cpuCoreBadge.style.borderColor = activeTick.color;
+        } else {
+          cpuCoreBadge.textContent = cpuClock >= total ? "COMPLETED" : "IDLE";
+          cpuCoreBadge.style.borderColor = "rgba(239,68,68,0.4)";
+        }
+
+        const snap = cpuClock > 0 && cpuClock <= total ? scheduleResult.readySnapshots[cpuClock - 1] : [];
+        cpuReadyQueue.innerHTML = snap.length
+          ? snap.map((pid) => `<span class="px-2 py-0.5 rounded bg-white/10 border border-white/15 text-zinc-200">${pid}</span>`).join("")
+          : `<span class="text-zinc-500">Empty</span>`;
+      }
+
+      function renderProcessTable() {
+        procTableBody.innerHTML = "";
+        const metricsMap = new Map();
+        if (scheduleResult) {
+          scheduleResult.metrics.forEach((m) => metricsMap.set(m.pid, m));
+        }
+
+        processes.forEach((p, idx) => {
+          const m = metricsMap.get(p.pid);
+          const color = PROC_COLORS[idx % PROC_COLORS.length];
+          const tr = document.createElement("tr");
+          tr.className = "border-b border-white/5 hover:bg-white/[0.02]";
+          tr.innerHTML = `
+            <td class="py-2 px-3 font-bold text-white">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full" style="background:${color};"></span>${p.pid}
+              </span>
+            </td>
+            <td class="py-2 px-3">
+              <input type="number" min="0" max="20" value="${p.arrival}" data-idx="${idx}" data-field="arrival" class="proc-in w-14 px-2 py-1 rounded-lg bg-panel border border-white/15 text-white text-center focus:border-red-500 focus:outline-none" />
+            </td>
+            <td class="py-2 px-3">
+              <input type="number" min="1" max="15" value="${p.burst}" data-idx="${idx}" data-field="burst" class="proc-in w-14 px-2 py-1 rounded-lg bg-panel border border-white/15 text-white text-center focus:border-red-500 focus:outline-none" />
+            </td>
+            <td class="py-2 px-3">
+              <input type="number" min="1" max="9" value="${p.priority}" data-idx="${idx}" data-field="priority" class="proc-in w-14 px-2 py-1 rounded-lg bg-panel border border-white/15 text-white text-center focus:border-red-500 focus:outline-none" />
+            </td>
+            <td class="py-2 px-3 text-emerald-300">${m ? m.finish : "-"}</td>
+            <td class="py-2 px-3 text-amber-300">${m ? m.tat : "-"}</td>
+            <td class="py-2 px-3 text-red-300">${m ? m.wt : "-"}</td>
+            <td class="py-2 px-3 text-right">
+              <button type="button" data-del="${idx}" class="proc-del text-zinc-500 hover:text-red-400 px-1.5 py-0.5 rounded transition" title="Remove process" ${processes.length <= 2 ? "disabled" : ""}>×</button>
+            </td>
+          `;
+          procTableBody.appendChild(tr);
+        });
+
+        procTableBody.querySelectorAll(".proc-in").forEach((inp) => {
+          inp.addEventListener("change", () => {
+            const idx = parseInt(inp.getAttribute("data-idx"), 10);
+            const field = inp.getAttribute("data-field");
+            let val = parseInt(inp.value, 10);
+            if (Number.isNaN(val)) val = field === "arrival" ? 0 : 1;
+            if (field === "arrival") val = Math.max(0, Math.min(20, val));
+            if (field === "burst") val = Math.max(1, Math.min(15, val));
+            if (field === "priority") val = Math.max(1, Math.min(9, val));
+            processes[idx][field] = val;
+            recomputeCPU(true);
+          });
+        });
+
+        procTableBody.querySelectorAll(".proc-del").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (processes.length <= 2) return;
+            const idx = parseInt(btn.getAttribute("data-del"), 10);
+            processes.splice(idx, 1);
+            recomputeCPU(true);
+          });
+        });
+      }
+
+      function renderCpuComparison() {
+        const algos = ["FCFS", "SJF", "SRTF", "PRIORITY", "RR"];
+        const results = algos.map((a) => ({
+          algo: a,
+          label: a === "RR" ? `RR (q=${rrQuantum})` : a,
+          avgWait: runScheduler(a, processes, rrQuantum).avgWait
+        }));
+        const maxW = Math.max(1, ...results.map((r) => r.avgWait));
+        const bestW = Math.min(...results.map((r) => r.avgWait));
+
+        cpuCompareBars.innerHTML = results.map((r) => {
+          const pct = Math.max(8, Math.round((r.avgWait / maxW) * 100));
+          const isBest = Math.abs(r.avgWait - bestW) < 0.01;
+          const isCur = r.algo === currentAlgo;
+          return `
+            <div>
+              <div class="flex items-center justify-between font-mono text-[11px] mb-1">
+                <span class="${isCur ? "text-white font-bold" : "text-zinc-400"}">${r.label} ${isBest ? "★" : ""}</span>
+                <span class="${isBest ? "text-emerald-400 font-bold" : "text-zinc-300"}">${r.avgWait.toFixed(2)} ms</span>
+              </div>
+              <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                <div class="h-full rounded-full ${isCur ? "bg-red-500" : isBest ? "bg-emerald-400" : "bg-zinc-500"}" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function stopCpuAnim() {
+        if (cpuAnimTimer) {
+          clearInterval(cpuAnimTimer);
+          cpuAnimTimer = null;
+        }
+        if (cpuPlayBtn) cpuPlayBtn.textContent = "▶ Animate Gantt";
+      }
+
+      function recomputeCPU(showFull = true) {
+        stopCpuAnim();
+        scheduleResult = runScheduler(currentAlgo, processes, rrQuantum);
+        cpuClock = showFull ? scheduleResult.totalTime : 0;
+        cpuAlgoDesc.textContent = ALGO_DESCS[currentAlgo];
+        kpiAvgWait.textContent = `${scheduleResult.avgWait.toFixed(2)} ms`;
+        kpiAvgTat.textContent = `${scheduleResult.avgTat.toFixed(2)} ms`;
+        kpiUtil.textContent = `${scheduleResult.util}%`;
+        kpiSwitches.textContent = String(scheduleResult.switches);
+        rrQuantumWrap.classList.toggle("hidden", currentAlgo !== "RR");
+        renderProcessTable();
+        renderCpuComparison();
+        resizeGanttCanvas();
+        drawGantt();
+      }
+
+      document.querySelectorAll(".algo-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentAlgo = btn.getAttribute("data-algo") || "FCFS";
+          document.querySelectorAll(".algo-btn").forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("bg-red-600", on);
+            b.classList.toggle("text-white", on);
+            b.classList.toggle("font-bold", on);
+            b.classList.toggle("shadow-md", on);
+            b.classList.toggle("bg-white/5", !on);
+            b.classList.toggle("border", !on);
+            b.classList.toggle("border-white/10", !on);
+            b.classList.toggle("text-zinc-300", !on);
+          });
+          recomputeCPU(true);
+        });
+      });
+
+      rrQuantumSlider.addEventListener("input", () => {
+        rrQuantum = parseInt(rrQuantumSlider.value, 10) || 2;
+        rrQuantumVal.textContent = String(rrQuantum);
+        recomputeCPU(true);
+      });
+
+      document.getElementById("cpuPresetSelect").addEventListener("change", (e) => {
+        const key = e.target.value;
+        if (CPU_PRESETS[key]) {
+          processes = CPU_PRESETS[key].map((p) => ({ ...p }));
+          recomputeCPU(true);
+        }
+      });
+
+      document.getElementById("addProcBtn").addEventListener("click", () => {
+        if (processes.length >= 8) return;
+        const nextNum = processes.length + 1;
+        processes.push({
+          pid: `P${nextNum}`,
+          arrival: Math.min(10, nextNum),
+          burst: 2 + (nextNum % 4),
+          priority: 1 + (nextNum % 3)
+        });
+        recomputeCPU(true);
+      });
+
+      cpuPlayBtn.addEventListener("click", () => {
+        if (cpuAnimTimer) {
+          stopCpuAnim();
+          return;
+        }
+        if (cpuClock >= scheduleResult.totalTime) cpuClock = 0;
+        cpuPlayBtn.textContent = "⏸ Pause";
+        drawGantt();
+        cpuAnimTimer = setInterval(() => {
+          cpuClock++;
+          drawGantt();
+          if (cpuClock >= scheduleResult.totalTime) {
+            stopCpuAnim();
+          }
+        }, 240);
+      });
+
+      document.getElementById("cpuStepBtn").addEventListener("click", () => {
+        stopCpuAnim();
+        if (cpuClock >= scheduleResult.totalTime) cpuClock = 0;
+        else cpuClock++;
+        drawGantt();
+      });
+
+      document.getElementById("cpuInstantBtn").addEventListener("click", () => {
+        stopCpuAnim();
+        cpuClock = scheduleResult.totalTime;
+        drawGantt();
+      });
+
+      /* =======================================================================
+         3. MODULE 02 — VIRTUAL MEMORY PAGE REPLACEMENT (FIFO, LRU, OPTIMAL)
+         ======================================================================= */
+      const MEM_PRESETS = {
+        locality: "7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2",
+        belady: "1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5",
+        thrash: "1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 1, 2, 3, 4"
+      };
+
+      let memAlgo = "FIFO";
+      let memFramesCount = 3;
+      let memSim = null;
+      let memCursor = 0;
+      let memAnimTimer = null;
+
+      const memRefInput = document.getElementById("memRefInput");
+      const memFramesSlider = document.getElementById("memFramesSlider");
+      const memFramesVal = document.getElementById("memFramesVal");
+      const memPlayBtn = document.getElementById("memPlayBtn");
+      const memEventBadge = document.getElementById("memEventBadge");
+      const memStepCounter = document.getElementById("memStepCounter");
+      const memLiveFrames = document.getElementById("memLiveFrames");
+      const memStepExplain = document.getElementById("memStepExplain");
+      const memCompareBars = document.getElementById("memCompareBars");
+      const beladyNote = document.getElementById("beladyNote");
+      const memHitRate = document.getElementById("memHitRate");
+      const memHits = document.getElementById("memHits");
+      const memFaults = document.getElementById("memFaults");
+      const memFaultRate = document.getElementById("memFaultRate");
+      const memMatrixTable = document.getElementById("memMatrixTable");
+
+      function parseReferenceString(str) {
+        const tokens = (str || "")
+          .split(/[\s,]+/)
+          .map((s) => s.trim())
+          .filter((s) => s.length > 0)
+          .slice(0, 24);
+        return tokens.length ? tokens : ["1", "2", "3", "1", "4"];
+      }
+
+      /**
+       * Simulate FIFO, LRU, or Optimal (Belady) page replacement over reference sequence.
+       */
+      function runPageReplacement(algo, refs, frameCount) {
+        const frames = [];
+        const fifoQueue = [];
+        const lastUsed = new Map();
+        const steps = [];
+        let hits = 0;
+        let faults = 0;
+
+        for (let i = 0; i < refs.length; i++) {
+          const page = refs[i];
+          const hitIdx = frames.indexOf(page);
+          let isHit = hitIdx !== -1;
+          let evicted = null;
+          let targetSlot = hitIdx;
+
+          if (isHit) {
+            hits++;
+            lastUsed.set(page, i);
+          } else {
+            faults++;
+            if (frames.length < frameCount) {
+              targetSlot = frames.length;
+              frames.push(page);
+              fifoQueue.push(page);
+            } else {
+              let victimPage = frames[0];
+              if (algo === "FIFO") {
+                victimPage = fifoQueue.shift();
+              } else if (algo === "LRU") {
+                let oldestTime = Infinity;
+                for (const fp of frames) {
+                  const usedAt = lastUsed.has(fp) ? lastUsed.get(fp) : -1;
+                  if (usedAt < oldestTime) {
+                    oldestTime = usedAt;
+                    victimPage = fp;
+                  }
+                }
+              } else if (algo === "OPT") {
+                let farthest = -1;
+                for (const fp of frames) {
+                  let nextUse = refs.indexOf(fp, i + 1);
+                  if (nextUse === -1) nextUse = Infinity;
+                  if (nextUse > farthest) {
+                    farthest = nextUse;
+                    victimPage = fp;
+                  }
+                }
+              }
+              evicted = victimPage;
+              targetSlot = frames.indexOf(victimPage);
+              frames[targetSlot] = page;
+              fifoQueue.push(page);
+            }
+            lastUsed.set(page, i);
+          }
+
+          const padded = Array.from({ length: frameCount }, (_, idx) => (idx < frames.length ? frames[idx] : null));
+          steps.push({ step: i + 1, page, isHit, evicted, targetSlot, frames: padded, hits, faults });
+        }
+
+        const total = refs.length || 1;
+        return {
+          refs,
+          frameCount,
+          steps,
+          hits,
+          faults,
+          hitRate: (hits / total) * 100,
+          faultRate: (faults / total) * 100
+        };
+      }
+
+      function stopMemAnim() {
+        if (memAnimTimer) {
+          clearInterval(memAnimTimer);
+          memAnimTimer = null;
+        }
+        if (memPlayBtn) memPlayBtn.textContent = "▶ Animate Accesses";
+      }
+
+      function renderMemState() {
+        if (!memSim) return;
+        const total = memSim.steps.length;
+        const curStep = memCursor > 0 ? memSim.steps[Math.min(memCursor, total) - 1] : null;
+
+        memStepCounter.textContent = `Step ${memCursor} / ${total}`;
+        const hitsSoFar = curStep ? curStep.hits : 0;
+        const faultsSoFar = curStep ? curStep.faults : 0;
+        const denom = Math.max(1, memCursor);
+
+        memHits.textContent = String(hitsSoFar);
+        memFaults.textContent = String(faultsSoFar);
+        memHitRate.textContent = memCursor ? `${((hitsSoFar / denom) * 100).toFixed(1)}%` : "0.0%";
+        memFaultRate.textContent = memCursor ? `${((faultsSoFar / denom) * 100).toFixed(1)}%` : "0.0%";
+
+        if (!curStep) {
+          memEventBadge.textContent = "Ready to simulate";
+          memEventBadge.className = "ml-auto font-mono text-xs px-3 py-1.5 rounded-full bg-obsidian border border-white/10 text-zinc-300";
+          memStepExplain.textContent = "Click 'Animate Accesses' or 'Step +1' to inspect page hits, misses, and victim evictions.";
+        } else if (curStep.isHit) {
+          memEventBadge.textContent = `PAGE ${curStep.page} → CACHE HIT ✓`;
+          memEventBadge.className = "ml-auto font-mono text-xs px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold";
+          memStepExplain.textContent = `Page [${curStep.page}] is already resident in Frame ${curStep.targetSlot + 1} — zero disk I/O required.`;
+        } else {
+          memEventBadge.textContent = curStep.evicted !== null
+            ? `PAGE ${curStep.page} → FAULT (Evicted ${curStep.evicted})`
+            : `PAGE ${curStep.page} → COLD FAULT`;
+          memEventBadge.className = "ml-auto font-mono text-xs px-3 py-1.5 rounded-full bg-red-600/20 border border-red-500/45 text-red-200 font-bold";
+          memStepExplain.textContent = curStep.evicted !== null
+            ? `Page Fault: RAM full. ${memAlgo} evicted Page [${curStep.evicted}] from Frame ${curStep.targetSlot + 1} and loaded Page [${curStep.page}].`
+            : `Cold Page Fault: Loaded Page [${curStep.page}] into free Frame ${curStep.targetSlot + 1}.`;
+        }
+
+        // Render Active Physical RAM Frame Cards
+        const frameVals = curStep ? curStep.frames : Array(memFramesCount).fill(null);
+        memLiveFrames.innerHTML = frameVals.map((val, idx) => {
+          const isTarget = curStep && curStep.targetSlot === idx;
+          const borderCls = !isTarget
+            ? "border-white/10 bg-white/[0.03]"
+            : curStep.isHit
+            ? "border-emerald-400 bg-emerald-500/15 shadow-lg shadow-emerald-500/20"
+            : "border-red-500 bg-red-600/20 shadow-lg shadow-red-600/20";
+          return `
+            <div class="p-3 rounded-2xl border ${borderCls} text-center transition">
+              <span class="block font-mono text-[10px] text-zinc-400">F${idx + 1}</span>
+              <span class="block font-mono text-xl font-extrabold mt-1 ${val === null ? "text-zinc-600" : "text-white"}">${val === null ? "—" : val}</span>
+            </div>
+          `;
+        }).join("");
+
+        // Render Full Step-by-Step Page Matrix
+        let html = `<thead><tr class="border-b border-white/10"><th class="py-2 px-2.5 text-left text-zinc-400">Ref</th>`;
+        memSim.refs.forEach((r, idx) => {
+          const activeCol = idx + 1 === memCursor ? "bg-red-600/25 text-white font-bold" : "text-zinc-300";
+          html += `<th class="py-2 px-2 ${activeCol}">${r}</th>`;
+        });
+        html += `</tr></thead><tbody>`;
+
+        for (let f = 0; f < memFramesCount; f++) {
+          html += `<tr class="border-b border-white/5"><td class="py-1.5 px-2.5 text-left text-zinc-500">Frame ${f + 1}</td>`;
+          for (let s = 0; s < total; s++) {
+            if (s >= memCursor) {
+              html += `<td class="py-1.5 px-2 text-zinc-700">·</td>`;
+            } else {
+              const st = memSim.steps[s];
+              const v = st.frames[f];
+              const isChanged = st.targetSlot === f;
+              const cls = isChanged
+                ? (st.isHit ? "text-emerald-300 font-bold bg-emerald-500/10" : "text-red-300 font-bold bg-red-600/15")
+                : "text-zinc-300";
+              html += `<td class="py-1.5 px-2 ${cls}">${v === null ? "—" : v}</td>`;
+            }
+          }
+          html += `</tr>`;
+        }
+
+        html += `<tr><td class="py-2 px-2.5 text-left text-zinc-400">Status</td>`;
+        for (let s = 0; s < total; s++) {
+          if (s >= memCursor) {
+            html += `<td class="py-2 px-2 text-zinc-700">·</td>`;
+          } else {
+            const st = memSim.steps[s];
+            html += st.isHit
+              ? `<td class="py-2 px-2 text-emerald-400 font-bold">H</td>`
+              : `<td class="py-2 px-2 text-red-400 font-bold">F</td>`;
+          }
+        }
+        html += `</tr></tbody>`;
+        memMatrixTable.innerHTML = html;
+      }
+
+      function renderMemComparison() {
+        const refs = parseReferenceString(memRefInput.value);
+        const algos = [
+          { key: "FIFO", label: "FIFO" },
+          { key: "LRU", label: "LRU" },
+          { key: "OPT", label: "Optimal (Theoretical Best)" }
+        ];
+        const results = algos.map((a) => ({
+          ...a,
+          sim: runPageReplacement(a.key, refs, memFramesCount)
+        }));
+
+        memCompareBars.innerHTML = results.map((r) => {
+          const isCur = r.key === memAlgo;
+          return `
+            <div>
+              <div class="flex items-center justify-between font-mono text-[11px] mb-1">
+                <span class="${isCur ? "text-white font-bold" : "text-zinc-400"}">${r.label}</span>
+                <span class="text-zinc-300">${r.sim.hitRate.toFixed(1)}% Hit • <strong class="text-red-300">${r.sim.faults}F</strong></span>
+              </div>
+              <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                <div class="h-full rounded-full ${isCur ? "bg-emerald-400" : "bg-zinc-500"}" style="width:${Math.max(5, Math.round(r.sim.hitRate))}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        // Check if current reference string triggers Belady's Anomaly between 3 and 4 frames
+        const f3 = runPageReplacement("FIFO", refs, 3).faults;
+        const f4 = runPageReplacement("FIFO", refs, 4).faults;
+        beladyNote.classList.toggle("hidden", !(f4 > f3));
+      }
+
+      function recomputeMem(showAll = true) {
+        stopMemAnim();
+        const refs = parseReferenceString(memRefInput.value);
+        memSim = runPageReplacement(memAlgo, refs, memFramesCount);
+        memCursor = showAll ? memSim.steps.length : 0;
+        renderMemComparison();
+        renderMemState();
+      }
+
+      document.querySelectorAll(".mem-algo-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          memAlgo = btn.getAttribute("data-mem-algo") || "FIFO";
+          document.querySelectorAll(".mem-algo-btn").forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("bg-red-600", on);
+            b.classList.toggle("text-white", on);
+            b.classList.toggle("font-bold", on);
+            b.classList.toggle("shadow-md", on);
+            b.classList.toggle("bg-white/5", !on);
+            b.classList.toggle("border", !on);
+            b.classList.toggle("border-white/10", !on);
+            b.classList.toggle("text-zinc-300", !on);
+          });
+          recomputeMem(true);
+        });
+      });
+
+      memFramesSlider.addEventListener("input", () => {
+        memFramesCount = parseInt(memFramesSlider.value, 10) || 3;
+        memFramesVal.textContent = `${memFramesCount} Frames`;
+        recomputeMem(true);
+      });
+
+      memRefInput.addEventListener("change", () => recomputeMem(true));
+
+      document.getElementById("memPresetSelect").addEventListener("change", (e) => {
+        const key = e.target.value;
+        if (MEM_PRESETS[key]) {
+          memRefInput.value = MEM_PRESETS[key];
+          recomputeMem(true);
+        }
+      });
+
+      memPlayBtn.addEventListener("click", () => {
+        if (memAnimTimer) {
+          stopMemAnim();
+          return;
+        }
+        if (memCursor >= memSim.steps.length) memCursor = 0;
+        memPlayBtn.textContent = "⏸ Pause";
+        renderMemState();
+        memAnimTimer = setInterval(() => {
+          memCursor++;
+          renderMemState();
+          if (memCursor >= memSim.steps.length) stopMemAnim();
+        }, 420);
+      });
+
+      document.getElementById("memStepBtn").addEventListener("click", () => {
+        stopMemAnim();
+        if (memCursor >= memSim.steps.length) memCursor = 0;
+        else memCursor++;
+        renderMemState();
+      });
+
+      document.getElementById("memShowAllBtn").addEventListener("click", () => {
+        stopMemAnim();
+        memCursor = memSim.steps.length;
+        renderMemState();
+      });
+
+      document.getElementById("memResetBtn").addEventListener("click", () => {
+        stopMemAnim();
+        memCursor = 0;
+        renderMemState();
+      });
+
+      window.addEventListener("resize", () => {
+        resizeGanttCanvas();
+        drawGantt();
+      });
+
+      window.onload = function () {
+        recomputeCPU(true);
+        recomputeMem(true);
+      };
+    })();
+  </script>
+  <script src="concierge.js" defer></script>
+</body>
+</html>
