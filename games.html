@@ -67,11 +67,16 @@
         <a href="discord-bots.html" class="hover:text-white transition">Discord Bots</a>
         <a href="web-scraping.html" class="hover:text-white transition">Web Scraping</a>
         <a href="ui-ux.html" class="hover:text-white transition">UI/UX</a>
+        <a href="studio.html" class="hover:text-white transition">Client Studio</a>
         <a href="games.html" class="text-white px-3 py-1.5 rounded-full bg-red-600/15 border border-red-500/40" aria-current="page">Games</a>
       </nav>
 
-      <!-- Desktop CTA & Mobile Menu Toggle -->
+      <!-- Desktop CTA, Synth Toggle & Mobile Menu Toggle -->
       <div class="flex items-center gap-2">
+        <button id="synthToggleBtn" type="button" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider px-3 py-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 hover:border-red-500/40 text-zinc-300 transition" aria-pressed="false" title="Toggle Ambient Arcade Synth & UI SFX">
+          <span id="synthDot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
+          <span id="synthLabel">Synth: OFF</span>
+        </button>
         <a href="index.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider px-3.5 py-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/25 text-zinc-200 transition">
           ← Portfolio
         </a>
@@ -91,6 +96,7 @@
       <a href="discord-bots.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Discord Bots</a>
       <a href="web-scraping.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Web Scraping</a>
       <a href="ui-ux.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">UI/UX</a>
+      <a href="studio.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Client Studio (Estimator &amp; Bot Demo)</a>
       <a href="games.html" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-red-400 bg-red-600/10 border border-red-500/25">Games (Active)</a>
     </div>
   </header>
@@ -128,6 +134,83 @@
           3D Endless Runner
         </button>
       </div>
+    </section>
+
+    <!-- =======================================================================
+         LAST PLAYED & PLAYTIME RESUME STRIP (VISIBLE AFTER FIRST LAUNCH)
+         ======================================================================= -->
+    <section id="resumeStrip" class="hidden mb-6 rounded-2xl bg-gradient-to-r from-red-950/50 via-panel to-panel border border-red-500/35 p-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl shadow-red-950/20">
+      <div class="flex items-center gap-3.5">
+        <span class="w-10 h-10 rounded-xl bg-red-600/20 border border-red-500/40 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-red-400" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="7 4 20 12 7 20 7 4"></polygon>
+          </svg>
+        </span>
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-red-300">Continue Playing</span>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-0.5">
+            <h2 id="resumeTitle" class="text-base sm:text-lg font-extrabold text-white">CRIMSON DRIFT</h2>
+            <span id="resumeMeta" class="font-mono text-xs text-zinc-400">Last played just now • 0m logged</span>
+          </div>
+        </div>
+      </div>
+      <a id="resumeLaunchLink" href="crimson_drift.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-red-600 hover:bg-red-500 text-white font-semibold text-xs sm:text-sm tracking-wide shadow-lg shadow-red-600/25 transition shrink-0">
+        Resume Arena →
+      </a>
+    </section>
+
+    <!-- =======================================================================
+         UNIFIED ARCADE RANK, PLAYTIME & ACHIEVEMENTS BANNER
+         ======================================================================= -->
+    <section id="arcadeProfileBanner" class="mb-9 rounded-3xl bg-panel/90 border border-white/10 p-5 sm:p-6 shadow-2xl shadow-black/50">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <!-- Player Rank & XP Bar -->
+        <div class="flex items-start sm:items-center gap-4">
+          <div id="rankEmblem" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-red-600/25 via-red-900/20 to-amber-500/20 border border-red-500/40 flex flex-col items-center justify-center shrink-0">
+            <span id="rankTierNum" class="font-mono text-xs font-bold text-amber-300">LVL 1</span>
+            <svg class="w-5 h-5 text-red-400 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9"></polygon>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-zinc-400">Arcade Rank</span>
+              <span id="rankTitleBadge" class="px-2.5 py-0.5 rounded-full bg-red-600/20 border border-red-500/40 font-mono text-[11px] font-bold text-red-300">INITIATE</span>
+              <span id="totalPlaytimeBadge" class="font-mono text-[11px] text-zinc-400">• 0m Played</span>
+            </div>
+            <div class="mt-2 w-full sm:w-72 h-2 rounded-full bg-white/10 overflow-hidden">
+              <div id="rankXpBar" class="h-full rounded-full bg-gradient-to-r from-red-600 via-red-500 to-amber-400 transition-all duration-500" style="width: 10%;"></div>
+            </div>
+            <p id="rankXpHint" class="font-mono text-[11px] text-zinc-400 mt-1.5">Unlock achievements &amp; high scores to ascend to RONIN</p>
+          </div>
+        </div>
+
+        <!-- Quick Stats + Actions (Trophy Case Toggle & Shareable Score Card PNG) -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="px-3.5 py-2 rounded-2xl bg-white/5 border border-white/10 text-center">
+            <span class="block font-mono text-[10px] uppercase tracking-wider text-zinc-400">Trophies</span>
+            <span id="trophyCountText" class="font-mono text-sm font-bold text-amber-300">0 / 6</span>
+          </div>
+          <div class="px-3.5 py-2 rounded-2xl bg-white/5 border border-white/10 text-center">
+            <span class="block font-mono text-[10px] uppercase tracking-wider text-zinc-400">Combined Best</span>
+            <span id="combinedBestText" class="font-mono text-sm font-bold text-white">0</span>
+          </div>
+          <button id="toggleTrophiesBtn" type="button" class="px-4 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">
+            Trophies ▾
+          </button>
+          <button id="openShareCardBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 hover:brightness-110 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-red-600/25 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Share Score Card
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable 6-Trophy Achievements Grid -->
+      <div id="trophyDrawer" class="hidden mt-5 pt-5 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </section>
 
     <!-- Games Selection Grid -->
@@ -462,15 +545,18 @@
         <span class="font-mono text-xs uppercase tracking-widest text-red-400">Built by Avinaba Maity</span>
         <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">Want a custom web prototype, UI/UX, or Python bot?</h3>
         <p class="text-sm text-zinc-400 mt-1.5 max-w-xl">
-          Every game above runs in a single self-contained HTML file with zero external assets. Explore my full engineering portfolio or reach out for custom builds.
+          Test my live Discord Bot Simulator, estimate your custom project scope &amp; timeline in seconds, or explore my full portfolio.
         </p>
       </div>
       <div class="flex flex-wrap gap-3 shrink-0">
+        <a href="studio.html" class="px-5 py-3 rounded-full bg-gradient-to-r from-red-700 to-red-500 hover:brightness-110 text-sm font-bold text-white shadow-lg shadow-red-600/25 transition">
+          Quote Estimator &amp; Bot Demo →
+        </a>
         <a href="index.html" class="px-5 py-3 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-sm font-semibold text-white transition">
           View Portfolio
         </a>
         <a href="https://github.com/devil-monarch" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full bg-white text-obsidian hover:bg-zinc-200 text-sm font-bold transition">
-          GitHub Profile ↗
+          GitHub ↗
         </a>
       </div>
     </section>
@@ -484,6 +570,7 @@
         <a href="crimson_drift.html" class="hover:text-zinc-200 transition">Crimson Drift</a>
         <a href="crimson_spindle.html" class="hover:text-zinc-200 transition">Crimson Spindle</a>
         <a href="crimson_rush.html" class="hover:text-zinc-200 transition">Crimson Rush</a>
+        <a href="studio.html" class="hover:text-zinc-200 transition">Client Studio</a>
         <a href="index.html" class="hover:text-zinc-200 transition">Home</a>
       </div>
     </div>
@@ -522,17 +609,78 @@
   </div>
 
   <!-- =========================================================================
-       INTERACTIVE HUB LOGIC (FILTERS, CONTROLS MODAL, BEST SCORE SYNC)
+       SHAREABLE ARCADE SCORE CARD MODAL (DOWNLOADABLE PNG GENERATOR)
+       ========================================================================= -->
+  <div id="shareCardModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl bg-panel border border-white/15 p-5 sm:p-7 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-amber-400">Canvas PNG Export</span>
+          <h3 id="shareModalTitle" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Shareable Arcade Score Card</h3>
+        </div>
+        <button id="closeShareModalBtn" type="button" class="p-2 rounded-xl border border-white/10 bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10 transition" aria-label="Close share card modal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Customizable Callsign Input -->
+      <div class="mb-4 flex flex-col sm:flex-row sm:items-center gap-2.5">
+        <label for="callsignInput" class="font-mono text-xs uppercase tracking-wider text-zinc-400 shrink-0">Player Callsign:</label>
+        <input id="callsignInput" type="text" maxlength="18" placeholder="SHADOW RUNNER" class="flex-1 px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-red-500 focus:outline-none text-sm font-mono uppercase tracking-wider text-white" />
+      </div>
+
+      <!-- High-Res Live Canvas Preview -->
+      <div class="rounded-2xl overflow-hidden border border-white/15 bg-obsidian shadow-2xl mb-5">
+        <canvas id="scoreCardCanvas" width="1200" height="630" class="w-full h-auto block"></canvas>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button id="downloadPngBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 hover:brightness-110 text-white font-semibold text-sm shadow-lg shadow-red-600/25 transition">
+          Download PNG Card
+        </button>
+        <button id="copyStatsTextBtn" type="button" class="px-5 py-3 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">
+          Copy Discord Text
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-Intrusive Toast Notification -->
+  <div id="arcadeToast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-panel/95 border border-red-500/45 text-sm text-white shadow-2xl backdrop-blur-md" role="status" aria-live="polite">
+    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+    <span id="arcadeToastMsg">Saved!</span>
+  </div>
+
+  <!-- =========================================================================
+       INTERACTIVE HUB LOGIC (SYNTH, PROFILE, RANK, TROPHIES, PNG CARD, MODAL)
        ========================================================================= -->
   <script>
     (() => {
       "use strict";
 
       /* -----------------------------------------------------------------------
-         1. MOBILE MENU TOGGLE
+         1. MOBILE MENU TOGGLE & TOAST HELPER
          ----------------------------------------------------------------------- */
       const mobileMenuBtn = document.getElementById("mobileMenuBtn");
       const mobileMenu = document.getElementById("mobileMenu");
+      const arcadeToast = document.getElementById("arcadeToast");
+      const arcadeToastMsg = document.getElementById("arcadeToastMsg");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!arcadeToast || !arcadeToastMsg) return;
+        arcadeToastMsg.textContent = msg;
+        arcadeToast.classList.remove("hidden");
+        arcadeToast.classList.add("flex");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          arcadeToast.classList.add("hidden");
+          arcadeToast.classList.remove("flex");
+        }, 2800);
+      }
 
       if (mobileMenuBtn && mobileMenu) {
         mobileMenuBtn.addEventListener("click", () => {
@@ -542,35 +690,700 @@
       }
 
       /* -----------------------------------------------------------------------
-         2. READ LOCAL BEST SCORES FOR ARCADE TITLES (SAFE TRY/CATCH)
+         2. PROCEDURAL WEB AUDIO AMBIENT ARCADE SYNTH & UI SFX ENGINE
          ----------------------------------------------------------------------- */
-      try {
-        const bestDrift = parseInt(localStorage.getItem("crimson_drift_best_v1") || "0", 10);
-        const driftBadge = document.getElementById("driftBestBadge");
-        if (driftBadge && bestDrift > 0) {
-          driftBadge.textContent = `BEST: ${bestDrift.toLocaleString()}`;
-          driftBadge.classList.remove("hidden");
+      class ArcadeSynth {
+        constructor() {
+          this.ctx = null;
+          this.active = false;
+          this.masterGain = null;
+          this.droneOsc1 = null;
+          this.droneOsc2 = null;
+          this.arpInterval = null;
+          this.step = 0;
         }
 
-        const bestRush = parseInt(localStorage.getItem("crimson_rush_best_v1") || "0", 10);
+        ensureCtx() {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume();
+          }
+        }
+
+        toggle() {
+          try {
+            this.ensureCtx();
+            if (!this.ctx) return false;
+            if (this.active) this.stop();
+            else this.start();
+            return this.active;
+          } catch {
+            return false;
+          }
+        }
+
+        start() {
+          if (!this.ctx || this.active) return;
+          const now = this.ctx.currentTime;
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.setValueAtTime(0.001, now);
+          this.masterGain.gain.exponentialRampToValueAtTime(0.18, now + 0.9);
+          this.masterGain.connect(this.ctx.destination);
+
+          // Deep Dark-Synth Obsidian Drone (C2 + G2 through warm lowpass filter)
+          const lp = this.ctx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.setValueAtTime(240, now);
+          lp.Q.value = 2.4;
+          lp.connect(this.masterGain);
+
+          this.droneOsc1 = this.ctx.createOscillator();
+          this.droneOsc2 = this.ctx.createOscillator();
+          this.droneOsc1.type = "sawtooth";
+          this.droneOsc2.type = "triangle";
+          this.droneOsc1.frequency.setValueAtTime(65.41, now); // C2
+          this.droneOsc2.frequency.setValueAtTime(98.0, now);  // G2
+          const dGain = this.ctx.createGain();
+          dGain.gain.value = 0.22;
+          this.droneOsc1.connect(dGain);
+          this.droneOsc2.connect(dGain);
+          dGain.connect(lp);
+          this.droneOsc1.start(now);
+          this.droneOsc2.start(now);
+
+          // Atmospheric Dark Pentatonic Arpeggio
+          const notes = [261.63, 311.13, 392.0, 466.16, 523.25, 392.0, 311.13, 293.66];
+          this.step = 0;
+          this.arpInterval = setInterval(() => {
+            if (!this.active || !this.ctx || !this.masterGain) return;
+            const t = this.ctx.currentTime;
+            const f = notes[this.step % notes.length];
+            this.step++;
+
+            const osc = this.ctx.createOscillator();
+            const filt = this.ctx.createBiquadFilter();
+            const g = this.ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(f, t);
+            filt.type = "lowpass";
+            filt.frequency.setValueAtTime(1100, t);
+            filt.frequency.exponentialRampToValueAtTime(260, t + 0.36);
+
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.linearRampToValueAtTime(0.16, t + 0.03);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+
+            osc.connect(filt);
+            filt.connect(g);
+            g.connect(this.masterGain);
+            osc.start(t);
+            osc.stop(t + 0.42);
+          }, 420);
+
+          this.active = true;
+          this.playClick(true);
+        }
+
+        stop() {
+          this.active = false;
+          if (this.arpInterval) {
+            clearInterval(this.arpInterval);
+            this.arpInterval = null;
+          }
+          try {
+            if (this.masterGain && this.ctx) {
+              const now = this.ctx.currentTime;
+              this.masterGain.gain.cancelScheduledValues(now);
+              this.masterGain.gain.setValueAtTime(Math.max(0.001, this.masterGain.gain.value), now);
+              this.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+            }
+            setTimeout(() => {
+              try { if (this.droneOsc1) this.droneOsc1.stop(); } catch {}
+              try { if (this.droneOsc2) this.droneOsc2.stop(); } catch {}
+              this.droneOsc1 = null;
+              this.droneOsc2 = null;
+            }, 280);
+          } catch {}
+        }
+
+        playHover() {
+          if (!this.active || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(720, now);
+          osc.frequency.exponentialRampToValueAtTime(980, now + 0.035);
+          g.gain.setValueAtTime(0.035, now);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 0.04);
+          osc.connect(g);
+          g.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.045);
+        }
+
+        playClick(accent = false) {
+          if (!this.active || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(accent ? 540 : 420, now);
+          osc.frequency.exponentialRampToValueAtTime(accent ? 880 : 210, now + 0.08);
+          g.gain.setValueAtTime(0.08, now);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 0.09);
+          osc.connect(g);
+          g.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        }
+      }
+
+      const synth = new ArcadeSynth();
+      const synthToggleBtn = document.getElementById("synthToggleBtn");
+      const synthDot = document.getElementById("synthDot");
+      const synthLabel = document.getElementById("synthLabel");
+
+      if (synthToggleBtn) {
+        synthToggleBtn.addEventListener("click", () => {
+          const isOn = synth.toggle();
+          synthToggleBtn.setAttribute("aria-pressed", String(isOn));
+          synthLabel.textContent = isOn ? "Synth: ON" : "Synth: OFF";
+          synthDot.className = isOn
+            ? "w-2 h-2 rounded-full bg-red-500 animate-pulse"
+            : "w-2 h-2 rounded-full bg-zinc-500";
+          synthToggleBtn.classList.toggle("border-red-500/50", isOn);
+          synthToggleBtn.classList.toggle("bg-red-600/15", isOn);
+          synthToggleBtn.classList.toggle("text-red-200", isOn);
+        });
+      }
+
+      // Attach subtle audio feedback to interactive UI controls when synth is enabled
+      document.querySelectorAll("button, a.game-card, .filter-btn, .open-modal-btn").forEach((el) => {
+        el.addEventListener("mouseenter", () => synth.playHover());
+        el.addEventListener("click", () => synth.playClick(false));
+      });
+
+      /* -----------------------------------------------------------------------
+         3. UNIFIED PLAYER PROFILE, LAST PLAYED, PLAYTIME & ACHIEVEMENTS
+         ----------------------------------------------------------------------- */
+      const PROFILE_KEY = "crimson_arcade_profile_v1";
+      const GAME_META = {
+        drift: { id: "drift", title: "CRIMSON DRIFT", href: "crimson_drift.html" },
+        spindle: { id: "spindle", title: "CRIMSON SPINDLE", href: "crimson_spindle.html" },
+        rush: { id: "rush", title: "CRIMSON RUSH", href: "crimson_rush.html" }
+      };
+
+      const RANKS = [
+        { level: 1, name: "INITIATE", minXp: 0, nextXp: 250 },
+        { level: 2, name: "RONIN", minXp: 250, nextXp: 650 },
+        { level: 3, name: "SHADOW BLADE", minXp: 650, nextXp: 1200 },
+        { level: 4, name: "CRIMSON MONARCH", minXp: 1200, nextXp: 1200 }
+      ];
+
+      function loadProfile() {
+        const fallback = {
+          callsign: "SHADOW RUNNER",
+          lastPlayed: null,
+          pendingSession: null,
+          plays: { drift: 0, spindle: 0, rush: 0 },
+          playtimeSec: { drift: 0, spindle: 0, rush: 0 }
+        };
+        try {
+          const raw = localStorage.getItem(PROFILE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return {
+            ...fallback,
+            ...parsed,
+            plays: { ...fallback.plays, ...(parsed.plays || {}) },
+            playtimeSec: { ...fallback.playtimeSec, ...(parsed.playtimeSec || {}) }
+          };
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveProfile(p) {
+        try {
+          localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
+        } catch {}
+      }
+
+      function readArcadeScores() {
+        let bestDrift = 0;
+        let bestRush = 0;
+        try {
+          bestDrift = parseInt(localStorage.getItem("crimson_drift_best_v1") || "0", 10) || 0;
+          bestRush = parseInt(localStorage.getItem("crimson_rush_best_v1") || "0", 10) || 0;
+        } catch {}
+        return { bestDrift, bestRush };
+      }
+
+      function formatDuration(totalSec) {
+        const mins = Math.floor(totalSec / 60);
+        if (mins < 1) return totalSec > 0 ? `${Math.max(1, Math.round(totalSec))}s` : "0m";
+        if (mins < 60) return `${mins}m`;
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        return `${h}h ${m}m`;
+      }
+
+      function formatRelativeTime(ts) {
+        const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+        if (diffSec < 60) return "just now";
+        if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+        if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}h ago`;
+        return `${Math.floor(diffSec / 86400)}d ago`;
+      }
+
+      function computeAchievements(profile, scores) {
+        const totalPlays = profile.plays.drift + profile.plays.spindle + profile.plays.rush;
+        const combined = scores.bestDrift + scores.bestRush;
+        return [
+          {
+            id: "first_blood",
+            title: "First Blood",
+            desc: "Launch any game from the Crimson Arcade",
+            xp: 120,
+            unlocked: totalPlays >= 1 || combined > 0
+          },
+          {
+            id: "triple_threat",
+            title: "Triple Threat",
+            desc: "Enter all 3 Crimson Arcade arenas",
+            xp: 250,
+            unlocked: profile.plays.drift >= 1 && profile.plays.spindle >= 1 && profile.plays.rush >= 1
+          },
+          {
+            id: "blade_dancer",
+            title: "Blade Dancer",
+            desc: "Reach 2,500+ score in Crimson Drift",
+            xp: 220,
+            unlocked: scores.bestDrift >= 2500
+          },
+          {
+            id: "silk_weaver",
+            title: "Spire Climber",
+            desc: "Venture into Crimson Spindle",
+            xp: 180,
+            unlocked: profile.plays.spindle >= 1
+          },
+          {
+            id: "viaduct_sprinter",
+            title: "Viaduct Sprinter",
+            desc: "Reach 3,000+ score in Crimson Rush",
+            xp: 230,
+            unlocked: scores.bestRush >= 3000
+          },
+          {
+            id: "crimson_monarch",
+            title: "Crimson Monarch",
+            desc: "Hit 15,000+ combined score across arenas",
+            xp: 400,
+            unlocked: combined >= 15000
+          }
+        ];
+      }
+
+      function getRankState(profile, scores, achievements) {
+        const achXp = achievements.reduce((acc, a) => acc + (a.unlocked ? a.xp : 0), 0);
+        const scoreXp = Math.min(450, Math.floor((scores.bestDrift + scores.bestRush) / 45));
+        const playXp = Math.min(180, (profile.plays.drift + profile.plays.spindle + profile.plays.rush) * 20);
+        const xp = achXp + scoreXp + playXp;
+
+        let current = RANKS[0];
+        for (const r of RANKS) {
+          if (xp >= r.minXp) current = r;
+        }
+        const nextRank = RANKS.find((r) => r.level === current.level + 1) || null;
+        const pct = nextRank
+          ? Math.min(100, Math.max(8, Math.round(((xp - current.minXp) / (nextRank.minXp - current.minXp)) * 100)))
+          : 100;
+        return { xp, current, nextRank, pct };
+      }
+
+      let profile = loadProfile();
+
+      // Credit elapsed session playtime when player returns from a game
+      function settlePendingSession() {
+        if (profile.pendingSession && profile.pendingSession.id && profile.pendingSession.startedAt) {
+          const elapsed = Math.floor((Date.now() - profile.pendingSession.startedAt) / 1000);
+          if (elapsed > 3 && elapsed < 3600) {
+            const gid = profile.pendingSession.id;
+            profile.playtimeSec[gid] = (profile.playtimeSec[gid] || 0) + elapsed;
+          }
+          profile.pendingSession = null;
+          saveProfile(profile);
+        }
+      }
+
+      function recordGameLaunch(gameId) {
+        const meta = GAME_META[gameId];
+        if (!meta) return;
+        profile.plays[gameId] = (profile.plays[gameId] || 0) + 1;
+        profile.lastPlayed = { id: gameId, title: meta.title, href: meta.href, timestamp: Date.now() };
+        profile.pendingSession = { id: gameId, startedAt: Date.now() };
+        saveProfile(profile);
+      }
+
+      function syncArcadeProfileUI() {
+        profile = loadProfile();
+        settlePendingSession();
+        const scores = readArcadeScores();
+        const achievements = computeAchievements(profile, scores);
+        const rank = getRankState(profile, scores, achievements);
+
+        // Update individual best score chips on cards
+        const driftBadge = document.getElementById("driftBestBadge");
+        if (driftBadge && scores.bestDrift > 0) {
+          driftBadge.textContent = `BEST: ${scores.bestDrift.toLocaleString()}`;
+          driftBadge.classList.remove("hidden");
+        }
         const rushBadge = document.getElementById("rushBestBadge");
-        if (rushBadge && bestRush > 0) {
-          rushBadge.textContent = `BEST: ${bestRush.toLocaleString()}`;
+        if (rushBadge && scores.bestRush > 0) {
+          rushBadge.textContent = `BEST: ${scores.bestRush.toLocaleString()}`;
           rushBadge.classList.remove("hidden");
         }
-      } catch {
-        // Ignore storage restrictions inside sandboxed iframes
+
+        // Update Resume Strip
+        const resumeStrip = document.getElementById("resumeStrip");
+        if (resumeStrip && profile.lastPlayed) {
+          const lp = profile.lastPlayed;
+          const logged = formatDuration(profile.playtimeSec[lp.id] || 0);
+          const count = profile.plays[lp.id] || 1;
+          document.getElementById("resumeTitle").textContent = lp.title;
+          document.getElementById("resumeMeta").textContent =
+            `Last played ${formatRelativeTime(lp.timestamp)} • ${count} ${count === 1 ? "run" : "runs"} • ${logged} logged`;
+          document.getElementById("resumeLaunchLink").setAttribute("href", lp.href);
+          resumeStrip.classList.remove("hidden");
+        }
+
+        // Update Unified Rank Banner
+        const totalSec = profile.playtimeSec.drift + profile.playtimeSec.spindle + profile.playtimeSec.rush;
+        const unlockedCount = achievements.filter((a) => a.unlocked).length;
+        document.getElementById("rankTierNum").textContent = `LVL ${rank.current.level}`;
+        document.getElementById("rankTitleBadge").textContent = rank.current.name;
+        document.getElementById("totalPlaytimeBadge").textContent = `• ${formatDuration(totalSec)} Played`;
+        document.getElementById("rankXpBar").style.width = `${rank.pct}%`;
+        document.getElementById("rankXpHint").textContent = rank.nextRank
+          ? `${rank.xp} / ${rank.nextRank.minXp} XP to ascend to ${rank.nextRank.name}`
+          : `${rank.xp} XP — Maximum Arcade Rank Achieved!`;
+        document.getElementById("trophyCountText").textContent = `${unlockedCount} / ${achievements.length}`;
+        document.getElementById("combinedBestText").textContent = (scores.bestDrift + scores.bestRush).toLocaleString();
+
+        // Render Trophy Drawer
+        const drawer = document.getElementById("trophyDrawer");
+        if (drawer) {
+          drawer.innerHTML = "";
+          achievements.forEach((a) => {
+            const card = document.createElement("div");
+            card.className = a.unlocked
+              ? "p-3.5 rounded-2xl bg-gradient-to-br from-red-950/40 to-white/5 border border-amber-500/40 flex items-start gap-3"
+              : "p-3.5 rounded-2xl bg-white/[0.025] border border-white/10 opacity-65 flex items-start gap-3";
+
+            card.innerHTML = `
+              <span class="w-8 h-8 rounded-xl ${a.unlocked ? "bg-amber-500/20 text-amber-300 border border-amber-400/40" : "bg-white/5 text-zinc-500 border border-white/10"} flex items-center justify-center shrink-0 font-mono text-xs font-bold">
+                ${a.unlocked ? "★" : "🔒"}
+              </span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold ${a.unlocked ? "text-white" : "text-zinc-400"}">${a.title}</span>
+                  <span class="font-mono text-[10px] ${a.unlocked ? "text-amber-300" : "text-zinc-500"}">+${a.xp} XP</span>
+                </div>
+                <p class="text-[11px] text-zinc-400 mt-0.5 leading-snug">${a.desc}</p>
+              </div>
+            `;
+            drawer.appendChild(card);
+          });
+        }
+      }
+
+      // Track launches on all game links across cards, resume strip, modal & footer
+      document.addEventListener("click", (e) => {
+        const link = e.target.closest("a[href]");
+        if (!link) return;
+        const href = link.getAttribute("href");
+        if (href === "crimson_drift.html") recordGameLaunch("drift");
+        else if (href === "crimson_spindle.html") recordGameLaunch("spindle");
+        else if (href === "crimson_rush.html") recordGameLaunch("rush");
+      });
+
+      const toggleTrophiesBtn = document.getElementById("toggleTrophiesBtn");
+      const trophyDrawer = document.getElementById("trophyDrawer");
+      if (toggleTrophiesBtn && trophyDrawer) {
+        toggleTrophiesBtn.addEventListener("click", () => {
+          const isHidden = trophyDrawer.classList.toggle("hidden");
+          toggleTrophiesBtn.textContent = isHidden ? "Trophies ▾" : "Trophies ▴";
+        });
+      }
+
+      syncArcadeProfileUI();
+      window.addEventListener("pageshow", syncArcadeProfileUI);
+
+      /* -----------------------------------------------------------------------
+         4. SHAREABLE ARCADE SCORE CARD (HIGH-RES CANVAS PNG GENERATOR)
+         ----------------------------------------------------------------------- */
+      const shareCardModal = document.getElementById("shareCardModal");
+      const openShareCardBtn = document.getElementById("openShareCardBtn");
+      const closeShareModalBtn = document.getElementById("closeShareModalBtn");
+      const callsignInput = document.getElementById("callsignInput");
+      const scoreCardCanvas = document.getElementById("scoreCardCanvas");
+      const downloadPngBtn = document.getElementById("downloadPngBtn");
+      const copyStatsTextBtn = document.getElementById("copyStatsTextBtn");
+
+      function renderScoreCardCanvas() {
+        if (!scoreCardCanvas) return;
+        const ctx = scoreCardCanvas.getContext("2d");
+        const W = 1200;
+        const H = 630;
+        const scores = readArcadeScores();
+        const achievements = computeAchievements(profile, scores);
+        const rank = getRankState(profile, scores, achievements);
+        const unlocked = achievements.filter((a) => a.unlocked).length;
+        const totalSec = profile.playtimeSec.drift + profile.playtimeSec.spindle + profile.playtimeSec.rush;
+        const callsign = (profile.callsign || "SHADOW RUNNER").toUpperCase();
+
+        // Obsidian Background
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, "#050507");
+        bg.addColorStop(0.55, "#0d0a12");
+        bg.addColorStop(1, "#18070b");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle Grid
+        ctx.strokeStyle = "rgba(255,255,255,0.045)";
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= W; x += 60) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+        }
+        for (let y = 0; y <= H; y += 60) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+
+        // Crimson & Amber Atmospheric Glows
+        const g1 = ctx.createRadialGradient(220, 120, 20, 220, 120, 420);
+        g1.addColorStop(0, "rgba(220, 38, 38, 0.34)");
+        g1.addColorStop(1, "rgba(220, 38, 38, 0)");
+        ctx.fillStyle = g1;
+        ctx.fillRect(0, 0, W, H);
+
+        const g2 = ctx.createRadialGradient(1020, 520, 20, 1020, 520, 380);
+        g2.addColorStop(0, "rgba(245, 158, 11, 0.22)");
+        g2.addColorStop(1, "rgba(245, 158, 11, 0)");
+        ctx.fillStyle = g2;
+        ctx.fillRect(0, 0, W, H);
+
+        // Outer Frame Border
+        ctx.strokeStyle = "rgba(239, 68, 68, 0.45)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(26, 26, W - 52, H - 52);
+
+        // Brand Kicker + Diamond Emblem
+        ctx.strokeStyle = "#ef4444";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(76, 68); ctx.lineTo(94, 86); ctx.lineTo(76, 104); ctx.lineTo(58, 86);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.fillStyle = "#ef4444";
+        ctx.beginPath(); ctx.arc(76, 86, 5, 0, Math.PI * 2); ctx.fill();
+
+        ctx.font = "600 18px 'JetBrains Mono', monospace";
+        ctx.fillStyle = "#f87171";
+        ctx.fillText("DEVIL-MONARCH ARCADE // OFFICIAL PLAYER CARD", 112, 92);
+
+        // Player Callsign
+        ctx.font = "800 58px 'Inter', sans-serif";
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(callsign, 64, 186);
+
+        // Rank Pill on Top Right
+        ctx.fillStyle = "rgba(220, 38, 38, 0.2)";
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(810, 112, 326, 92, 18);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.font = "600 15px 'JetBrains Mono', monospace";
+        ctx.fillStyle = "#fde68a";
+        ctx.fillText(`ARCADE RANK • LVL ${rank.current.level}`, 836, 146);
+        ctx.font = "800 28px 'Inter', sans-serif";
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(rank.current.name, 836, 184);
+
+        // Subtitle Stats Row
+        ctx.font = "500 20px 'JetBrains Mono', monospace";
+        ctx.fillStyle = "#a1a1aa";
+        ctx.fillText(
+          `TROPHIES: ${unlocked}/${achievements.length}   •   TOTAL XP: ${rank.xp}   •   PLAYTIME: ${formatDuration(totalSec)}`,
+          64,
+          230
+        );
+
+        // 3 Game Stat Cards
+        const cards = [
+          {
+            num: "01",
+            title: "CRIMSON DRIFT",
+            sub: "Boss Rush Arena",
+            val: scores.bestDrift > 0 ? scores.bestDrift.toLocaleString() : "UNPLAYED",
+            foot: `${profile.plays.drift} Runs Logged`,
+            color: "#ef4444"
+          },
+          {
+            num: "02",
+            title: "CRIMSON SPINDLE",
+            sub: "2D Action-Platformer",
+            val: profile.plays.spindle > 0 ? `${profile.plays.spindle} RUNS` : "UNPLAYED",
+            foot: `${formatDuration(profile.playtimeSec.spindle)} Explored`,
+            color: "#f59e0b"
+          },
+          {
+            num: "03",
+            title: "CRIMSON RUSH",
+            sub: "3D Endless Runner",
+            val: scores.bestRush > 0 ? scores.bestRush.toLocaleString() : "UNPLAYED",
+            foot: `${profile.plays.rush} Runs Logged`,
+            color: "#fb7185"
+          }
+        ];
+
+        cards.forEach((c, idx) => {
+          const cx = 64 + idx * 364;
+          const cy = 278;
+          const cw = 342;
+          const ch = 224;
+
+          ctx.fillStyle = "rgba(18, 20, 30, 0.9)";
+          ctx.strokeStyle = "rgba(255,255,255,0.14)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(cx, cy, cw, ch, 22);
+          ctx.fill();
+          ctx.stroke();
+
+          // Top Accent Bar
+          ctx.fillStyle = c.color;
+          ctx.fillRect(cx + 24, cy + 22, 42, 4);
+
+          ctx.font = "700 15px 'JetBrains Mono', monospace";
+          ctx.fillStyle = c.color;
+          ctx.fillText(`${c.num} // ${c.sub.toUpperCase()}`, cx + 24, cy + 54);
+
+          ctx.font = "800 24px 'Inter', sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText(c.title, cx + 24, cy + 88);
+
+          ctx.font = "800 42px 'JetBrains Mono', monospace";
+          ctx.fillStyle = c.val === "UNPLAYED" ? "#52525b" : "#fde68a";
+          ctx.fillText(c.val, cx + 24, cy + 154);
+
+          ctx.font = "500 15px 'JetBrains Mono', monospace";
+          ctx.fillStyle = "#94a3b8";
+          ctx.fillText(c.foot, cx + 24, cy + 196);
+        });
+
+        // Footer Bar
+        ctx.font = "600 17px 'JetBrains Mono', monospace";
+        ctx.fillStyle = "#71717a";
+        ctx.fillText("PLAY FREE IN BROWSER → devil-monarch.github.io/games.html", 64, 566);
+        ctx.fillStyle = "#ef4444";
+        ctx.fillText("AVINABA MAITY", 988, 566);
+      }
+
+      function openShareModal() {
+        if (!shareCardModal) return;
+        if (callsignInput) callsignInput.value = profile.callsign || "SHADOW RUNNER";
+        renderScoreCardCanvas();
+        shareCardModal.classList.remove("hidden");
+      }
+
+      function closeShareModal() {
+        if (shareCardModal) shareCardModal.classList.add("hidden");
+      }
+
+      if (openShareCardBtn) openShareCardBtn.addEventListener("click", openShareModal);
+      if (closeShareModalBtn) closeShareModalBtn.addEventListener("click", closeShareModal);
+      if (shareCardModal) {
+        shareCardModal.addEventListener("click", (e) => {
+          if (e.target === shareCardModal) closeShareModal();
+        });
+      }
+
+      if (callsignInput) {
+        callsignInput.addEventListener("input", () => {
+          profile.callsign = callsignInput.value.trim() || "SHADOW RUNNER";
+          saveProfile(profile);
+          renderScoreCardCanvas();
+        });
+      }
+
+      if (downloadPngBtn) {
+        downloadPngBtn.addEventListener("click", () => {
+          try {
+            renderScoreCardCanvas();
+            const link = document.createElement("a");
+            link.download = `crimson-arcade-${(profile.callsign || "player").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
+            link.href = scoreCardCanvas.toDataURL("image/png");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("Score Card PNG downloaded!");
+          } catch (err) {
+            console.error("PNG export failed:", err);
+            showToast("Could not export PNG in this preview.");
+          }
+        });
+      }
+
+      if (copyStatsTextBtn) {
+        copyStatsTextBtn.addEventListener("click", () => {
+          try {
+            const scores = readArcadeScores();
+            const achievements = computeAchievements(profile, scores);
+            const rank = getRankState(profile, scores, achievements);
+            const unlocked = achievements.filter((a) => a.unlocked).length;
+            const summary = [
+              `⚔️ **DEVIL-MONARCH ARCADE CARD** — ${profile.callsign.toUpperCase()}`,
+              `🏆 Rank: **${rank.current.name}** (LVL ${rank.current.level}) | Trophies: ${unlocked}/${achievements.length}`,
+              `• Crimson Drift Best: ${scores.bestDrift.toLocaleString()}`,
+              `• Crimson Rush Best: ${scores.bestRush.toLocaleString()}`,
+              `• Crimson Spindle Runs: ${profile.plays.spindle}`,
+              `Play free: https://devil-monarch.github.io/games.html`
+            ].join("\n");
+
+            const ta = document.createElement("textarea");
+            ta.value = summary;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast("Arcade stats copied for Discord!");
+          } catch {
+            showToast("Copy failed — try downloading PNG instead.");
+          }
+        });
       }
 
       /* -----------------------------------------------------------------------
-         3. GENRE FILTER PILLS
+         5. GENRE FILTER PILLS
          ----------------------------------------------------------------------- */
       const filterBtns = document.querySelectorAll(".filter-btn");
       const gameCards = document.querySelectorAll(".game-card");
 
       filterBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
-          const target = btn.getAttribute("data-filter");
+          const target = btn.getAttribute("data-filter") || "all";
 
           filterBtns.forEach((b) => {
             const active = b === btn;
@@ -592,52 +1405,8 @@
       });
 
       /* -----------------------------------------------------------------------
-         4. CONTROLS PREVIEW MODAL
+         6. CONTROLS & DETAILS MODAL (ALL 3 ARENAS)
          ----------------------------------------------------------------------- */
-      const CONTROLS_DATA = {
-        drift: {
-          kicker: "ARCADE BOSS RUSH • MOUSE + KB / TOUCH",
-          title: "CRIMSON DRIFT",
-          href: "crimson_drift.html",
-          items: [
-            ["WASD / Arrows", "Move across the obsidian arena"],
-            ["Left Click / Space / Shift", "High-velocity Dash-Slash (refunds on kills)"],
-            ["Right Click / E", "Unleash Blood Nova at 100% charge"],
-            ["1 / 2 / 3", "Pick XP Level-Up cards mid-run"],
-            ["P / Esc / M", "Pause menu & Audio Mute"]
-          ]
-        },
-        spindle: {
-          kicker: "2D ACTION-PLATFORMER • PC HYBRID & MOBILE TOUCH",
-          title: "CRIMSON SPINDLE",
-          href: "crimson_spindle.html",
-          items: [
-            ["A / D or ← / →", "Run & Wall-Slide"],
-            ["W / Space / ↑", "Jump, Wall-Jump & Mid-Air Silk Vault"],
-            ["LMB / J / Z", "3-Hit Needle Combo & Crimson Riposte"],
-            ["S + LMB / J (Air)", "Dive-Pogo off Silk-Bells, spikes & foes"],
-            ["RMB / K / X", "Tap: Perfect Parry (+30 Silk) • Hold: Block"],
-            ["Shift / L / C", "Shadow-Cut Dash (slices through enemies)"],
-            ["MMB / Q / U  •  F / I  •  V / O", "Silk Spear • Thread Storm • Scarlet Overdrive"],
-            ["R / H  •  E", "Mid-Air Bind Heal (+2 Masks) • Talk / Rest"],
-            ["Mobile Touch", "Virtual Stick + Jump / Slash / Parry / Arts"]
-          ]
-        },
-        rush: {
-          kicker: "3D ENDLESS RUNNER • MOBILE SWIPE & KEYBOARD",
-          title: "CRIMSON RUSH",
-          href: "crimson_rush.html",
-          items: [
-            ["Swipe ← / →  •  A / D / Arrows", "Snap rapidly between the 3 viaduct lanes"],
-            ["Swipe ↑  •  W / ↑ / Space", "Jump barricades & vault onto Sky-Tram roofs"],
-            ["Swipe ↓  •  S / ↓", "Slide under laser gates or Mid-Air Fast-Fall Slam"],
-            ["Double-Tap  •  Shift / E", "Ignite Crimson Overdrive at 100% Surge"],
-            ["[PADS] Button (HUD)", "Toggle optional on-screen mobile thumb buttons"],
-            ["P / Esc / M", "Pause run & toggle procedural synth audio"]
-          ]
-        }
-      };
-
       const controlsModal = document.getElementById("controlsModal");
       const modalKicker = document.getElementById("modalKicker");
       const modalTitle = document.getElementById("modalTitle");
@@ -645,76 +1414,90 @@
       const modalLaunchLink = document.getElementById("modalLaunchLink");
       const closeModalBtn = document.getElementById("closeModalBtn");
       const modalDismissBtn = document.getElementById("modalDismissBtn");
-      const openModalBtns = document.querySelectorAll(".open-modal-btn");
 
-      /**
-       * Populates and opens the accessible Controls modal for the chosen game.
-       * @param {string} gameKey - Key inside CONTROLS_DATA ("drift" | "spindle")
-       */
+      const CONTROLS_DATA = {
+        drift: {
+          kicker: "01 // Mouse + Keyboard • Mobile Touch",
+          title: "CRIMSON DRIFT",
+          href: "crimson_drift.html",
+          items: [
+            ["WASD / Arrows / Touch Stick", "Move around the obsidian arena"],
+            ["Left Click / Space / Slash", "High-velocity Dash-Slash (refunds on kill)"],
+            ["Right Click / E", "Unleash Blood Nova ultimate at 100%"],
+            ["P / Esc", "Pause run"]
+          ]
+        },
+        spindle: {
+          kicker: "02 // Mouse + KB • Solo KB • Mobile Touch",
+          title: "CRIMSON SPINDLE",
+          href: "crimson_spindle.html",
+          items: [
+            ["A / D / Arrows / Thumbstick", "Sprint & wall-slide across 4 chambers"],
+            ["Space / W / Jump", "Variable jump & Silk Vault double-jump"],
+            ["LMB / J / Z", "3-Hit Bone Needle combo (S + Slash = Dive-Pogo)"],
+            ["RMB / K / X", "Tap to Perfect Parry • Hold for Silken Aegis"],
+            ["Shift / L / C", "Shadow-Cut Silk Dash (slices through foes)"],
+            ["U / I / O / R", "Silk Spear • Thread Storm • Overdrive • Mid-Air Bind"]
+          ]
+        },
+        rush: {
+          kicker: "03 // Mobile Swipe • On-Screen Pads • Keyboard",
+          title: "CRIMSON RUSH",
+          href: "crimson_rush.html",
+          items: [
+            ["Swipe ← / →  or  A / D", "Snap across the 3 sky-bridge lanes"],
+            ["Swipe ↑  or  W / Space", "Jump barricades & vault onto tram roofs"],
+            ["Swipe ↓  or  S / Down", "Roll under laser gates / Mid-air Fast-Fall Slam"],
+            ["Double-Tap  or  Shift / E", "Ignite Crimson Overdrive at 100% Surge"],
+            ["PADS Button (HUD)", "Toggle on-screen thumb buttons anytime"]
+          ]
+        }
+      };
+
       function openModal(gameKey) {
-        try {
-          const data = CONTROLS_DATA[gameKey];
-          if (!data || !controlsModal) return;
+        const data = CONTROLS_DATA[gameKey];
+        if (!data || !controlsModal) return;
+        modalKicker.textContent = data.kicker;
+        modalTitle.textContent = data.title;
+        modalLaunchLink.setAttribute("href", data.href);
+        modalControlsList.innerHTML = "";
 
-          modalKicker.textContent = data.kicker;
-          modalTitle.textContent = data.title;
-          modalLaunchLink.setAttribute("href", data.href);
+        data.items.forEach(([keysLabel, desc]) => {
+          const row = document.createElement("div");
+          row.className = "flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 p-3 rounded-2xl bg-white/[0.035] border border-white/10";
+          row.innerHTML = `
+            <span class="font-mono text-xs font-bold text-amber-300">${keysLabel}</span>
+            <span class="text-xs text-zinc-300 sm:text-right">${desc}</span>
+          `;
+          modalControlsList.appendChild(row);
+        });
 
-          // Render control rows cleanly using DOM nodes
-          modalControlsList.innerHTML = "";
-          data.items.forEach(([keysLabel, actionLabel]) => {
-            const row = document.createElement("div");
-            row.className = "flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10";
-
-            const keySpan = document.createElement("span");
-            keySpan.className = "font-mono text-xs font-semibold text-red-300";
-            keySpan.textContent = keysLabel;
-
-            const descSpan = document.createElement("span");
-            descSpan.className = "text-xs sm:text-sm text-zinc-300 sm:text-right";
-            descSpan.textContent = actionLabel;
-
-            row.appendChild(keySpan);
-            row.appendChild(descSpan);
-            modalControlsList.appendChild(row);
-          });
-
-          controlsModal.classList.remove("hidden");
-        } catch (err) {
-          console.error("Failed to open controls modal:", err);
-        }
+        controlsModal.classList.remove("hidden");
       }
 
-      /**
-       * Closes the Controls modal.
-       */
       function closeModal() {
-        if (controlsModal) {
-          controlsModal.classList.add("hidden");
-        }
+        if (controlsModal) controlsModal.classList.add("hidden");
       }
 
-      openModalBtns.forEach((btn) => {
+      document.querySelectorAll(".open-modal-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const key = btn.getAttribute("data-modal");
-          if (key) openModal(key);
+          openModal(btn.getAttribute("data-modal"));
         });
       });
 
       if (closeModalBtn) closeModalBtn.addEventListener("click", closeModal);
       if (modalDismissBtn) modalDismissBtn.addEventListener("click", closeModal);
-
-      // Dismiss modal when clicking outside the dialog card
       if (controlsModal) {
         controlsModal.addEventListener("click", (e) => {
           if (e.target === controlsModal) closeModal();
         });
       }
 
-      // Dismiss modal on Escape key
+      // Dismiss modals on Escape key
       window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && controlsModal && !controlsModal.classList.contains("hidden")) {
-          closeModal();
+        if (e.key === "Escape") {
+          if (controlsModal && !controlsModal.classList.contains("hidden")) closeModal();
+          if (shareCardModal && !shareCardModal.classList.contains("hidden")) closeShareModal();
         }
       });
     })();
