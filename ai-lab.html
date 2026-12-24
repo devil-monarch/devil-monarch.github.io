@@ -132,6 +132,12 @@
         <button type="button" data-lab="kmeans" class="lab-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
           03 // K-Means Clustering
         </button>
+        <button type="button" data-lab="attn" class="lab-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
+          04 // Transformer Attention
+        </button>
+        <button type="button" data-lab="digit" class="lab-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
+          05 // Digit Classifier (0–9)
+        </button>
       </div>
     </section>
 
@@ -329,6 +335,105 @@
       </div>
     </section>
 
+    <!-- =======================================================================
+         LAB 04: TRANSFORMER SELF-ATTENTION VISUALIZER (MULTI-HEAD HEATMAP)
+         ======================================================================= -->
+    <section id="panel-attn" class="lab-panel hidden rounded-3xl bg-panel/90 border border-white/10 p-5 sm:p-7 shadow-2xl shadow-black/60 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-white/10">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-purple-400">Attention(Q, K, V) = softmax(QKᵀ / √dₖ)V</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Transformer Self-Attention Visualizer</h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Attention Head">
+          <button type="button" data-head="semantic" class="attn-head-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-red-600 text-white transition">Head 1: Semantic</button>
+          <button type="button" data-head="syntax" class="attn-head-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">Head 2: Local Syntax</button>
+          <button type="button" data-head="coref" class="attn-head-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">Head 3: Coreference</button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <input id="attnSentenceInput" type="text" maxlength="90" value="The neural network learned attention because it maps context" class="flex-1 px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-red-500 focus:outline-none font-mono text-xs sm:text-sm text-white" />
+        <select id="attnPresetSelect" class="px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs font-mono text-white focus:border-red-500 focus:outline-none">
+          <option value="The neural network learned attention because it maps context">Preset: Neural Context</option>
+          <option value="The kernel scheduled process P1 before it entered user mode">Preset: OS Kernel</option>
+          <option value="Crimson blade parried the boss and shattered his posture">Preset: Action Semantics</option>
+        </select>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Interactive Token-to-Token Attention Arcs -->
+        <div class="lg:col-span-6 rounded-2xl bg-obsidian border border-white/15 p-4 space-y-3">
+          <div class="flex items-center justify-between font-mono text-[11px] text-zinc-400">
+            <span>Hover or Click a Query Token (Left)</span>
+            <span id="attnFocusLabel" class="text-amber-300">Query: "it"</span>
+          </div>
+          <canvas id="attnArcCanvas" width="500" height="360" class="lab-canvas w-full h-auto block rounded-xl"></canvas>
+        </div>
+
+        <!-- Softmax Attention Weight Matrix Heatmap -->
+        <div class="lg:col-span-6 rounded-2xl bg-obsidian border border-white/15 p-4 space-y-3">
+          <div class="flex items-center justify-between font-mono text-[11px] text-zinc-400">
+            <span>Q × Kᵀ Softmax Heatmap</span>
+            <span class="text-red-300">Brighter = Higher Weight</span>
+          </div>
+          <div id="attnMatrixWrap" class="overflow-x-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         LAB 05: HANDWRITTEN DIGIT (0–9) CLASSIFIER
+         ======================================================================= -->
+    <section id="panel-digit" class="lab-panel hidden rounded-3xl bg-panel/90 border border-white/10 p-5 sm:p-7 shadow-2xl shadow-black/60 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-white/10">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-emerald-400">64-Dim Spatial Feature Extractor + Cosine / Softmax Head</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Draw-a-Digit (0–9) Classifier</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="digitClearBtn" type="button" class="px-4 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs transition">
+            Clear Canvas
+          </button>
+          <button id="digitSampleBtn" type="button" class="px-4 py-2 rounded-full bg-red-600 hover:bg-red-500 text-white font-mono text-xs font-bold shadow-lg shadow-red-600/25 transition">
+            Draw Random Sample
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Drawing Pad + 8x8 Downsampled Input Tensor -->
+        <div class="lg:col-span-5 flex flex-col items-center gap-4">
+          <div class="relative rounded-2xl overflow-hidden border-2 border-red-500/45 bg-obsidian shadow-xl shadow-red-950/30">
+            <canvas id="digitDrawCanvas" width="280" height="280" class="lab-canvas block cursor-crosshair"></canvas>
+            <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 font-mono text-[10px] text-zinc-400 pointer-events-none whitespace-nowrap">Draw any digit 0–9 here</span>
+          </div>
+
+          <div class="w-full max-w-[280px] rounded-2xl bg-obsidian border border-white/10 p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400 block">8×8 Input Tensor</span>
+              <span class="text-xs text-zinc-300">Centered &amp; normalized</span>
+            </div>
+            <canvas id="digitThumbCanvas" width="64" height="64" class="rounded-lg border border-white/15 bg-black shrink-0"></canvas>
+          </div>
+        </div>
+
+        <!-- Right Live Prediction & 0–9 Softmax Confidence Bars -->
+        <div class="lg:col-span-7 rounded-2xl bg-obsidian border border-white/15 p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-400">Top Prediction</span>
+              <div id="digitPredNum" class="text-4xl font-extrabold font-mono text-white mt-0.5">—</div>
+            </div>
+            <div class="text-right">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-400">Confidence</span>
+              <div id="digitPredConf" class="text-2xl font-extrabold font-mono text-emerald-400 mt-0.5">0.0%</div>
+            </div>
+          </div>
+          <div id="digitBarsWrap" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Academic & Engineering Footer Banner -->
     <section class="mt-10 rounded-3xl bg-gradient-to-br from-panel via-panel to-red-950/25 border border-white/10 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div>
@@ -385,7 +490,9 @@
       const labPanels = {
         nn: document.getElementById("panel-nn"),
         astar: document.getElementById("panel-astar"),
-        kmeans: document.getElementById("panel-kmeans")
+        kmeans: document.getElementById("panel-kmeans"),
+        attn: document.getElementById("panel-attn"),
+        digit: document.getElementById("panel-digit")
       };
 
       labTabs.forEach((btn) => {
@@ -406,6 +513,7 @@
           });
           if (activeLab === "astar") drawAStar();
           if (activeLab === "kmeans") drawKMeans();
+          if (activeLab === "attn") renderAttention();
         });
       });
 
@@ -1097,6 +1205,349 @@
         });
       });
 
+      /* =======================================================================
+         LAB 04: TRANSFORMER SELF-ATTENTION VISUALIZER
+         ======================================================================= */
+      const attnInput = document.getElementById("attnSentenceInput");
+      const attnPreset = document.getElementById("attnPresetSelect");
+      const attnCanvas = document.getElementById("attnArcCanvas");
+      const attnCtx = attnCanvas ? attnCanvas.getContext("2d") : null;
+      const attnMatrixWrap = document.getElementById("attnMatrixWrap");
+      const attnFocusLabel = document.getElementById("attnFocusLabel");
+
+      let attnHead = "semantic";
+      let attnFocusIdx = 6;
+      let attnTokens = [];
+      let attnWeights = [];
+
+      function tokenHashVec(tok) {
+        const lower = tok.toLowerCase().replace(/[^a-z0-9]/g, "");
+        const vec = new Float64Array(8);
+        for (let i = 0; i < lower.length; i++) {
+          vec[i % 8] += (lower.charCodeAt(i) - 96) / 26;
+        }
+        // Semantic category boosts for pronouns, verbs, and CS/AI keywords
+        if (["it", "his", "her", "they", "she", "he"].includes(lower)) vec[0] += 1.6;
+        if (["neural", "network", "attention", "context", "kernel", "process", "blade", "boss"].includes(lower)) vec[1] += 1.5;
+        if (["learned", "maps", "scheduled", "entered", "parried", "shattered"].includes(lower)) vec[2] += 1.4;
+        return vec;
+      }
+
+      function computeAttention(tokens, head) {
+        const n = tokens.length;
+        const vecs = tokens.map(tokenHashVec);
+        const mat = [];
+        for (let i = 0; i < n; i++) {
+          const scores = new Float64Array(n);
+          let maxS = -Infinity;
+          for (let j = 0; j < n; j++) {
+            let dot = 0;
+            for (let k = 0; k < 8; k++) dot += vecs[i][k] * vecs[j][k];
+            let s = dot / Math.sqrt(8);
+            const dist = Math.abs(i - j);
+            if (head === "syntax") {
+              s = (dist === 1 ? 2.4 : dist === 0 ? 1.1 : -dist * 0.55) + s * 0.25;
+            } else if (head === "coref") {
+              const isPronoun = ["it", "his", "her", "they"].includes(tokens[i].toLowerCase());
+              if (isPronoun && j < i && tokens[j].length > 3) s += 2.2 - dist * 0.12;
+              else if (i === j) s += 0.9;
+            } else {
+              if (i === j) s += 0.45;
+            }
+            scores[j] = s;
+            if (s > maxS) maxS = s;
+          }
+          let sumExp = 0;
+          const row = new Float64Array(n);
+          for (let j = 0; j < n; j++) {
+            row[j] = Math.exp(scores[j] - maxS);
+            sumExp += row[j];
+          }
+          for (let j = 0; j < n; j++) row[j] /= sumExp;
+          mat.push(row);
+        }
+        return mat;
+      }
+
+      function renderAttention() {
+        if (!attnInput || !attnCtx) return;
+        attnTokens = (attnInput.value || "The neural network learned attention")
+          .trim().split(/\s+/).filter(Boolean).slice(0, 10);
+        if (!attnTokens.length) attnTokens = ["Attention"];
+        attnFocusIdx = Math.min(attnFocusIdx, attnTokens.length - 1);
+        attnWeights = computeAttention(attnTokens, attnHead);
+        attnFocusLabel.textContent = `Query: "${attnTokens[attnFocusIdx]}"`;
+
+        // Draw Token-to-Token Attention Arcs
+        const W = attnCanvas.width, H = attnCanvas.height;
+        attnCtx.fillStyle = "#06070c";
+        attnCtx.fillRect(0, 0, W, H);
+        const n = attnTokens.length;
+        const rowH = (H - 36) / Math.max(1, n);
+
+        // Connection curves from focused Query token (left) to all Key tokens (right)
+        const qy = 20 + attnFocusIdx * rowH + rowH / 2;
+        for (let j = 0; j < n; j++) {
+          const w = attnWeights[attnFocusIdx][j];
+          const ky = 20 + j * rowH + rowH / 2;
+          attnCtx.strokeStyle = `rgba(239, 68, 68, ${Math.min(1, w * 2.4 + 0.08)})`;
+          attnCtx.lineWidth = Math.max(1, w * 9);
+          attnCtx.beginPath();
+          attnCtx.moveTo(132, qy);
+          attnCtx.bezierCurveTo(230, qy, 270, ky, 368, ky);
+          attnCtx.stroke();
+        }
+
+        // Draw Left (Query) & Right (Key) Token Pills
+        for (let i = 0; i < n; i++) {
+          const y = 20 + i * rowH + rowH / 2;
+          const isFocus = i === attnFocusIdx;
+          const kw = attnWeights[attnFocusIdx][i];
+
+          // Left pill
+          attnCtx.fillStyle = isFocus ? "rgba(220,38,38,0.35)" : "rgba(255,255,255,0.05)";
+          attnCtx.strokeStyle = isFocus ? "#ef4444" : "rgba(255,255,255,0.14)";
+          attnCtx.lineWidth = 1.4;
+          attnCtx.beginPath(); attnCtx.roundRect(14, y - 13, 114, 26, 8); attnCtx.fill(); attnCtx.stroke();
+          attnCtx.fillStyle = isFocus ? "#ffffff" : "#cbd5e1";
+          attnCtx.font = "600 11px 'JetBrains Mono', monospace";
+          attnCtx.textAlign = "center"; attnCtx.textBaseline = "middle";
+          attnCtx.fillText(attnTokens[i].slice(0, 11), 71, y);
+
+          // Right pill
+          attnCtx.fillStyle = `rgba(245, 158, 11, ${Math.min(0.65, kw * 1.4)})`;
+          attnCtx.strokeStyle = kw > 0.2 ? "#fde68a" : "rgba(255,255,255,0.14)";
+          attnCtx.beginPath(); attnCtx.roundRect(372, y - 13, 114, 26, 8); attnCtx.fill(); attnCtx.stroke();
+          attnCtx.fillStyle = "#ffffff";
+          attnCtx.fillText(`${attnTokens[i].slice(0, 8)} ${Math.round(kw * 100)}%`, 429, y);
+        }
+
+        // Render Softmax Heatmap Table
+        let html = `<table class="w-full text-center font-mono text-[10px] border-collapse"><thead><tr><th class="p-1.5 text-zinc-500">Q \\ K</th>`;
+        attnTokens.forEach((t) => { html += `<th class="p-1.5 text-zinc-400">${t.slice(0, 5)}</th>`; });
+        html += `</tr></thead><tbody>`;
+        attnTokens.forEach((t, i) => {
+          html += `<tr class="${i === attnFocusIdx ? "ring-1 ring-red-500/60" : ""}"><td class="p-1.5 text-left font-bold ${i === attnFocusIdx ? "text-amber-300" : "text-zinc-300"}">${t.slice(0, 7)}</td>`;
+          for (let j = 0; j < n; j++) {
+            const w = attnWeights[i][j];
+            const alpha = Math.min(0.95, w * 1.9 + 0.05).toFixed(2);
+            html += `<td class="p-1.5 rounded text-white" style="background:rgba(220,38,38,${alpha});">${(w * 100).toFixed(0)}</td>`;
+          }
+          html += `</tr>`;
+        });
+        html += `</tbody></table>`;
+        attnMatrixWrap.innerHTML = html;
+      }
+
+      if (attnCanvas) {
+        const pickQueryRow = (clientY) => {
+          const rect = attnCanvas.getBoundingClientRect();
+          const y = ((clientY - rect.top) / rect.height) * attnCanvas.height;
+          const rowH = (attnCanvas.height - 36) / Math.max(1, attnTokens.length);
+          const idx = Math.max(0, Math.min(attnTokens.length - 1, Math.floor((y - 20) / rowH)));
+          if (idx !== attnFocusIdx) { attnFocusIdx = idx; renderAttention(); }
+        };
+        attnCanvas.addEventListener("mousemove", (e) => pickQueryRow(e.clientY));
+        attnCanvas.addEventListener("mousedown", (e) => pickQueryRow(e.clientY));
+      }
+      if (attnInput) attnInput.addEventListener("input", renderAttention);
+      if (attnPreset) attnPreset.addEventListener("change", () => { attnInput.value = attnPreset.value; renderAttention(); });
+      document.querySelectorAll(".attn-head-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          attnHead = btn.getAttribute("data-head") || "semantic";
+          document.querySelectorAll(".attn-head-btn").forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("bg-red-600", on); b.classList.toggle("text-white", on); b.classList.toggle("font-bold", on);
+            b.classList.toggle("bg-white/5", !on); b.classList.toggle("border", !on); b.classList.toggle("border-white/10", !on); b.classList.toggle("text-zinc-300", !on);
+          });
+          renderAttention();
+        });
+      });
+
+      /* =======================================================================
+         LAB 05: HANDWRITTEN DIGIT (0–9) CLASSIFIER
+         ======================================================================= */
+      const digitCanvas = document.getElementById("digitDrawCanvas");
+      const digitCtx = digitCanvas ? digitCanvas.getContext("2d") : null;
+      const thumbCanvas = document.getElementById("digitThumbCanvas");
+      const thumbCtx = thumbCanvas ? thumbCanvas.getContext("2d") : null;
+      const digitPredNum = document.getElementById("digitPredNum");
+      const digitPredConf = document.getElementById("digitPredConf");
+      const digitBarsWrap = document.getElementById("digitBarsWrap");
+
+      // 8x8 Canonical Prototype Templates for Digits 0–9 (Normalized Feature Prototypes)
+      const DIGIT_TEMPLATES = [
+        ["..####..",".#....#.","#......#","#......#","#......#","#......#",".#....#.","..####.."], // 0
+        ["...##...","..###...","...##...","...##...","...##...","...##...","...##...",".######."], // 1
+        [".#####..","#.....#.","......#.","....##..","..##....",".#......","#.......","########"], // 2
+        [".#####..","#.....#.","......#.","..####..","......#.","......#.","#.....#.",".#####.."], // 3
+        ["....##..","...###..","..#.##..",".#..##..","########","....##..","....##..","....##.."], // 4
+        ["########","#.......","#.......",".######.",".......#",".......#","#.....#.",".#####.."], // 5
+        ["..####..",".#......","#.......",".######.","#......#","#......#",".#....#.","..####.."], // 6
+        ["########","......#.",".....#..","....#...","...#....","..#.....","..#.....","..#....."], // 7
+        [".######.","#......#","#......#",".######.","#......#","#......#","#......#",".######."], // 8
+        [".######.","#......#","#......#",".#######",".......#","......#.",".....#..",".####..."]  // 9
+      ].map((rows) => {
+        const v = new Float64Array(64);
+        let norm = 0;
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            const val = rows[r][c] === "#" ? 1.0 : -0.15;
+            v[r * 8 + c] = val;
+            norm += val * val;
+          }
+        }
+        norm = Math.sqrt(norm) || 1;
+        for (let i = 0; i < 64; i++) v[i] /= norm;
+        return v;
+      });
+
+      let digitDrawing = false, lastDigitPt = null;
+
+      function clearDigitCanvas() {
+        if (!digitCtx) return;
+        digitCtx.fillStyle = "#050507";
+        digitCtx.fillRect(0, 0, 280, 280);
+        if (thumbCtx) { thumbCtx.fillStyle = "#000"; thumbCtx.fillRect(0, 0, 64, 64); }
+        digitPredNum.textContent = "—";
+        digitPredConf.textContent = "0.0%";
+        renderDigitBars(Array(10).fill(0), -1);
+      }
+
+      function renderDigitBars(probs, bestIdx) {
+        if (!digitBarsWrap) return;
+        digitBarsWrap.innerHTML = probs.map((p, d) => {
+          const pct = (p * 100).toFixed(1);
+          const isBest = d === bestIdx;
+          return `
+            <div class="flex items-center gap-3 font-mono text-xs">
+              <span class="w-4 font-bold ${isBest ? "text-amber-300" : "text-zinc-400"}">${d}</span>
+              <div class="flex-1 h-2.5 rounded-full bg-white/10 overflow-hidden">
+                <div class="h-full rounded-full ${isBest ? "bg-gradient-to-r from-red-600 to-amber-400" : "bg-zinc-600"}" style="width:${Math.max(1, Math.round(p * 100))}%"></div>
+              </div>
+              <span class="w-12 text-right ${isBest ? "text-white font-bold" : "text-zinc-500"}">${pct}%</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function classifyDrawnDigit() {
+        if (!digitCtx || !thumbCtx) return;
+        const img = digitCtx.getImageData(0, 0, 280, 280).data;
+        let minX = 280, minY = 280, maxX = 0, maxY = 0, ink = 0;
+        for (let y = 0; y < 280; y += 2) {
+          for (let x = 0; x < 280; x += 2) {
+            if (img[(y * 280 + x) * 4] > 40) {
+              ink++;
+              if (x < minX) minX = x; if (x > maxX) maxX = x;
+              if (y < minY) minY = y; if (y > maxY) maxY = y;
+            }
+          }
+        }
+        if (ink < 12) return;
+
+        // Crop, pad & downsample to 8x8 normalized tensor
+        const pad = 18;
+        const bw = Math.max(24, maxX - minX + pad * 2);
+        const bh = Math.max(24, maxY - minY + pad * 2);
+        const side = Math.max(bw, bh);
+        const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+
+        thumbCtx.fillStyle = "#000";
+        thumbCtx.fillRect(0, 0, 64, 64);
+        thumbCtx.drawImage(digitCanvas, cx - side / 2, cy - side / 2, side, side, 4, 4, 56, 56);
+
+        const tData = thumbCtx.getImageData(0, 0, 64, 64).data;
+        const feat = new Float64Array(64);
+        let norm = 0;
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            let sum = 0;
+            for (let dy = 0; dy < 8; dy++) {
+              for (let dx = 0; dx < 8; dx++) {
+                const px = c * 8 + dx, py = r * 8 + dy;
+                sum += tData[(py * 64 + px) * 4] / 255;
+              }
+            }
+            const avg = sum / 64;
+            const v = avg > 0.12 ? avg : -0.15;
+            feat[r * 8 + c] = v;
+            norm += v * v;
+          }
+        }
+        norm = Math.sqrt(norm) || 1;
+        for (let i = 0; i < 64; i++) feat[i] /= norm;
+
+        // Cosine similarity + temperature softmax across all 10 classes
+        const logits = new Float64Array(10);
+        let maxL = -Infinity;
+        for (let d = 0; d < 10; d++) {
+          let dot = 0;
+          for (let i = 0; i < 64; i++) dot += feat[i] * DIGIT_TEMPLATES[d][i];
+          logits[d] = dot * 6.5;
+          if (logits[d] > maxL) maxL = logits[d];
+        }
+        const probs = [];
+        let sumE = 0, bestD = 0;
+        for (let d = 0; d < 10; d++) {
+          const e = Math.exp(logits[d] - maxL);
+          probs.push(e); sumE += e;
+        }
+        for (let d = 0; d < 10; d++) {
+          probs[d] /= sumE;
+          if (probs[d] > probs[bestD]) bestD = d;
+        }
+        digitPredNum.textContent = String(bestD);
+        digitPredConf.textContent = `${(probs[bestD] * 100).toFixed(1)}%`;
+        renderDigitBars(probs, bestD);
+      }
+
+      function getDigitPt(clientX, clientY) {
+        const rect = digitCanvas.getBoundingClientRect();
+        return { x: ((clientX - rect.left) / rect.width) * 280, y: ((clientY - rect.top) / rect.height) * 280 };
+      }
+
+      function strokeDigit(pt) {
+        if (!digitCtx) return;
+        digitCtx.strokeStyle = "#f4f4f6";
+        digitCtx.lineWidth = 22;
+        digitCtx.lineCap = "round";
+        digitCtx.lineJoin = "round";
+        digitCtx.beginPath();
+        digitCtx.moveTo(lastDigitPt.x, lastDigitPt.y);
+        digitCtx.lineTo(pt.x, pt.y);
+        digitCtx.stroke();
+        lastDigitPt = pt;
+        classifyDrawnDigit();
+      }
+
+      if (digitCanvas) {
+        digitCanvas.addEventListener("mousedown", (e) => { digitDrawing = true; lastDigitPt = getDigitPt(e.clientX, e.clientY); strokeDigit(lastDigitPt); });
+        window.addEventListener("mousemove", (e) => { if (digitDrawing) strokeDigit(getDigitPt(e.clientX, e.clientY)); });
+        window.addEventListener("mouseup", () => { digitDrawing = false; });
+        digitCanvas.addEventListener("touchstart", (e) => { if (e.touches.length) { e.preventDefault(); digitDrawing = true; lastDigitPt = getDigitPt(e.touches[0].clientX, e.touches[0].clientY); strokeDigit(lastDigitPt); } }, { passive: false });
+        digitCanvas.addEventListener("touchmove", (e) => { if (digitDrawing && e.touches.length) { e.preventDefault(); strokeDigit(getDigitPt(e.touches[0].clientX, e.touches[0].clientY)); } }, { passive: false });
+        window.addEventListener("touchend", () => { digitDrawing = false; });
+      }
+
+      document.getElementById("digitClearBtn").addEventListener("click", clearDigitCanvas);
+      document.getElementById("digitSampleBtn").addEventListener("click", () => {
+        clearDigitCanvas();
+        const d = Math.floor(Math.random() * 10);
+        const tpl = DIGIT_TEMPLATES[d];
+        digitCtx.fillStyle = "#f4f4f6";
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            if (tpl[r * 8 + c] > 0) {
+              digitCtx.beginPath();
+              digitCtx.arc(42 + c * 28, 42 + r * 28, 15, 0, Math.PI * 2);
+              digitCtx.fill();
+            }
+          }
+        }
+        classifyDrawnDigit();
+      });
+
       /* -----------------------------------------------------------------------
          MAIN ANIMATION LOOP
          ----------------------------------------------------------------------- */
@@ -1128,6 +1579,8 @@
         drawNN();
         resetAStarGrid(true);
         generateKMeansData("blobs");
+        renderAttention();
+        clearDigitCanvas();
         requestAnimationFrame(loop);
       };
     })();
