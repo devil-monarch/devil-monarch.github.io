@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OS &amp; Systems Lab // Avinaba Maity</title>
-  <meta name="description" content="Interactive Operating Systems & Low-Level Systems Lab by Avinaba Maity — Live CPU Process Scheduler (FCFS, SJF, SRTF, Priority, Round Robin animated Gantt chart) and Virtual Memory Page Replacement (FIFO, LRU, Optimal cache hit-rate visualizer)." />
+  <meta name="description" content="Interactive Operating Systems & Low-Level Systems Lab by Avinaba Maity — CPU Process Scheduler, Virtual Memory Page Replacement, Live x86 Assembly Debugger, Kernel Privilege Rings & Hypervisor VM-Exit, and Reverse-Engineering CrackMe." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Cpolygon points='32,12 52,32 32,52 12,32' fill='none' stroke='%23dc2626' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ef4444'/%3E%3C/svg%3E" />
 
   <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -98,7 +98,7 @@
   </header>
 
   <!-- =========================================================================
-       MAIN CONTENT: HERO + CPU SCHEDULER + VIRTUAL MEMORY PAGING VISUALIZER
+       MAIN CONTENT: HERO + 5 INTERACTIVE SYSTEMS MODULES
        ========================================================================= -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
 
@@ -106,22 +106,31 @@
     <section class="text-center max-w-3xl mx-auto mb-9">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/10 border border-red-500/30 font-mono text-xs tracking-widest uppercase text-red-300 mb-4">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        Kernel Scheduling • Virtual Memory • Zero Backend
+        Kernel • Assembly • Virtualization • Reverse Engineering
       </div>
       <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-3 leading-tight">
         Interactive <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-red-500 to-amber-400">OS &amp; Systems Lab</span>
       </h1>
       <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
-        Inspect kernel process scheduling policies with an animated Gantt timeline, or benchmark Virtual Memory page replacement algorithms (FIFO, LRU, Optimal) including Belady's Anomaly live in your browser.
+        Inspect kernel scheduling, virtual memory paging, live x86 assembly execution, Ring 0/3 &amp; Hypervisor VM-Exits, and a reverse-engineering CrackMe binary inspector—all running 100% client-side.
       </p>
 
       <!-- Module Switcher Tabs -->
       <div class="mt-7 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-panel/90 border border-white/10" role="tablist" aria-label="Select OS Systems Simulator">
-        <button type="button" data-sys-tab="cpu" class="sys-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-red-600 text-white shadow-lg shadow-red-600/25 transition">
-          01 // CPU Process Scheduler
+        <button type="button" data-sys-tab="cpu" class="sys-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-red-600 text-white shadow-lg shadow-red-600/25 transition">
+          01 // CPU Scheduler
         </button>
-        <button type="button" data-sys-tab="mem" class="sys-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
-          02 // Virtual Memory Paging
+        <button type="button" data-sys-tab="mem" class="sys-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
+          02 // Virtual Memory
+        </button>
+        <button type="button" data-sys-tab="asm" class="sys-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
+          03 // x86 Assembly
+        </button>
+        <button type="button" data-sys-tab="ring" class="sys-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
+          04 // Kernel &amp; VM-Exit
+        </button>
+        <button type="button" data-sys-tab="crack" class="sys-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
+          05 // CrackMe &amp; Hex
         </button>
       </div>
     </section>
@@ -378,10 +387,202 @@
       </div>
     </section>
 
+    <!-- =======================================================================
+         MODULE 03: LIVE x86 ASSEMBLY & REGISTER / STACK SIMULATOR
+         ======================================================================= -->
+    <section id="sysPanel-asm" class="sys-panel hidden rounded-3xl bg-panel/90 border border-white/10 p-5 sm:p-7 shadow-2xl shadow-black/60 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/10">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-amber-400">Mini-x86 Interpreter // Registers, Flags &amp; Live Stack</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Live x86 Assembly Debugger</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="asmPresetSelect" class="px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-xs font-mono text-white focus:border-red-500 focus:outline-none">
+            <option value="fib">Preset 01: Fibonacci Loop</option>
+            <option value="stack">Preset 02: Stack CALL / RET Frame</option>
+            <option value="xor">Preset 03: XOR Stream Cipher</option>
+          </select>
+          <button id="asmStepBtn" type="button" class="px-4 py-2 rounded-full bg-gradient-to-r from-red-700 to-red-500 hover:brightness-110 text-white text-xs font-mono font-bold shadow-lg shadow-red-600/25 transition">
+            Step (F10) →
+          </button>
+          <button id="asmRunBtn" type="button" class="px-4 py-2 rounded-full border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 font-mono text-xs font-bold transition">
+            ▶ Auto-Run
+          </button>
+          <button id="asmResetBtn" type="button" class="px-3.5 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs transition">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left: Instruction Disassembly View (7 cols) -->
+        <div class="lg:col-span-7 rounded-2xl bg-obsidian border border-white/15 overflow-hidden">
+          <div class="px-4 py-2.5 border-b border-white/10 flex items-center justify-between bg-white/[0.02] font-mono text-xs">
+            <span class="text-zinc-300 font-bold">.text // Instruction Stream</span>
+            <span id="asmStatusBadge" class="text-emerald-400">READY</span>
+          </div>
+          <div id="asmCodeList" class="p-3 space-y-1 font-mono text-xs overflow-x-auto max-h-[360px] overflow-y-auto"></div>
+          <div class="px-4 py-3 border-t border-white/10 bg-white/[0.02]">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400 block mb-1">STDOUT / Execution Log</span>
+            <div id="asmConsole" class="font-mono text-xs text-emerald-300 min-h-[24px] break-all">—</div>
+          </div>
+        </div>
+
+        <!-- Right: CPU Registers, Flags & Stack Memory (5 cols) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="rounded-2xl bg-obsidian border border-white/15 p-4">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-xs font-bold text-zinc-200">32-Bit CPU Registers</span>
+              <span class="font-mono text-[10px] text-amber-300">Amber = Modified</span>
+            </div>
+            <div id="asmRegGrid" class="grid grid-cols-2 gap-2.5 font-mono text-xs"></div>
+
+            <!-- CPU Flags Row -->
+            <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between gap-2 font-mono text-xs">
+              <span class="text-zinc-400">EFLAGS:</span>
+              <div class="flex gap-2">
+                <span id="asmFlagZF" class="px-2.5 py-1 rounded-lg border border-white/10 bg-white/5 text-zinc-400">ZF = 0</span>
+                <span id="asmFlagSF" class="px-2.5 py-1 rounded-lg border border-white/10 bg-white/5 text-zinc-400">SF = 0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-obsidian border border-white/15 p-4">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="font-mono text-xs font-bold text-zinc-200">Live Stack Memory (Top → Down)</span>
+              <span id="asmStackDepth" class="font-mono text-[10px] text-zinc-400">0 words</span>
+            </div>
+            <div id="asmStackView" class="space-y-1.5 font-mono text-xs min-h-[118px]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         MODULE 04: KERNEL PRIVILEGE RINGS & HYPERVISOR (VM-EXIT) VISUALIZER
+         ======================================================================= -->
+    <section id="sysPanel-ring" class="sys-panel hidden rounded-3xl bg-panel/90 border border-white/10 p-5 sm:p-7 shadow-2xl shadow-black/60 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/10">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-cyan-400">x86 Protection Rings // Type-1 vs. Type-2 Virtualization</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Kernel Privilege Rings &amp; Hypervisor VM-Exit</h2>
+        </div>
+
+        <div class="inline-flex p-1 rounded-xl bg-obsidian border border-white/10" role="group" aria-label="Hypervisor Type">
+          <button type="button" data-hv-type="type1" class="hv-type-btn px-3.5 py-1.5 rounded-lg font-mono text-xs font-bold bg-red-600 text-white transition">Type-1 (Bare-Metal)</button>
+          <button type="button" data-hv-type="type2" class="hv-type-btn px-3.5 py-1.5 rounded-lg font-mono text-xs font-medium text-zinc-400 hover:text-white transition">Type-2 (Hosted OS)</button>
+        </div>
+      </div>
+
+      <!-- Interactive Trap / Interrupt Triggers -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button type="button" data-trap="syscall" class="trap-btn px-4 py-2.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/45 text-emerald-200 font-mono text-xs font-bold transition">
+          ⚡ Trigger SYSCALL (read)
+        </button>
+        <button type="button" data-trap="gpf" class="trap-btn px-4 py-2.5 rounded-full bg-red-600/20 hover:bg-red-600/30 border border-red-500/50 text-red-200 font-mono text-xs font-bold transition">
+          ⚠ Privilege Violation (GPF #13)
+        </button>
+        <button type="button" data-trap="irq" class="trap-btn px-4 py-2.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/45 text-amber-200 font-mono text-xs font-bold transition">
+          ⏱ Hardware Timer IRQ
+        </button>
+        <button type="button" data-trap="vmexit" class="trap-btn px-4 py-2.5 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/45 text-cyan-200 font-mono text-xs font-bold transition">
+          🛡 Guest VM-Exit (VMX Root)
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- Animated Ring & Hypervisor Stack Canvas (7 cols) -->
+        <div class="lg:col-span-7 rounded-2xl bg-obsidian border border-white/15 p-3 flex flex-col">
+          <div class="flex items-center justify-between px-2 pb-2 font-mono text-[11px] text-zinc-400">
+            <span id="hvModeLabel">Architecture: Type-1 Bare-Metal Hypervisor (KVM / Xen / ESXi)</span>
+            <span id="cplBadge" class="px-2 py-0.5 rounded bg-white/10 text-white font-bold">CPL = 3 (USER)</span>
+          </div>
+          <canvas id="ringCanvas" class="w-full h-[320px] sm:h-[360px] block rounded-xl"></canvas>
+        </div>
+
+        <!-- Live Kernel dmesg / VMCS Trace Log (5 cols) -->
+        <div class="lg:col-span-5 rounded-2xl bg-obsidian border border-white/15 p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-white/10">
+              <span class="font-mono text-xs font-bold text-zinc-200">Kernel / VMM Trap Trace</span>
+              <span id="trapStateBadge" class="font-mono text-[10px] text-emerald-400">IDLE</span>
+            </div>
+            <div id="ringTraceLog" class="space-y-2 font-mono text-xs max-h-[270px] overflow-y-auto">
+              <div class="text-zinc-400">[boot] CPU initialized in Ring 3 (User Mode). Click any trap trigger above to trace privilege transitions.</div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 text-[11px] text-zinc-400 leading-relaxed">
+            Demonstrates hardware-enforced isolation: Ring 3 user apps cannot touch I/O or page tables directly, and Guest OS kernels trap via <strong class="text-cyan-300">VM-Exit</strong> to the VMM (<strong class="text-white">Ring -1 / VMX Root</strong>).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         MODULE 05: MINI REVERSE-ENGINEERING "CRACKME" & HEX INSPECTOR
+         ======================================================================= -->
+    <section id="sysPanel-crack" class="sys-panel hidden rounded-3xl bg-panel/90 border border-white/10 p-5 sm:p-7 shadow-2xl shadow-black/60 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/10">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-rose-400">ELF32 Binary Analysis // 0x00401000 — verify_vault()</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Reverse-Engineering "CrackMe" &amp; Hex Inspector</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="crackXorToggleBtn" type="button" class="px-3.5 py-2 rounded-full border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 font-mono text-xs font-bold transition">
+            🔍 Toggle XOR 0x2A Decoder
+          </button>
+          <button id="crackPatchBtn" type="button" class="px-3.5 py-2 rounded-full border border-purple-500/40 bg-purple-500/15 hover:bg-purple-500/25 text-purple-200 font-mono text-xs font-bold transition" title="Patch 0x401015 JNZ -> NOP NOP">
+            🛠 Binary Patch (NOP JNZ)
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left: Disassembled Pseudo-x86 Listing (6 cols) -->
+        <div class="lg:col-span-6 rounded-2xl bg-obsidian border border-white/15 overflow-hidden">
+          <div class="px-4 py-2.5 border-b border-white/10 flex items-center justify-between bg-white/[0.02] font-mono text-xs">
+            <span class="text-zinc-200 font-bold">Disassembly // .text</span>
+            <span class="text-zinc-500">x86-32 Intel Syntax</span>
+          </div>
+          <div id="crackDisasm" class="p-3.5 space-y-1 font-mono text-xs overflow-x-auto"></div>
+        </div>
+
+        <!-- Right: Live Hex / ASCII Binary Dump & Vault Input (6 cols) -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="rounded-2xl bg-obsidian border border-white/15 overflow-hidden">
+            <div class="px-4 py-2.5 border-b border-white/10 flex items-center justify-between bg-white/[0.02] font-mono text-xs">
+              <span class="text-zinc-200 font-bold">Hex / ASCII Dump // .rodata</span>
+              <span id="crackHexHover" class="text-amber-300">Click any byte to inspect</span>
+            </div>
+            <div id="crackHexDump" class="p-3.5 space-y-1.5 font-mono text-xs overflow-x-auto"></div>
+          </div>
+
+          <!-- Vault Cracker Input -->
+          <div class="rounded-2xl bg-obsidian border border-white/15 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-white">Locked Vault Auth Prompt</span>
+              <span id="crackVaultBadge" class="px-2.5 py-0.5 rounded-full bg-red-600/20 border border-red-500/45 font-mono text-[10px] font-bold text-red-300">LOCKED</span>
+            </div>
+            <form id="crackForm" class="flex flex-col sm:flex-row gap-2.5">
+              <input id="crackKeyInput" type="text" maxlength="16" autocomplete="off" placeholder="Enter decoded 9-char key..." class="flex-1 px-4 py-2.5 rounded-xl bg-panel border border-white/15 focus:border-red-500 focus:outline-none font-mono text-sm uppercase tracking-wider text-white" />
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-700 to-red-500 hover:brightness-110 text-white font-mono text-xs font-bold uppercase tracking-wider shadow-lg shadow-red-600/25 transition">
+                Verify Key
+              </button>
+            </form>
+            <div id="crackFeedback" class="font-mono text-xs text-zinc-400">
+              Hint: Check address <span class="text-amber-300">0x00402010</span> in .rodata and see what <span class="text-red-300">XOR AL, 0x2A</span> does to those 9 bytes!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Bottom Recruiter & Portfolio Callout -->
     <section class="mt-10 rounded-3xl bg-gradient-to-br from-panel via-panel to-red-950/25 border border-white/10 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div>
-        <span class="font-mono text-xs uppercase tracking-widest text-red-400">Core CS Fundamentals • C / C++ / Linux / Python</span>
+        <span class="font-mono text-xs uppercase tracking-widest text-red-400">Core CS Fundamentals • C / C++ / Assembly / Linux / Python</span>
         <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">Explore Both Halves of My CSE (AI &amp; ML) Degree</h3>
         <p class="text-sm text-zinc-400 mt-1.5 max-w-xl">
           Jump into my AI &amp; ML Mini-Lab for live Neural Network backpropagation and A* Search, download my ATS-ready CV, or launch the interactive Linux CLI (<code class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs text-red-300">Alt + T</code>).
@@ -411,7 +612,7 @@
   </footer>
 
   <!-- =========================================================================
-       CPU SCHEDULER & VIRTUAL MEMORY PAGING SIMULATION ENGINE
+       5-MODULE OS, ASSEMBLY, KERNEL, HYPERVISOR & CRACKME ENGINE
        ========================================================================= -->
   <script>
     (() => {
@@ -432,7 +633,10 @@
       const sysTabs = document.querySelectorAll(".sys-tab");
       const sysPanels = {
         cpu: document.getElementById("sysPanel-cpu"),
-        mem: document.getElementById("sysPanel-mem")
+        mem: document.getElementById("sysPanel-mem"),
+        asm: document.getElementById("sysPanel-asm"),
+        ring: document.getElementById("sysPanel-ring"),
+        crack: document.getElementById("sysPanel-crack")
       };
 
       sysTabs.forEach((btn) => {
@@ -454,6 +658,9 @@
           if (target === "cpu") {
             resizeGanttCanvas();
             drawGantt();
+          } else if (target === "ring") {
+            resizeRingCanvas();
+            drawRingCanvas();
           }
         });
       });
@@ -524,7 +731,6 @@
 
       /**
        * Discrete 1-tick kernel simulator supporting FCFS, SJF, SRTF, Priority, and Round Robin.
-       * Produces merged Gantt segments, per-tick ready queue snapshots, and per-process metrics.
        */
       function runScheduler(algo, procList, quantum) {
         const list = procList.map((p, idx) => ({
@@ -542,8 +748,8 @@
         const n = list.length;
         let completed = 0;
         let t = 0;
-        const timeline = []; // per-tick PID or "IDLE"
-        const readySnapshots = []; // per-tick array of PIDs waiting
+        const timeline = [];
+        const readySnapshots = [];
         let rrQueue = [];
         let rrCurrent = null;
         let rrSliceLeft = 0;
@@ -552,7 +758,6 @@
 
         const MAX_T = 220;
         while (completed < n && t < MAX_T) {
-          // Enqueue newly arrived processes in PID order
           const newlyArrived = list
             .filter((p) => p.arrival === t && !arrivedSet.has(p.pid))
             .sort((a, b) => a.idx - b.idx);
@@ -596,7 +801,6 @@
             }
           }
 
-          // Snapshot ready queue excluding currently executing process
           const waitingPids = algo === "RR"
             ? rrQueue.map((p) => p.pid)
             : list.filter((p) => p.arrival <= t && p.rem > 0 && p !== chosen).map((p) => p.pid);
@@ -623,7 +827,6 @@
           t++;
         }
 
-        // Compress consecutive ticks into Gantt blocks & count context switches
         const segments = [];
         let switches = 0;
         let busyTicks = 0;
@@ -685,7 +888,6 @@
         const total = Math.max(1, scheduleResult.totalTime);
         const pxPerTick = usableW / total;
 
-        // Draw subtle background grid ticks
         ganttCtx.strokeStyle = "rgba(255,255,255,0.06)";
         ganttCtx.lineWidth = 1;
         for (let tick = 0; tick <= total; tick++) {
@@ -696,7 +898,6 @@
           ganttCtx.stroke();
         }
 
-        // Draw revealed Gantt segments up to cpuClock
         for (const seg of scheduleResult.segments) {
           if (seg.start >= cpuClock) break;
           const visibleEnd = Math.min(seg.end, cpuClock);
@@ -710,11 +911,9 @@
           ganttCtx.roundRect(sx + 1, barY, Math.max(2, sw - 2), barH, 8);
           ganttCtx.fill();
 
-          // Subtle top specular highlight
           ganttCtx.fillStyle = "rgba(255,255,255,0.22)";
           ganttCtx.fillRect(sx + 4, barY + 2, Math.max(0, sw - 8), 3);
 
-          // Segment label
           if (sw > 24) {
             ganttCtx.globalAlpha = 1;
             ganttCtx.fillStyle = seg.pid === "IDLE" ? "#a1a1aa" : "#ffffff";
@@ -731,7 +930,6 @@
           ganttCtx.restore();
         }
 
-        // Current time cursor line
         const curX = padX + Math.min(cpuClock, total) * pxPerTick;
         ganttCtx.strokeStyle = "#fde68a";
         ganttCtx.lineWidth = 2;
@@ -740,7 +938,6 @@
         ganttCtx.lineTo(curX, barY + barH + 12);
         ganttCtx.stroke();
 
-        // Time axis labels
         const stepLabel = total > 24 ? 4 : total > 14 ? 2 : 1;
         ganttCtx.fillStyle = "#94a3b8";
         ganttCtx.font = "500 10px 'JetBrains Mono', monospace";
@@ -753,7 +950,6 @@
           ganttCtx.fillText(String(total), padX + total * pxPerTick, barY + barH + 14);
         }
 
-        // Update live CPU Core & Ready Queue badges
         cpuClockText.textContent = `t = ${cpuClock} / ${total}`;
         const activeTick = cpuClock > 0 ? scheduleResult.timeline[Math.min(cpuClock - 1, total - 1)] : null;
         if (activeTick && activeTick.pid !== "IDLE") {
@@ -997,9 +1193,6 @@
         return tokens.length ? tokens : ["1", "2", "3", "1", "4"];
       }
 
-      /**
-       * Simulate FIFO, LRU, or Optimal (Belady) page replacement over reference sequence.
-       */
       function runPageReplacement(algo, refs, frameCount) {
         const frames = [];
         const fifoQueue = [];
@@ -1113,7 +1306,6 @@
             : `Cold Page Fault: Loaded Page [${curStep.page}] into free Frame ${curStep.targetSlot + 1}.`;
         }
 
-        // Render Active Physical RAM Frame Cards
         const frameVals = curStep ? curStep.frames : Array(memFramesCount).fill(null);
         memLiveFrames.innerHTML = frameVals.map((val, idx) => {
           const isTarget = curStep && curStep.targetSlot === idx;
@@ -1130,7 +1322,6 @@
           `;
         }).join("");
 
-        // Render Full Step-by-Step Page Matrix
         let html = `<thead><tr class="border-b border-white/10"><th class="py-2 px-2.5 text-left text-zinc-400">Ref</th>`;
         memSim.refs.forEach((r, idx) => {
           const activeCol = idx + 1 === memCursor ? "bg-red-600/25 text-white font-bold" : "text-zinc-300";
@@ -1198,7 +1389,6 @@
           `;
         }).join("");
 
-        // Check if current reference string triggers Belady's Anomaly between 3 and 4 frames
         const f3 = runPageReplacement("FIFO", refs, 3).faults;
         const f4 = runPageReplacement("FIFO", refs, 4).faults;
         beladyNote.classList.toggle("hidden", !(f4 > f3));
@@ -1281,14 +1471,538 @@
         renderMemState();
       });
 
+      /* =======================================================================
+         4. MODULE 03 — LIVE x86 ASSEMBLY & REGISTER / STACK SIMULATOR
+         ======================================================================= */
+      const ASM_PRESETS = {
+        fib: [
+          { addr: "0x1000", op: "MOV", a: "EAX", b: "0",   note: "; fib(n-2) = 0" },
+          { addr: "0x1004", op: "MOV", a: "EBX", b: "1",   note: "; fib(n-1) = 1" },
+          { addr: "0x1008", op: "MOV", a: "ECX", b: "7",   note: "; loop counter = 7" },
+          { addr: "0x100C", op: "OUT", a: "EAX", b: "",    note: "; print current fib", label: "loop:" },
+          { addr: "0x1010", op: "MOV", a: "EDX", b: "EAX", note: "; temp = a" },
+          { addr: "0x1014", op: "ADD", a: "EDX", b: "EBX", note: "; temp = a + b" },
+          { addr: "0x1018", op: "MOV", a: "EAX", b: "EBX", note: "; a = b" },
+          { addr: "0x101C", op: "MOV", a: "EBX", b: "EDX", note: "; b = temp" },
+          { addr: "0x1020", op: "DEC", a: "ECX", b: "",    note: "; counter--" },
+          { addr: "0x1024", op: "JNZ", a: "3",   b: "",    note: "; jump -> 0x100C if ZF=0" },
+          { addr: "0x1028", op: "HLT", a: "",    b: "",    note: "; halt CPU" }
+        ],
+        stack: [
+          { addr: "0x1000", op: "MOV",  a: "EAX", b: "12",  note: "; arg1 = 12" },
+          { addr: "0x1004", op: "MOV",  a: "EBX", b: "30",  note: "; arg2 = 30" },
+          { addr: "0x1008", op: "PUSH", a: "EAX", b: "",    note: "; push 12 onto stack" },
+          { addr: "0x100C", op: "PUSH", a: "EBX", b: "",    note: "; push 30 onto stack" },
+          { addr: "0x1010", op: "CALL", a: "7",   b: "",    note: "; call sum_fn (pushes ret EIP)" },
+          { addr: "0x1014", op: "OUT",  a: "EAX", b: "",    note: "; print returned EAX = 42" },
+          { addr: "0x1018", op: "HLT",  a: "",    b: "",    note: "; done" },
+          { addr: "0x101C", op: "POP",  a: "EDX", b: "",    note: "; pop return addr -> EDX", label: "sum_fn:" },
+          { addr: "0x1020", op: "POP",  a: "ECX", b: "",    note: "; pop arg2 (30)" },
+          { addr: "0x1024", op: "POP",  a: "EAX", b: "",    note: "; pop arg1 (12)" },
+          { addr: "0x1028", op: "ADD",  a: "EAX", b: "ECX", note: "; EAX = 12 + 30 = 42" },
+          { addr: "0x102C", op: "PUSH", a: "EDX", b: "",    note: "; restore return addr" },
+          { addr: "0x1030", op: "RET",  a: "",    b: "",    note: "; pop EIP & return" }
+        ],
+        xor: [
+          { addr: "0x1000", op: "MOV",  a: "EAX", b: "1337", note: "; plaintext = 1337 (0x0539)" },
+          { addr: "0x1004", op: "MOV",  a: "EBX", b: "2730", note: "; secret key = 0x0AAA" },
+          { addr: "0x1008", op: "OUT",  a: "EAX", b: "",     note: "; log plaintext" },
+          { addr: "0x100C", op: "XOR",  a: "EAX", b: "EBX",  note: "; encrypt: EAX ^= key" },
+          { addr: "0x1010", op: "PUSH", a: "EAX", b: "",     note: "; store ciphertext on stack" },
+          { addr: "0x1014", op: "OUT",  a: "EAX", b: "",     note: "; log ciphertext" },
+          { addr: "0x1018", op: "POP",  a: "ECX", b: "",     note: "; load ciphertext -> ECX" },
+          { addr: "0x101C", op: "XOR",  a: "ECX", b: "EBX",  note: "; decrypt: ECX ^= key" },
+          { addr: "0x1020", op: "OUT",  a: "ECX", b: "",     note: "; restored plaintext (1337)!" },
+          { addr: "0x1024", op: "HLT",  a: "",    b: "",     note: "; halt CPU" }
+        ]
+      };
+
+      let asmProg = ASM_PRESETS.fib;
+      let asmRegs = { EAX: 0, EBX: 0, ECX: 0, EDX: 0, ESP: 0x00FF00, EIP: 0 };
+      let asmPrevRegs = { ...asmRegs };
+      let asmFlags = { ZF: 0, SF: 0 };
+      let asmStack = [];
+      let asmOut = [];
+      let asmHalted = false;
+      let asmTimer = null;
+
+      const asmCodeList = document.getElementById("asmCodeList");
+      const asmRegGrid = document.getElementById("asmRegGrid");
+      const asmStackView = document.getElementById("asmStackView");
+      const asmStackDepth = document.getElementById("asmStackDepth");
+      const asmConsole = document.getElementById("asmConsole");
+      const asmStatusBadge = document.getElementById("asmStatusBadge");
+      const asmFlagZF = document.getElementById("asmFlagZF");
+      const asmFlagSF = document.getElementById("asmFlagSF");
+      const asmRunBtn = document.getElementById("asmRunBtn");
+
+      function stopAsmAuto() {
+        if (asmTimer) { clearInterval(asmTimer); asmTimer = null; }
+        if (asmRunBtn) asmRunBtn.textContent = "▶ Auto-Run";
+      }
+
+      function resetAsm() {
+        stopAsmAuto();
+        asmRegs = { EAX: 0, EBX: 0, ECX: 0, EDX: 0, ESP: 0x00FF00, EIP: 0 };
+        asmPrevRegs = { ...asmRegs };
+        asmFlags = { ZF: 0, SF: 0 };
+        asmStack = [];
+        asmOut = [];
+        asmHalted = false;
+        renderAsmUI();
+      }
+
+      function resolveVal(token) {
+        if (token in asmRegs) return asmRegs[token];
+        return parseInt(token, 10) || 0;
+      }
+
+      function updateFlags(val) {
+        asmFlags.ZF = val === 0 ? 1 : 0;
+        asmFlags.SF = val < 0 ? 1 : 0;
+      }
+
+      function stepAsm() {
+        if (asmHalted || asmRegs.EIP >= asmProg.length) {
+          asmHalted = true;
+          stopAsmAuto();
+          renderAsmUI();
+          return;
+        }
+        asmPrevRegs = { ...asmRegs };
+        const ins = asmProg[asmRegs.EIP];
+        let nextEip = asmRegs.EIP + 1;
+
+        if (ins.op === "MOV") {
+          asmRegs[ins.a] = resolveVal(ins.b);
+        } else if (ins.op === "ADD") {
+          asmRegs[ins.a] = (asmRegs[ins.a] + resolveVal(ins.b)) | 0;
+          updateFlags(asmRegs[ins.a]);
+        } else if (ins.op === "SUB") {
+          asmRegs[ins.a] = (asmRegs[ins.a] - resolveVal(ins.b)) | 0;
+          updateFlags(asmRegs[ins.a]);
+        } else if (ins.op === "XOR") {
+          asmRegs[ins.a] = (asmRegs[ins.a] ^ resolveVal(ins.b)) | 0;
+          updateFlags(asmRegs[ins.a]);
+        } else if (ins.op === "DEC") {
+          asmRegs[ins.a] = (asmRegs[ins.a] - 1) | 0;
+          updateFlags(asmRegs[ins.a]);
+        } else if (ins.op === "INC") {
+          asmRegs[ins.a] = (asmRegs[ins.a] + 1) | 0;
+          updateFlags(asmRegs[ins.a]);
+        } else if (ins.op === "JNZ") {
+          if (asmFlags.ZF === 0) nextEip = parseInt(ins.a, 10);
+        } else if (ins.op === "JZ") {
+          if (asmFlags.ZF === 1) nextEip = parseInt(ins.a, 10);
+        } else if (ins.op === "PUSH") {
+          asmRegs.ESP -= 4;
+          asmStack.unshift({ addr: `0x${asmRegs.ESP.toString(16).toUpperCase()}`, val: resolveVal(ins.a) });
+        } else if (ins.op === "POP") {
+          const top = asmStack.shift();
+          asmRegs.ESP += 4;
+          asmRegs[ins.a] = top ? top.val : 0;
+        } else if (ins.op === "CALL") {
+          asmRegs.ESP -= 4;
+          asmStack.unshift({ addr: `0x${asmRegs.ESP.toString(16).toUpperCase()}`, val: nextEip, isRet: true });
+          nextEip = parseInt(ins.a, 10);
+        } else if (ins.op === "RET") {
+          const top = asmStack.shift();
+          asmRegs.ESP += 4;
+          nextEip = top ? top.val : asmProg.length;
+        } else if (ins.op === "OUT") {
+          const v = resolveVal(ins.a);
+          asmOut.push(`${v} (0x${(v >>> 0).toString(16).toUpperCase()})`);
+        } else if (ins.op === "HLT") {
+          asmHalted = true;
+          stopAsmAuto();
+          nextEip = asmRegs.EIP;
+        }
+
+        asmRegs.EIP = nextEip;
+        renderAsmUI();
+      }
+
+      function renderAsmUI() {
+        if (!asmCodeList) return;
+        asmStatusBadge.textContent = asmHalted ? "HALTED (HLT)" : `EIP -> ${asmProg[asmRegs.EIP] ? asmProg[asmRegs.EIP].addr : "END"}`;
+        asmStatusBadge.className = asmHalted ? "text-amber-300 font-bold" : "text-emerald-400";
+
+        asmCodeList.innerHTML = asmProg.map((ins, i) => {
+          const active = i === asmRegs.EIP && !asmHalted;
+          const args = ins.b ? `${ins.a}, ${ins.b}` : ins.a;
+          return `
+            <div class="px-2.5 py-1.5 rounded-lg flex items-center gap-2 ${active ? "bg-red-600/25 border border-red-500/60 text-white" : "text-zinc-300"}">
+              <span class="text-zinc-500 w-14 shrink-0">${ins.addr}</span>
+              <span class="w-4 text-amber-300 font-bold shrink-0">${active ? "▶" : ""}</span>
+              <span class="text-red-400 font-bold w-12 shrink-0">${ins.op}</span>
+              <span class="text-cyan-300 w-24 shrink-0">${args}</span>
+              <span class="text-zinc-500 truncate">${ins.note}</span>
+            </div>
+          `;
+        }).join("");
+
+        const regNames = ["EAX", "EBX", "ECX", "EDX", "ESP", "EIP"];
+        asmRegGrid.innerHTML = regNames.map((r) => {
+          const changed = asmRegs[r] !== asmPrevRegs[r];
+          const val = r === "EIP"
+            ? (asmProg[asmRegs.EIP] ? asmProg[asmRegs.EIP].addr : "HALT")
+            : r === "ESP"
+            ? `0x${asmRegs.ESP.toString(16).toUpperCase().padStart(6, "0")}`
+            : `${asmRegs[r]} (0x${(asmRegs[r] >>> 0).toString(16).toUpperCase()})`;
+          return `
+            <div class="p-2.5 rounded-xl border ${changed ? "border-amber-400/60 bg-amber-500/10" : "border-white/10 bg-white/[0.025]"}">
+              <span class="text-[10px] text-zinc-400 block">${r}</span>
+              <strong class="${changed ? "text-amber-300" : "text-white"} text-xs">${val}</strong>
+            </div>
+          `;
+        }).join("");
+
+        asmFlagZF.textContent = `ZF = ${asmFlags.ZF}`;
+        asmFlagZF.className = asmFlags.ZF ? "px-2.5 py-1 rounded-lg border border-emerald-400/50 bg-emerald-500/15 text-emerald-300 font-bold" : "px-2.5 py-1 rounded-lg border border-white/10 bg-white/5 text-zinc-400";
+        asmFlagSF.textContent = `SF = ${asmFlags.SF}`;
+        asmFlagSF.className = asmFlags.SF ? "px-2.5 py-1 rounded-lg border border-red-400/50 bg-red-500/15 text-red-300 font-bold" : "px-2.5 py-1 rounded-lg border border-white/10 bg-white/5 text-zinc-400";
+
+        asmStackDepth.textContent = `${asmStack.length} words`;
+        asmStackView.innerHTML = asmStack.length
+          ? asmStack.map((item, idx) => `
+              <div class="px-3 py-1.5 rounded-lg border ${idx === 0 ? "border-red-500/50 bg-red-600/15 text-white" : "border-white/10 bg-white/[0.03] text-zinc-300"} flex justify-between">
+                <span class="text-zinc-400">${item.addr}${idx === 0 ? " ← ESP" : ""}</span>
+                <strong>${item.isRet ? `RET_IDX(${item.val})` : item.val}</strong>
+              </div>
+            `).join("")
+          : `<div class="text-zinc-500 py-4 text-center">Stack empty (ESP = 0x00FF00)</div>`;
+
+        asmConsole.textContent = asmOut.length ? asmOut.join("  →  ") : "—";
+      }
+
+      document.getElementById("asmPresetSelect").addEventListener("change", (e) => {
+        asmProg = ASM_PRESETS[e.target.value] || ASM_PRESETS.fib;
+        resetAsm();
+      });
+      document.getElementById("asmStepBtn").addEventListener("click", stepAsm);
+      document.getElementById("asmResetBtn").addEventListener("click", resetAsm);
+      asmRunBtn.addEventListener("click", () => {
+        if (asmTimer) { stopAsmAuto(); return; }
+        if (asmHalted) resetAsm();
+        asmRunBtn.textContent = "⏸ Pause";
+        asmTimer = setInterval(stepAsm, 380);
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "F10" && sysPanels.asm && !sysPanels.asm.classList.contains("hidden")) {
+          e.preventDefault();
+          stepAsm();
+        }
+      });
+
+      /* =======================================================================
+         5. MODULE 04 — KERNEL PRIVILEGE RINGS & HYPERVISOR (VM-EXIT) VISUALIZER
+         ======================================================================= */
+      const ringCanvas = document.getElementById("ringCanvas");
+      const ringCtx = ringCanvas ? ringCanvas.getContext("2d") : null;
+      const hvModeLabel = document.getElementById("hvModeLabel");
+      const cplBadge = document.getElementById("cplBadge");
+      const trapStateBadge = document.getElementById("trapStateBadge");
+      const ringTraceLog = document.getElementById("ringTraceLog");
+
+      let hvType = "type1";
+      let ringAnim = null;
+      let activeLayerIdx = 0;
+
+      function getRingLayers() {
+        return hvType === "type1"
+          ? [
+              { id: 0, label: "RING 3 // USER SPACE (Apps & Shells)", col: "#38bdf8", cpl: "CPL = 3 (USER)" },
+              { id: 1, label: "RING 0 // GUEST OS KERNEL (Linux / Sys)", col: "#f59e0b", cpl: "CPL = 0 (GUEST KERNEL)" },
+              { id: 2, label: "RING -1 // TYPE-1 HYPERVISOR (KVM / Xen)", col: "#ef4444", cpl: "VMX ROOT (HYPERVISOR)" },
+              { id: 3, label: "HARDWARE // x86 CPU, APIC & MMU", col: "#10b981", cpl: "BARE METAL SILICON" }
+            ]
+          : [
+              { id: 0, label: "GUEST RING 3 // VM USER PROCESS", col: "#38bdf8", cpl: "CPL = 3 (GUEST USER)" },
+              { id: 1, label: "GUEST RING 0 // VIRTUALIZED KERNEL", col: "#f59e0b", cpl: "CPL = 0 (GUEST KERNEL)" },
+              { id: 2, label: "HOST OS + TYPE-2 VMM (VirtualBox / Host)", col: "#ef4444", cpl: "HOST RING 0 / VMM" },
+              { id: 3, label: "HARDWARE // x86 CPU, APIC & MMU", col: "#10b981", cpl: "HOST HARDWARE" }
+            ];
+      }
+
+      function resizeRingCanvas() {
+        if (!ringCanvas || !ringCtx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = ringCanvas.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        ringCanvas.width = Math.floor(rect.width * dpr);
+        ringCanvas.height = Math.floor(rect.height * dpr);
+        ringCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawRingCanvas(packetYFrac = null, packetCol = "#fde68a") {
+        if (!ringCanvas || !ringCtx) return;
+        const rect = ringCanvas.getBoundingClientRect();
+        const W = rect.width, H = rect.height;
+        if (W <= 0 || H <= 0) return;
+
+        ringCtx.clearRect(0, 0, W, H);
+        ringCtx.fillStyle = "#06070c";
+        ringCtx.fillRect(0, 0, W, H);
+
+        const layers = getRingLayers();
+        const padX = 24, gap = 14, topPad = 18;
+        const boxH = (H - topPad * 2 - gap * 3) / 4;
+
+        layers.forEach((ly, i) => {
+          const y = topPad + i * (boxH + gap);
+          const isActive = i === activeLayerIdx;
+          ringCtx.fillStyle = isActive ? "rgba(255,255,255,0.09)" : "rgba(255,255,255,0.025)";
+          ringCtx.strokeStyle = isActive ? ly.col : "rgba(255,255,255,0.12)";
+          ringCtx.lineWidth = isActive ? 2.5 : 1.2;
+          ringCtx.beginPath();
+          ringCtx.roundRect(padX, y, W - padX * 2, boxH, 14);
+          ringCtx.fill();
+          ringCtx.stroke();
+
+          ringCtx.fillStyle = ly.col;
+          ringCtx.fillRect(padX + 10, y + 12, 5, boxH - 24);
+
+          ringCtx.fillStyle = isActive ? "#ffffff" : "#a1a1aa";
+          ringCtx.font = "700 12px 'JetBrains Mono', monospace";
+          ringCtx.textAlign = "left";
+          ringCtx.textBaseline = "middle";
+          ringCtx.fillText(ly.label, padX + 26, y + boxH / 2);
+        });
+
+        if (packetYFrac !== null) {
+          const py = topPad + boxH / 2 + packetYFrac * (3 * (boxH + gap));
+          ringCtx.save();
+          ringCtx.shadowColor = packetCol;
+          ringCtx.shadowBlur = 20;
+          ringCtx.fillStyle = packetCol;
+          ringCtx.beginPath();
+          ringCtx.arc(W - padX - 28, py, 9, 0, Math.PI * 2);
+          ringCtx.fill();
+          ringCtx.restore();
+        }
+      }
+
+      const TRAP_SCRIPTS = {
+        syscall: {
+          badge: "SYSCALL TRAP",
+          col: "#10b981",
+          steps: [
+            { layer: 0, msg: "[CPL=3] User app invokes SYSCALL (sys_read, fd=0)." },
+            { layer: 1, msg: "[CPL=0] CPU jumps to MSR_LSTAR; Kernel validates user buffer." },
+            { layer: 3, msg: "[HW] DMA controller reads bytes into kernel page cache." },
+            { layer: 1, msg: "[CPL=0] Kernel copies buffer to user space & executes SYSRET." },
+            { layer: 0, msg: "[CPL=3] Resumed in User Mode with return value RAX = bytes_read." }
+          ]
+        },
+        gpf: {
+          badge: "GPF #13 FAULT",
+          col: "#ef4444",
+          steps: [
+            { layer: 0, msg: "[CPL=3] Rogue process attempts privileged `CLI` / `HLT` instruction!" },
+            { layer: 3, msg: "[CPU] Hardware protection check FAILS (CPL 3 > IOPL 0)." },
+            { layer: 1, msg: "[CPL=0] CPU traps via IDT Vector 13 (#GP General Protection Fault)." },
+            { layer: 1, msg: "[CPL=0] Kernel logs segfault & terminates offending PID (SIGSEGV)." }
+          ]
+        },
+        irq: {
+          badge: "HW TIMER IRQ",
+          col: "#f59e0b",
+          steps: [
+            { layer: 3, msg: "[APIC] Hardware timer fires IRQ 0 (1000Hz scheduler tick)." },
+            { layer: 1, msg: "[CPL=0] CPU saves RIP/RSP/RFLAGS & enters IDT timer ISR." },
+            { layer: 1, msg: "[CPL=0] Kernel decrements time slice & performs context switch." },
+            { layer: 0, msg: "[CPL=3] Executes `IRETQ` — next ready process resumes in Ring 3." }
+          ]
+        },
+        vmexit: {
+          badge: "VMX VM-EXIT",
+          col: "#38bdf8",
+          steps: [
+            { layer: 0, msg: "[GUEST R3] App inside VM triggers privileged device I/O." },
+            { layer: 1, msg: "[GUEST R0] Guest kernel executes sensitive `IN/OUT` or `CPUID`." },
+            { layer: 2, msg: "[VMX ROOT] CPU triggers VM-EXIT! Guest state saved to VMCS." },
+            { layer: 3, msg: "[HW] Hypervisor arbitrates real physical CPU/NIC hardware." },
+            { layer: 2, msg: "[VMX ROOT] VMM writes emulated result & executes `VMRESUME`." },
+            { layer: 1, msg: "[GUEST R0] VM-ENTRY back to Guest Kernel — seamlessly isolated!" }
+          ]
+        }
+      };
+
+      function triggerTrap(kind) {
+        const sc = TRAP_SCRIPTS[kind];
+        if (!sc) return;
+        if (ringAnim) { clearInterval(ringAnim); ringAnim = null; }
+        trapStateBadge.textContent = sc.badge;
+        ringTraceLog.innerHTML = "";
+        let stepIdx = 0;
+
+        const runStep = () => {
+          const st = sc.steps[stepIdx];
+          activeLayerIdx = st.layer;
+          const layers = getRingLayers();
+          cplBadge.textContent = layers[st.layer].cpl;
+          const line = document.createElement("div");
+          line.className = "p-2 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-200";
+          line.textContent = st.msg;
+          ringTraceLog.appendChild(line);
+          ringTraceLog.scrollTop = ringTraceLog.scrollHeight;
+          drawRingCanvas(st.layer / 3, sc.col);
+
+          stepIdx++;
+          if (stepIdx >= sc.steps.length) {
+            clearInterval(ringAnim);
+            ringAnim = null;
+            trapStateBadge.textContent = "COMPLETE ✓";
+          }
+        };
+
+        runStep();
+        ringAnim = setInterval(runStep, 680);
+      }
+
+      document.querySelectorAll(".hv-type-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          hvType = btn.getAttribute("data-hv-type") || "type1";
+          document.querySelectorAll(".hv-type-btn").forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("bg-red-600", on);
+            b.classList.toggle("text-white", on);
+            b.classList.toggle("font-bold", on);
+            b.classList.toggle("text-zinc-400", !on);
+          });
+          hvModeLabel.textContent = hvType === "type1"
+            ? "Architecture: Type-1 Bare-Metal Hypervisor (KVM / Xen / ESXi)"
+            : "Architecture: Type-2 Hosted Hypervisor (VirtualBox / VMware)";
+          drawRingCanvas();
+        });
+      });
+
+      document.querySelectorAll(".trap-btn").forEach((btn) => {
+        btn.addEventListener("click", () => triggerTrap(btn.getAttribute("data-trap")));
+      });
+
+      /* =======================================================================
+         6. MODULE 05 — REVERSE-ENGINEERING "CRACKME" & HEX INSPECTOR
+         ======================================================================= */
+      const SECRET_KEY = "MONARCH01";
+      const XOR_MASK = 0x2A;
+      let crackShowXor = false;
+      let crackPatched = false;
+
+      const crackDisasm = document.getElementById("crackDisasm");
+      const crackHexDump = document.getElementById("crackHexDump");
+      const crackHexHover = document.getElementById("crackHexHover");
+      const crackVaultBadge = document.getElementById("crackVaultBadge");
+      const crackFeedback = document.getElementById("crackFeedback");
+      const crackKeyInput = document.getElementById("crackKeyInput");
+
+      function renderCrackMe() {
+        if (!crackDisasm || !crackHexDump) return;
+
+        const disasmLines = [
+          { addr: "0x00401000", bytes: "55 89 E5",       asm: "push ebp ; mov ebp, esp",       note: "; verify_vault(char *input)" },
+          { addr: "0x00401003", bytes: "8B 7D 08",       asm: "mov edi, [ebp+0x8]",            note: "; edi = user_input" },
+          { addr: "0x00401006", bytes: "BE 10 20 40 00", asm: "mov esi, 0x00402010",           note: "; esi = ptr to enc_key[9]" },
+          { addr: "0x0040100B", bytes: "B9 09 00 00 00", asm: "mov ecx, 0x09",                 note: "; key length = 9 bytes" },
+          { addr: "0x00401010", bytes: "AC",             asm: "lodsb",                         note: "; al = *esi++ (from .rodata)" },
+          { addr: "0x00401011", bytes: "34 2A",          asm: "xor al, 0x2A",                  note: "; DECODE BYTE WITH 0x2A!", hi: true },
+          { addr: "0x00401013", bytes: "38 07",          asm: "cmp [edi], al",                 note: "; compare vs user_input[i]" },
+          { addr: "0x00401015", bytes: crackPatched ? "90 90" : "75 0E", asm: crackPatched ? "nop ; nop  [PATCHED!]" : "jnz 0x00401025", note: crackPatched ? "; bypass auth check!" : "; fail -> ACCESS_DENIED", patch: true },
+          { addr: "0x00401017", bytes: "47 E2 F7",       asm: "inc edi ; loop 0x00401010",     note: "; check next char" },
+          { addr: "0x0040101A", bytes: "B8 01 00 00 00", asm: "mov eax, 1 ; ret",              note: "; UNLOCK_VAULT (success)" },
+          { addr: "0x00401025", bytes: "31 C0 C3",       asm: "xor eax, eax ; ret",            note: "; ACCESS_DENIED (0)" }
+        ];
+
+        crackDisasm.innerHTML = disasmLines.map((l) => `
+          <div class="px-2 py-1 rounded-lg flex items-center gap-2 ${l.patch && crackPatched ? "bg-purple-500/20 border border-purple-400/50" : l.hi ? "bg-red-600/15 border border-red-500/40" : ""}">
+            <span class="text-zinc-500 shrink-0">${l.addr}</span>
+            <span class="text-zinc-500 w-28 shrink-0 hidden sm:inline">${l.bytes}</span>
+            <span class="${l.patch && crackPatched ? "text-purple-300 font-bold" : "text-cyan-300 font-semibold"} shrink-0">${l.asm}</span>
+            <span class="text-zinc-500 truncate">${l.note}</span>
+          </div>
+        `).join("");
+
+        const row0 = Array.from("DEVIL-OS_v2.6\0\0\0").map((c) => c.charCodeAt(0));
+        const encKey = Array.from(SECRET_KEY).map((c) => c.charCodeAt(0) ^ XOR_MASK);
+        const row1 = [...encKey, 0x00, 0x56, 0x41, 0x55, 0x4C, 0x54, 0x00];
+        const rows = [
+          { base: 0x00402000, bytes: row0, isKeyRow: false },
+          { base: 0x00402010, bytes: row1, isKeyRow: true }
+        ];
+
+        crackHexDump.innerHTML = rows.map((row) => {
+          const hexCells = row.bytes.map((b, idx) => {
+            const isKeyByte = row.isKeyRow && idx < SECRET_KEY.length;
+            const decoded = String.fromCharCode(b ^ XOR_MASK);
+            const hexStr = b.toString(16).toUpperCase().padStart(2, "0");
+            return `<button type="button" data-addr="0x${(row.base + idx).toString(16).toUpperCase()}" data-hex="0x${hexStr}" data-dec="${decoded}" class="hex-byte px-1 py-0.5 rounded ${isKeyByte ? "bg-red-600/25 text-amber-300 font-bold border border-red-500/40" : "text-zinc-400 hover:text-white"}">${crackShowXor && isKeyByte ? decoded + " " : hexStr}</button>`;
+          }).join(" ");
+
+          const asciiStr = row.bytes.map((b, idx) => {
+            const isKeyByte = row.isKeyRow && idx < SECRET_KEY.length;
+            const ch = crackShowXor && isKeyByte ? (b ^ XOR_MASK) : b;
+            return ch >= 32 && ch <= 126 ? String.fromCharCode(ch) : ".";
+          }).join("");
+
+          return `
+            <div class="flex flex-wrap items-center gap-2 py-1 border-b border-white/5">
+              <span class="text-zinc-500 w-24 shrink-0">0x${row.base.toString(16).toUpperCase().padStart(8, "0")}</span>
+              <div class="flex flex-wrap gap-1 flex-1">${hexCells}</div>
+              <span class="text-emerald-300 border-l border-white/10 pl-2 shrink-0">|${asciiStr}|</span>
+            </div>
+          `;
+        }).join("");
+
+        crackHexDump.querySelectorAll(".hex-byte").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            crackHexHover.textContent = `${btn.dataset.addr}: ${btn.dataset.hex}  ^ 0x2A  =  '${btn.dataset.dec}'`;
+          });
+        });
+      }
+
+      document.getElementById("crackXorToggleBtn").addEventListener("click", () => {
+        crackShowXor = !crackShowXor;
+        renderCrackMe();
+      });
+
+      document.getElementById("crackPatchBtn").addEventListener("click", () => {
+        crackPatched = !crackPatched;
+        renderCrackMe();
+        crackFeedback.textContent = crackPatched
+          ? "Binary patched at 0x00401015 (75 0E -> 90 90 NOP). Any key will now bypass the vault!"
+          : "Original JNZ instruction restored at 0x00401015.";
+      });
+
+      document.getElementById("crackForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const attempt = (crackKeyInput.value || "").trim().toUpperCase();
+        if (crackPatched || attempt === SECRET_KEY) {
+          crackVaultBadge.textContent = "CRACKED ✓";
+          crackVaultBadge.className = "px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 font-mono text-[10px] font-bold text-emerald-300";
+          crackFeedback.innerHTML = crackPatched
+            ? `<span class="text-purple-300 font-bold">ACCESS GRANTED (VIA BINARY NOP PATCH)</span> — EAX = 1 returned at 0x0040101A!`
+            : `<span class="text-emerald-300 font-bold">ACCESS GRANTED!</span> Key <strong class="text-white">${SECRET_KEY}</strong> matched all 9 XOR-decoded bytes at 0x00402010.`;
+        } else {
+          crackVaultBadge.textContent = "DENIED";
+          crackVaultBadge.className = "px-2.5 py-0.5 rounded-full bg-red-600/20 border border-red-500/45 font-mono text-[10px] font-bold text-red-300";
+          crackFeedback.innerHTML = `<span class="text-red-400">JNZ taken -> 0x00401025 (ACCESS_DENIED).</span> Tip: Click "Toggle XOR 0x2A Decoder" or click the highlighted red bytes in .rodata!`;
+        }
+      });
+
       window.addEventListener("resize", () => {
         resizeGanttCanvas();
         drawGantt();
+        resizeRingCanvas();
+        drawRingCanvas();
       });
 
       window.onload = function () {
         recomputeCPU(true);
         recomputeMem(true);
+        resetAsm();
+        resizeRingCanvas();
+        drawRingCanvas();
+        renderCrackMe();
       };
     })();
   </script>
