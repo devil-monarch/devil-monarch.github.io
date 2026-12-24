@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Games Arcade // Avinaba Maity</title>
-  <meta name="description" content="Playable browser games built in HTML5 Canvas, Three.js, and procedural Web Audio by Avinaba Maity — Crimson Drift, Crimson Spindle, and Crimson Rush." />
+  <meta name="description" content="8 playable browser games built in HTML5 Canvas, Three.js, and procedural Web Audio by Avinaba Maity — Crimson Drift, Spindle, Rush, Pulse, Citadel, Breaker, Deck, and Orbit." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Cpolygon points='32,12 52,32 32,52 12,32' fill='none' stroke='%23dc2626' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ef4444'/%3E%3C/svg%3E" />
 
   <!-- Google Fonts: Inter (Primary UI) & JetBrains Mono (Technical Accents) -->
@@ -57,7 +57,7 @@
 </head>
 <body class="bg-obsidian text-zinc-100 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col selection:bg-red-600/30 selection:text-white">
 
-  <!-- Ambient Atmospheric Background Glows (Pointer-Events Disabled) -->
+  <!-- Ambient Atmospheric Background Glows -->
   <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
     <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[78vw] max-w-4xl h-96 rounded-full bg-red-600/15 blur-3xl"></div>
     <div class="absolute bottom-0 -right-24 w-96 h-96 rounded-full bg-red-900/15 blur-3xl"></div>
@@ -65,11 +65,10 @@
   </div>
 
   <!-- =========================================================================
-       STICKY NAVIGATION BAR (MATCHES PORTFOLIO STRUCTURE)
+       STICKY NAVIGATION BAR
        ========================================================================= -->
   <header class="sticky top-0 z-40 bg-obsidian/80 backdrop-blur-xl border-b border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Brand / Back to Portfolio -->
       <a href="index.html" class="flex items-center gap-2.5 group">
         <span class="w-8 h-8 rounded-lg bg-red-600/15 border border-red-500/40 flex items-center justify-center group-hover:bg-red-600/25 transition">
           <svg class="w-4 h-4 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -95,7 +94,7 @@
         <a href="games.html" class="text-white px-3 py-1.5 rounded-full bg-red-600/15 border border-red-500/40" aria-current="page">Games</a>
       </nav>
 
-      <!-- Desktop CTA, Mini Arcade Jukebox + Equalizer & Mobile Menu Toggle -->
+      <!-- Mini Arcade Jukebox + Equalizer & Mobile Menu Toggle -->
       <div class="flex items-center gap-2">
         <div id="jukeboxGroup" class="inline-flex items-center rounded-full border border-white/10 bg-white/5 overflow-hidden transition">
           <button id="synthToggleBtn" type="button" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider px-3 py-2 hover:bg-white/10 text-zinc-300 transition" aria-pressed="false" title="Toggle 4-Track Procedural Arcade Jukebox">
@@ -138,7 +137,7 @@
   </header>
 
   <!-- =========================================================================
-       MAIN CONTENT: HERO + FILTER BAR + GAME CARDS
+       MAIN CONTENT: HERO + FILTER BAR + PROFILE + 8 GAME CARDS
        ========================================================================= -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
 
@@ -146,28 +145,28 @@
     <section class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/10 border border-red-500/30 font-mono text-xs tracking-widest uppercase text-red-300 mb-5">
         <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-        Browser Arcade • Zero Downloads
+        Browser Arcade • 8 Playable Titles • Zero Downloads
       </div>
       <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
         Choose Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-red-500 to-amber-400">Arena</span>
       </h1>
       <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
-        Fast-paced interactive games crafted from scratch in HTML5 Canvas &amp; procedural Web Audio. Pick a title below to play instantly in your browser.
+        Fast-paced interactive games crafted from scratch in HTML5 Canvas, Three.js &amp; procedural Web Audio. Pick a title below to play instantly in your browser.
       </p>
 
       <!-- Category Filter Pills -->
       <div class="mt-7 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-panel/80 border border-white/10" role="tablist" aria-label="Filter games by genre">
         <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-red-600 text-white shadow-lg shadow-red-600/25 transition">
-          All Games (3)
+          All Games (8)
         </button>
         <button type="button" data-filter="arcade" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
-          Arcade Boss Rush
+          Arcade &amp; Reflex (4)
         </button>
         <button type="button" data-filter="platformer" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
-          2D Action-Platformer
+          Platformer &amp; Runner (2)
         </button>
-        <button type="button" data-filter="runner" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
-          3D Endless Runner
+        <button type="button" data-filter="strategy" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
+          Strategy &amp; Cards (2)
         </button>
       </div>
     </section>
@@ -194,7 +193,7 @@
     </section>
 
     <!-- =======================================================================
-         LAST PLAYED & PLAYTIME RESUME STRIP (VISIBLE AFTER FIRST LAUNCH)
+         LAST PLAYED & PLAYTIME RESUME STRIP
          ======================================================================= -->
     <section id="resumeStrip" class="hidden mb-6 rounded-2xl bg-gradient-to-r from-red-950/50 via-panel to-panel border border-red-500/35 p-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl shadow-red-950/20">
       <div class="flex items-center gap-3.5">
@@ -217,7 +216,7 @@
     </section>
 
     <!-- =======================================================================
-         UNIFIED ARCADE RANK, PLAYTIME & ACHIEVEMENTS BANNER
+         UNIFIED ARCADE RANK, PLAYTIME, BOUNTIES & ACHIEVEMENTS BANNER
          ======================================================================= -->
     <section id="arcadeProfileBanner" class="mb-9 rounded-3xl bg-panel/90 border border-white/10 p-5 sm:p-6 shadow-2xl shadow-black/50">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
@@ -243,7 +242,7 @@
           </div>
         </div>
 
-        <!-- Quick Stats + Actions (Bounties, Trophy Case, Challenge Friend & Score Card) -->
+        <!-- Quick Stats + Actions -->
         <div class="flex flex-wrap items-center gap-2">
           <div class="px-3.5 py-2 rounded-2xl bg-white/5 border border-white/10 text-center">
             <span class="block font-mono text-[10px] uppercase tracking-wider text-zinc-400">Trophies</span>
@@ -273,7 +272,7 @@
         </div>
       </div>
 
-      <!-- Expandable Daily Arcade Bounties Drawer (3 Rotating Missions Seeded by Date) -->
+      <!-- Expandable Daily Arcade Bounties Drawer -->
       <div id="bountiesDrawer" class="hidden mt-5 pt-5 border-t border-white/10">
         <div class="flex items-center justify-between gap-2 mb-3">
           <span class="font-mono text-[11px] uppercase tracking-widest text-amber-300">Daily Arcade Bounties • Resets Midnight</span>
@@ -286,14 +285,13 @@
       <div id="trophyDrawer" class="hidden mt-5 pt-5 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </section>
 
-    <!-- Games Selection Grid -->
+    <!-- =======================================================================
+         GAMES SELECTION GRID (ALL 8 PLAYABLE ARENAS)
+         ======================================================================= -->
     <section id="gamesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
 
-      <!-- =====================================================================
-           GAME CARD 01: CRIMSON DRIFT
-           ===================================================================== -->
+      <!-- GAME CARD 01: CRIMSON DRIFT -->
       <article data-genre="arcade" class="game-card group relative rounded-3xl bg-panel/90 border border-white/10 hover:border-red-500/50 overflow-hidden shadow-2xl shadow-black/60 flex flex-col transition duration-300 hover:-translate-y-1">
-        <!-- Custom Vector Cover Art -->
         <a href="crimson_drift.html" class="block relative aspect-[16/9] w-full overflow-hidden bg-obsidian border-b border-white/10">
           <svg class="w-full h-full object-cover transition duration-500 group-hover:scale-105" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crimson Drift game preview illustration">
             <defs>
@@ -310,86 +308,51 @@
             </defs>
             <rect width="640" height="360" fill="#050507" />
             <rect width="640" height="360" fill="url(#cdGlow)" />
-            <!-- Subtle Arena Grid -->
             <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
               <path d="M80 0 V360 M160 0 V360 M240 0 V360 M320 0 V360 M400 0 V360 M480 0 V360 M560 0 V360" />
               <path d="M0 60 H640 M0 120 H640 M0 180 H640 M0 240 H640 M0 300 H640" />
             </g>
-            <!-- Expanding Boss Shockwave Rings -->
             <circle cx="425" cy="175" r="112" fill="none" stroke="#dc2626" stroke-opacity="0.28" stroke-width="2" />
             <circle cx="425" cy="175" r="78" fill="none" stroke="#ef4444" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="48 22" />
-            <!-- Obsidian Warden Boss Core -->
             <circle cx="425" cy="175" r="42" fill="#0b0c12" stroke="#ef4444" stroke-width="3" />
             <circle cx="425" cy="175" r="16" fill="#fbbf24" />
             <circle cx="425" cy="175" r="7" fill="#ffffff" />
-            <!-- High-Velocity Dash-Slash Ribbon -->
             <path d="M80 285 Q245 215 415 165" fill="none" stroke="url(#cdSlash)" stroke-width="14" stroke-linecap="round" />
             <path d="M90 282 Q245 215 418 164" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
-            <!-- Player Sleek Chevron -->
             <g transform="translate(215 228) rotate(-20)">
               <polygon points="24,0 -16,13 -8,0 -16,-13" fill="#ffffff" stroke="#dc2626" stroke-width="2.5" />
             </g>
-            <!-- Floating XP Shards -->
             <rect x="305" y="95" width="9" height="9" transform="rotate(45 305 95)" fill="#fde68a" />
             <rect x="520" y="110" width="8" height="8" transform="rotate(45 520 110)" fill="#fca5a5" />
             <rect x="485" y="255" width="10" height="10" transform="rotate(45 485 255)" fill="#ef4444" />
           </svg>
-
-          <!-- Floating Badges over Cover -->
           <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold tracking-wider text-zinc-200 backdrop-blur-md">
-              01 // V1.1
-            </span>
-            <span class="px-2.5 py-1 rounded-full bg-red-600/90 font-mono text-[11px] font-semibold tracking-wider text-white">
-              BOSS RUSH
-            </span>
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold tracking-wider text-zinc-200 backdrop-blur-md">01 // V1.1</span>
+            <span class="px-2.5 py-1 rounded-full bg-red-600/90 font-mono text-[11px] font-semibold tracking-wider text-white">BOSS RUSH</span>
           </div>
-          <!-- Live Saved Best Score Chip (Populated via JS if present) -->
-          <div id="driftBestBadge" class="hidden absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full bg-obsidian/90 border border-amber-500/40 font-mono text-[11px] font-semibold text-amber-300 backdrop-blur-md">
-            BEST: 0
-          </div>
+          <div id="driftBestBadge" class="hidden absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full bg-obsidian/90 border border-amber-500/40 font-mono text-[11px] font-semibold text-amber-300 backdrop-blur-md">BEST: 0</div>
         </a>
-
-        <!-- Card Body -->
         <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
               <h2 class="text-2xl font-extrabold tracking-tight text-white">CRIMSON DRIFT</h2>
               <span class="font-mono text-xs text-red-400">Mouse + KB • Touch</span>
             </div>
-            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
-              High-velocity top-down arcade dash-slash. Slice through geometric waves to refund dash charges, harvest Blood Shards for mid-run 3-card XP upgrades, and duel cycling bosses after every wave.
-            </p>
-
-            <!-- Feature Tags -->
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">High-velocity top-down arcade dash-slash. Slice through geometric waves to refund dash charges, harvest Blood Shards for mid-run 3-card XP upgrades, and duel cycling bosses.</p>
             <div class="flex flex-wrap gap-2 mb-6">
               <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">9 Stackable Upgrades</span>
               <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">3 Cycling Bosses</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Blood Nova Ultimate</span>
             </div>
           </div>
-
-          <!-- Action Buttons -->
           <div class="flex flex-col sm:flex-row gap-3">
-            <a href="crimson_drift.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm tracking-wide shadow-lg shadow-red-600/30 transition">
-              Play Crimson Drift
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-            <button type="button" data-modal="drift" class="open-modal-btn px-4 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 hover:border-white/30 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">
-              Controls
-            </button>
+            <a href="crimson_drift.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm tracking-wide shadow-lg shadow-red-600/30 transition">Play Crimson Drift →</a>
+            <button type="button" data-modal="drift" class="open-modal-btn px-4 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">Controls</button>
           </div>
         </div>
       </article>
 
-      <!-- =====================================================================
-           GAME CARD 02: CRIMSON SPINDLE
-           ===================================================================== -->
+      <!-- GAME CARD 02: CRIMSON SPINDLE -->
       <article data-genre="platformer" class="game-card group relative rounded-3xl bg-panel/90 border border-white/10 hover:border-red-500/50 overflow-hidden shadow-2xl shadow-black/60 flex flex-col transition duration-300 hover:-translate-y-1">
-        <!-- Custom Vector Cover Art -->
         <a href="crimson_spindle.html" class="block relative aspect-[16/9] w-full overflow-hidden bg-obsidian border-b border-white/10">
           <svg class="w-full h-full object-cover transition duration-500 group-hover:scale-105" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crimson Spindle game preview illustration">
             <defs>
@@ -404,25 +367,20 @@
               </radialGradient>
             </defs>
             <rect width="640" height="360" fill="url(#csBg)" />
-            <!-- Gothic Cathedral Arches -->
             <g fill="none" stroke="#efe9dc" stroke-opacity="0.08" stroke-width="14">
               <path d="M40 360 V135 Q160 25 280 135 V360" />
               <path d="M360 360 V135 Q480 25 600 135 V360" />
             </g>
-            <!-- Stretched Scarlet Silk Threads -->
             <g stroke="#ef4444" stroke-opacity="0.35" stroke-width="1.5">
               <line x1="150" y1="0" x2="210" y2="360" />
               <line x1="485" y1="0" x2="485" y2="130" />
               <line x1="540" y1="0" x2="430" y2="360" />
             </g>
-            <!-- Hanging Golden-Crimson Silk Bell -->
             <circle cx="485" cy="145" r="56" fill="url(#csBellGlow)" />
             <path d="M485 118 Q507 136 510 158 L460 158 Q463 136 485 118 Z" fill="#991b1b" stroke="#efe9dc" stroke-width="2" />
             <circle cx="485" cy="162" r="5" fill="#fde68a" />
-            <!-- Golden Parry Crescent Shockwave -->
             <path d="M295 140 A78 78 0 0 1 295 268" fill="none" stroke="#fde68a" stroke-width="10" stroke-linecap="round" opacity="0.9" />
             <path d="M300 150 A68 68 0 0 1 300 258" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
-            <!-- Kaelis Silhouette (Cloak + Crescent Horned Ivory Mask + Needle) -->
             <g transform="translate(228 212)">
               <path d="M-8 -16 Q-55 -8 -84 22 Q-42 30 10 22 Z" fill="#b91c1c" stroke="#fda4af" stroke-width="1.5" />
               <path d="M-8 -12 L8 -12 L20 22 Q0 28 -20 22 Z" fill="#dc2626" />
@@ -432,62 +390,35 @@
               <ellipse cx="8" cy="-18" rx="3" ry="4.5" fill="#06070c" />
               <ellipse cx="-2" cy="-18" rx="2.5" ry="4" fill="#06070c" />
             </g>
-            <!-- Stone Cathedral Ledge -->
             <rect x="0" y="295" width="640" height="65" fill="#12141e" />
             <rect x="0" y="295" width="640" height="3" fill="#efe9dc" fill-opacity="0.3" />
           </svg>
-
-          <!-- Floating Badges over Cover -->
           <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold tracking-wider text-zinc-200 backdrop-blur-md">
-              02 // V1.2
-            </span>
-            <span class="px-2.5 py-1 rounded-full bg-amber-600/90 font-mono text-[11px] font-semibold tracking-wider text-white">
-              ACTION-PLATFORMER
-            </span>
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold tracking-wider text-zinc-200 backdrop-blur-md">02 // V1.2</span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-600/90 font-mono text-[11px] font-semibold tracking-wider text-white">PLATFORMER</span>
           </div>
         </a>
-
-        <!-- Card Body -->
         <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
               <h2 class="text-2xl font-extrabold tracking-tight text-white">CRIMSON SPINDLE</h2>
-              <span class="font-mono text-xs text-amber-300">Mouse + KB • Solo KB • Touch</span>
+              <span class="font-mono text-xs text-amber-300">KB • Mouse • Touch</span>
             </div>
-            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
-              Fast-paced 2D gothic action-platformer inspired by Silksong. Ascend 4 atmospheric chambers with Dive-Pogo vaults, Perfect Parry &amp; Crimson Ripostes, Thread Storm, Scarlet Overdrive, and a 2-phase Matriarch boss duel.
-            </p>
-
-            <!-- Feature Tags -->
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">Fast-paced 2D gothic action-platformer inspired by Silksong. Ascend 4 chambers with Dive-Pogo vaults, Perfect Parry &amp; Ripostes, Scarlet Overdrive, and a 2-phase Matriarch boss.</p>
             <div class="flex flex-wrap gap-2 mb-6">
-              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Block &amp; Perfect Parry</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Perfect Parry</span>
               <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">4 Chambers &amp; Lore</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Scarlet Overdrive</span>
             </div>
           </div>
-
-          <!-- Action Buttons -->
           <div class="flex flex-col sm:flex-row gap-3">
-            <a href="crimson_spindle.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm tracking-wide shadow-lg shadow-red-600/30 transition">
-              Play Crimson Spindle
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-            <button type="button" data-modal="spindle" class="open-modal-btn px-4 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 hover:border-white/30 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">
-              Controls
-            </button>
+            <a href="crimson_spindle.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm tracking-wide shadow-lg shadow-red-600/30 transition">Play Crimson Spindle →</a>
+            <button type="button" data-modal="spindle" class="open-modal-btn px-4 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">Controls</button>
           </div>
         </div>
       </article>
 
-      <!-- =====================================================================
-           GAME CARD 03: CRIMSON RUSH
-           ===================================================================== -->
-      <article data-genre="runner" class="game-card group relative rounded-3xl bg-panel/90 border border-white/10 hover:border-red-500/50 overflow-hidden shadow-2xl shadow-black/60 flex flex-col transition duration-300 hover:-translate-y-1">
-        <!-- Custom 3D Viaduct Vector Cover Art -->
+      <!-- GAME CARD 03: CRIMSON RUSH -->
+      <article data-genre="platformer" class="game-card group relative rounded-3xl bg-panel/90 border border-white/10 hover:border-red-500/50 overflow-hidden shadow-2xl shadow-black/60 flex flex-col transition duration-300 hover:-translate-y-1">
         <a href="crimson_rush.html" class="block relative aspect-[16/9] w-full overflow-hidden bg-obsidian border-b border-white/10">
           <svg class="w-full h-full object-cover transition duration-500 group-hover:scale-105" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crimson Rush 3D endless runner preview illustration">
             <defs>
@@ -548,53 +479,221 @@
               <line x1="8" y1="14" x2="22" y2="38" stroke="#dc2626" stroke-width="6" stroke-linecap="round" />
             </g>
           </svg>
-
-          <!-- Floating Badges over Cover -->
           <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold tracking-wider text-zinc-200 backdrop-blur-md">
-              03 // NEW
-            </span>
-            <span class="px-2.5 py-1 rounded-full bg-rose-600/90 font-mono text-[11px] font-semibold tracking-wider text-white">
-              3D RUNNER
-            </span>
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold tracking-wider text-zinc-200 backdrop-blur-md">03 // 3D</span>
+            <span class="px-2.5 py-1 rounded-full bg-rose-600/90 font-mono text-[11px] font-semibold tracking-wider text-white">3D RUNNER</span>
           </div>
-          <!-- Live Saved Best Score Chip (Populated via JS if present) -->
-          <div id="rushBestBadge" class="hidden absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full bg-obsidian/90 border border-amber-500/40 font-mono text-[11px] font-semibold text-amber-300 backdrop-blur-md">
-            BEST: 0
-          </div>
+          <div id="rushBestBadge" class="hidden absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full bg-obsidian/90 border border-amber-500/40 font-mono text-[11px] font-semibold text-amber-300 backdrop-blur-md">BEST: 0</div>
         </a>
-
-        <!-- Card Body -->
         <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
               <h2 class="text-2xl font-extrabold tracking-tight text-white">CRIMSON RUSH</h2>
               <span class="font-mono text-xs text-rose-400">Swipe • Pads • KB</span>
             </div>
-            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
-              Mobile-first 3D endless runner on a moonlit obsidian sky-bridge. Swipe across 3 lanes to dodge Sky-Trams, board ramp rooftops, chain Close-Call grazes, and ignite Crimson Overdrive.
-            </p>
-
-            <!-- Feature Tags -->
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">Mobile-first 3D endless runner on a moonlit obsidian sky-bridge. Swipe across 3 lanes to dodge Sky-Trams, board ramp rooftops, chain Close-Call grazes, and ignite Crimson Overdrive.</p>
             <div class="flex flex-wrap gap-2 mb-6">
               <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Three.js 3D Lanes</span>
               <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Air Fast-Fall Slam</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Magnet &amp; Aegis</span>
             </div>
           </div>
-
-          <!-- Action Buttons -->
           <div class="flex flex-col sm:flex-row gap-3">
-            <a href="crimson_rush.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm tracking-wide shadow-lg shadow-red-600/30 transition">
-              Play Crimson Rush
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-            <button type="button" data-modal="rush" class="open-modal-btn px-4 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 hover:border-white/30 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">
-              Controls
-            </button>
+            <a href="crimson_rush.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm tracking-wide shadow-lg shadow-red-600/30 transition">Play Crimson Rush →</a>
+            <button type="button" data-modal="rush" class="open-modal-btn px-4 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">Controls</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- GAME CARD 04: CRIMSON PULSE (4-LANE SYNTHWAVE RHYTHM) -->
+      <article data-genre="arcade" class="game-card group relative rounded-3xl bg-panel/90 border border-white/10 hover:border-red-500/50 overflow-hidden shadow-2xl shadow-black/60 flex flex-col transition duration-300 hover:-translate-y-1">
+        <a href="crimson_pulse.html" class="block relative aspect-[16/9] w-full overflow-hidden bg-obsidian border-b border-white/10">
+          <svg class="w-full h-full object-cover transition duration-500 group-hover:scale-105" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crimson Pulse rhythm game preview">
+            <rect width="640" height="360" fill="#050508" />
+            <g fill="#ef4444" fill-opacity="0.22">
+              <rect x="110" y="95" width="24" height="90" rx="4" /><rect x="150" y="65" width="24" height="120" rx="4" />
+              <rect x="466" y="75" width="24" height="110" rx="4" /><rect x="506" y="105" width="24" height="80" rx="4" />
+            </g>
+            <polygon points="230,50 410,50 560,360 80,360" fill="#0d0e17" stroke="#ef4444" stroke-opacity="0.45" stroke-width="2" />
+            <g stroke="#ffffff" stroke-opacity="0.16" stroke-width="2">
+              <line x1="275" y1="50" x2="200" y2="360" /><line x1="320" y1="50" x2="320" y2="360" /><line x1="365" y1="50" x2="440" y2="360" />
+            </g>
+            <line x1="115" y1="295" x2="525" y2="295" stroke="#fde68a" stroke-width="5" />
+            <rect x="210" y="190" width="76" height="22" rx="6" fill="#ef4444" />
+            <rect x="330" y="135" width="66" height="18" rx="6" fill="#38bdf8" />
+            <rect x="280" y="250" width="76" height="24" rx="6" fill="#f59e0b" />
+          </svg>
+          <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold text-zinc-200">04 // NEW</span>
+            <span class="px-2.5 py-1 rounded-full bg-red-600/90 font-mono text-[11px] font-semibold text-white">RHYTHM</span>
+          </div>
+          <div id="pulseBestBadge" class="hidden absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full bg-obsidian/90 border border-amber-500/40 font-mono text-[11px] font-semibold text-amber-300">BEST: 0</div>
+        </a>
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h2 class="text-2xl font-extrabold tracking-tight text-white">CRIMSON PULSE</h2>
+              <span class="font-mono text-xs text-red-400">D F J K • Tap Pads</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">4-lane synthwave rhythm highway synced to 3 procedural Web Audio tracks. Chain 15+ combos for 2x Fever Overdrive and S+ accuracy grades.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">3 BPM Tracks</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Fever Overdrive</span>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="crimson_pulse.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm shadow-lg shadow-red-600/30 transition">Play Crimson Pulse →</a>
+            <button type="button" data-modal="pulse" class="open-modal-btn px-4 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">Controls</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- GAME CARD 05: CRIMSON CITADEL (TOWER DEFENSE) -->
+      <article data-genre="strategy" class="game-card group relative rounded-3xl bg-panel/90 border border-white/10 hover:border-red-500/50 overflow-hidden shadow-2xl shadow-black/60 flex flex-col transition duration-300 hover:-translate-y-1">
+        <a href="crimson_citadel.html" class="block relative aspect-[16/9] w-full overflow-hidden bg-obsidian border-b border-white/10">
+          <svg class="w-full h-full object-cover transition duration-500 group-hover:scale-105" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crimson Citadel tower defense preview">
+            <rect width="640" height="360" fill="#06070c" />
+            <path d="M40 90 H210 V270 H420 V140 H580" fill="none" stroke="#1e1b29" stroke-width="46" stroke-linejoin="round" />
+            <path d="M40 90 H210 V270 H420 V140 H580" fill="none" stroke="#dc2626" stroke-opacity="0.5" stroke-width="4" stroke-linejoin="round" />
+            <circle cx="580" cy="140" r="24" fill="#dc2626" />
+            <circle cx="290" cy="160" r="20" fill="#161824" stroke="#38bdf8" stroke-width="3" />
+            <circle cx="490" cy="230" r="20" fill="#161824" stroke="#f59e0b" stroke-width="3" />
+            <line x1="290" y1="160" x2="210" y2="200" stroke="#38bdf8" stroke-width="3" />
+            <line x1="490" y1="230" x2="420" y2="190" stroke="#f59e0b" stroke-width="3" />
+            <circle cx="210" cy="200" r="11" fill="#ef4444" /><circle cx="420" cy="190" r="14" fill="#fde68a" />
+          </svg>
+          <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold text-zinc-200">05 // NEW</span>
+            <span class="px-2.5 py-1 rounded-full bg-cyan-600/90 font-mono text-[11px] font-semibold text-white">TOWER DEFENSE</span>
+          </div>
+          <div id="citadelBestBadge" class="hidden absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full bg-obsidian/90 border border-amber-500/40 font-mono text-[11px] font-semibold text-amber-300">BEST: 0</div>
+        </a>
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h2 class="text-2xl font-extrabold tracking-tight text-white">CRIMSON CITADEL</h2>
+              <span class="font-mono text-xs text-cyan-300">Click • Touch</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">Deploy and upgrade 4 neon defense spires (Railgun, Frost Prism, Tesla Arc, Nova Mortar) across an obsidian grid to stop boss waves.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">4 Upgradeable Spires</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">2x Fast-Forward</span>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="crimson_citadel.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm shadow-lg shadow-red-600/30 transition">Play Crimson Citadel →</a>
+            <button type="button" data-modal="citadel" class="open-modal-btn px-4 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">Controls</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- GAME CARD 06: CRIMSON BREAKER (ROGUELITE BRICK-BREAKER) -->
+      <article data-genre="arcade" class="game-card group relative rounded-3xl bg-panel/90 border border-white/10 hover:border-red-500/50 overflow-hidden shadow-2xl shadow-black/60 flex flex-col transition duration-300 hover:-translate-y-1">
+        <a href="crimson_breaker.html" class="block relative aspect-[16/9] w-full overflow-hidden bg-obsidian border-b border-white/10">
+          <svg class="w-full h-full object-cover transition duration-500 group-hover:scale-105" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crimson Breaker roguelite brick-breaker preview">
+            <rect width="640" height="360" fill="#050508" />
+            <g>
+              <rect x="90" y="65" width="84" height="26" rx="6" fill="#334155" /><rect x="184" y="65" width="84" height="26" rx="6" fill="#dc2626" />
+              <rect x="278" y="65" width="84" height="26" rx="6" fill="#f59e0b" /><rect x="372" y="65" width="84" height="26" rx="6" fill="#dc2626" />
+              <rect x="466" y="65" width="84" height="26" rx="6" fill="#334155" />
+              <rect x="135" y="102" width="84" height="26" rx="6" fill="#dc2626" /><rect x="229" y="102" width="84" height="26" rx="6" fill="#dc2626" />
+              <rect x="417" y="102" width="84" height="26" rx="6" fill="#dc2626" />
+            </g>
+            <line x1="315" y1="295" x2="360" y2="155" stroke="#fde68a" stroke-width="5" stroke-dasharray="10 8" />
+            <circle cx="360" cy="155" r="14" fill="#fde68a" />
+            <rect x="245" y="295" width="150" height="18" rx="9" fill="#fde68a" />
+          </svg>
+          <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold text-zinc-200">06 // NEW</span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-600/90 font-mono text-[11px] font-semibold text-white">ROGUELITE</span>
+          </div>
+          <div id="breakerBestBadge" class="hidden absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full bg-obsidian/90 border border-amber-500/40 font-mono text-[11px] font-semibold text-amber-300">BEST: 0</div>
+        </a>
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h2 class="text-2xl font-extrabold tracking-tight text-white">CRIMSON BREAKER</h2>
+              <span class="font-mono text-xs text-amber-300">Mouse • Touch • KB</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">Smash obsidian fortresses with Parry Flick Fireballs, explosive cores, and 3-card roguelite augments (Multi-Ball, Rail Lasers, Aegis Width) between stages.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Parry Fireball</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">3-Card Upgrades</span>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="crimson_breaker.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm shadow-lg shadow-red-600/30 transition">Play Crimson Breaker →</a>
+            <button type="button" data-modal="breaker" class="open-modal-btn px-4 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">Controls</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- GAME CARD 07: CRIMSON DECK (TACTICAL CARD BATTLER) -->
+      <article data-genre="strategy" class="game-card group relative rounded-3xl bg-panel/90 border border-white/10 hover:border-red-500/50 overflow-hidden shadow-2xl shadow-black/60 flex flex-col transition duration-300 hover:-translate-y-1">
+        <a href="crimson_deck.html" class="block relative aspect-[16/9] w-full overflow-hidden bg-obsidian border-b border-white/10">
+          <svg class="w-full h-full object-cover transition duration-500 group-hover:scale-105" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crimson Deck card battler preview">
+            <rect width="640" height="360" fill="#06070c" />
+            <g transform="translate(175 185) rotate(-14)"><rect x="-56" y="-82" width="112" height="164" rx="14" fill="#131522" stroke="#38bdf8" stroke-width="3" /></g>
+            <g transform="translate(465 185) rotate(14)"><rect x="-56" y="-82" width="112" height="164" rx="14" fill="#131522" stroke="#f59e0b" stroke-width="3" /></g>
+            <g transform="translate(320 170)"><rect x="-64" y="-92" width="128" height="184" rx="16" fill="#1a121b" stroke="#ef4444" stroke-width="4" /><polygon points="0,-36 28,0 0,36 -28,0" fill="#ef4444" /><circle cx="38" cy="-66" r="14" fill="#f59e0b" /></g>
+          </svg>
+          <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold text-zinc-200">07 // NEW</span>
+            <span class="px-2.5 py-1 rounded-full bg-purple-600/90 font-mono text-[11px] font-semibold text-white">DECKBUILDER</span>
+          </div>
+          <div id="deckBestBadge" class="hidden absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full bg-obsidian/90 border border-amber-500/40 font-mono text-[11px] font-semibold text-amber-300">BEST: 0</div>
+        </a>
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h2 class="text-2xl font-extrabold tracking-tight text-white">CRIMSON DECK</h2>
+              <span class="font-mono text-xs text-purple-300">Turn-Based • Any Device</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">Fast Slay-the-Spire-lite 1v1 gauntlet against 5 Obsidian Guardians. Chain Energy combos, counter enemy Intents, and draft stronger cards after each duel.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">5 Boss Guardians</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Card Drafting</span>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="crimson_deck.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm shadow-lg shadow-red-600/30 transition">Play Crimson Deck →</a>
+            <button type="button" data-modal="deck" class="open-modal-btn px-4 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">Controls</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- GAME CARD 08: CRIMSON ORBIT (HYPNOTIC ORBITAL BULLET-HELL) -->
+      <article data-genre="arcade" class="game-card group relative rounded-3xl bg-panel/90 border border-white/10 hover:border-red-500/50 overflow-hidden shadow-2xl shadow-black/60 flex flex-col transition duration-300 hover:-translate-y-1">
+        <a href="crimson_orbit.html" class="block relative aspect-[16/9] w-full overflow-hidden bg-obsidian border-b border-white/10">
+          <svg class="w-full h-full object-cover transition duration-500 group-hover:scale-105" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crimson Orbit bullet-hell preview">
+            <rect width="640" height="360" fill="#050508" />
+            <circle cx="320" cy="180" r="135" fill="none" stroke="#ef4444" stroke-width="10" stroke-dasharray="560 190" />
+            <circle cx="320" cy="180" r="88" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" />
+            <circle cx="320" cy="180" r="52" fill="none" stroke="#ef4444" stroke-opacity="0.55" stroke-width="2" />
+            <circle cx="320" cy="180" r="24" fill="#dc2626" />
+            <circle cx="372" cy="180" r="9" fill="#fde68a" />
+            <rect x="394" y="177" width="22" height="6" rx="3" fill="#38bdf8" />
+          </svg>
+          <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold text-zinc-200">08 // NEW</span>
+            <span class="px-2.5 py-1 rounded-full bg-rose-600/90 font-mono text-[11px] font-semibold text-white">BULLET-HELL</span>
+          </div>
+          <div id="orbitBestBadge" class="hidden absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full bg-obsidian/90 border border-amber-500/40 font-mono text-[11px] font-semibold text-amber-300">BEST: 0</div>
+        </a>
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h2 class="text-2xl font-extrabold tracking-tight text-white">CRIMSON ORBIT</h2>
+              <span class="font-mono text-xs text-rose-400">2-Button • Touch</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">Hypnotic Super Hexagon meets orbital shooter. Reverse direction and snap between inner/outer rings to thread collapsing walls while shredding shards.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Dual-Ring Snap</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Auto-Cannons</span>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="crimson_orbit.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm shadow-lg shadow-red-600/30 transition">Play Crimson Orbit →</a>
+            <button type="button" data-modal="orbit" class="open-modal-btn px-4 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">Controls</button>
           </div>
         </div>
       </article>
@@ -607,7 +706,7 @@
         <span class="font-mono text-xs uppercase tracking-widest text-red-400">Built by Avinaba Maity</span>
         <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">Want a custom web prototype, UI/UX, or Python bot?</h3>
         <p class="text-sm text-zinc-400 mt-1.5 max-w-xl">
-          Test my live Discord Bot Simulator, estimate your custom project scope &amp; timeline in seconds, or explore my interactive AI &amp; ML Mini-Lab.
+          Test my live Discord Bot Simulator, estimate your custom project scope &amp; timeline in seconds, or explore my interactive AI &amp; OS Labs.
         </p>
       </div>
       <div class="flex flex-wrap gap-3 shrink-0">
@@ -630,21 +729,23 @@
   <!-- Minimal Footer -->
   <footer class="border-t border-white/10 py-6 mt-auto">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 font-mono">
-      <span>© 2026 Avinaba Maity // Devil-Monarch Arcade</span>
-      <div class="flex flex-wrap items-center gap-5">
-        <a href="crimson_drift.html" class="hover:text-zinc-200 transition">Crimson Drift</a>
-        <a href="crimson_spindle.html" class="hover:text-zinc-200 transition">Crimson Spindle</a>
-        <a href="crimson_rush.html" class="hover:text-zinc-200 transition">Crimson Rush</a>
-        <a href="ai-lab.html" class="hover:text-zinc-200 transition">AI Lab</a>
-        <a href="systems-lab.html" class="hover:text-zinc-200 transition">Systems Lab</a>
-        <a href="studio.html" class="hover:text-zinc-200 transition">Client Studio</a>
+      <span>© 2026 Avinaba Maity // Devil-Monarch Arcade (8 Titles)</span>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="crimson_drift.html" class="hover:text-zinc-200 transition">Drift</a>
+        <a href="crimson_spindle.html" class="hover:text-zinc-200 transition">Spindle</a>
+        <a href="crimson_rush.html" class="hover:text-zinc-200 transition">Rush</a>
+        <a href="crimson_pulse.html" class="hover:text-zinc-200 transition">Pulse</a>
+        <a href="crimson_citadel.html" class="hover:text-zinc-200 transition">Citadel</a>
+        <a href="crimson_breaker.html" class="hover:text-zinc-200 transition">Breaker</a>
+        <a href="crimson_deck.html" class="hover:text-zinc-200 transition">Deck</a>
+        <a href="crimson_orbit.html" class="hover:text-zinc-200 transition">Orbit</a>
         <a href="index.html" class="hover:text-zinc-200 transition">Home</a>
       </div>
     </div>
   </footer>
 
   <!-- =========================================================================
-       CONTROLS & DETAILS MODAL (CUSTOM ACCESSIBLE DIALOG, NO ALERT())
+       CONTROLS & DETAILS MODAL
        ========================================================================= -->
   <div id="controlsModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="w-full max-w-lg rounded-3xl bg-panel border border-white/15 p-6 sm:p-7 shadow-2xl">
@@ -661,7 +762,6 @@
         </button>
       </div>
 
-      <!-- Dynamic Controls List -->
       <div id="modalControlsList" class="space-y-2.5 mb-6"></div>
 
       <div class="flex flex-col sm:flex-row gap-3">
@@ -693,13 +793,11 @@
         </button>
       </div>
 
-      <!-- Customizable Callsign Input -->
       <div class="mb-4 flex flex-col sm:flex-row sm:items-center gap-2.5">
         <label for="callsignInput" class="font-mono text-xs uppercase tracking-wider text-zinc-400 shrink-0">Player Callsign:</label>
         <input id="callsignInput" type="text" maxlength="18" placeholder="SHADOW RUNNER" class="flex-1 px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-red-500 focus:outline-none text-sm font-mono uppercase tracking-wider text-white" />
       </div>
 
-      <!-- High-Res Live Canvas Preview -->
       <div class="rounded-2xl overflow-hidden border border-white/15 bg-obsidian shadow-2xl mb-5">
         <canvas id="scoreCardCanvas" width="1200" height="630" class="w-full h-auto block"></canvas>
       </div>
@@ -725,7 +823,7 @@
   </div>
 
   <!-- =========================================================================
-       INTERACTIVE HUB LOGIC (SYNTH, PROFILE, RANK, TROPHIES, PNG CARD, MODAL)
+       INTERACTIVE HUB LOGIC (ALL 8 ARENAS, JUKEBOX, BOUNTIES, RIVAL, PNG CARD)
        ========================================================================= -->
   <script>
     (() => {
@@ -900,7 +998,6 @@
             osc.start(t);
             osc.stop(t + 0.4);
 
-            // Optional Taiko / Pulse sub-kick on downbeats
             if (tr.perc && this.step % 2 === 0) {
               const kick = this.ctx.createOscillator();
               const kg = this.ctx.createGain();
@@ -1024,13 +1121,18 @@
       });
 
       /* -----------------------------------------------------------------------
-         3. UNIFIED PROFILE, DAILY STREAK, DAILY BOUNTIES, RIVAL LINKS & RANK
+         3. UNIFIED PROFILE, DAILY STREAK, DAILY BOUNTIES, RIVAL LINKS & RANK (8 GAMES)
          ----------------------------------------------------------------------- */
       const PROFILE_KEY = "crimson_arcade_profile_v1";
       const GAME_META = {
-        drift: { id: "drift", title: "CRIMSON DRIFT", href: "crimson_drift.html" },
+        drift:   { id: "drift",   title: "CRIMSON DRIFT",   href: "crimson_drift.html" },
         spindle: { id: "spindle", title: "CRIMSON SPINDLE", href: "crimson_spindle.html" },
-        rush: { id: "rush", title: "CRIMSON RUSH", href: "crimson_rush.html" }
+        rush:    { id: "rush",    title: "CRIMSON RUSH",    href: "crimson_rush.html" },
+        pulse:   { id: "pulse",   title: "CRIMSON PULSE",   href: "crimson_pulse.html" },
+        citadel: { id: "citadel", title: "CRIMSON CITADEL", href: "crimson_citadel.html" },
+        breaker: { id: "breaker", title: "CRIMSON BREAKER", href: "crimson_breaker.html" },
+        deck:    { id: "deck",    title: "CRIMSON DECK",    href: "crimson_deck.html" },
+        orbit:   { id: "orbit",   title: "CRIMSON ORBIT",   href: "crimson_orbit.html" }
       };
 
       const RANKS = [
@@ -1052,30 +1154,30 @@
 
       function loadProfile() {
         const today = getTodayKey();
+        const zeroMap = { drift: 0, spindle: 0, rush: 0, pulse: 0, citadel: 0, breaker: 0, deck: 0, orbit: 0 };
         const fallback = {
           callsign: "SHADOW RUNNER",
           lastPlayed: null,
           pendingSession: null,
-          plays: { drift: 0, spindle: 0, rush: 0 },
-          playtimeSec: { drift: 0, spindle: 0, rush: 0 },
+          plays: { ...zeroMap },
+          playtimeSec: { ...zeroMap },
           streak: { count: 1, lastDate: today },
-          daily: { date: today, plays: { drift: 0, spindle: 0, rush: 0 }, synthUsed: false, shared: false }
+          daily: { date: today, plays: { ...zeroMap }, synthUsed: false, shared: false }
         };
         try {
           const raw = localStorage.getItem(PROFILE_KEY);
           if (!raw) return fallback;
           const parsed = JSON.parse(raw);
-          const merged = {
+          return {
             ...fallback,
             ...parsed,
-            plays: { ...fallback.plays, ...(parsed.plays || {}) },
-            playtimeSec: { ...fallback.playtimeSec, ...(parsed.playtimeSec || {}) },
+            plays: { ...zeroMap, ...(parsed.plays || {}) },
+            playtimeSec: { ...zeroMap, ...(parsed.playtimeSec || {}) },
             streak: { ...fallback.streak, ...(parsed.streak || {}) },
             daily: parsed.daily && parsed.daily.date === today
-              ? { ...fallback.daily, ...parsed.daily, plays: { ...fallback.daily.plays, ...(parsed.daily.plays || {}) } }
+              ? { ...fallback.daily, ...parsed.daily, plays: { ...zeroMap, ...(parsed.daily.plays || {}) } }
               : fallback.daily
           };
-          return merged;
         } catch (_err) {
           return fallback;
         }
@@ -1100,14 +1202,29 @@
         saveProfile(p);
       }
 
+      function readArcadeScores() {
+        const getNum = (k) => {
+          try { return parseInt(localStorage.getItem(k) || "0", 10) || 0; } catch (_e) { return 0; }
+        };
+        const bestDrift   = getNum("crimson_drift_best_v1");
+        const bestRush    = getNum("crimson_rush_best_v1");
+        const bestPulse   = getNum("crimson_pulse_best_v1");
+        const bestCitadel = getNum("crimson_citadel_best_v1");
+        const bestBreaker = getNum("crimson_breaker_best_v1");
+        const bestDeck    = getNum("crimson_deck_best_v1");
+        const bestOrbit   = getNum("crimson_orbit_best_v1");
+        const totalCombined = bestDrift + bestRush + bestPulse + bestCitadel + bestBreaker + bestDeck + bestOrbit;
+        return { bestDrift, bestRush, bestPulse, bestCitadel, bestBreaker, bestDeck, bestOrbit, totalCombined };
+      }
+
       function getDailyBounties(p, scores) {
         const today = getTodayKey();
         let seed = 0;
         for (let i = 0; i < today.length; i++) seed = (seed * 31 + today.charCodeAt(i)) % 9973;
 
         const dp = p.daily.plays;
-        const distinctToday = [dp.drift, dp.spindle, dp.rush].filter((n) => n > 0).length;
-        const totalToday = dp.drift + dp.spindle + dp.rush;
+        const distinctToday = Object.values(dp).filter((n) => n > 0).length;
+        const totalToday = Object.values(dp).reduce((a, b) => a + (b || 0), 0);
 
         const pool = [
           {
@@ -1135,12 +1252,12 @@
             prog: `${Math.min(1, dp.rush)}/1`
           },
           {
-            id: "drift_run",
-            title: "Obsidian Slash",
-            desc: "Log 1 run in Crimson Drift today",
-            xp: 90,
-            done: dp.drift >= 1,
-            prog: `${Math.min(1, dp.drift)}/1`
+            id: "pulse_or_orbit",
+            title: "Reflex Check",
+            desc: "Play Crimson Pulse, Breaker, or Orbit today",
+            xp: 95,
+            done: (dp.pulse + dp.breaker + dp.orbit) >= 1,
+            prog: `${Math.min(1, dp.pulse + dp.breaker + dp.orbit)}/1`
           },
           {
             id: "jukebox",
@@ -1161,14 +1278,13 @@
           {
             id: "high_roller",
             title: "Score Hunter",
-            desc: "Hold 2,000+ Combined Best Score",
+            desc: "Hold 2,500+ Combined Best Score",
             xp: 110,
-            done: scores.bestDrift + scores.bestRush >= 2000,
-            prog: scores.bestDrift + scores.bestRush >= 2000 ? "Done" : `${scores.bestDrift + scores.bestRush}/2k`
+            done: scores.totalCombined >= 2500,
+            prog: scores.totalCombined >= 2500 ? "Done" : `${scores.totalCombined}/2.5k`
           }
         ];
 
-        // Deterministically pick 3 unique bounties for today
         const picked = [];
         let cursor = seed % pool.length;
         while (picked.length < 3) {
@@ -1186,16 +1302,6 @@
           saveProfile(profile);
           syncArcadeProfileUI();
         }
-      }
-
-      function readArcadeScores() {
-        let bestDrift = 0;
-        let bestRush = 0;
-        try {
-          bestDrift = parseInt(localStorage.getItem("crimson_drift_best_v1") || "0", 10) || 0;
-          bestRush = parseInt(localStorage.getItem("crimson_rush_best_v1") || "0", 10) || 0;
-        } catch (_err) {}
-        return { bestDrift, bestRush };
       }
 
       function formatDuration(totalSec) {
@@ -1216,8 +1322,9 @@
       }
 
       function computeAchievements(profile, scores) {
-        const totalPlays = profile.plays.drift + profile.plays.spindle + profile.plays.rush;
-        const combined = scores.bestDrift + scores.bestRush;
+        const totalPlays = Object.values(profile.plays).reduce((a, b) => a + (b || 0), 0);
+        const arenasEntered = Object.values(profile.plays).filter((n) => n >= 1).length;
+        const combined = scores.totalCombined;
         return [
           {
             id: "first_blood",
@@ -1227,11 +1334,11 @@
             unlocked: totalPlays >= 1 || combined > 0
           },
           {
-            id: "triple_threat",
-            title: "Triple Threat",
-            desc: "Enter all 3 Crimson Arcade arenas",
+            id: "arena_explorer",
+            title: "Arena Explorer",
+            desc: "Play at least 4 different Crimson Arcade arenas",
             xp: 250,
-            unlocked: profile.plays.drift >= 1 && profile.plays.spindle >= 1 && profile.plays.rush >= 1
+            unlocked: arenasEntered >= 4
           },
           {
             id: "blade_dancer",
@@ -1241,11 +1348,11 @@
             unlocked: scores.bestDrift >= 2500
           },
           {
-            id: "silk_weaver",
-            title: "Spire Climber",
-            desc: "Venture into Crimson Spindle",
-            xp: 180,
-            unlocked: profile.plays.spindle >= 1
+            id: "pulse_tactician",
+            title: "Pulse Tactician",
+            desc: "Score 5,000+ in Pulse, Citadel, Breaker, Deck, or Orbit",
+            xp: 240,
+            unlocked: Math.max(scores.bestPulse, scores.bestCitadel, scores.bestBreaker, scores.bestDeck, scores.bestOrbit) >= 5000
           },
           {
             id: "viaduct_sprinter",
@@ -1257,9 +1364,9 @@
           {
             id: "crimson_monarch",
             title: "Crimson Monarch",
-            desc: "Hit 15,000+ combined score across arenas",
+            desc: "Hit 20,000+ combined score across all 8 arenas",
             xp: 400,
-            unlocked: combined >= 15000
+            unlocked: combined >= 20000
           }
         ];
       }
@@ -1268,8 +1375,9 @@
         const achXp = achievements.reduce((acc, a) => acc + (a.unlocked ? a.xp : 0), 0);
         const bountyXp = bounties.reduce((acc, b) => acc + (b.done ? b.xp : 0), 0);
         const streakXp = Math.min(150, ((profile.streak && profile.streak.count) || 1) * 15);
-        const scoreXp = Math.min(450, Math.floor((scores.bestDrift + scores.bestRush) / 45));
-        const playXp = Math.min(180, (profile.plays.drift + profile.plays.spindle + profile.plays.rush) * 20);
+        const scoreXp = Math.min(450, Math.floor(scores.totalCombined / 50));
+        const totalPlays = Object.values(profile.plays).reduce((a, b) => a + (b || 0), 0);
+        const playXp = Math.min(200, totalPlays * 18);
         const xp = achXp + bountyXp + streakXp + scoreXp + playXp;
 
         let current = RANKS[0];
@@ -1317,14 +1425,14 @@
           : "https://devil-monarch.github.io/games.html";
         const params = new URLSearchParams({
           rival: (profile.callsign || "SHADOW RUNNER").toUpperCase(),
+          total: String(scores.totalCombined),
           drift: String(scores.bestDrift),
-          rush: String(scores.bestRush),
-          spindle: String(profile.plays.spindle || 0)
+          rush: String(scores.bestRush)
         });
         return `${base}?${params.toString()}`;
       }
 
-      function copyTextReliable(text, toastMsg) {
+      function copyTextReliable(text, toastMessage) {
         try {
           const ta = document.createElement("textarea");
           ta.value = text;
@@ -1335,7 +1443,7 @@
           ta.select();
           document.execCommand("copy");
           document.body.removeChild(ta);
-          showToast(toastMsg);
+          showToast(toastMessage);
         } catch (_err) {
           showToast("Could not copy automatically.");
         }
@@ -1350,11 +1458,11 @@
 
         const rDrift = parseInt(params.get("drift") || "0", 10) || 0;
         const rRush = parseInt(params.get("rush") || "0", 10) || 0;
-        const rSpindle = parseInt(params.get("spindle") || "0", 10) || 0;
+        const rTotal = parseInt(params.get("total") || String(rDrift + rRush), 10) || 0;
 
         const beatDrift = scores.bestDrift > rDrift;
         const beatRush = scores.bestRush > rRush;
-        const beatTotal = (scores.bestDrift + scores.bestRush) > (rDrift + rRush);
+        const beatTotal = scores.totalCombined > rTotal;
 
         document.getElementById("rivalHeadline").textContent = `Beat ${rivalName.toUpperCase()}'s Arcade Scores`;
         const overall = document.getElementById("rivalOverallBadge");
@@ -1364,9 +1472,9 @@
           : "px-2.5 py-0.5 rounded-full bg-red-600/25 border border-red-500/45 font-mono text-[10px] font-bold text-red-200";
 
         const chips = [
+          { label: "Combined 8-Game Best", mine: scores.totalCombined.toLocaleString(), theirs: rTotal.toLocaleString(), won: beatTotal },
           { label: "Crimson Drift", mine: scores.bestDrift.toLocaleString(), theirs: rDrift.toLocaleString(), won: beatDrift },
-          { label: "Crimson Rush", mine: scores.bestRush.toLocaleString(), theirs: rRush.toLocaleString(), won: beatRush },
-          { label: "Spindle Runs", mine: String(profile.plays.spindle || 0), theirs: String(rSpindle), won: (profile.plays.spindle || 0) >= rSpindle }
+          { label: "Crimson Rush", mine: scores.bestRush.toLocaleString(), theirs: rRush.toLocaleString(), won: beatRush }
         ];
 
         const row = document.getElementById("rivalCompareRow");
@@ -1392,16 +1500,23 @@
 
         renderRivalChallenge(scores);
 
-        const driftBadge = document.getElementById("driftBestBadge");
-        if (driftBadge && scores.bestDrift > 0) {
-          driftBadge.textContent = `BEST: ${scores.bestDrift.toLocaleString()}`;
-          driftBadge.classList.remove("hidden");
-        }
-        const rushBadge = document.getElementById("rushBestBadge");
-        if (rushBadge && scores.bestRush > 0) {
-          rushBadge.textContent = `BEST: ${scores.bestRush.toLocaleString()}`;
-          rushBadge.classList.remove("hidden");
-        }
+        // Update all 7 live BEST score badges
+        const badgePairs = [
+          ["driftBestBadge", scores.bestDrift],
+          ["rushBestBadge", scores.bestRush],
+          ["pulseBestBadge", scores.bestPulse],
+          ["citadelBestBadge", scores.bestCitadel],
+          ["breakerBestBadge", scores.bestBreaker],
+          ["deckBestBadge", scores.bestDeck],
+          ["orbitBestBadge", scores.bestOrbit]
+        ];
+        badgePairs.forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (el && val > 0) {
+            el.textContent = `BEST: ${val.toLocaleString()}`;
+            el.classList.remove("hidden");
+          }
+        });
 
         const resumeStrip = document.getElementById("resumeStrip");
         if (resumeStrip && profile.lastPlayed) {
@@ -1415,7 +1530,7 @@
           resumeStrip.classList.remove("hidden");
         }
 
-        const totalSec = profile.playtimeSec.drift + profile.playtimeSec.spindle + profile.playtimeSec.rush;
+        const totalSec = Object.values(profile.playtimeSec).reduce((a, b) => a + (b || 0), 0);
         const unlockedCount = achievements.filter((a) => a.unlocked).length;
         const doneBounties = bounties.filter((b) => b.done).length;
         const streakDays = (profile.streak && profile.streak.count) || 1;
@@ -1430,7 +1545,7 @@
           ? `${rank.xp} / ${rank.nextRank.minXp} XP to ascend to ${rank.nextRank.name}`
           : `${rank.xp} XP — Maximum Arcade Rank Achieved!`;
         document.getElementById("trophyCountText").textContent = `${unlockedCount} / ${achievements.length}`;
-        document.getElementById("combinedBestText").textContent = (scores.bestDrift + scores.bestRush).toLocaleString();
+        document.getElementById("combinedBestText").textContent = scores.totalCombined.toLocaleString();
 
         const toggleBountiesBtn = document.getElementById("toggleBountiesBtn");
         const bountiesDrawer = document.getElementById("bountiesDrawer");
@@ -1494,9 +1609,17 @@
         const link = e.target.closest("a[href]");
         if (!link) return;
         const href = link.getAttribute("href");
-        if (href === "crimson_drift.html") recordGameLaunch("drift");
-        else if (href === "crimson_spindle.html") recordGameLaunch("spindle");
-        else if (href === "crimson_rush.html") recordGameLaunch("rush");
+        const hrefToId = {
+          "crimson_drift.html": "drift",
+          "crimson_spindle.html": "spindle",
+          "crimson_rush.html": "rush",
+          "crimson_pulse.html": "pulse",
+          "crimson_citadel.html": "citadel",
+          "crimson_breaker.html": "breaker",
+          "crimson_deck.html": "deck",
+          "crimson_orbit.html": "orbit"
+        };
+        if (hrefToId[href]) recordGameLaunch(hrefToId[href]);
       });
 
       const toggleTrophiesBtn = document.getElementById("toggleTrophiesBtn");
@@ -1540,7 +1663,7 @@
       window.addEventListener("pageshow", syncArcadeProfileUI);
 
       /* -----------------------------------------------------------------------
-         4. SHAREABLE ARCADE SCORE CARD (HIGH-RES CANVAS PNG GENERATOR)
+         4. SHAREABLE ARCADE SCORE CARD (1200x630 PNG GENERATOR FOR ALL 8 GAMES)
          ----------------------------------------------------------------------- */
       const shareCardModal = document.getElementById("shareCardModal");
       const openShareCardBtn = document.getElementById("openShareCardBtn");
@@ -1561,7 +1684,7 @@
         const rank = getRankState(profile, scores, achievements, bounties);
         const unlocked = achievements.filter((a) => a.unlocked).length;
         const streakDays = (profile.streak && profile.streak.count) || 1;
-        const totalSec = profile.playtimeSec.drift + profile.playtimeSec.spindle + profile.playtimeSec.rush;
+        const totalSec = Object.values(profile.playtimeSec).reduce((a, b) => a + (b || 0), 0);
         const callsign = (profile.callsign || "SHADOW RUNNER").toUpperCase();
 
         const bg = ctx.createLinearGradient(0, 0, W, H);
@@ -1607,7 +1730,7 @@
 
         ctx.font = "600 18px 'JetBrains Mono', monospace";
         ctx.fillStyle = "#f87171";
-        ctx.fillText("DEVIL-MONARCH ARCADE // OFFICIAL PLAYER CARD", 112, 92);
+        ctx.fillText("DEVIL-MONARCH ARCADE // 8-ARENA PLAYER CARD", 112, 92);
 
         ctx.font = "800 58px 'Inter', sans-serif";
         ctx.fillStyle = "#ffffff";
@@ -1631,7 +1754,7 @@
         ctx.font = "500 20px 'JetBrains Mono', monospace";
         ctx.fillStyle = "#a1a1aa";
         ctx.fillText(
-          `STREAK: ${streakDays}d 🔥   •   TROPHIES: ${unlocked}/${achievements.length}   •   XP: ${rank.xp}   •   PLAYTIME: ${formatDuration(totalSec)}`,
+          `STREAK: ${streakDays}d 🔥   •   TROPHIES: ${unlocked}/${achievements.length}   •   COMBINED: ${scores.totalCombined.toLocaleString()}   •   PLAYTIME: ${formatDuration(totalSec)}`,
           64,
           230
         );
@@ -1639,27 +1762,27 @@
         const cards = [
           {
             num: "01",
-            title: "CRIMSON DRIFT",
-            sub: "Boss Rush Arena",
-            val: scores.bestDrift > 0 ? scores.bestDrift.toLocaleString() : "UNPLAYED",
-            foot: `${profile.plays.drift} Runs Logged`,
+            title: "ACTION & RUNNERS",
+            sub: "Drift • Spindle • Rush",
+            val: (scores.bestDrift + scores.bestRush).toLocaleString(),
+            foot: `${profile.plays.drift + profile.plays.spindle + profile.plays.rush} Runs Logged`,
             color: "#ef4444"
           },
           {
             num: "02",
-            title: "CRIMSON SPINDLE",
-            sub: "2D Action-Platformer",
-            val: profile.plays.spindle > 0 ? `${profile.plays.spindle} RUNS` : "UNPLAYED",
-            foot: `${formatDuration(profile.playtimeSec.spindle)} Explored`,
+            title: "ARCADE & REFLEX",
+            sub: "Pulse • Breaker • Orbit",
+            val: (scores.bestPulse + scores.bestBreaker + scores.bestOrbit).toLocaleString(),
+            foot: `${profile.plays.pulse + profile.plays.breaker + profile.plays.orbit} Runs Logged`,
             color: "#f59e0b"
           },
           {
             num: "03",
-            title: "CRIMSON RUSH",
-            sub: "3D Endless Runner",
-            val: scores.bestRush > 0 ? scores.bestRush.toLocaleString() : "UNPLAYED",
-            foot: `${profile.plays.rush} Runs Logged`,
-            color: "#fb7185"
+            title: "STRATEGY & CARDS",
+            sub: "Citadel • Crimson Deck",
+            val: (scores.bestCitadel + scores.bestDeck).toLocaleString(),
+            foot: `${profile.plays.citadel + profile.plays.deck} Runs Logged`,
+            color: "#38bdf8"
           }
         ];
 
@@ -1689,7 +1812,7 @@
           ctx.fillText(c.title, cx + 24, cy + 88);
 
           ctx.font = "800 42px 'JetBrains Mono', monospace";
-          ctx.fillStyle = c.val === "UNPLAYED" ? "#52525b" : "#fde68a";
+          ctx.fillStyle = c.val === "0" ? "#52525b" : "#fde68a";
           ctx.fillText(c.val, cx + 24, cy + 154);
 
           ctx.font = "500 15px 'JetBrains Mono', monospace";
@@ -1699,7 +1822,7 @@
 
         ctx.font = "600 17px 'JetBrains Mono', monospace";
         ctx.fillStyle = "#71717a";
-        ctx.fillText("PLAY FREE IN BROWSER → devil-monarch.github.io/games.html", 64, 566);
+        ctx.fillText("PLAY ALL 8 FREE IN BROWSER → devil-monarch.github.io/games.html", 64, 566);
         ctx.fillStyle = "#ef4444";
         ctx.fillText("AVINABA MAITY", 988, 566);
       }
@@ -1771,9 +1894,9 @@
             const summary = [
               `⚔️ **DEVIL-MONARCH ARCADE CARD** — ${profile.callsign.toUpperCase()}`,
               `🏆 Rank: **${rank.current.name}** (LVL ${rank.current.level}) | 🔥 ${streakDays}d Streak | Trophies: ${unlocked}/${achievements.length}`,
-              `• Crimson Drift Best: ${scores.bestDrift.toLocaleString()}`,
-              `• Crimson Rush Best: ${scores.bestRush.toLocaleString()}`,
-              `• Crimson Spindle Runs: ${profile.plays.spindle}`,
+              `• Combined 8-Game Best: **${scores.totalCombined.toLocaleString()}**`,
+              `• Drift: ${scores.bestDrift.toLocaleString()} | Rush: ${scores.bestRush.toLocaleString()} | Pulse: ${scores.bestPulse.toLocaleString()}`,
+              `• Citadel: ${scores.bestCitadel.toLocaleString()} | Breaker: ${scores.bestBreaker.toLocaleString()} | Deck: ${scores.bestDeck.toLocaleString()} | Orbit: ${scores.bestOrbit.toLocaleString()}`,
               `Beat my scores: ${buildRivalLink()}`
             ].join("\n");
 
@@ -1814,7 +1937,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         6. CONTROLS & DETAILS MODAL (ALL 3 ARENAS)
+         6. CONTROLS & DETAILS MODAL (ALL 8 ARENAS)
          ----------------------------------------------------------------------- */
       const controlsModal = document.getElementById("controlsModal");
       const modalKicker = document.getElementById("modalKicker");
@@ -1859,6 +1982,57 @@
             ["Swipe ↓  or  S / Down", "Roll under laser gates / Mid-air Fast-Fall Slam"],
             ["Double-Tap  or  Shift / E", "Ignite Crimson Overdrive at 100% Surge"],
             ["PADS Button (HUD)", "Toggle on-screen thumb buttons anytime"]
+          ]
+        },
+        pulse: {
+          kicker: "04 // 4-Lane Synthwave Rhythm",
+          title: "CRIMSON PULSE",
+          href: "crimson_pulse.html",
+          items: [
+            ["D / F / J / K  or  Arrows", "Strike notes across the 4 neon lanes"],
+            ["Bottom Tap Pads", "Full mobile multi-touch rhythm lanes"],
+            ["15+ Combo", "Ignites 2x Fever Overdrive score multiplier"],
+            ["Esc / M", "Pause track or toggle synth audio"]
+          ]
+        },
+        citadel: {
+          kicker: "05 // Tactical Obsidian Tower Defense",
+          title: "CRIMSON CITADEL",
+          href: "crimson_citadel.html",
+          items: [
+            ["Click / Tap Dark Tile", "Deploy selected Spire (Railgun, Frost, Tesla, Nova)"],
+            ["Tap Placed Spire", "Inspect attack range & click Upgrade"],
+            ["SEND WAVE / 2x", "Call waves early or toggle double simulation speed"]
+          ]
+        },
+        breaker: {
+          kicker: "06 // Roguelite Arcade Brick-Breaker",
+          title: "CRIMSON BREAKER",
+          href: "crimson_breaker.html",
+          items: [
+            ["Mouse / Touch Drag / A-D", "Slide the obsidian paddle across the arena"],
+            ["Left Click / Space / Tap", "Parry Flick — ignites a piercing Crimson Fireball"],
+            ["Between Stages", "Draft 1 of 3 Roguelite Upgrades (Multi-Ball, Lasers, etc.)"]
+          ]
+        },
+        deck: {
+          kicker: "07 // Fast Tactical Card Battler",
+          title: "CRIMSON DECK",
+          href: "crimson_deck.html",
+          items: [
+            ["Click / Tap Cards", "Spend Energy (3/turn) to Attack, Block, or Blood Pact"],
+            ["Enemy Intent Badge", "Read incoming Guardian attacks or guard turns"],
+            ["Victory Draft", "Restore +12 HP and add 1 new card to your deck"]
+          ]
+        },
+        orbit: {
+          kicker: "08 // Hypnotic Orbital Bullet-Hell",
+          title: "CRIMSON ORBIT",
+          href: "crimson_orbit.html",
+          items: [
+            ["Space / Left Click / ↺", "Reverse orbital rotation direction"],
+            ["Shift / Right Click / ◎", "Snap between Inner & Outer rings with brief i-frames"],
+            ["Auto-Cannons", "Automatically fire outward to shred incoming shards"]
           ]
         }
       };
