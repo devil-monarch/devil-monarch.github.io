@@ -15,7 +15,7 @@
   }
 
   const EMAIL = "avinaba.maity0@gmail.com";
-  const FIVERR_URL = "https://www.fiverr.com/s/L3vgPRa";
+  const FIVERR_URL = "https://www.fiverr.com/devilmonarch";
   const GITHUB_URL = "https://github.com/devil-monarch";
   const LINKEDIN_URL = "https://www.linkedin.com/in/avinaba-maity-251b7735a";
   const CV_URL = "avinaba_maity_cv.pdf";
