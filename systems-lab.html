@@ -98,7 +98,7 @@
   </header>
 
   <!-- =========================================================================
-       MAIN CONTENT: HERO + 5 INTERACTIVE SYSTEMS MODULES
+       MAIN CONTENT: HERO + 5 INTERACTIVE SYSTEMS MODULES + GITHUB REPOS
        ========================================================================= -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
 
@@ -145,7 +145,6 @@
           <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">CPU Process Scheduler Simulator</h2>
         </div>
 
-        <!-- Algorithm Selector Pills -->
         <div class="flex flex-wrap gap-1.5" role="group" aria-label="CPU scheduling algorithm">
           <button type="button" data-algo="FCFS" class="algo-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-red-600 text-white shadow-md shadow-red-600/25 transition">FCFS</button>
           <button type="button" data-algo="SJF" class="algo-btn px-3.5 py-2 rounded-xl font-mono text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">SJF</button>
@@ -155,7 +154,6 @@
         </div>
       </div>
 
-      <!-- Controls Row: Presets, Quantum Slider & Animation Controls -->
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
           <button id="cpuPlayBtn" type="button" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-red-700 to-red-500 hover:brightness-110 text-white text-xs sm:text-sm font-bold shadow-lg shadow-red-600/25 transition">
@@ -187,7 +185,6 @@
         </div>
       </div>
 
-      <!-- Animated Gantt Chart Canvas -->
       <div class="rounded-2xl bg-obsidian border border-white/15 p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
           <span id="cpuAlgoDesc" class="text-zinc-300">FCFS — First-Come, First-Served (Non-preemptive FIFO queue)</span>
@@ -196,7 +193,6 @@
         <div class="w-full overflow-x-auto">
           <canvas id="ganttCanvas" class="w-full h-36 sm:h-40 block rounded-xl"></canvas>
         </div>
-        <!-- Live Ready Queue & Running CPU Core Status -->
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10 text-xs font-mono">
           <div class="flex items-center gap-2">
             <span class="text-zinc-400">CPU Core:</span>
@@ -209,7 +205,6 @@
         </div>
       </div>
 
-      <!-- Live Telemetry KPI Row -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="rounded-2xl bg-obsidian border border-white/10 p-4">
           <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">Avg Waiting Time</span>
@@ -229,9 +224,7 @@
         </div>
       </div>
 
-      <!-- Process Queue Editor + Per-Process Metrics & Cross-Algo Benchmark -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Editable Process Table (8 cols) -->
         <div class="lg:col-span-8 rounded-2xl bg-obsidian border border-white/10 overflow-hidden">
           <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2 bg-white/[0.02]">
             <span class="font-mono text-xs font-bold text-zinc-200">Process Control Block (PCB) Table</span>
@@ -258,7 +251,6 @@
           </div>
         </div>
 
-        <!-- Live Cross-Algorithm Comparison (4 cols) -->
         <div class="lg:col-span-4 rounded-2xl bg-obsidian border border-white/10 p-4 space-y-3.5">
           <div>
             <span class="font-mono text-[10px] uppercase tracking-widest text-red-400">Benchmark</span>
@@ -287,7 +279,6 @@
         </div>
       </div>
 
-      <!-- Input Reference String & Frame Controls -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
         <div class="lg:col-span-6">
           <label for="memRefInput" class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">Page Reference String (Space or Comma Separated)</label>
@@ -312,7 +303,6 @@
         </div>
       </div>
 
-      <!-- Playback Buttons -->
       <div class="flex flex-wrap items-center gap-2.5">
         <button id="memPlayBtn" type="button" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-red-700 to-red-500 hover:brightness-110 text-white text-xs sm:text-sm font-bold shadow-lg shadow-red-600/25 transition">
           ▶ Animate Accesses
@@ -329,7 +319,6 @@
         <span id="memEventBadge" class="ml-auto font-mono text-xs px-3 py-1.5 rounded-full bg-obsidian border border-white/10 text-zinc-300">Ready to simulate</span>
       </div>
 
-      <!-- Live RAM Frame Inspection Slots -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         <div class="lg:col-span-7 rounded-2xl bg-obsidian border border-white/15 p-4 flex flex-col justify-between">
           <div class="flex items-center justify-between mb-3">
@@ -342,7 +331,6 @@
           </p>
         </div>
 
-        <!-- 3-Way Algorithm Benchmark (FIFO vs LRU vs OPT) -->
         <div class="lg:col-span-5 rounded-2xl bg-obsidian border border-white/15 p-4 space-y-3">
           <div>
             <span class="font-mono text-[10px] uppercase tracking-widest text-emerald-400">Side-by-Side Benchmark</span>
@@ -355,7 +343,6 @@
         </div>
       </div>
 
-      <!-- Live Metrics Row -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="rounded-2xl bg-obsidian border border-white/10 p-4">
           <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">Cache Hit Rate</span>
@@ -375,7 +362,6 @@
         </div>
       </div>
 
-      <!-- Full Step-by-Step Page Matrix Table -->
       <div class="rounded-2xl bg-obsidian border border-white/10 overflow-hidden">
         <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
           <span class="font-mono text-xs font-bold text-zinc-200">Step-by-Step Page Table Matrix</span>
@@ -416,7 +402,6 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Left: Instruction Disassembly View (7 cols) -->
         <div class="lg:col-span-7 rounded-2xl bg-obsidian border border-white/15 overflow-hidden">
           <div class="px-4 py-2.5 border-b border-white/10 flex items-center justify-between bg-white/[0.02] font-mono text-xs">
             <span class="text-zinc-300 font-bold">.text // Instruction Stream</span>
@@ -429,7 +414,6 @@
           </div>
         </div>
 
-        <!-- Right: CPU Registers, Flags & Stack Memory (5 cols) -->
         <div class="lg:col-span-5 space-y-4">
           <div class="rounded-2xl bg-obsidian border border-white/15 p-4">
             <div class="flex items-center justify-between mb-3">
@@ -438,7 +422,6 @@
             </div>
             <div id="asmRegGrid" class="grid grid-cols-2 gap-2.5 font-mono text-xs"></div>
 
-            <!-- CPU Flags Row -->
             <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between gap-2 font-mono text-xs">
               <span class="text-zinc-400">EFLAGS:</span>
               <div class="flex gap-2">
@@ -475,7 +458,6 @@
         </div>
       </div>
 
-      <!-- Interactive Trap / Interrupt Triggers -->
       <div class="flex flex-wrap items-center gap-2.5">
         <button type="button" data-trap="syscall" class="trap-btn px-4 py-2.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/45 text-emerald-200 font-mono text-xs font-bold transition">
           ⚡ Trigger SYSCALL (read)
@@ -492,7 +474,6 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <!-- Animated Ring & Hypervisor Stack Canvas (7 cols) -->
         <div class="lg:col-span-7 rounded-2xl bg-obsidian border border-white/15 p-3 flex flex-col">
           <div class="flex items-center justify-between px-2 pb-2 font-mono text-[11px] text-zinc-400">
             <span id="hvModeLabel">Architecture: Type-1 Bare-Metal Hypervisor (KVM / Xen / ESXi)</span>
@@ -501,7 +482,6 @@
           <canvas id="ringCanvas" class="w-full h-[320px] sm:h-[360px] block rounded-xl"></canvas>
         </div>
 
-        <!-- Live Kernel dmesg / VMCS Trace Log (5 cols) -->
         <div class="lg:col-span-5 rounded-2xl bg-obsidian border border-white/15 p-4 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3 pb-2 border-b border-white/10">
@@ -540,7 +520,6 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Left: Disassembled Pseudo-x86 Listing (6 cols) -->
         <div class="lg:col-span-6 rounded-2xl bg-obsidian border border-white/15 overflow-hidden">
           <div class="px-4 py-2.5 border-b border-white/10 flex items-center justify-between bg-white/[0.02] font-mono text-xs">
             <span class="text-zinc-200 font-bold">Disassembly // .text</span>
@@ -549,7 +528,6 @@
           <div id="crackDisasm" class="p-3.5 space-y-1 font-mono text-xs overflow-x-auto"></div>
         </div>
 
-        <!-- Right: Live Hex / ASCII Binary Dump & Vault Input (6 cols) -->
         <div class="lg:col-span-6 space-y-4">
           <div class="rounded-2xl bg-obsidian border border-white/15 overflow-hidden">
             <div class="px-4 py-2.5 border-b border-white/10 flex items-center justify-between bg-white/[0.02] font-mono text-xs">
@@ -559,7 +537,6 @@
             <div id="crackHexDump" class="p-3.5 space-y-1.5 font-mono text-xs overflow-x-auto"></div>
           </div>
 
-          <!-- Vault Cracker Input -->
           <div class="rounded-2xl bg-obsidian border border-white/15 p-4 space-y-3">
             <div class="flex items-center justify-between">
               <span class="font-mono text-xs font-bold text-white">Locked Vault Auth Prompt</span>
@@ -576,6 +553,63 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         OPEN-SOURCE LOW-LEVEL REPOSITORIES (REAL C & x86 ASSEMBLY ON GITHUB)
+         ======================================================================= -->
+    <section class="mt-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-amber-400">Open-Source Systems Code // GitHub</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Companion C &amp; x86 Assembly Repositories</h2>
+        </div>
+        <a href="https://github.com/devil-monarch" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-zinc-400 hover:text-white transition">
+          github.com/devil-monarch ↗
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Repo 1: Tiny x86 Bootloader -->
+        <article class="rounded-3xl bg-panel/90 border border-white/10 hover:border-red-500/45 p-6 flex flex-col justify-between gap-5 shadow-xl shadow-black/50 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-full bg-red-600/15 border border-red-500/35 font-mono text-[11px] font-bold text-red-300">x86-16 • NASM • QEMU</span>
+              <span class="font-mono text-[11px] text-zinc-500">512 Bytes</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">tiny-x86-bootloader</h3>
+            <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">
+              A 512-byte 16-bit real-mode x86 bootloader written in NASM Assembly. Initializes segment registers and stack at <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-amber-300">0x7C00</code>, resets VGA text mode via BIOS <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-amber-300">INT 0x10</code>, prints a custom boot banner, and appends the <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-amber-300">0xAA55</code> magic signature for QEMU.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://github.com/devil-monarch/tiny-x86-bootloader" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-red-700 to-red-500 hover:brightness-110 text-xs sm:text-sm font-bold text-white shadow-lg shadow-red-600/25 transition">
+              View Bootloader Repo ↗
+            </a>
+            <span class="font-mono text-[11px] text-zinc-500">boot.asm + Makefile</span>
+          </div>
+        </article>
+
+        <!-- Repo 2: Custom C Heap Allocator -->
+        <article class="rounded-3xl bg-panel/90 border border-white/10 hover:border-emerald-500/45 p-6 flex flex-col justify-between gap-5 shadow-xl shadow-black/50 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 font-mono text-[11px] font-bold text-emerald-300">C • GCC • Systems</span>
+              <span class="font-mono text-[11px] text-zinc-500">64 KB Arena</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">my-malloc-c</h3>
+            <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">
+              From-scratch dynamic memory allocator (<code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-emerald-300">my_malloc</code>, <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-emerald-300">my_calloc</code>, <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-emerald-300">my_free</code>) featuring 8-byte alignment, doubly-linked block headers, automatic block splitting, forward/backward coalescing, and a live <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-emerald-300">dump_heap()</code> inspector.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://github.com/devil-monarch/my-malloc-c" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-emerald-500/45 bg-emerald-500/15 hover:bg-emerald-500/25 text-xs sm:text-sm font-bold text-emerald-200 transition">
+              View Heap Allocator Repo ↗
+            </a>
+            <span class="font-mono text-[11px] text-zinc-500">my_malloc.c + Makefile</span>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -729,9 +763,6 @@
       const rrQuantumVal = document.getElementById("rrQuantumVal");
       const cpuPlayBtn = document.getElementById("cpuPlayBtn");
 
-      /**
-       * Discrete 1-tick kernel simulator supporting FCFS, SJF, SRTF, Priority, and Round Robin.
-       */
       function runScheduler(algo, procList, quantum) {
         const list = procList.map((p, idx) => ({
           pid: p.pid,
