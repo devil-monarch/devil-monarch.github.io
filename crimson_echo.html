@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CRIMSON ECHO // Time-Loop Ghost Co-Op</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Ccircle cx='24' cy='32' r='12' fill='none' stroke='%23ef4444' stroke-width='3' stroke-dasharray='6 4'/%3E%3Ccircle cx='40' cy='32' r='12' fill='none' stroke='%2338bdf8' stroke-width='3.5'/%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #050508; --panel: rgba(11,12,18,0.92); --border: rgba(255,255,255,0.12); --red: #ef4444; --cyan: #38bdf8; --gold: #f59e0b; --emerald: #10b981; --text: #f4f4f6; --muted: #94a3b8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Inter", sans-serif; touch-action: none; }
+    .app { display: flex; flex-direction: column; height: 100vh; width: 100vw; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 10px 14px; background: rgba(11,12,18,0.94); border-bottom: 1px solid var(--border); z-index: 20;
+    }
+    .back-link {
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 700; color: #cbd5e1;
+      text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+    }
+    .back-link:hover { border-color: var(--red); color: #fff; }
+    .hud-pills { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .pill { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+    .act-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(239,68,68,0.55); background: rgba(220,38,38,0.18);
+      color: #fecaca; font-family: "JetBrains Mono", monospace; font-size: 0.7rem; font-weight: 700; cursor: pointer;
+    }
+    .act-btn.ghost { border-color: var(--border); background: rgba(255,255,255,0.05); color: #cbd5e1; }
+    .act-btn:hover { background: rgba(220,38,38,0.32); color: #fff; }
+
+    /* Time-Loop Progress Bar */
+    .loop-bar-wrap { width: 100%; height: 4px; background: rgba(255,255,255,0.08); }
+    .loop-bar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #38bdf8, #ef4444); transition: width 0.05s linear; }
+
+    .stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px; overflow: hidden; position: relative; }
+    #echoCanvas { max-width: 100%; max-height: 100%; border-radius: 16px; border: 1px solid var(--border); background: #06070c; }
+
+    /* Mobile D-Pad */
+    .dpad { display: none; padding: 8px 12px 12px; justify-content: space-between; align-items: center; gap: 8px; background: rgba(11,12,18,0.94); border-top: 1px solid var(--border); }
+    @media (max-width: 820px) { .dpad { display: flex; } }
+    .dpad-arrows { display: flex; gap: 6px; }
+    .dbtn { width: 52px; height: 46px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: #fff; font-weight: 800; cursor: pointer; }
+    .dbtn:active { background: rgba(239,68,68,0.35); border-color: var(--red); }
+
+    .overlay { position: fixed; inset: 0; z-index: 40; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(5,5,8,0.9); backdrop-filter: blur(10px); }
+    .overlay.show { display: flex; }
+    .modal { width: 100%; max-width: 470px; background: var(--panel); border: 1px solid var(--border); border-top: 1px solid rgba(56,189,248,0.55); border-radius: 22px; padding: 24px; text-align: center; }
+    .title { font-family: "Syne", sans-serif; font-size: 2.15rem; font-weight: 800; background: linear-gradient(180deg, #fff 20%, #bae6fd 65%, #ef4444 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+    .btn-main { width: 100%; padding: 13px; border-radius: 999px; border: none; cursor: pointer; background: linear-gradient(135deg, #b91c1c, #ef4444); color: #fff; font-family: "Syne", sans-serif; font-weight: 800; letter-spacing: 0.12em; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a href="games.html" class="back-link">← GAMES</a>
+      <div class="hud-pills">
+        <span class="pill">CHAMBER <strong id="lvlEl">1/6</strong></span>
+        <span class="pill" style="color:#fca5a5;">ECHOES <strong id="cloneEl">0/4</strong></span>
+        <span class="pill" style="color:#38bdf8;">LOOP <strong id="timerEl">10.0s</strong></span>
+        <span class="pill" style="color:#fde68a;">SCORE <strong id="scoreEl">0</strong></span>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="act-btn" id="loopNowBtn" type="button" title="Save current run as Ghost & Loop (R)">↺ LOOP [R]</button>
+        <button class="act-btn ghost" id="clearClonesBtn" type="button" title="Wipe Echoes & Reset Chamber (C)">CLEAR</button>
+      </div>
+    </header>
+    <div class="loop-bar-wrap"><div class="loop-bar-fill" id="loopBar"></div></div>
+
+    <div class="stage">
+      <canvas id="echoCanvas" width="840" height="500"></canvas>
+    </div>
+
+    <div class="dpad">
+      <div class="dpad-arrows">
+        <button class="dbtn" data-dir="left" type="button">◀</button>
+        <button class="dbtn" data-dir="up" type="button">▲</button>
+        <button class="dbtn" data-dir="down" type="button">▼</button>
+        <button class="dbtn" data-dir="right" type="button">▶</button>
+      </div>
+      <button class="act-btn" id="mobLoopBtn" type="button" style="padding:12px 16px;">↺ ECHO LOOP</button>
+    </div>
+  </div>
+
+  <!-- Title Overlay -->
+  <div class="overlay show" id="startOverlay">
+    <div class="modal">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.66rem;color:#38bdf8;margin-bottom:8px;">14 // TIME-LOOP GHOST CO-OP</div>
+      <h1 class="title">CRIMSON ECHO</h1>
+      <p style="font-size:0.84rem;color:#94a3b8;line-height:1.58;">
+        Team up with <strong>your own past selves</strong> across 6 temporal vaults! Stand on glowing <strong>Pressure Plates</strong> to unlock laser gates, then press <strong>R</strong> (or let the 10s loop reset) — your past run replays as a <strong>Crimson Hologram</strong> holding plates open for your future self!
+      </p>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:#fde68a;margin-top:12px;">
+        BEST SCORE: <strong id="startBest">0</strong>
+      </div>
+      <button class="btn-main" id="startBtn" type="button">ENTER TIME LOOP</button>
+    </div>
+  </div>
+
+  <!-- Victory Overlay -->
+  <div class="overlay" id="winOverlay">
+    <div class="modal">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:#6ee7b7;margin-bottom:6px;">ALL 6 TEMPORAL VAULTS CLEARED</div>
+      <h2 class="title">PARADOX MASTER</h2>
+      <p style="font-size:0.86rem;color:#cbd5e1;margin-top:8px;">
+        Final Score: <strong id="winScore" style="color:#fde68a;">0</strong> • Best: <strong id="winBest">0</strong>
+      </p>
+      <button class="btn-main" id="replayBtn" type="button">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+      const STORAGE_KEY = "crimson_echo_best_v1";
+      let bestScore = 0;
+      try { bestScore = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10) || 0; } catch (_e) {}
+
+      const canvas = document.getElementById("echoCanvas");
+      const ctx = canvas.getContext("2d");
+      const $ = (id) => document.getElementById(id);
+
+      const LOOP_DURATION = 10.0; // seconds per time loop
+      const MAX_CLONES = 4;
+
+      // Procedural Web Audio SFX
+      let audioCtx = null;
+      function playSfx(f1, f2, dur = 0.12, type = "sine") {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const t = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(Math.max(40, f2), t + dur);
+          g.gain.setValueAtTime(0.11, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + dur + 0.01);
+        } catch (_e) {}
+      }
+
+      // 6 Handcrafted Time-Loop Chambers
+      const CHAMBERS = [
+        {
+          name: "01 // FIRST ECHO",
+          hint: "Stand on the Amber Plate for 5s, press [R] to loop, then walk through the open gate!",
+          spawn: { x: 75, y: 250 },
+          exit: { x: 755, y: 250, r: 26 },
+          walls: [{ x: 460, y: 20, w: 26, h: 175 }, { x: 460, y: 305, w: 26, h: 175 }],
+          plates: [{ id: "A", x: 250, y: 120, r: 24, col: "#f59e0b" }],
+          gates: [{ x: 465, y: 195, w: 16, h: 110, req: ["A"], col: "#f59e0b" }]
+        },
+        {
+          name: "02 // TWIN LOCK",
+          hint: "Two switches must be held simultaneously to drop the vault laser!",
+          spawn: { x: 75, y: 250 },
+          exit: { x: 755, y: 250, r: 26 },
+          walls: [{ x: 520, y: 20, w: 26, h: 175 }, { x: 520, y: 305, w: 26, h: 175 }],
+          plates: [
+            { id: "A", x: 270, y: 110, r: 22, col: "#f59e0b" },
+            { id: "B", x: 270, y: 390, r: 22, col: "#38bdf8" }
+          ],
+          gates: [{ x: 525, y: 195, w: 16, h: 110, req: ["A", "B"], col: "#ef4444" }]
+        },
+        {
+          name: "03 // RELAY CORRIDOR",
+          hint: "Echo #1 opens Gate A so Echo #2 can reach Plate B inside the inner chamber!",
+          spawn: { x: 70, y: 250 },
+          exit: { x: 765, y: 250, r: 26 },
+          walls: [
+            { x: 300, y: 20, w: 24, h: 180 }, { x: 300, y: 300, w: 24, h: 180 },
+            { x: 580, y: 20, w: 24, h: 180 }, { x: 580, y: 300, w: 24, h: 180 }
+          ],
+          plates: [
+            { id: "A", x: 180, y: 115, r: 22, col: "#f59e0b" },
+            { id: "B", x: 440, y: 385, r: 22, col: "#38bdf8" }
+          ],
+          gates: [
+            { x: 304, y: 200, w: 16, h: 100, req: ["A"], col: "#f59e0b" },
+            { x: 584, y: 200, w: 16, h: 100, req: ["B"], col: "#38bdf8" }
+          ]
+        },
+        {
+          name: "04 // TRINITY VAULT",
+          hint: "Coordinate 3 Echoes across the upper, lower, and central plates!",
+          spawn: { x: 75, y: 250 },
+          exit: { x: 760, y: 250, r: 26 },
+          walls: [
+            { x: 340, y: 140, w: 24, h: 220 },
+            { x: 575, y: 20, w: 24, h: 175 }, { x: 575, y: 305, w: 24, h: 175 }
+          ],
+          plates: [
+            { id: "A", x: 210, y: 95, r: 22, col: "#f59e0b" },
+            { id: "B", x: 210, y: 405, r: 22, col: "#38bdf8" },
+            { id: "C", x: 460, y: 250, r: 22, col: "#a855f7" }
+          ],
+          gates: [
+            { x: 579, y: 195, w: 16, h: 110, req: ["A", "B", "C"], col: "#ef4444" }
+          ]
+        },
+        {
+          name: "05 // DOUBLE AIRLOCK",
+          hint: "Plate A opens the center airlock; Plates B & C inside unlock the final vault!",
+          spawn: { x: 65, y: 410 },
+          exit: { x: 765, y: 90, r: 26 },
+          walls: [
+            { x: 260, y: 20, w: 24, h: 280 }, { x: 260, y: 400, w: 24, h: 80 },
+            { x: 560, y: 160, w: 24, h: 320 }
+          ],
+          plates: [
+            { id: "A", x: 140, y: 120, r: 22, col: "#f59e0b" },
+            { id: "B", x: 410, y: 120, r: 22, col: "#38bdf8" },
+            { id: "C", x: 410, y: 390, r: 22, col: "#10b981" }
+          ],
+          gates: [
+            { x: 264, y: 300, w: 16, h: 100, req: ["A"], col: "#f59e0b" },
+            { x: 564, y: 20, w: 16, h: 140, req: ["B", "C"], col: "#38bdf8" }
+          ]
+        },
+        {
+          name: "06 // CHRONO MONARCH",
+          hint: "Use up to 4 synchronized Echoes to breach all 3 security barriers!",
+          spawn: { x: 65, y: 250 },
+          exit: { x: 770, y: 250, r: 26 },
+          walls: [
+            { x: 230, y: 20, w: 22, h: 185 }, { x: 230, y: 295, w: 22, h: 185 },
+            { x: 455, y: 20, w: 22, h: 185 }, { x: 455, y: 295, w: 22, h: 185 },
+            { x: 655, y: 20, w: 22, h: 185 }, { x: 655, y: 295, w: 22, h: 185 }
+          ],
+          plates: [
+            { id: "A", x: 145, y: 100, r: 20, col: "#f59e0b" },
+            { id: "B", x: 345, y: 400, r: 20, col: "#38bdf8" },
+            { id: "C", x: 555, y: 100, r: 20, col: "#a855f7" },
+            { id: "D", x: 555, y: 400, r: 20, col: "#10b981" }
+          ],
+          gates: [
+            { x: 233, y: 205, w: 16, h: 90, req: ["A"], col: "#f59e0b" },
+            { x: 458, y: 205, w: 16, h: 90, req: ["B"], col: "#38bdf8" },
+            { x: 658, y: 205, w: 16, h: 90, req: ["C", "D"], col: "#ef4444" }
+          ]
+        }
+      ];
+
+      let state = "start", lvlIdx = 0, score = 0;
+      let loopTime = 0, player = { x: 75, y: 250, r: 13 };
+      let currentRecording = []; // array of { t, x, y }
+      let clones = [];           // array of past recordings
+      let activePlates = new Set();
+      let flashAlpha = 0;
+      const keys = {}, dpad = { up: false, down: false, left: false, right: false };
+
+      function loadChamber(idx, keepScore = true) {
+        lvlIdx = idx;
+        if (!keepScore) score = 0;
+        clones = [];
+        resetLoop(false);
+        syncHud();
+      }
+
+      function resetLoop(saveCurrentAsClone = true) {
+        const ch = CHAMBERS[lvlIdx];
+        if (saveCurrentAsClone && currentRecording.length > 3) {
+          clones.push(currentRecording);
+          if (clones.length > MAX_CLONES) clones.shift();
+          playSfx(320, 680, 0.16, "triangle");
+          flashAlpha = 0.35;
+        }
+        player.x = ch.spawn.x;
+        player.y = ch.spawn.y;
+        loopTime = 0;
+        currentRecording = [{ t: 0, x: player.x, y: player.y }];
+        syncHud();
+      }
+
+      function syncHud() {
+        $("lvlEl").textContent = `${lvlIdx + 1}/${CHAMBERS.length}`;
+        $("cloneEl").textContent = `${clones.length}/${MAX_CLONES}`;
+        $("timerEl").textContent = `${Math.max(0, LOOP_DURATION - loopTime).toFixed(1)}s`;
+        $("scoreEl").textContent = score.toLocaleString();
+        $("loopBar").style.width = `${Math.max(0, ((LOOP_DURATION - loopTime) / LOOP_DURATION) * 100)}%`;
+      }
+
+      function getClonePos(rec, t) {
+        if (!rec.length) return { x: -100, y: -100 };
+        let lo = 0, hi = rec.length - 1;
+        while (lo < hi) {
+          const mid = (lo + hi) >> 1;
+          if (rec[mid].t < t) lo = mid + 1; else hi = mid;
+        }
+        return rec[lo];
+      }
+
+      function hitsRect(x, y, r, rect) {
+        const cx = Math.max(rect.x, Math.min(x, rect.x + rect.w));
+        const cy = Math.max(rect.y, Math.min(y, rect.y + rect.h));
+        return Math.hypot(x - cx, y - cy) < r;
+      }
+
+      function isBlocked(x, y, r, ch) {
+        if (x < r + 14 || x > 826 - r || y < r + 14 || y > 486 - r) return true;
+        for (const w of ch.walls) if (hitsRect(x, y, r, w)) return true;
+        for (const g of ch.gates) {
+          const open = g.req.every((id) => activePlates.has(id));
+          if (!open && hitsRect(x, y, r, g)) return true;
+        }
+        return false;
+      }
+
+      function update(dt) {
+        flashAlpha = Math.max(0, flashAlpha - dt * 1.4);
+        if (state !== "play") return;
+
+        const ch = CHAMBERS[lvlIdx];
+        loopTime += dt;
+        if (loopTime >= LOOP_DURATION) {
+          resetLoop(true);
+          return;
+        }
+
+        // Compute active plates from player + all active echoes
+        const clonePositions = clones.map((rec) => getClonePos(rec, loopTime));
+        activePlates.clear();
+        for (const pl of ch.plates) {
+          const pressedByPlayer = Math.hypot(player.x - pl.x, player.y - pl.y) < pl.r + player.r;
+          const pressedByClone = clonePositions.some((cp) => Math.hypot(cp.x - pl.x, cp.y - pl.y) < pl.r + 12);
+          if (pressedByPlayer || pressedByClone) activePlates.add(pl.id);
+        }
+
+        // Player movement
+        let dx = (keys.KeyD || keys.ArrowRight || dpad.right ? 1 : 0) - (keys.KeyA || keys.ArrowLeft || dpad.left ? 1 : 0);
+        let dy = (keys.KeyS || keys.ArrowDown || dpad.down ? 1 : 0) - (keys.KeyW || keys.ArrowUp || dpad.up ? 1 : 0);
+        const len = Math.hypot(dx, dy);
+        if (len > 1) { dx /= len; dy /= len; }
+
+        const spd = 250;
+        const nx = player.x + dx * spd * dt;
+        if (!isBlocked(nx, player.y, player.r, ch)) player.x = nx;
+        const ny = player.y + dy * spd * dt;
+        if (!isBlocked(player.x, ny, player.r, ch)) player.y = ny;
+
+        // Record player frame for future ghost replay
+        currentRecording.push({ t: loopTime, x: player.x, y: player.y });
+
+        // Check chamber exit
+        if (Math.hypot(player.x - ch.exit.x, player.y - ch.exit.y) < ch.exit.r + 6) {
+          const efficiencyBonus = Math.max(150, 900 - clones.length * 140 + Math.round((LOOP_DURATION - loopTime) * 45));
+          score += efficiencyBonus;
+          playSfx(520, 1040, 0.24, "sine");
+          if (lvlIdx >= CHAMBERS.length - 1) {
+            state = "win";
+            if (score > bestScore) { bestScore = score; try { localStorage.setItem(STORAGE_KEY, String(bestScore)); } catch (_e) {} }
+            $("winScore").textContent = score.toLocaleString();
+            $("winBest").textContent = bestScore.toLocaleString();
+            $("startBest").textContent = bestScore.toLocaleString();
+            $("winOverlay").classList.add("show");
+          } else {
+            loadChamber(lvlIdx + 1, true);
+          }
+          return;
+        }
+
+        syncHud();
+      }
+
+      function render() {
+        const ch = CHAMBERS[lvlIdx];
+        ctx.fillStyle = "#06070c";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Tactical grid
+        ctx.strokeStyle = "rgba(255,255,255,0.04)";
+        ctx.lineWidth = 1;
+        for (let x = 0; x < 840; x += 42) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 500); ctx.stroke(); }
+        for (let y = 0; y < 500; y += 42) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(840, y); ctx.stroke(); }
+
+        // Outer vault frame
+        ctx.strokeStyle = "rgba(255,255,255,0.14)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(14, 14, 812, 472);
+
+        // Chamber Name & Hint
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "600 12px 'JetBrains Mono', monospace";
+        ctx.textAlign = "left";
+        ctx.fillText(`${ch.name} — ${ch.hint}`, 28, 36);
+
+        // Exit Vault Portal
+        ctx.beginPath(); ctx.arc(ch.exit.x, ch.exit.y, ch.exit.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(16,185,129,0.2)"; ctx.strokeStyle = "#10b981"; ctx.lineWidth = 3;
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#6ee7b7"; ctx.font = "700 10px 'JetBrains Mono'"; ctx.textAlign = "center";
+        ctx.fillText("EXIT", ch.exit.x, ch.exit.y + 4);
+
+        // Pressure Plates
+        for (const pl of ch.plates) {
+          const on = activePlates.has(pl.id);
+          ctx.beginPath(); ctx.arc(pl.x, pl.y, pl.r, 0, Math.PI * 2);
+          ctx.fillStyle = on ? pl.col : "rgba(255,255,255,0.04)";
+          ctx.globalAlpha = on ? 0.35 : 1; ctx.fill(); ctx.globalAlpha = 1;
+          ctx.strokeStyle = pl.col; ctx.lineWidth = on ? 3.5 : 2; ctx.stroke();
+          ctx.fillStyle = on ? "#ffffff" : pl.col;
+          ctx.font = "700 12px 'JetBrains Mono'"; ctx.textAlign = "center";
+          ctx.fillText(pl.id, pl.x, pl.y + 4);
+        }
+
+        // Walls
+        for (const w of ch.walls) {
+          ctx.fillStyle = "#161824"; ctx.strokeStyle = "rgba(255,255,255,0.16)"; ctx.lineWidth = 1.5;
+          ctx.fillRect(w.x, w.y, w.w, w.h); ctx.strokeRect(w.x, w.y, w.w, w.h);
+        }
+
+        // Laser Gates
+        for (const g of ch.gates) {
+          const open = g.req.every((id) => activePlates.has(id));
+          if (open) {
+            ctx.strokeStyle = "rgba(16,185,129,0.35)";
+            ctx.setLineDash([5, 6]);
+            ctx.strokeRect(g.x, g.y, g.w, g.h);
+            ctx.setLineDash([]);
+          } else {
+            ctx.fillStyle = g.col;
+            ctx.globalAlpha = 0.78;
+            ctx.fillRect(g.x, g.y, g.w, g.h);
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = "#ffffff"; ctx.font = "700 10px 'JetBrains Mono'"; ctx.textAlign = "center";
+            ctx.fillText(g.req.join("+"), g.x + g.w / 2, g.y + g.h / 2 + 4);
+          }
+        }
+
+        // Draw Ghost Echoes + their faint motion trails
+        clones.forEach((rec, idx) => {
+          const cp = getClonePos(rec, loopTime);
+          ctx.beginPath(); ctx.arc(cp.x, cp.y, 12, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(239,68,68,0.35)";
+          ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2.2;
+          ctx.setLineDash([4, 3]); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+          ctx.fillStyle = "#fca5a5"; ctx.font = "700 9px 'JetBrains Mono'"; ctx.textAlign = "center";
+          ctx.fillText(`E${idx + 1}`, cp.x, cp.y + 3);
+        });
+
+        // Draw Active Player
+        ctx.beginPath(); ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
+        ctx.fillStyle = "#38bdf8"; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.5;
+        ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 14; ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+
+        // Time-Rewind Flash
+        if (flashAlpha > 0.01) {
+          ctx.fillStyle = `rgba(239,68,68,${flashAlpha})`;
+          ctx.fillRect(0, 0, 840, 500);
+        }
+      }
+
+      window.addEventListener("keydown", (e) => {
+        keys[e.code] = true;
+        if (state !== "play" || e.repeat) return;
+        if (e.code === "KeyR") resetLoop(true);
+        else if (e.code === "KeyC") loadChamber(lvlIdx, true);
+      });
+      window.addEventListener("keyup", (e) => { keys[e.code] = false; });
+
+      document.querySelectorAll(".dbtn").forEach((b) => {
+        const d = b.dataset.dir;
+        const on = (e) => { e.preventDefault(); dpad[d] = true; };
+        const off = () => { dpad[d] = false; };
+        b.addEventListener("touchstart", on, { passive: false }); b.addEventListener("touchend", off);
+        b.addEventListener("mousedown", on); b.addEventListener("mouseup", off); b.addEventListener("mouseleave", off);
+      });
+
+      $("loopNowBtn").addEventListener("click", () => { if (state === "play") resetLoop(true); });
+      $("mobLoopBtn").addEventListener("click", () => { if (state === "play") resetLoop(true); });
+      $("clearClonesBtn").addEventListener("click", () => { if (state === "play") loadChamber(lvlIdx, true); });
+      $("startBtn").addEventListener("click", () => {
+        $("startOverlay").classList.remove("show");
+        loadChamber(0, false);
+        state = "play";
+      });
+      $("replayBtn").addEventListener("click", () => {
+        $("winOverlay").classList.remove("show");
+        loadChamber(0, false);
+        state = "play";
+      });
+
+      let lastTs = 0;
+      function loop(ts) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+        lastTs = ts;
+        update(dt);
+        render();
+        requestAnimationFrame(loop);
+      }
+      window.onload = function () {
+        $("startBest").textContent = bestScore.toLocaleString();
+        loadChamber(0, false);
+        lastTs = performance.now();
+        requestAnimationFrame(loop);
+      };
+    })();
+  </script>
+</body>
+</html>
