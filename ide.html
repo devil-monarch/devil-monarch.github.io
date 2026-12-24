@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MONARCH IDE // Live Python WebAssembly Runner — Avinaba Maity</title>
+  <meta name="description" content="Execute real CPython 3.12 code directly in your browser via Pyodide WebAssembly — interactive code runner by Avinaba Maity." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='800' font-size='24' fill='%23f59e0b'%3EPY%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== "undefined") {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+              mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+            colors: { obsidian: '#050507', panel: '#0b0c12' }
+          }
+        }
+      };
+    }
+  </script>
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans antialiased min-h-screen flex flex-col selection:bg-red-600/30 selection:text-white">
+
+  <!-- Sticky Topbar -->
+  <header class="sticky top-0 z-40 bg-obsidian/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="index.html" class="font-bold text-base text-white">Avinaba<span class="text-red-500">.</span></a>
+        <span class="font-mono text-xs text-amber-300 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 truncate">MONARCH IDE // CPython WASM</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="pyStatusBadge" class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-[11px] text-amber-300">Loading Pyodide...</span>
+        <a href="os.html" class="hidden sm:inline-flex px-3 py-1.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 font-mono text-xs text-zinc-200 transition">Monarch OS</a>
+        <a href="index.html" class="px-3 py-1.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 font-mono text-xs text-zinc-200 transition">← Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex flex-col gap-4">
+    <!-- Presets & Run Toolbar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-panel border border-white/10 p-3">
+      <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Python Script Presets">
+        <button type="button" data-py="algo" class="py-tab px-3 py-1.5 rounded-xl font-mono text-xs font-bold bg-red-600 text-white transition">01_dijkstra.py</button>
+        <button type="button" data-py="ml" class="py-tab px-3 py-1.5 rounded-xl font-mono text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">02_perceptron.py</button>
+        <button type="button" data-py="scrape" class="py-tab px-3 py-1.5 rounded-xl font-mono text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">03_data_cleaner.py</button>
+        <button type="button" data-py="bot" class="py-tab px-3 py-1.5 rounded-xl font-mono text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">04_bot_router.py</button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="runPyBtn" type="button" disabled class="px-5 py-2 rounded-full bg-gradient-to-r from-red-700 to-red-500 hover:brightness-110 disabled:opacity-45 text-white font-mono text-xs font-bold shadow-lg shadow-red-600/25 transition">
+          ▶ Run Python (Ctrl+Enter)
+        </button>
+        <button id="clearOutBtn" type="button" class="px-3.5 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-300 font-mono text-xs transition">
+          Clear
+        </button>
+      </div>
+    </div>
+
+    <!-- Split IDE Editor + Live Terminal -->
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-[520px]">
+      <!-- Code Editor (7 cols) -->
+      <div class="lg:col-span-7 rounded-2xl bg-panel border border-white/15 overflow-hidden flex flex-col">
+        <div class="px-4 py-2.5 border-b border-white/10 bg-white/[0.02] flex items-center justify-between font-mono text-xs">
+          <span id="activeFileName" class="text-zinc-200 font-bold">01_dijkstra.py</span>
+          <span class="text-zinc-500">CPython 3.12 • Real Execution</span>
+        </div>
+        <textarea id="pyEditor" spellcheck="false" class="flex-1 w-full p-4 bg-[#07080e] text-emerald-200 font-mono text-xs sm:text-sm leading-relaxed focus:outline-none resize-none min-h-[340px]"></textarea>
+      </div>
+
+      <!-- Output Terminal (5 cols) -->
+      <div class="lg:col-span-5 rounded-2xl bg-[#07080e] border border-white/15 overflow-hidden flex flex-col">
+        <div class="px-4 py-2.5 border-b border-white/10 bg-white/[0.02] flex items-center justify-between font-mono text-xs">
+          <span class="text-amber-300 font-bold">&gt;_ STDOUT / STDERR</span>
+          <span id="execTimeLabel" class="text-zinc-500">Ready</span>
+        </div>
+        <pre id="pyOutput" class="flex-1 p-4 font-mono text-xs sm:text-sm leading-relaxed text-zinc-200 overflow-auto whitespace-pre-wrap">Booting CPython WebAssembly runtime (Pyodide)...
+Once ready, edit any Python code on the left and press ▶ Run Python!</pre>
+      </div>
+    </div>
+  </main>
+
+  <!-- Load Pyodide WebAssembly Runtime -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const PRESETS = {
+        algo: {
+          name: "01_dijkstra.py",
+          code: `import heapq
+
+def dijkstra(graph, start, goal):
+    pq = [(0, start, [start])]
+    visited = set()
+    while pq:
+        cost, node, path = heapq.heappop(pq)
+        if node in visited:
+            continue
+        visited.add(node)
+        if node == goal:
+            return cost, path
+        for nxt, weight in graph.get(node, []):
+            if nxt not in visited:
+                heapq.heappush(pq, (cost + weight, nxt, path + [nxt]))
+    return float("inf"), []
+
+network = {
+    "Kolkata": [("Singapore", 42), ("Mumbai", 28)],
+    "Mumbai": [("Frankfurt", 110), ("Singapore", 65)],
+    "Singapore": [("Tokyo", 68), ("Sydney", 90)],
+    "Frankfurt": [("Tokyo", 180)],
+    "Tokyo": []
+}
+
+latency, route = dijkstra(network, "Kolkata", "Tokyo")
+print(f"Optimal Route : {' -> '.join(route)}")
+print(f"Total Latency : {latency} ms")
+`
+        },
+        ml: {
+          name: "02_perceptron.py",
+          code: `import math
+
+# Pure Python 2-Input Sigmoid Neuron trained on logical AND gate
+w1, w2, b = 0.2, -0.3, 0.1
+lr = 0.8
+data = [(0,0,0), (0,1,0), (1,0,0), (1,1,1)]
+
+def sigmoid(z):
+    return 1.0 / (1.0 + math.exp(-z))
+
+for epoch in range(400):
+    for x1, x2, y in data:
+        pred = sigmoid(w1 * x1 + w2 * x2 + b)
+        err = pred - y
+        w1 -= lr * err * x1
+        w2 -= lr * err * x2
+        b  -= lr * err
+
+print(f"Trained Weights: w1={w1:.3f}, w2={w2:.3f}, b={b:.3f}\\n")
+for x1, x2, y in data:
+    p = sigmoid(w1 * x1 + w2 * x2 + b)
+    print(f"Input ({x1}, {x2}) -> Pred: {p:.4f} (Target: {y})")
+`
+        },
+        scrape: {
+          name: "03_data_cleaner.py",
+          code: `import re
+
+# Simulated scraped product catalog with duplicates & messy price strings
+raw_rows = [
+    {"sku": "KB-75", "title": "  Mechanical 75% KB ", "price": "$89.99 USD"},
+    {"sku": "MS-01", "title": "Wireless Mouse",       "price": "$39.00"},
+    {"sku": "KB-75", "title": "Mechanical 75% KB",    "price": "$89.99"},
+    {"sku": "MN-27", "title": "OLED 240Hz Monitor  ", "price": "$649.50 USD"}
+]
+
+seen = set()
+clean = []
+for r in raw_rows:
+    if r["sku"] in seen:
+        continue
+    seen.add(r["sku"])
+    price = float(re.sub(r"[^0-9.]", "", r["price"]))
+    clean.append({"sku": r["sku"], "title": r["title"].strip(), "price_usd": price})
+
+print(f"Deduplicated {len(raw_rows)} -> {len(clean)} clean records:")
+for item in sorted(clean, key=lambda x: x["price_usd"]):
+    print(f"  [{item['sku']}] {item['title']:<22} \${item['price_usd']:>6.2f}")
+`
+        },
+        bot: {
+          name: "04_bot_router.py",
+          code: `# Lightweight Discord Slash Command Router Simulation
+COMMANDS = {}
+
+def slash_command(name):
+    def decorator(fn):
+        COMMANDS[f"/{name}"] = fn
+        return fn
+    return decorator
+
+@slash_command("ping")
+def cmd_ping(user):
+    return f"Pong, {user}! Gateway latency: 31ms (Render SG)"
+
+@slash_command("quote")
+def cmd_quote(user, tier="Standard"):
+    prices = {"Basic": "$30", "Standard": "$60", "Premium": "$100+"}
+    return f"Hey {user}, {tier} Discord Bot package starts at {prices.get(tier, '$60')}."
+
+for call in [("/ping", ("Recruiter",)), ("/quote", ("Client", "Standard"))]:
+    cmd, args = call
+    print(f"> {cmd} {args}")
+    print("  BOT:", COMMANDS[cmd](*args))
+`
+        }
+      };
+
+      const editor = document.getElementById("pyEditor");
+      const output = document.getElementById("pyOutput");
+      const statusBadge = document.getElementById("pyStatusBadge");
+      const runBtn = document.getElementById("runPyBtn");
+      const execTimeLabel = document.getElementById("execTimeLabel");
+      const activeFileName = document.getElementById("activeFileName");
+
+      let pyodide = null;
+
+      function loadPreset(key) {
+        const p = PRESETS[key];
+        if (!p) return;
+        editor.value = p.code;
+        activeFileName.textContent = p.name;
+        document.querySelectorAll(".py-tab").forEach((b) => {
+          const on = b.dataset.py === key;
+          b.classList.toggle("bg-red-600", on);
+          b.classList.toggle("text-white", on);
+          b.classList.toggle("font-bold", on);
+          b.classList.toggle("bg-white/5", !on);
+          b.classList.toggle("border", !on);
+          b.classList.toggle("border-white/10", !on);
+          b.classList.toggle("text-zinc-300", !on);
+        });
+      }
+
+      async function initPyodide() {
+        try {
+          if (typeof loadPyodide === "undefined") throw new Error("Pyodide CDN blocked or offline.");
+          pyodide = await loadPyodide();
+          statusBadge.textContent = "CPython 3.12 Ready ✓";
+          statusBadge.className = "px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 font-mono text-[11px] text-emerald-300 font-bold";
+          runBtn.disabled = false;
+          output.textContent = "CPython 3.12 WebAssembly ready!\nPress '▶ Run Python' (or Ctrl+Enter) to execute live.";
+        } catch (err) {
+          statusBadge.textContent = "WASM Offline";
+          statusBadge.className = "px-2.5 py-1 rounded-full bg-red-600/20 border border-red-500/40 font-mono text-[11px] text-red-300";
+          output.textContent = `Could not load Pyodide WASM runtime: ${err.message}\nCheck internet connection and reload.`;
+        }
+      }
+
+      async function runPython() {
+        if (!pyodide) return;
+        runBtn.disabled = true;
+        execTimeLabel.textContent = "Running...";
+        const t0 = performance.now();
+        try {
+          let stdoutBuf = "";
+          pyodide.setStdout({ batched: (line) => { stdoutBuf += line + "\n"; } });
+          pyodide.setStderr({ batched: (line) => { stdoutBuf += "[stderr] " + line + "\n"; } });
+          await pyodide.runPythonAsync(editor.value);
+          const ms = (performance.now() - t0).toFixed(1);
+          output.textContent = stdoutBuf || "(Program finished with no stdout output)";
+          execTimeLabel.textContent = `Executed in ${ms} ms`;
+        } catch (err) {
+          output.textContent = String(err);
+          execTimeLabel.textContent = "Runtime Error";
+        }
+        runBtn.disabled = false;
+      }
+
+      document.querySelectorAll(".py-tab").forEach((b) => b.addEventListener("click", () => loadPreset(b.dataset.py)));
+      runBtn.addEventListener("click", runPython);
+      document.getElementById("clearOutBtn").addEventListener("click", () => { output.textContent = ""; });
+      editor.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); runPython(); }
+      });
+
+      loadPreset("algo");
+      initPyodide();
+    })();
+  </script>
+  <script src="concierge.js" defer></script>
+</body>
+</html>

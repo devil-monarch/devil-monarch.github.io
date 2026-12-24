@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPU Shader Studio // Avinaba Maity</title>
+  <meta name="description" content="Real-time WebGL GLSL Fragment Shader & Raymarching Studio running at 60 FPS by Avinaba Maity." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23f43f5e' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23fde68a'/%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== "undefined") {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+            colors: { obsidian: '#050507', panel: '#0b0c12' }
+          }
+        }
+      };
+    }
+  </script>
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans antialiased min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-40 bg-obsidian/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="font-bold text-base text-white">Avinaba<span class="text-red-500">.</span></a>
+        <span class="font-mono text-xs text-rose-300 px-2.5 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/35">GPU SHADER STUDIO // WebGL GLSL</span>
+      </div>
+      <div class="flex items-center gap-2 font-mono text-xs">
+        <span id="fpsBadge" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300">60 FPS</span>
+        <a href="world.html" class="hidden sm:inline-flex px-3 py-1.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-zinc-200 transition">3D World</a>
+        <a href="index.html" class="px-3 py-1.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-zinc-200 transition">← Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex flex-col gap-4">
+    <!-- Shader Preset Switcher -->
+    <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-panel border border-white/10 p-3">
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" data-sh="blackhole" class="sh-tab px-3 py-1.5 rounded-xl font-mono text-xs font-bold bg-red-600 text-white transition">01 // Black Hole</button>
+        <button type="button" data-sh="plasma" class="sh-tab px-3 py-1.5 rounded-xl font-mono text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">02 // Plasma Grid</button>
+        <button type="button" data-sh="crystal" class="sh-tab px-3 py-1.5 rounded-xl font-mono text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">03 // 3D SDF Crystal</button>
+        <button type="button" data-sh="wave" class="sh-tab px-3 py-1.5 rounded-xl font-mono text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">04 // Pulse Wave</button>
+      </div>
+      <button id="compileBtn" type="button" class="px-4 py-2 rounded-full bg-gradient-to-r from-red-700 to-rose-500 hover:brightness-110 text-white font-mono text-xs font-bold shadow-lg shadow-red-600/25 transition">
+        ⚡ Compile GLSL
+      </button>
+    </div>
+
+    <!-- Split Live GPU Viewport + GLSL Code Editor -->
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-[520px]">
+      <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-white/15 bg-black relative min-h-[340px]">
+        <canvas id="glCanvas" class="w-full h-full block"></canvas>
+        <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-obsidian/80 border border-white/15 font-mono text-[10px] text-zinc-300 pointer-events-none">
+          Move cursor over viewport to drive u_mouse uniform
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 rounded-2xl bg-panel border border-white/15 overflow-hidden flex flex-col">
+        <div class="px-4 py-2 border-b border-white/10 bg-white/[0.02] flex justify-between font-mono text-xs">
+          <span class="text-zinc-200 font-bold">fragment.glsl</span>
+          <span id="glStatus" class="text-emerald-400">Compiled OK</span>
+        </div>
+        <textarea id="glslEditor" spellcheck="false" class="flex-1 w-full p-4 bg-[#07080e] text-cyan-200 font-mono text-xs leading-relaxed focus:outline-none resize-none min-h-[300px]"></textarea>
+        <div id="glErrBox" class="hidden px-4 py-2.5 bg-red-950/70 border-t border-red-500/40 font-mono text-[11px] text-red-200 max-h-24 overflow-auto"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const SHADERS = {
+        blackhole: `precision highp float;
+uniform vec2 u_res;
+uniform float u_time;
+uniform vec2 u_mouse;
+
+void main() {
+  vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);
+  vec2 m = (u_mouse - 0.5) * 0.4;
+  uv -= m;
+  float r = length(uv);
+  float a = atan(uv.y, uv.x);
+  float swirl = sin(a * 5.0 - u_time * 2.2 + 3.2 / (r + 0.12));
+  float ring = exp(-abs(r - 0.34) * 14.0) * (1.2 + 0.5 * swirl);
+  float halo = 0.08 / (abs(r - 0.31) + 0.04);
+  vec3 col = vec3(0.95, 0.22, 0.18) * ring + vec3(1.0, 0.65, 0.25) * halo * 0.55;
+  col *= smoothstep(0.24, 0.28, r); // Event Horizon shadow
+  gl_FragColor = vec4(col, 1.0);
+}`,
+        plasma: `precision highp float;
+uniform vec2 u_res;
+uniform float u_time;
+uniform vec2 u_mouse;
+
+void main() {
+  vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
+  float v = sin(uv.x * 8.0 + u_time) + sin(uv.y * 8.0 - u_time * 1.3);
+  v += sin((uv.x + uv.y) * 6.0 + u_time * 1.7 + u_mouse.x * 4.0);
+  vec2 grid = abs(fract(uv * 10.0 - 0.5) - 0.5) / 0.06;
+  float line = 1.0 - min(min(grid.x, grid.y), 1.0);
+  vec3 col = mix(vec3(0.04, 0.04, 0.08), vec3(0.92, 0.18, 0.22), 0.5 + 0.5 * sin(v));
+  col += vec3(0.22, 0.74, 0.97) * line * 0.35;
+  gl_FragColor = vec4(col, 1.0);
+}`,
+        crystal: `precision highp float;
+uniform vec2 u_res;
+uniform float u_time;
+uniform vec2 u_mouse;
+
+mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+
+float sdOcta(vec3 p, float s) {
+  p = abs(p);
+  return (p.x + p.y + p.z - s) * 0.57735;
+}
+
+float map(vec3 p) {
+  p.xz *= rot(u_time * 0.8 + u_mouse.x * 3.0);
+  p.xy *= rot(u_time * 0.5 + u_mouse.y * 2.0);
+  return sdOcta(p, 1.05);
+}
+
+void main() {
+  vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
+  vec3 ro = vec3(0.0, 0.0, -2.8), rd = normalize(vec3(uv, 1.35));
+  float t = 0.0;
+  vec3 col = vec3(0.03, 0.03, 0.06);
+  for (int i = 0; i < 48; i++) {
+    vec3 p = ro + rd * t;
+    float d = map(p);
+    if (d < 0.002) {
+      vec3 n = normalize(vec3(
+        map(p + vec3(0.002,0,0)) - map(p - vec3(0.002,0,0)),
+        map(p + vec3(0,0.002,0)) - map(p - vec3(0,0.002,0)),
+        map(p + vec3(0,0,0.002)) - map(p - vec3(0,0,0.002))
+      ));
+      float diff = max(dot(n, normalize(vec3(1.0, 1.2, -1.0))), 0.0);
+      float rim = pow(1.0 - max(dot(n, -rd), 0.0), 3.0);
+      col = vec3(0.85, 0.12, 0.18) * diff + vec3(1.0, 0.78, 0.35) * rim;
+      break;
+    }
+    t += d;
+    if (t > 8.0) break;
+  }
+  gl_FragColor = vec4(col, 1.0);
+}`,
+        wave: `precision highp float;
+uniform vec2 u_res;
+uniform float u_time;
+uniform vec2 u_mouse;
+
+void main() {
+  vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
+  vec3 col = vec3(0.02, 0.02, 0.04);
+  for (float i = 1.0; i <= 5.0; i++) {
+    float wave = sin(uv.x * (3.0 + i * 1.5) + u_time * (1.2 + i * 0.3) + u_mouse.x * 5.0) * (0.16 / i);
+    float glow = 0.008 / (abs(uv.y - wave) + 0.004);
+    col += mix(vec3(0.95, 0.2, 0.25), vec3(0.2, 0.75, 0.98), i / 5.0) * glow;
+  }
+  gl_FragColor = vec4(col, 1.0);
+}`
+      };
+
+      const canvas = document.getElementById("glCanvas");
+      const gl = canvas.getContext("webgl");
+      const editor = document.getElementById("glslEditor");
+      const glStatus = document.getElementById("glStatus");
+      const glErrBox = document.getElementById("glErrBox");
+      const fpsBadge = document.getElementById("fpsBadge");
+
+      const VERT = `attribute vec2 a_pos; void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }`;
+      let prog = null, uRes, uTime, uMouse;
+      const mouse = { x: 0.5, y: 0.5 };
+
+      function compileShader(type, src) {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+          const log = gl.getShaderInfoLog(sh);
+          gl.deleteShader(sh);
+          throw new Error(log);
+        }
+        return sh;
+      }
+
+      function buildProgram(fragSrc) {
+        if (!gl) { glStatus.textContent = "WebGL Unsupported"; return; }
+        try {
+          const vs = compileShader(gl.VERTEX_SHADER, VERT);
+          const fs = compileShader(gl.FRAGMENT_SHADER, fragSrc);
+          const p = gl.createProgram();
+          gl.attachShader(p, vs); gl.attachShader(p, fs); gl.linkProgram(p);
+          if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+          if (prog) gl.deleteProgram(prog);
+          prog = p;
+          gl.useProgram(prog);
+          const buf = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+          const loc = gl.getAttribLocation(prog, "a_pos");
+          gl.enableVertexAttribArray(loc);
+          gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+          uRes = gl.getUniformLocation(prog, "u_res");
+          uTime = gl.getUniformLocation(prog, "u_time");
+          uMouse = gl.getUniformLocation(prog, "u_mouse");
+          glStatus.textContent = "Compiled OK ✓";
+          glStatus.className = "text-emerald-400";
+          glErrBox.classList.add("hidden");
+        } catch (err) {
+          glStatus.textContent = "GLSL Error";
+          glStatus.className = "text-red-400 font-bold";
+          glErrBox.textContent = err.message;
+          glErrBox.classList.remove("hidden");
+        }
+      }
+
+      function loadPreset(key) {
+        editor.value = SHADERS[key];
+        buildProgram(editor.value);
+        document.querySelectorAll(".sh-tab").forEach((b) => {
+          const on = b.dataset.sh === key;
+          b.classList.toggle("bg-red-600", on); b.classList.toggle("text-white", on); b.classList.toggle("font-bold", on);
+          b.classList.toggle("bg-white/5", !on); b.classList.toggle("border", !on); b.classList.toggle("border-white/10", !on); b.classList.toggle("text-zinc-300", !on);
+        });
+      }
+
+      document.querySelectorAll(".sh-tab").forEach((b) => b.addEventListener("click", () => loadPreset(b.dataset.sh)));
+      document.getElementById("compileBtn").addEventListener("click", () => buildProgram(editor.value));
+      canvas.addEventListener("mousemove", (e) => {
+        const r = canvas.getBoundingClientRect();
+        mouse.x = (e.clientX - r.left) / r.width;
+        mouse.y = 1 - (e.clientY - r.top) / r.height;
+      });
+
+      let frames = 0, lastFpsTs = performance.now();
+      function render(ts) {
+        if (gl && prog) {
+          const rect = canvas.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const cw = Math.floor(rect.width * dpr), ch = Math.floor(rect.height * dpr);
+          if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; gl.viewport(0, 0, cw, ch); }
+          gl.uniform2f(uRes, cw, ch);
+          gl.uniform1f(uTime, ts * 0.001);
+          gl.uniform2f(uMouse, mouse.x, mouse.y);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
+        frames++;
+        if (ts - lastFpsTs >= 600) {
+          fpsBadge.textContent = `${Math.round((frames * 1000) / (ts - lastFpsTs))} FPS`;
+          frames = 0; lastFpsTs = ts;
+        }
+        requestAnimationFrame(render);
+      }
+
+      loadPreset("blackhole");
+      requestAnimationFrame(render);
+    })();
+  </script>
+  <script src="concierge.js" defer></script>
+</body>
+</html>

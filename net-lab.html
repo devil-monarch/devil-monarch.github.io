@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Networks &amp; Security Lab // Avinaba Maity</title>
+  <meta name="description" content="Interactive Computer Networks & Cyber-Security Lab by Avinaba Maity — TCP 3-Way Handshake & Packet Loss, TLS 1.3 Diffie-Hellman Key Exchange, and Live DDoS Token-Bucket Firewall." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Ccircle cx='18' cy='32' r='7' fill='%2338bdf8'/%3E%3Ccircle cx='46' cy='32' r='7' fill='%23ef4444'/%3E%3Cline x1='25' y1='32' x2='39' y2='32' stroke='%23fde68a' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== "undefined") {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+              mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+            colors: { obsidian: '#050507', panel: '#0b0c12' }
+          }
+        }
+      };
+    }
+  </script>
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans antialiased min-h-screen flex flex-col selection:bg-red-600/30 selection:text-white">
+
+  <header class="sticky top-0 z-40 bg-obsidian/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="font-bold text-lg text-white">Avinaba<span class="text-red-500">.</span> <span class="font-mono text-xs text-zinc-400 ml-1">// Net Lab</span></a>
+      <nav class="hidden md:flex items-center gap-4 text-sm font-medium text-zinc-400">
+        <a href="index.html" class="hover:text-white transition">Home</a>
+        <a href="ai-lab.html" class="hover:text-white transition">AI Lab</a>
+        <a href="systems-lab.html" class="hover:text-white transition">Systems Lab</a>
+        <a href="net-lab.html" class="text-white px-3 py-1.5 rounded-full bg-red-600/15 border border-red-500/40">Networks Lab</a>
+        <a href="ide.html" class="hover:text-white transition">Python IDE</a>
+        <a href="os.html" class="hover:text-white transition">Monarch OS</a>
+      </nav>
+      <a href="systems-lab.html" class="px-3.5 py-1.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 font-mono text-xs text-zinc-200 transition">OS Lab →</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <section class="text-center max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-600/15 border border-purple-500/35 font-mono text-xs tracking-widest uppercase text-purple-300 mb-4">
+        Core CS Trifecta • TCP/IP • Cryptography • Rate Limiting
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-3">
+        Computer Networks &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-purple-400 to-cyan-400">Security Lab</span>
+      </h1>
+      <p class="text-zinc-400 text-sm sm:text-base">Simulate TCP packet loss &amp; retransmission, inspect real Diffie-Hellman modular key exchange for TLS 1.3, and stress-test a Token-Bucket DDoS Firewall live.</p>
+
+      <div class="mt-6 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-panel border border-white/10">
+        <button type="button" data-net-tab="tcp" class="net-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-red-600 text-white shadow-lg shadow-red-600/25 transition">01 // TCP Handshake</button>
+        <button type="button" data-net-tab="tls" class="net-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">02 // TLS 1.3 &amp; DH</button>
+        <button type="button" data-net-tab="ddos" class="net-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">03 // DDoS Firewall</button>
+      </div>
+    </section>
+
+    <!-- TAB 01: TCP 3-WAY HANDSHAKE & PACKET LOSS -->
+    <section id="netPanel-tcp" class="net-panel rounded-3xl bg-panel border border-white/10 p-5 sm:p-7 space-y-5 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-cyan-400">RFC 9293 // SYN → SYN-ACK → ACK + RTO Retransmit</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">TCP Handshake &amp; Packet Loss Simulator</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="tcpStartBtn" type="button" class="px-4 py-2 rounded-full bg-red-600 hover:bg-red-500 text-white font-mono text-xs font-bold transition">▶ Send SYN Handshake</button>
+          <button id="tcpDropBtn" type="button" class="px-4 py-2 rounded-full border border-amber-500/45 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 font-mono text-xs font-bold transition">💥 Drop In-Flight Packet</button>
+          <button id="tcpResetBtn" type="button" class="px-3.5 py-2 rounded-full border border-white/15 bg-white/5 text-zinc-300 font-mono text-xs transition">Reset</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 rounded-2xl bg-obsidian border border-white/15 p-3">
+          <canvas id="tcpCanvas" width="600" height="300" class="w-full h-auto block rounded-xl"></canvas>
+        </div>
+        <div class="lg:col-span-5 rounded-2xl bg-obsidian border border-white/15 p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-2 mb-2 border-b border-white/10 font-mono text-xs">
+              <span class="text-zinc-200 font-bold">Socket State Log</span>
+              <span id="tcpStateBadge" class="text-amber-300">CLOSED</span>
+            </div>
+            <div id="tcpLog" class="space-y-1.5 font-mono text-xs text-zinc-300 max-h-[210px] overflow-y-auto">
+              <div class="text-zinc-500">Click "Send SYN Handshake" and try clicking "Drop In-Flight Packet" mid-flight to watch RTO retransmission!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 02: TLS 1.3 & DIFFIE-HELLMAN KEY EXCHANGE -->
+    <section id="netPanel-tls" class="net-panel hidden rounded-3xl bg-panel border border-white/10 p-5 sm:p-7 space-y-5 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-emerald-400">Diffie-Hellman Modular Exponentiation // gᵃ mod p</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">TLS 1.3 Key Exchange Visualizer</h2>
+        </div>
+        <button id="dhRandomBtn" type="button" class="px-4 py-2 rounded-full bg-red-600 hover:bg-red-500 text-white font-mono text-xs font-bold transition">🎲 Randomize Secrets</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
+        <div class="rounded-2xl bg-obsidian border border-cyan-500/35 p-4 space-y-3">
+          <div class="text-cyan-300 font-bold">CLIENT (Alice)</div>
+          <label class="block text-zinc-400">Private Secret (a): <strong id="dhAVal" class="text-white">6</strong></label>
+          <input id="dhASlider" type="range" min="2" max="20" value="6" class="w-full accent-cyan-400" />
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+            <span class="text-zinc-400 block">Public Key A = gᵃ mod p</span>
+            <strong id="dhPubA" class="text-lg text-cyan-300">—</strong>
+          </div>
+          <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/35">
+            <span class="text-zinc-400 block">Derived Secret S = Bᵃ mod p</span>
+            <strong id="dhSecA" class="text-lg text-emerald-300">—</strong>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-obsidian border border-white/15 p-4 flex flex-col justify-between text-center space-y-3">
+          <div class="text-amber-300 font-bold">PUBLIC CHANNEL (p = 23, g = 5)</div>
+          <div class="space-y-2 text-zinc-300">
+            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">ClientHello + PubKey A →</div>
+            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">← ServerHello + PubKey B</div>
+          </div>
+          <div id="dhMatchBanner" class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 font-bold">
+            🔒 AES-256-GCM TUNNEL ESTABLISHED
+          </div>
+          <p class="text-[11px] text-zinc-400 font-sans">An eavesdropper sees p, g, A, and B, yet cannot compute S without solving the Discrete Logarithm Problem.</p>
+        </div>
+
+        <div class="rounded-2xl bg-obsidian border border-red-500/35 p-4 space-y-3">
+          <div class="text-red-300 font-bold">SERVER (Bob)</div>
+          <label class="block text-zinc-400">Private Secret (b): <strong id="dhBVal" class="text-white">15</strong></label>
+          <input id="dhBSlider" type="range" min="2" max="20" value="15" class="w-full accent-red-500" />
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+            <span class="text-zinc-400 block">Public Key B = gᵇ mod p</span>
+            <strong id="dhPubB" class="text-lg text-red-300">—</strong>
+          </div>
+          <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/35">
+            <span class="text-zinc-400 block">Derived Secret S = Aᵇ mod p</span>
+            <strong id="dhSecB" class="text-lg text-emerald-300">—</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 03: LIVE DDOS TOKEN-BUCKET FIREWALL -->
+    <section id="netPanel-ddos" class="net-panel hidden rounded-3xl bg-panel border border-white/10 p-5 sm:p-7 space-y-5 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-red-400">Edge Rate Limiter // Token-Bucket Algorithm</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Live DDoS Firewall Simulator</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="ddosBurstBtn" type="button" class="px-4 py-2 rounded-full bg-red-600 hover:bg-red-500 text-white font-mono text-xs font-bold shadow-lg shadow-red-600/25 transition">🔥 Launch DDoS Flood</button>
+          <button id="ddosCalmBtn" type="button" class="px-4 py-2 rounded-full border border-emerald-500/45 bg-emerald-500/15 text-emerald-200 font-mono text-xs font-bold transition">Normal Traffic</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <div class="lg:col-span-8 rounded-2xl bg-obsidian border border-white/15 p-3">
+          <canvas id="ddosCanvas" width="660" height="270" class="w-full h-auto block rounded-xl"></canvas>
+        </div>
+        <div class="lg:col-span-4 space-y-3 font-mono text-xs">
+          <div class="p-3.5 rounded-2xl bg-obsidian border border-white/10 flex justify-between">
+            <span class="text-zinc-400">Bucket Tokens:</span>
+            <strong id="ddosTokens" class="text-amber-300">12 / 12</strong>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-obsidian border border-white/10 flex justify-between">
+            <span class="text-zinc-400">Allowed (200 OK):</span>
+            <strong id="ddosAllowed" class="text-emerald-400">0</strong>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-obsidian border border-white/10 flex justify-between">
+            <span class="text-zinc-400">Blocked (429):</span>
+            <strong id="ddosBlocked" class="text-red-400">0</strong>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-obsidian border border-white/10 space-y-1.5">
+            <div class="flex justify-between"><span class="text-zinc-400">Refill Rate:</span><strong id="ddosRateVal" class="text-white">6 tok/s</strong></div>
+            <input id="ddosRateSlider" type="range" min="2" max="16" value="6" class="w-full accent-red-500" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* 1. TABS */
+      const tabs = document.querySelectorAll(".net-tab");
+      const panels = {
+        tcp: document.getElementById("netPanel-tcp"),
+        tls: document.getElementById("netPanel-tls"),
+        ddos: document.getElementById("netPanel-ddos")
+      };
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.netTab;
+          tabs.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("bg-red-600", on); b.classList.toggle("text-white", on); b.classList.toggle("font-semibold", on);
+            b.classList.toggle("text-zinc-400", !on);
+          });
+          Object.entries(panels).forEach(([k, el]) => el.classList.toggle("hidden", k !== target));
+        });
+      });
+
+      /* 2. TCP HANDSHAKE & PACKET LOSS SIMULATOR */
+      const tcpCanvas = document.getElementById("tcpCanvas"), tcpCtx = tcpCanvas.getContext("2d");
+      const tcpLog = document.getElementById("tcpLog"), tcpStateBadge = document.getElementById("tcpStateBadge");
+      let tcpPkt = null, tcpStage = 0, rtoTimer = 0;
+
+      function logTcp(msg, col = "text-zinc-300") {
+        const d = document.createElement("div"); d.className = col; d.textContent = msg;
+        tcpLog.appendChild(d); tcpLog.scrollTop = tcpLog.scrollHeight;
+      }
+
+      function spawnTcpPacket(stage) {
+        const defs = [
+          { label: "SYN (seq=100)", from: 0, to: 1, col: "#38bdf8", state: "SYN_SENT" },
+          { label: "SYN-ACK (ack=101)", from: 1, to: 0, col: "#f59e0b", state: "SYN_RECEIVED" },
+          { label: "ACK (seq=101)", from: 0, to: 1, col: "#10b981", state: "ESTABLISHED" }
+        ];
+        const def = defs[stage];
+        if (!def) return;
+        tcpStage = stage;
+        tcpPkt = { ...def, prog: 0, dropped: false };
+        tcpStateBadge.textContent = def.state;
+        logTcp(`[TX] ${def.label}`);
+      }
+
+      document.getElementById("tcpStartBtn").addEventListener("click", () => {
+        tcpLog.innerHTML = "";
+        rtoTimer = 0;
+        spawnTcpPacket(0);
+      });
+      document.getElementById("tcpDropBtn").addEventListener("click", () => {
+        if (tcpPkt && !tcpPkt.dropped) {
+          tcpPkt.dropped = true;
+          rtoTimer = 1.1;
+          logTcp(`[LOSS] ${tcpPkt.label} dropped mid-flight! Starting RTO timer...`, "text-red-400");
+        }
+      });
+      document.getElementById("tcpResetBtn").addEventListener("click", () => {
+        tcpPkt = null; tcpStage = 0; rtoTimer = 0;
+        tcpStateBadge.textContent = "CLOSED";
+        tcpLog.innerHTML = `<div class="text-zinc-500">Connection closed.</div>`;
+      });
+
+      /* 3. TLS 1.3 & DIFFIE-HELLMAN MODULAR MATH */
+      const P = 23, G = 5;
+      function modPow(base, exp, mod) {
+        let res = 1; base %= mod;
+        while (exp > 0) {
+          if (exp & 1) res = (res * base) % mod;
+          base = (base * base) % mod;
+          exp >>= 1;
+        }
+        return res;
+      }
+      function updateDH() {
+        const a = parseInt(document.getElementById("dhASlider").value, 10);
+        const b = parseInt(document.getElementById("dhBSlider").value, 10);
+        document.getElementById("dhAVal").textContent = a;
+        document.getElementById("dhBVal").textContent = b;
+        const pubA = modPow(G, a, P), pubB = modPow(G, b, P);
+        const secA = modPow(pubB, a, P), secB = modPow(pubA, b, P);
+        document.getElementById("dhPubA").textContent = pubA;
+        document.getElementById("dhPubB").textContent = pubB;
+        document.getElementById("dhSecA").textContent = `0x${secA.toString(16).toUpperCase().padStart(2,"0")} (${secA})`;
+        document.getElementById("dhSecB").textContent = `0x${secB.toString(16).toUpperCase().padStart(2,"0")} (${secB})`;
+      }
+      document.getElementById("dhASlider").addEventListener("input", updateDH);
+      document.getElementById("dhBSlider").addEventListener("input", updateDH);
+      document.getElementById("dhRandomBtn").addEventListener("click", () => {
+        document.getElementById("dhASlider").value = 2 + Math.floor(Math.random() * 18);
+        document.getElementById("dhBSlider").value = 2 + Math.floor(Math.random() * 18);
+        updateDH();
+      });
+      updateDH();
+
+      /* 4. DDOS TOKEN-BUCKET FIREWALL */
+      const ddosCanvas = document.getElementById("ddosCanvas"), ddosCtx = ddosCanvas.getContext("2d");
+      let tokens = 12, maxTokens = 12, refillRate = 6, floodMode = false, allowed = 0, blocked = 0;
+      let ddosPkts = [], spawnAcc = 0;
+
+      document.getElementById("ddosBurstBtn").addEventListener("click", () => { floodMode = true; });
+      document.getElementById("ddosCalmBtn").addEventListener("click", () => { floodMode = false; });
+      document.getElementById("ddosRateSlider").addEventListener("input", (e) => {
+        refillRate = parseInt(e.target.value, 10);
+        document.getElementById("ddosRateVal").textContent = `${refillRate} tok/s`;
+      });
+
+      /* UNIFIED ANIMATION LOOP */
+      let lastTs = performance.now();
+      function loop(ts) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+        lastTs = ts;
+
+        // Update TCP
+        if (rtoTimer > 0) {
+          rtoTimer -= dt;
+          if (rtoTimer <= 0) {
+            logTcp(`[RTO] Retransmitting stage ${tcpStage + 1}...`, "text-amber-300");
+            spawnTcpPacket(tcpStage);
+          }
+        } else if (tcpPkt && !tcpPkt.dropped) {
+          tcpPkt.prog += dt * 0.72;
+          if (tcpPkt.prog >= 1) {
+            const doneStage = tcpStage;
+            tcpPkt = null;
+            if (doneStage < 2) spawnTcpPacket(doneStage + 1);
+            else {
+              tcpStateBadge.textContent = "ESTABLISHED ✓";
+              logTcp("[OK] Full-duplex TCP session ESTABLISHED!", "text-emerald-400");
+            }
+          }
+        }
+
+        // Render TCP Canvas
+        tcpCtx.fillStyle = "#06070c"; tcpCtx.fillRect(0, 0, 600, 300);
+        tcpCtx.fillStyle = "#141624"; tcpCtx.strokeStyle = "#38bdf8"; tcpCtx.lineWidth = 2;
+        tcpCtx.fillRect(34, 95, 110, 110); tcpCtx.strokeRect(34, 95, 110, 110);
+        tcpCtx.strokeStyle = "#ef4444";
+        tcpCtx.fillRect(456, 95, 110, 110); tcpCtx.strokeRect(456, 95, 110, 110);
+        tcpCtx.fillStyle = "#fff"; tcpCtx.font = "700 13px 'JetBrains Mono'"; tcpCtx.textAlign = "center";
+        tcpCtx.fillText("CLIENT", 89, 154); tcpCtx.fillText("SERVER", 511, 154);
+        tcpCtx.strokeStyle = "rgba(255,255,255,0.12)"; tcpCtx.setLineDash([6, 6]);
+        tcpCtx.beginPath(); tcpCtx.moveTo(144, 150); tcpCtx.lineTo(456, 150); tcpCtx.stroke(); tcpCtx.setLineDash([]);
+
+        if (tcpPkt) {
+          const x = tcpPkt.from === 0 ? 156 + tcpPkt.prog * 288 : 444 - tcpPkt.prog * 288;
+          tcpCtx.fillStyle = tcpPkt.dropped ? "#ef4444" : tcpPkt.col;
+          tcpCtx.beginPath(); tcpCtx.roundRect(x - 62, 130, 124, 40, 10); tcpCtx.fill();
+          tcpCtx.fillStyle = "#050508"; tcpCtx.font = "700 11px 'JetBrains Mono'";
+          tcpCtx.fillText(tcpPkt.dropped ? "DROPPED!" : tcpPkt.label, x, 154);
+        }
+
+        // Update DDoS Token Bucket
+        tokens = Math.min(maxTokens, tokens + refillRate * dt);
+        spawnAcc += dt * (floodMode ? 22 : 3.5);
+        while (spawnAcc >= 1) {
+          spawnAcc -= 1;
+          ddosPkts.push({ x: 30, y: 55 + Math.random() * 160, state: "in", col: floodMode ? "#f59e0b" : "#38bdf8" });
+        }
+        for (let i = ddosPkts.length - 1; i >= 0; i--) {
+          const p = ddosPkts[i];
+          if (p.state === "in") {
+            p.x += 240 * dt;
+            if (p.x >= 320) {
+              if (tokens >= 1) { tokens -= 1; allowed++; p.state = "ok"; p.col = "#10b981"; }
+              else { blocked++; p.state = "drop"; p.col = "#ef4444"; }
+            }
+          } else if (p.state === "ok") {
+            p.x += 260 * dt;
+            if (p.x > 640) ddosPkts.splice(i, 1);
+          } else {
+            p.y += 180 * dt; p.x -= 40 * dt;
+            if (p.y > 280) ddosPkts.splice(i, 1);
+          }
+        }
+        document.getElementById("ddosTokens").textContent = `${Math.floor(tokens)} / ${maxTokens}`;
+        document.getElementById("ddosAllowed").textContent = allowed;
+        document.getElementById("ddosBlocked").textContent = blocked;
+
+        // Render DDoS Canvas
+        ddosCtx.fillStyle = "#06070c"; ddosCtx.fillRect(0, 0, 660, 270);
+        ddosCtx.fillStyle = "rgba(239,68,68,0.16)"; ddosCtx.strokeStyle = "#ef4444"; ddosCtx.lineWidth = 2;
+        ddosCtx.fillRect(306, 20, 28, 230); ddosCtx.strokeRect(306, 20, 28, 230);
+        ddosCtx.fillStyle = "#10b981"; ddosCtx.font = "700 11px 'JetBrains Mono'"; ddosCtx.textAlign = "center";
+        ddosCtx.fillText("FIREWALL", 320, 14);
+        ddosCtx.fillStyle = "#141624"; ddosCtx.strokeStyle = "#10b981";
+        ddosCtx.fillRect(560, 75, 80, 120); ddosCtx.strokeRect(560, 75, 80, 120);
+        ddosCtx.fillStyle = "#fff"; ddosCtx.fillText("API", 600, 138);
+
+        for (const p of ddosPkts) {
+          ddosCtx.fillStyle = p.col;
+          ddosCtx.beginPath(); ddosCtx.arc(p.x, p.y, 5, 0, Math.PI * 2); ddosCtx.fill();
+        }
+
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+  </script>
+  <script src="concierge.js" defer></script>
+</body>
+</html>
