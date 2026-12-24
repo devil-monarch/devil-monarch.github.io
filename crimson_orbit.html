@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CRIMSON ORBIT // Hypnotic Orbital Bullet-Hell</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23ef4444' stroke-width='3' stroke-dasharray='18 8'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #050508; --panel: rgba(11,12,18,0.92); --border: rgba(255,255,255,0.12); --red: #ef4444; --gold: #f59e0b; --text: #f4f4f6; --muted: #94a3b8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Inter", sans-serif; touch-action: none; }
+    #orbCanvas { display: block; width: 100vw; height: 100vh; }
+
+    .back-link {
+      position: fixed; top: 14px; left: 14px; z-index: 60;
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 700; color: #cbd5e1;
+      text-decoration: none; padding: 8px 14px; border-radius: 999px; background: rgba(11,12,18,0.86); border: 1px solid var(--border);
+    }
+    .back-link.hidden { display: none; }
+
+    .hud {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 20; pointer-events: none;
+      padding: 12px 16px; display: flex; justify-content: space-between; align-items: flex-start; opacity: 0;
+    }
+    .hud.active { opacity: 1; }
+    .glass {
+      background: rgba(11,12,18,0.78); border: 1px solid var(--border); backdrop-filter: blur(12px);
+      border-radius: 14px; padding: 8px 14px; display: flex; gap: 14px;
+    }
+    .lbl { display: block; font-family: "JetBrains Mono", monospace; font-size: 0.56rem; color: var(--muted); text-transform: uppercase; }
+    .val { font-family: "Syne", sans-serif; font-size: 1.25rem; font-weight: 800; }
+    .ibtn {
+      pointer-events: auto; height: 36px; padding: 0 12px; border-radius: 10px;
+      background: rgba(11,12,18,0.85); border: 1px solid var(--border); color: #fff;
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+
+    .touch-bar {
+      position: fixed; bottom: 16px; left: 16px; right: 16px; z-index: 25;
+      display: none; justify-content: space-between; gap: 12px; pointer-events: none;
+    }
+    .touch-bar.active { display: flex; }
+    .tpad {
+      pointer-events: auto; flex: 1; max-width: 180px; padding: 16px 10px; border-radius: 16px;
+      border: 1.5px solid rgba(255,255,255,0.2); background: rgba(11,12,18,0.72); color: #fff;
+      font-family: "Syne", sans-serif; font-size: 0.82rem; font-weight: 800; backdrop-filter: blur(8px); cursor: pointer;
+    }
+    .tpad.gold { border-color: rgba(245,158,11,0.55); color: #fde68a; }
+
+    .overlay {
+      position: fixed; inset: 0; z-index: 40; display: none; align-items: center; justify-content: center;
+      padding: 18px; background: rgba(5,5,8,0.88); backdrop-filter: blur(10px);
+    }
+    .overlay.show { display: flex; }
+    .modal {
+      width: 100%; max-width: 450px; background: var(--panel); border: 1px solid var(--border);
+      border-top: 1px solid rgba(239,68,68,0.5); border-radius: 22px; padding: 26px 22px; text-align: center;
+    }
+    .title {
+      font-family: "Syne", sans-serif; font-size: 2.2rem; font-weight: 800;
+      background: linear-gradient(180deg, #fff 20%, #fca5a5 75%, #dc2626 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px;
+    }
+    .btn-main {
+      width: 100%; padding: 14px; border-radius: 999px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #b91c1c, #ef4444); color: #fff;
+      font-family: "Syne", sans-serif; font-weight: 800; letter-spacing: 0.12em; margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="orbCanvas"></canvas>
+  <a href="games.html" class="back-link" id="backLink">← GAMES</a>
+
+  <div class="hud" id="hud">
+    <div class="glass">
+      <div><span class="lbl">Score</span><span class="val" id="hudScore">0</span></div>
+      <div><span class="lbl">Time</span><span class="val" style="color:#fde68a;" id="hudTime">0.0s</span></div>
+      <div><span class="lbl">Ring</span><span class="val" style="color:#ef4444;" id="hudRing">INNER</span></div>
+    </div>
+    <button class="ibtn" id="muteBtn" type="button">♪</button>
+  </div>
+
+  <div class="touch-bar" id="touchBar">
+    <button class="tpad" id="revBtn" type="button">↺ REVERSE [SPACE]</button>
+    <button class="tpad gold" id="ringBtn" type="button">◎ SNAP RING [SHIFT]</button>
+  </div>
+
+  <!-- Title Overlay -->
+  <div class="overlay show" id="titleOverlay">
+    <div class="modal">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.66rem;color:#fca5a5;margin-bottom:8px;">08 // HYPNOTIC ORBITAL BULLET-HELL</div>
+      <h1 class="title">CRIMSON ORBIT</h1>
+      <p style="font-size:0.84rem;color:#94a3b8;line-height:1.55;">
+        Orbit the pulsing Blood Core. Press <strong>SPACE / Left-Click</strong> to reverse orbit direction and <strong>SHIFT / Right-Click</strong> to snap between Inner &amp; Outer rings while your auto-cannons shred incoming shards!
+      </p>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:#fde68a;margin-top:12px;">
+        BEST SCORE: <strong id="startBest">0</strong>
+      </div>
+      <button class="btn-main" id="startBtn" type="button">ENTER ORBIT</button>
+    </div>
+  </div>
+
+  <!-- Game Over Overlay -->
+  <div class="overlay" id="overOverlay">
+    <div class="modal">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:#ef4444;margin-bottom:6px;">ORBIT SHATTERED</div>
+      <h2 class="title">SIGNAL LOST</h2>
+      <p style="font-size:0.86rem;color:#cbd5e1;margin-top:8px;">
+        Survived <strong id="overTime">0.0s</strong> • Score: <strong id="overScore" style="color:#fde68a;">0</strong>
+      </p>
+      <button class="btn-main" id="retryBtn" type="button">RETRY ORBIT [SPACE]</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+      const STORAGE_KEY = "crimson_orbit_best_v1";
+      let bestScore = 0;
+      try { bestScore = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10) || 0; } catch (_e) {}
+      const canvas = document.getElementById("orbCanvas");
+      const ctx = canvas.getContext("2d");
+      const $ = (id) => document.getElementById(id);
+
+      let audioCtx = null, muted = false;
+      function unlock() { try { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === "suspended") audioCtx.resume(); } catch (_e) {} }
+      function tone(f, d = 0.08, type = "triangle") {
+        if (muted || !audioCtx) return;
+        try {
+          const t = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.5, t + d);
+          g.gain.setValueAtTime(0.11, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+          o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + d + 0.01);
+        } catch (_e) {}
+      }
+
+      let W = 800, H = 600, DPR = 1, R_IN = 82, R_OUT = 148;
+      function resize() {
+        W = window.innerWidth; H = window.innerHeight;
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(W * DPR); canvas.height = Math.floor(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        const m = Math.min(W, H);
+        R_IN = Math.max(58, m * 0.14);
+        R_OUT = Math.max(108, m * 0.26);
+      }
+
+      let state = "title", score = 0, elapsed = 0, worldRot = 0;
+      let pAngle = 0, pDir = 1, pOuter = false, pRadius = 82, invuln = 0;
+      let walls = [], shards = [], bolts = [], particles = [];
+      let wallTimer = 0.8, shardTimer = 0.5, boltTimer = 0.18;
+
+      function setMode(m) {
+        state = m;
+        $("titleOverlay").classList.toggle("show", m === "title");
+        $("overOverlay").classList.toggle("show", m === "over");
+        $("hud").classList.toggle("active", m === "play");
+        $("touchBar").classList.toggle("active", m === "play");
+        $("backLink").classList.toggle("hidden", m === "play");
+      }
+
+      function startGame() {
+        unlock();
+        score = 0; elapsed = 0; worldRot = 0;
+        pAngle = 0; pDir = 1; pOuter = false; pRadius = R_IN; invuln = 0.6;
+        walls = []; shards = []; bolts = []; particles = [];
+        wallTimer = 0.9; shardTimer = 0.6;
+        setMode("play");
+      }
+
+      function reverseOrbit() {
+        if (state === "over") { startGame(); return; }
+        if (state !== "play") return;
+        unlock();
+        pDir = -pDir;
+        tone(520, 0.06, "triangle");
+      }
+
+      function snapRing() {
+        if (state !== "play") return;
+        unlock();
+        pOuter = !pOuter;
+        invuln = Math.max(invuln, 0.16);
+        $("hudRing").textContent = pOuter ? "OUTER" : "INNER";
+        tone(pOuter ? 740 : 420, 0.08, "sine");
+      }
+
+      function endGame() {
+        tone(110, 0.35, "sawtooth");
+        const finalScore = Math.floor(score);
+        if (finalScore > bestScore) {
+          bestScore = finalScore;
+          try { localStorage.setItem(STORAGE_KEY, String(bestScore)); } catch (_e) {}
+        }
+        $("overTime").textContent = `${elapsed.toFixed(1)}s`;
+        $("overScore").textContent = finalScore.toLocaleString();
+        $("startBest").textContent = bestScore.toLocaleString();
+        setMode("over");
+      }
+
+      function angleDiff(a, b) {
+        let d = (a - b) % (Math.PI * 2);
+        if (d > Math.PI) d -= Math.PI * 2;
+        if (d < -Math.PI) d += Math.PI * 2;
+        return Math.abs(d);
+      }
+
+      function update(dt) {
+        worldRot += dt * (0.45 + elapsed * 0.012);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+        if (state !== "play") return;
+
+        elapsed += dt;
+        score += dt * 45;
+        invuln = Math.max(0, invuln - dt);
+
+        const orbSpd = (2.65 + Math.min(1.6, elapsed * 0.025)) * (pOuter ? 0.85 : 1.05);
+        pAngle = (pAngle + pDir * orbSpd * dt) % (Math.PI * 2);
+        const targetR = pOuter ? R_OUT : R_IN;
+        pRadius += (targetR - pRadius) * Math.min(1, dt * 18);
+
+        // Auto-fire orbital cannons outward
+        boltTimer -= dt;
+        if (boltTimer <= 0) {
+          boltTimer = 0.22;
+          bolts.push({ angle: pAngle, r: pRadius + 10 });
+        }
+
+        // Spawn collapsing hex-arc walls
+        wallTimer -= dt;
+        if (wallTimer <= 0) {
+          wallTimer = Math.max(0.75, 1.55 - elapsed * 0.012);
+          const gapStart = Math.random() * Math.PI * 2;
+          const gapSize = Math.max(1.1, 1.55 - elapsed * 0.006);
+          walls.push({ r: Math.max(W, H) * 0.62, gapStart, gapSize, spd: 140 + elapsed * 2.4 });
+        }
+
+        // Spawn targetable crimson shards
+        shardTimer -= dt;
+        if (shardTimer <= 0) {
+          shardTimer = Math.max(0.45, 1.0 - elapsed * 0.008);
+          shards.push({ angle: Math.random() * Math.PI * 2, r: Math.max(W, H) * 0.58, spd: 105 + elapsed * 1.8 });
+        }
+
+        // Update bolts
+        for (let i = bolts.length - 1; i >= 0; i--) {
+          const b = bolts[i]; b.r += 480 * dt;
+          let hit = false;
+          for (let j = shards.length - 1; j >= 0; j--) {
+            const s = shards[j];
+            if (Math.abs(b.r - s.r) < 18 && angleDiff(b.angle, s.angle) < 0.24) {
+              score += 120;
+              tone(820, 0.06, "triangle");
+              const sx = W / 2 + Math.cos(s.angle + worldRot) * s.r;
+              const sy = H / 2 + Math.sin(s.angle + worldRot) * s.r;
+              for (let k = 0; k < 8; k++) {
+                const a = Math.random() * Math.PI * 2;
+                particles.push({ x: sx, y: sy, vx: Math.cos(a) * 140, vy: Math.sin(a) * 140, life: 0.3, col: "#fde68a" });
+              }
+              shards.splice(j, 1); hit = true; break;
+            }
+          }
+          if (hit || b.r > Math.max(W, H) * 0.65) bolts.splice(i, 1);
+        }
+
+        // Update walls & check player collision
+        for (let i = walls.length - 1; i >= 0; i--) {
+          const w = walls[i]; w.r -= w.spd * dt;
+          if (invuln <= 0 && Math.abs(w.r - pRadius) < 11) {
+            // Check if player angle is outside the safe gap
+            let rel = (pAngle - w.gapStart) % (Math.PI * 2);
+            if (rel < 0) rel += Math.PI * 2;
+            if (rel > w.gapSize) { endGame(); return; }
+          }
+          if (w.r < 26) walls.splice(i, 1);
+        }
+
+        // Update shards
+        for (let i = shards.length - 1; i >= 0; i--) {
+          const s = shards[i]; s.r -= s.spd * dt;
+          if (invuln <= 0 && Math.abs(s.r - pRadius) < 14 && angleDiff(s.angle, pAngle) < 0.18) {
+            endGame(); return;
+          }
+          if (s.r < 26) shards.splice(i, 1);
+        }
+
+        $("hudScore").textContent = Math.floor(score).toLocaleString();
+        $("hudTime").textContent = `${elapsed.toFixed(1)}s`;
+      }
+
+      function render() {
+        ctx.fillStyle = "#050508";
+        ctx.fillRect(0, 0, W, H);
+        const cx = W / 2, cy = H / 2;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(worldRot);
+
+        // Background hex radial spokes
+        ctx.strokeStyle = "rgba(255,255,255,0.04)";
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * Math.max(W, H), Math.sin(a) * Math.max(W, H)); ctx.stroke();
+        }
+
+        // Inner & Outer Orbit Tracks
+        [R_IN, R_OUT].forEach((r, idx) => {
+          ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.strokeStyle = (idx === 1) === pOuter ? "rgba(239,68,68,0.45)" : "rgba(255,255,255,0.12)";
+          ctx.lineWidth = 1.6; ctx.stroke();
+        });
+
+        // Pulsing Blood Core
+        const coreR = 24 + Math.sin(performance.now() * 0.008) * 3;
+        ctx.beginPath(); ctx.arc(0, 0, coreR, 0, Math.PI * 2);
+        ctx.fillStyle = "#dc2626"; ctx.shadowColor = "#ef4444"; ctx.shadowBlur = 24; ctx.fill(); ctx.shadowBlur = 0;
+
+        // Collapsing Arc Walls
+        ctx.lineWidth = 10; ctx.lineCap = "round";
+        for (const w of walls) {
+          ctx.beginPath();
+          ctx.arc(0, 0, w.r, w.gapStart + w.gapSize, w.gapStart + Math.PI * 2);
+          ctx.strokeStyle = "#ef4444";
+          ctx.stroke();
+        }
+
+        // Shards
+        for (const s of shards) {
+          ctx.save(); ctx.rotate(s.angle); ctx.translate(s.r, 0);
+          ctx.fillStyle = "#f59e0b";
+          ctx.beginPath(); ctx.moveTo(-9, 0); ctx.lineTo(7, 7); ctx.lineTo(7, -7); ctx.closePath(); ctx.fill();
+          ctx.restore();
+        }
+
+        // Bolts
+        ctx.fillStyle = "#38bdf8";
+        for (const b of bolts) {
+          ctx.save(); ctx.rotate(b.angle); ctx.fillRect(b.r - 4, -2, 10, 4); ctx.restore();
+        }
+
+        // Player Orbital Craft
+        ctx.save(); ctx.rotate(pAngle); ctx.translate(pRadius, 0);
+        ctx.fillStyle = invuln > 0 ? "#fde68a" : "#ffffff";
+        ctx.shadowColor = "#ef4444"; ctx.shadowBlur = 14;
+        ctx.beginPath(); ctx.arc(0, 0, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        ctx.restore();
+
+        // Screen-space particles
+        for (const p of particles) { ctx.fillStyle = p.col; ctx.fillRect(p.x - 2, p.y - 2, 4, 4); }
+      }
+
+      window.addEventListener("keydown", (e) => {
+        if (e.repeat) return;
+        if (e.code === "Space") { e.preventDefault(); reverseOrbit(); }
+        else if (e.code === "ShiftLeft" || e.code === "ShiftRight" || e.code === "KeyW" || e.code === "ArrowUp") snapRing();
+      });
+      canvas.addEventListener("mousedown", (e) => { if (state === "play") { if (e.button === 2) snapRing(); else reverseOrbit(); } });
+      window.addEventListener("contextmenu", (e) => e.preventDefault());
+
+      $("revBtn").addEventListener("touchstart", (e) => { e.preventDefault(); reverseOrbit(); }, { passive: false });
+      $("revBtn").addEventListener("mousedown", (e) => { e.preventDefault(); reverseOrbit(); });
+      $("ringBtn").addEventListener("touchstart", (e) => { e.preventDefault(); snapRing(); }, { passive: false });
+      $("ringBtn").addEventListener("mousedown", (e) => { e.preventDefault(); snapRing(); });
+      $("muteBtn").addEventListener("click", () => { unlock(); muted = !muted; $("muteBtn").textContent = muted ? "×" : "♪"; });
+      $("startBtn").addEventListener("click", startGame);
+      $("retryBtn").addEventListener("click", startGame);
+      window.addEventListener("resize", resize);
+
+      let lastTs = 0;
+      function loop(ts) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+        lastTs = ts;
+        update(dt);
+        render();
+        requestAnimationFrame(loop);
+      }
+      window.onload = function () {
+        resize();
+        $("startBest").textContent = bestScore.toLocaleString();
+        lastTs = performance.now();
+        requestAnimationFrame(loop);
+      };
+    })();
+  </script>
+</body>
+</html>

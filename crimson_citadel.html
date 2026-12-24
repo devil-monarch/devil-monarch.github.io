@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CRIMSON CITADEL // Tactical Obsidian Tower Defense</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Cpolygon points='32,10 52,24 46,52 18,52 12,24' fill='none' stroke='%23ef4444' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050508; --panel: rgba(11, 12, 18, 0.92); --border: rgba(255,255,255,0.12);
+      --red: #dc2626; --red-b: #ef4444; --gold: #f59e0b; --cyan: #38bdf8; --text: #f4f4f6; --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Inter", sans-serif; }
+    .app { display: flex; flex-direction: column; height: 100vh; width: 100vw; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 14px; background: rgba(11,12,18,0.92); border-bottom: 1px solid var(--border); z-index: 20;
+    }
+    .back-link {
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 700; color: #cbd5e1;
+      text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.04);
+    }
+    .back-link:hover { border-color: var(--red-b); color: #fff; }
+    .stats-row { display: flex; gap: 12px; align-items: center; font-family: "JetBrains Mono", monospace; font-size: 0.76rem; }
+    .pill { padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+    .top-actions { display: flex; gap: 6px; }
+    .btn-sm {
+      padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border); background: rgba(255,255,255,0.06);
+      color: #fff; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-sm.primary { background: linear-gradient(135deg, #b91c1c, #ef4444); border-color: transparent; }
+    .btn-sm.on { border-color: #f59e0b; color: #fde68a; background: rgba(245,158,11,0.18); }
+
+    .stage-wrap { flex: 1; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 8px; }
+    #tdCanvas { max-width: 100%; max-height: 100%; border-radius: 16px; border: 1px solid var(--border); cursor: crosshair; touch-action: none; }
+
+    .dock {
+      padding: 10px 12px; background: rgba(11,12,18,0.95); border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; z-index: 20;
+    }
+    .spire-btn {
+      padding: 8px 12px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.04);
+      color: #e2e8f0; cursor: pointer; text-align: left; font-family: "JetBrains Mono", monospace; min-width: 118px;
+      transition: all 0.16s ease;
+    }
+    .spire-btn strong { display: block; font-size: 0.72rem; color: #fff; }
+    .spire-btn small { font-size: 0.62rem; color: var(--muted); }
+    .spire-btn.active { border-color: var(--red-b); background: rgba(220,38,38,0.2); box-shadow: 0 0 16px rgba(220,38,38,0.28); }
+
+    .overlay {
+      position: fixed; inset: 0; z-index: 40; display: none; align-items: center; justify-content: center;
+      padding: 18px; background: rgba(5, 5, 8, 0.88); backdrop-filter: blur(10px);
+    }
+    .overlay.show { display: flex; }
+    .modal {
+      width: 100%; max-width: 440px; background: var(--panel); border: 1px solid var(--border);
+      border-top: 1px solid rgba(239,68,68,0.5); border-radius: 22px; padding: 24px; text-align: center;
+    }
+    .title {
+      font-family: "Syne", sans-serif; font-size: 2.1rem; font-weight: 800;
+      background: linear-gradient(180deg, #fff 20%, #fca5a5 80%, #dc2626 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px;
+    }
+    .btn-main {
+      width: 100%; padding: 13px; border-radius: 999px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #b91c1c, #ef4444); color: #fff;
+      font-family: "Syne", sans-serif; font-weight: 800; letter-spacing: 0.12em; margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a href="games.html" class="back-link">← GAMES</a>
+      <div class="stats-row">
+        <span class="pill" style="color:#fca5a5;">♥ <strong id="hpEl">20</strong></span>
+        <span class="pill" style="color:#fde68a;">◆ <strong id="goldEl">140</strong>g</span>
+        <span class="pill">WAVE <strong id="waveEl">1</strong></span>
+        <span class="pill">SCORE <strong id="scoreEl">0</strong></span>
+      </div>
+      <div class="top-actions">
+        <button class="btn-sm primary" id="sendWaveBtn" type="button">▶ SEND WAVE</button>
+        <button class="btn-sm" id="speedBtn" type="button">1x</button>
+        <button class="btn-sm" id="muteBtn" type="button">♪</button>
+      </div>
+    </header>
+
+    <div class="stage-wrap">
+      <canvas id="tdCanvas" width="840" height="480"></canvas>
+    </div>
+
+    <div class="dock" id="spireDock">
+      <button class="spire-btn active" data-spire="rail" type="button"><strong>🔴 RAILGUN</strong><small>50g • Fast Laser</small></button>
+      <button class="spire-btn" data-spire="frost" type="button"><strong>❄️ FROST PRISM</strong><small>70g • Slow Aura</small></button>
+      <button class="spire-btn" data-spire="tesla" type="button"><strong>⚡ TESLA ARC</strong><small>95g • Chain x3</small></button>
+      <button class="spire-btn" data-spire="nova" type="button"><strong>💥 NOVA MORTAR</strong><small>120g • AoE Blast</small></button>
+      <button class="btn-sm" id="upgradeHintBtn" type="button" style="display:none;">⬆ UPGRADE</button>
+    </div>
+  </div>
+
+  <!-- Start Overlay -->
+  <div class="overlay show" id="startOverlay">
+    <div class="modal">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.66rem;color:#fca5a5;margin-bottom:8px;">05 // TACTICAL OBSIDIAN TOWER DEFENSE</div>
+      <h1 class="title">CRIMSON CITADEL</h1>
+      <p style="font-size:0.84rem;color:#94a3b8;line-height:1.55;">
+        Place neon defense spires on dark obsidian tiles to stop geometric waves from breaching the Crimson Core. Tap any placed spire to upgrade its damage &amp; range!
+      </p>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:#fde68a;margin-top:12px;">
+        BEST SCORE: <strong id="startBest">0</strong>
+      </div>
+      <button class="btn-main" id="startBtn" type="button">DEFEND CITADEL</button>
+    </div>
+  </div>
+
+  <!-- Game Over Overlay -->
+  <div class="overlay" id="overOverlay">
+    <div class="modal">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:#ef4444;margin-bottom:6px;">CORE BREACHED</div>
+      <h2 class="title">CITADEL FALLEN</h2>
+      <p style="font-size:0.86rem;color:#cbd5e1;margin-top:8px;">
+        Reached Wave <strong id="overWave">1</strong> • Score: <strong id="overScore" style="color:#fde68a;">0</strong>
+      </p>
+      <button class="btn-main" id="retryBtn" type="button">REBUILD DEFENSE</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+      const STORAGE_KEY = "crimson_citadel_best_v1";
+      let bestScore = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10) || 0;
+      const canvas = document.getElementById("tdCanvas");
+      const ctx = canvas.getContext("2d");
+      const $ = (id) => document.getElementById(id);
+
+      const COLS = 14, ROWS = 8, TILE = 60;
+      const WAYPOINTS = [
+        [0, 1], [3, 1], [3, 6], [7, 6], [7, 2], [11, 2], [11, 5], [13, 5]
+      ];
+
+      // Build set of path cells so towers cannot be placed on the road
+      const pathCells = new Set();
+      for (let i = 0; i < WAYPOINTS.length - 1; i++) {
+        let [x1, y1] = WAYPOINTS[i], [x2, y2] = WAYPOINTS[i + 1];
+        const dx = Math.sign(x2 - x1), dy = Math.sign(y2 - y1);
+        while (x1 !== x2 || y1 !== y2) {
+          pathCells.add(`${x1},${y1}`);
+          x1 += dx; y1 += dy;
+        }
+        pathCells.add(`${x2},${y2}`);
+      }
+
+      const SPIRE_DEFS = {
+        rail:  { name: "Railgun", cost: 50, range: 165, dmg: 20, rate: 0.48, color: "#ef4444" },
+        frost: { name: "Frost",   cost: 70, range: 145, dmg: 9,  rate: 0.72, color: "#38bdf8", slow: 0.48 },
+        tesla: { name: "Tesla",   cost: 95, range: 155, dmg: 17, rate: 0.85, color: "#f59e0b", chain: 3 },
+        nova:  { name: "Nova",    cost: 120, range: 195, dmg: 38, rate: 1.45, color: "#f43f5e", splash: 72 }
+      };
+
+      let audioCtx = null, muted = false;
+      function unlockAudio() {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+        } catch (_e) {}
+      }
+      function playZap(freq = 440, dur = 0.08, type = "triangle") {
+        if (muted || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.45, now + dur);
+        g.gain.setValueAtTime(0.08, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(g); g.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + dur + 0.01);
+      }
+
+      let state = "start", hp = 20, gold = 140, wave = 0, score = 0, speedMult = 1;
+      let selectedType = "rail", selectedTower = null;
+      let towers = [], enemies = [], beams = [], particles = [], spawnQueue = [], spawnTimer = 0;
+
+      function syncHud() {
+        $("hpEl").textContent = hp;
+        $("goldEl").textContent = gold;
+        $("waveEl").textContent = Math.max(1, wave);
+        $("scoreEl").textContent = score.toLocaleString();
+        const upg = $("upgradeHintBtn");
+        if (selectedTower) {
+          const cost = Math.round(SPIRE_DEFS[selectedTower.type].cost * (0.75 * selectedTower.lvl));
+          upg.style.display = "inline-block";
+          upg.textContent = `⬆ LVL ${selectedTower.lvl + 1} (${cost}g)`;
+        } else {
+          upg.style.display = "none";
+        }
+      }
+
+      function startNextWave() {
+        if (state !== "play") return;
+        unlockAudio();
+        wave++;
+        const count = 6 + wave * 3;
+        const isBossWave = wave % 5 === 0;
+        for (let i = 0; i < count; i++) {
+          const r = Math.random();
+          let kind = "scout";
+          if (wave >= 2 && r > 0.68) kind = "fast";
+          if (wave >= 3 && r > 0.82) kind = "armor";
+          spawnQueue.push(kind);
+        }
+        if (isBossWave) spawnQueue.push("boss");
+        playZap(640, 0.18, "sine");
+        syncHud();
+      }
+
+      function spawnEnemy(kind) {
+        const scale = 1 + (wave - 1) * 0.24;
+        const base = kind === "boss"
+          ? { hp: 360 * scale, spd: 46, r: 19, gold: 55, pts: 400, color: "#fde68a" }
+          : kind === "armor"
+          ? { hp: 130 * scale, spd: 54, r: 15, gold: 20, pts: 140, color: "#f97316" }
+          : kind === "fast"
+          ? { hp: 52 * scale, spd: 112, r: 11, gold: 14, pts: 100, color: "#38bdf8" }
+          : { hp: 72 * scale, spd: 76, r: 12, gold: 12, pts: 80, color: "#ef4444" };
+        enemies.push({
+          ...base, maxHp: base.hp, wpIdx: 0, slowTimer: 0,
+          x: WAYPOINTS[0][0] * TILE + TILE / 2,
+          y: WAYPOINTS[0][1] * TILE + TILE / 2
+        });
+      }
+
+      function burst(x, y, color, n = 10) {
+        for (let i = 0; i < n; i++) {
+          const a = Math.random() * Math.PI * 2, s = 40 + Math.random() * 140;
+          particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 0.35, color });
+        }
+      }
+
+      function resetGame() {
+        hp = 20; gold = 140; wave = 0; score = 0; speedMult = 1;
+        towers = []; enemies = []; beams = []; particles = []; spawnQueue = []; selectedTower = null;
+        $("speedBtn").textContent = "1x";
+        $("speedBtn").classList.remove("on");
+        $("startOverlay").classList.remove("show");
+        $("overOverlay").classList.remove("show");
+        state = "play";
+        startNextWave();
+      }
+
+      function update(rawDt) {
+        if (state !== "play") return;
+        const dt = rawDt * speedMult;
+
+        if (spawnQueue.length > 0) {
+          spawnTimer -= dt;
+          if (spawnTimer <= 0) {
+            spawnEnemy(spawnQueue.shift());
+            spawnTimer = Math.max(0.28, 0.78 - wave * 0.03);
+          }
+        }
+
+        // Move enemies along waypoints
+        for (let i = enemies.length - 1; i >= 0; i--) {
+          const e = enemies[i];
+          e.slowTimer = Math.max(0, e.slowTimer - dt);
+          const curSpd = e.slowTimer > 0 ? e.spd * 0.5 : e.spd;
+          const target = WAYPOINTS[e.wpIdx + 1];
+          if (!target) {
+            enemies.splice(i, 1);
+            hp = Math.max(0, hp - (e.r >= 18 ? 4 : 1));
+            playZap(130, 0.2, "sawtooth");
+            syncHud();
+            if (hp <= 0) {
+              state = "over";
+              if (score > bestScore) { bestScore = score; localStorage.setItem(STORAGE_KEY, String(bestScore)); }
+              $("overWave").textContent = wave;
+              $("overScore").textContent = score.toLocaleString();
+              $("startBest").textContent = bestScore.toLocaleString();
+              $("overOverlay").classList.add("show");
+              return;
+            }
+            continue;
+          }
+          const tx = target[0] * TILE + TILE / 2, ty = target[1] * TILE + TILE / 2;
+          const dx = tx - e.x, dy = ty - e.y, d = Math.hypot(dx, dy);
+          if (d <= curSpd * dt) { e.x = tx; e.y = ty; e.wpIdx++; }
+          else { e.x += (dx / d) * curSpd * dt; e.y += (dy / d) * curSpd * dt; }
+        }
+
+        // Towers acquire & fire
+        for (const t of towers) {
+          t.cd = Math.max(0, t.cd - dt);
+          if (t.cd > 0) continue;
+          const def = SPIRE_DEFS[t.type];
+          const range = def.range + (t.lvl - 1) * 20;
+          const dmg = def.dmg * (1 + (t.lvl - 1) * 0.55);
+
+          let best = null, bestProg = -1;
+          for (const e of enemies) {
+            if (Math.hypot(e.x - t.x, e.y - t.y) <= range && e.wpIdx >= bestProg) {
+              bestProg = e.wpIdx; best = e;
+            }
+          }
+          if (!best) continue;
+          t.cd = def.rate / (1 + (t.lvl - 1) * 0.14);
+
+          if (t.type === "nova") {
+            beams.push({ x1: t.x, y1: t.y, x2: best.x, y2: best.y, color: def.color, life: 0.18, r: def.splash });
+            for (const e of enemies) {
+              if (Math.hypot(e.x - best.x, e.y - best.y) <= def.splash) e.hp -= dmg;
+            }
+            playZap(190, 0.14, "sawtooth");
+          } else if (t.type === "tesla") {
+            let cur = best, hitSet = new Set([best]);
+            beams.push({ x1: t.x, y1: t.y, x2: cur.x, y2: cur.y, color: def.color, life: 0.14 });
+            cur.hp -= dmg;
+            for (let c = 1; c < def.chain; c++) {
+              let nxt = enemies.find((e) => !hitSet.has(e) && Math.hypot(e.x - cur.x, e.y - cur.y) < 120);
+              if (!nxt) break;
+              hitSet.add(nxt);
+              beams.push({ x1: cur.x, y1: cur.y, x2: nxt.x, y2: nxt.y, color: def.color, life: 0.14 });
+              nxt.hp -= dmg * 0.8;
+              cur = nxt;
+            }
+            playZap(720, 0.08, "square");
+          } else {
+            beams.push({ x1: t.x, y1: t.y, x2: best.x, y2: best.y, color: def.color, life: 0.1 });
+            best.hp -= dmg;
+            if (def.slow) best.slowTimer = 1.6;
+            playZap(t.type === "frost" ? 560 : 420, 0.06, "triangle");
+          }
+        }
+
+        // Remove defeated enemies
+        for (let i = enemies.length - 1; i >= 0; i--) {
+          const e = enemies[i];
+          if (e.hp <= 0) {
+            gold += e.gold; score += e.pts;
+            burst(e.x, e.y, e.color, 12);
+            enemies.splice(i, 1);
+            syncHud();
+          }
+        }
+
+        for (let i = beams.length - 1; i >= 0; i--) { beams[i].life -= dt; if (beams[i].life <= 0) beams.splice(i, 1); }
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+      }
+
+      function render() {
+        ctx.fillStyle = "#06070c";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Obsidian Grid
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const isRoad = pathCells.has(`${c},${r}`);
+            ctx.fillStyle = isRoad ? "#14121b" : "#0b0c12";
+            ctx.fillRect(c * TILE + 2, r * TILE + 2, TILE - 4, TILE - 4);
+            ctx.strokeStyle = isRoad ? "rgba(220,38,38,0.22)" : "rgba(255,255,255,0.05)";
+            ctx.strokeRect(c * TILE + 2, r * TILE + 2, TILE - 4, TILE - 4);
+          }
+        }
+
+        // Glowing Conduit Center Line
+        ctx.strokeStyle = "rgba(239, 68, 68, 0.35)";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        WAYPOINTS.forEach(([c, r], idx) => {
+          const x = c * TILE + TILE / 2, y = r * TILE + TILE / 2;
+          if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // Citadel Core at End Waypoint
+        const endWp = WAYPOINTS[WAYPOINTS.length - 1];
+        ctx.fillStyle = "#dc2626";
+        ctx.beginPath();
+        ctx.arc(endWp[0] * TILE + TILE / 2, endWp[1] * TILE + TILE / 2, 20, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Towers
+        for (const t of towers) {
+          const def = SPIRE_DEFS[t.type];
+          if (selectedTower === t) {
+            ctx.beginPath();
+            ctx.arc(t.x, t.y, def.range + (t.lvl - 1) * 20, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(239, 68, 68, 0.09)";
+            ctx.fill();
+            ctx.strokeStyle = "rgba(239, 68, 68, 0.5)";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          }
+          ctx.fillStyle = "#161824";
+          ctx.strokeStyle = def.color;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(t.x, t.y, 18, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+
+          ctx.fillStyle = "#fff";
+          ctx.font = "700 11px 'JetBrains Mono', monospace";
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(`L${t.lvl}`, t.x, t.y);
+        }
+
+        // Enemies
+        for (const e of enemies) {
+          ctx.fillStyle = e.slowTimer > 0 ? "#38bdf8" : e.color;
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+          ctx.fill();
+          const bw = e.r * 2.2;
+          ctx.fillStyle = "rgba(0,0,0,0.6)";
+          ctx.fillRect(e.x - bw / 2, e.y - e.r - 8, bw, 4);
+          ctx.fillStyle = "#10b981";
+          ctx.fillRect(e.x - bw / 2, e.y - e.r - 8, bw * Math.max(0, e.hp / e.maxHp), 4);
+        }
+
+        // Beams & AoE rings
+        for (const b of beams) {
+          ctx.strokeStyle = b.color;
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(b.x1, b.y1); ctx.lineTo(b.x2, b.y2); ctx.stroke();
+          if (b.r) {
+            ctx.beginPath(); ctx.arc(b.x2, b.y2, b.r * (1 - b.life * 3), 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(244,63,94,0.6)"; ctx.stroke();
+          }
+        }
+        for (const p of particles) {
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x - 2, p.y - 2, 4, 4);
+        }
+      }
+
+      function handleBoardTap(clientX, clientY) {
+        if (state !== "play") return;
+        unlockAudio();
+        const rect = canvas.getBoundingClientRect();
+        const c = Math.floor(((clientX - rect.left) / rect.width) * COLS);
+        const r = Math.floor(((clientY - rect.top) / rect.height) * ROWS);
+        if (c < 0 || c >= COLS || r < 0 || r >= ROWS) return;
+
+        const existing = towers.find((t) => t.c === c && t.r === r);
+        if (existing) {
+          selectedTower = selectedTower === existing ? null : existing;
+          syncHud();
+          return;
+        }
+        selectedTower = null;
+        if (pathCells.has(`${c},${r}`)) { syncHud(); return; }
+        const def = SPIRE_DEFS[selectedType];
+        if (gold < def.cost) { syncHud(); return; }
+        gold -= def.cost;
+        towers.push({ c, r, x: c * TILE + TILE / 2, y: r * TILE + TILE / 2, type: selectedType, lvl: 1, cd: 0 });
+        playZap(520, 0.1, "sine");
+        syncHud();
+      }
+
+      canvas.addEventListener("mousedown", (e) => handleBoardTap(e.clientX, e.clientY));
+      canvas.addEventListener("touchstart", (e) => {
+        if (e.touches.length) { e.preventDefault(); handleBoardTap(e.touches[0].clientX, e.touches[0].clientY); }
+      }, { passive: false });
+
+      document.querySelectorAll(".spire-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedType = btn.getAttribute("data-spire");
+          selectedTower = null;
+          document.querySelectorAll(".spire-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          syncHud();
+        });
+      });
+
+      $("upgradeHintBtn").addEventListener("click", () => {
+        if (!selectedTower) return;
+        const cost = Math.round(SPIRE_DEFS[selectedTower.type].cost * (0.75 * selectedTower.lvl));
+        if (gold >= cost) {
+          gold -= cost; selectedTower.lvl++;
+          playZap(880, 0.14, "triangle");
+          syncHud();
+        }
+      });
+
+      $("sendWaveBtn").addEventListener("click", startNextWave);
+      $("speedBtn").addEventListener("click", () => {
+        speedMult = speedMult === 1 ? 2 : 1;
+        $("speedBtn").textContent = `${speedMult}x`;
+        $("speedBtn").classList.toggle("on", speedMult === 2);
+      });
+      $("muteBtn").addEventListener("click", () => { unlockAudio(); muted = !muted; $("muteBtn").textContent = muted ? "×" : "♪"; });
+      $("startBtn").addEventListener("click", resetGame);
+      $("retryBtn").addEventListener("click", resetGame);
+
+      let lastTs = 0;
+      function loop(ts) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+        lastTs = ts;
+        update(dt);
+        render();
+        requestAnimationFrame(loop);
+      }
+
+      window.onload = function () {
+        $("startBest").textContent = bestScore.toLocaleString();
+        lastTs = performance.now();
+        requestAnimationFrame(loop);
+      };
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CRIMSON DECK // Tactical Obsidian Card Battler</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Crect x='16' y='10' width='32' height='44' rx='6' fill='none' stroke='%23ef4444' stroke-width='4'/%3E%3Cpolygon points='32,20 40,32 32,44 24,32' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #050508; --panel: #0b0c12; --border: rgba(255,255,255,0.12); --red: #dc2626; --red-b: #ef4444; --gold: #f59e0b; --text: #f4f4f6; --muted: #94a3b8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    html, body { width: 100%; height: 100%; background: var(--bg); color: var(--text); font-family: "Inter", sans-serif; overflow-x: hidden; }
+    .shell { min-height: 100vh; max-width: 920px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 700; color: #cbd5e1;
+      text-decoration: none; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.04);
+    }
+    .pill { font-family: "JetBrains Mono", monospace; font-size: 0.74rem; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+
+    /* Visual Battle Arena */
+    .arena {
+      border-radius: 22px; background: radial-gradient(circle at 50% 25%, rgba(220,38,38,0.18), #08090f 70%);
+      border: 1px solid var(--border); padding: 20px 18px; display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center;
+    }
+    .fighter { display: flex; flex-direction: column; gap: 8px; }
+    .fighter.enemy { text-align: right; align-items: flex-end; }
+    .f-name { font-family: "Syne", sans-serif; font-size: clamp(1rem, 3vw, 1.35rem); font-weight: 800; }
+    .bar-bg { width: 100%; max-width: 240px; height: 12px; border-radius: 99px; background: rgba(255,255,255,0.1); overflow: hidden; border: 1px solid rgba(255,255,255,0.15); }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #b91c1c, #ef4444); transition: width 0.25s ease; }
+    .meta-row { display: flex; gap: 8px; flex-wrap: wrap; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; }
+    .badge { padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.07); border: 1px solid var(--border); }
+    .badge.block { color: #38bdf8; border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.12); }
+    .badge.intent { color: #fde68a; border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.16); }
+    .vs-log { text-align: center; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: #fca5a5; max-width: 190px; }
+
+    /* Energy & Turn Controls */
+    .turn-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .energy-orb {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
+      background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(220,38,38,0.2));
+      border: 1px solid rgba(245,158,11,0.55); font-family: "Syne", sans-serif; font-weight: 800; color: #fde68a;
+    }
+    .end-turn-btn {
+      padding: 10px 22px; border-radius: 999px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #b91c1c, #ef4444); color: #fff;
+      font-family: "Syne", sans-serif; font-weight: 800; letter-spacing: 0.08em;
+      box-shadow: 0 8px 24px rgba(220,38,38,0.4);
+    }
+
+    /* Interactive Card Hand */
+    .hand { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
+    .card {
+      position: relative; padding: 14px 12px; border-radius: 16px; text-align: left; cursor: pointer;
+      background: linear-gradient(160deg, #131522, #0b0c12); border: 1.5px solid rgba(255,255,255,0.14);
+      color: #fff; display: flex; flex-direction: column; justify-content: space-between; min-height: 152px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card:hover:not(:disabled) { transform: translateY(-6px); border-color: #ef4444; box-shadow: 0 14px 30px rgba(220,38,38,0.28); }
+    .card:disabled { opacity: 0.42; cursor: not-allowed; }
+    .card-cost {
+      position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 50%;
+      background: #f59e0b; color: #050507; font-family: "JetBrains Mono", monospace; font-weight: 800; font-size: 0.8rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-type { font-family: "JetBrains Mono", monospace; font-size: 0.6rem; letter-spacing: 0.12em; color: #fca5a5; text-transform: uppercase; }
+    .card-title { font-family: "Syne", sans-serif; font-size: 0.96rem; font-weight: 800; margin: 4px 0 6px; padding-right: 26px; }
+    .card-desc { font-size: 0.76rem; color: #cbd5e1; line-height: 1.45; }
+
+    .overlay {
+      position: fixed; inset: 0; z-index: 40; display: none; align-items: center; justify-content: center;
+      padding: 18px; background: rgba(5,5,8,0.9); backdrop-filter: blur(10px);
+    }
+    .overlay.show { display: flex; }
+    .modal {
+      width: 100%; max-width: 520px; background: var(--panel); border: 1px solid var(--border);
+      border-top: 1px solid rgba(239,68,68,0.5); border-radius: 22px; padding: 24px; text-align: center;
+    }
+    .title {
+      font-family: "Syne", sans-serif; font-size: 2rem; font-weight: 800;
+      background: linear-gradient(180deg, #fff 20%, #fca5a5 80%, #dc2626 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px;
+    }
+    .btn-main {
+      width: 100%; padding: 13px; border-radius: 999px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #b91c1c, #ef4444); color: #fff;
+      font-family: "Syne", sans-serif; font-weight: 800; letter-spacing: 0.1em; margin-top: 14px;
+    }
+    @media (max-width: 640px) { .arena { grid-template-columns: 1fr; text-align: left; } .fighter.enemy { align-items: flex-start; text-align: left; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a href="games.html" class="back-link">← GAMES</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="pill">DUEL <strong id="duelNum">1 / 5</strong></span>
+        <span class="pill" style="color:#fde68a;">SCORE <strong id="scoreEl">0</strong></span>
+      </div>
+    </header>
+
+    <section class="arena">
+      <div class="fighter">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:#38bdf8;">SHINOBI DUELIST</span>
+        <div class="f-name">YOU</div>
+        <div class="bar-bg"><div class="bar-fill" id="pHpBar" style="width:100%;"></div></div>
+        <div class="meta-row">
+          <span class="badge">♥ <strong id="pHpText">60 / 60</strong></span>
+          <span class="badge block">🛡️ <strong id="pBlockText">0</strong></span>
+        </div>
+      </div>
+
+      <div class="vs-log" id="battleLog">Read enemy intent and chain cards!</div>
+
+      <div class="fighter enemy">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:#ef4444;">OBSIDIAN GUARDIAN</span>
+        <div class="f-name" id="eName">ASHEN SENTINEL</div>
+        <div class="bar-bg"><div class="bar-fill" id="eHpBar" style="width:100%;"></div></div>
+        <div class="meta-row">
+          <span class="badge intent" id="eIntent">⚔️ Attack 9</span>
+          <span class="badge block">🛡️ <strong id="eBlockText">0</strong></span>
+          <span class="badge">♥ <strong id="eHpText">42 / 42</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="turn-bar">
+      <div class="energy-orb">⚡ ENERGY: <span id="energyText">3 / 3</span></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:#94a3b8;">
+        Draw: <strong id="drawCount">0</strong> • Discard: <strong id="discardCount">0</strong>
+      </div>
+      <button class="end-turn-btn" id="endTurnBtn" type="button">END TURN →</button>
+    </div>
+
+    <section class="hand" id="handEl"></section>
+  </div>
+
+  <!-- Start Overlay -->
+  <div class="overlay show" id="startOverlay">
+    <div class="modal">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.66rem;color:#fca5a5;margin-bottom:8px;">07 // FAST TACTICAL CARD BATTLER</div>
+      <h1 class="title">CRIMSON DECK</h1>
+      <p style="font-size:0.84rem;color:#94a3b8;line-height:1.55;">
+        Defeat 5 Obsidian Guardians in tactical turn-based duels. Spend 3 Energy per turn to chain Slashes, Deflects, and Blood Pacts—then draft a new card after each victory!
+      </p>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:#fde68a;margin-top:12px;">
+        BEST SCORE: <strong id="startBest">0</strong>
+      </div>
+      <button class="btn-main" id="startBtn" type="button">DRAW STARTING HAND</button>
+    </div>
+  </div>
+
+  <!-- Card Reward Draft Overlay -->
+  <div class="overlay" id="rewardOverlay">
+    <div class="modal">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.66rem;color:#fde68a;margin-bottom:6px;">GUARDIAN VANQUISHED • +12 HP RESTORED</div>
+      <h2 class="title" style="font-size:1.75rem;">DRAFT A CARD</h2>
+      <div class="hand" id="rewardChoices" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- Victory / Defeat Overlay -->
+  <div class="overlay" id="endOverlay">
+    <div class="modal">
+      <div id="endKicker" style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:#ef4444;margin-bottom:6px;">DUEL ENDED</div>
+      <h2 class="title" id="endTitle">DEFEATED</h2>
+      <p style="font-size:0.86rem;color:#cbd5e1;margin-top:8px;">
+        Score: <strong id="endScore" style="color:#fde68a;">0</strong> • Best: <strong id="endBest">0</strong>
+      </p>
+      <button class="btn-main" id="retryBtn" type="button">NEW GAUNTLET</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+      const STORAGE_KEY = "crimson_deck_best_v1";
+      let bestScore = 0;
+      try { bestScore = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10) || 0; } catch (_e) {}
+      const $ = (id) => document.getElementById(id);
+
+      const CARDS = {
+        slash:  { name: "Katana Slash",  type: "Attack", cost: 1, desc: "Deal 7 damage.", dmg: 7 },
+        deflect:{ name: "Steel Deflect", type: "Skill",  cost: 1, desc: "Gain 6 Block.", block: 6 },
+        cleave: { name: "Crimson Cleave",type: "Attack", cost: 2, desc: "Deal 15 heavy damage.", dmg: 15 },
+        pact:   { name: "Blood Pact",    type: "Skill",  cost: 0, desc: "Lose 4 HP. Gain +2 Energy & draw 1 card.", selfDmg: 4, energy: 2, draw: 1 },
+        mortal: { name: "Mortal Draw",   type: "Attack", cost: 2, desc: "Deal 19 damage & apply 2 Vulnerable.", dmg: 19, vuln: 2 },
+        iron:   { name: "Iron Stance",   type: "Skill",  cost: 1, desc: "Gain 9 Block & draw 1 card.", block: 9, draw: 1 },
+        venom:  { name: "Shadow Edge",   type: "Attack", cost: 1, desc: "Deal 6 damage & gain 4 Block.", dmg: 6, block: 4 }
+      };
+
+      const GUARDIANS = [
+        { name: "ASHEN SENTINEL", hp: 40, intents: [{ t: "atk", v: 8 }, { t: "blk", v: 7 }, { t: "atk", v: 11 }] },
+        { name: "IRON WARDEN",    hp: 54, intents: [{ t: "blk", v: 10 }, { t: "atk", v: 13 }, { t: "atk", v: 9 }] },
+        { name: "VEIL ASSASSIN",  hp: 62, intents: [{ t: "atk", v: 12 }, { t: "atk", v: 15 }, { t: "blk", v: 8 }] },
+        { name: "BLOOD JUGGERNAUT", hp: 78, intents: [{ t: "blk", v: 12 }, { t: "atk", v: 18 }, { t: "atk", v: 12 }] },
+        { name: "CRIMSON MONARCH", hp: 98, intents: [{ t: "atk", v: 14 }, { t: "blk", v: 14 }, { t: "atk", v: 21 }] }
+      ];
+
+      let deck = [], drawPile = [], discard = [], hand = [];
+      let pHp = 60, pMax = 60, pBlock = 0, energy = 3, score = 0;
+      let gIdx = 0, eHp = 40, eMax = 40, eBlock = 0, eVuln = 0, intentStep = 0;
+
+      function shuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function drawCards(n) {
+        for (let i = 0; i < n; i++) {
+          if (!drawPile.length) {
+            if (!discard.length) break;
+            drawPile = shuffle(discard);
+            discard = [];
+          }
+          hand.push(drawPile.pop());
+        }
+      }
+
+      function startEncounter(idx) {
+        gIdx = idx;
+        const g = GUARDIANS[idx];
+        eHp = g.hp; eMax = g.hp; eBlock = 0; eVuln = 0; intentStep = 0;
+        pBlock = 0; energy = 3;
+        drawPile = shuffle([...deck]);
+        discard = []; hand = [];
+        drawCards(5);
+        $("battleLog").textContent = `${g.name} blocks your path!`;
+        renderUI();
+      }
+
+      function startRun() {
+        pHp = 60; pMax = 60; score = 0;
+        deck = ["slash","slash","slash","slash","deflect","deflect","deflect","cleave","pact"];
+        $("startOverlay").classList.remove("show");
+        $("endOverlay").classList.remove("show");
+        $("rewardOverlay").classList.remove("show");
+        startEncounter(0);
+      }
+
+      function playCard(handIdx) {
+        const key = hand[handIdx];
+        const c = CARDS[key];
+        if (!c || c.cost > energy) return;
+
+        energy -= c.cost;
+        hand.splice(handIdx, 1);
+        discard.push(key);
+
+        if (c.selfDmg) pHp = Math.max(1, pHp - c.selfDmg);
+        if (c.energy) energy += c.energy;
+        if (c.block) pBlock += c.block;
+        if (c.dmg) {
+          let dmg = eVuln > 0 ? Math.round(c.dmg * 1.45) : c.dmg;
+          const absorbed = Math.min(eBlock, dmg);
+          eBlock -= absorbed;
+          dmg -= absorbed;
+          eHp = Math.max(0, eHp - dmg);
+          score += dmg * 12;
+          $("battleLog").textContent = `Played ${c.name} for ${dmg} dmg!`;
+        } else {
+          $("battleLog").textContent = `Played ${c.name}!`;
+        }
+        if (c.vuln) eVuln += c.vuln;
+        if (c.draw) drawCards(c.draw);
+
+        if (eHp <= 0) {
+          score += 450 * (gIdx + 1);
+          if (gIdx >= GUARDIANS.length - 1) {
+            finishRun(true);
+          } else {
+            openRewardDraft();
+          }
+          return;
+        }
+        renderUI();
+      }
+
+      function openRewardDraft() {
+        pHp = Math.min(pMax, pHp + 12);
+        const pool = shuffle(["cleave", "mortal", "iron", "venom", "pact"]).slice(0, 3);
+        const wrap = $("rewardChoices");
+        wrap.innerHTML = "";
+        pool.forEach((k) => {
+          const c = CARDS[k];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "card";
+          btn.innerHTML = `<span class="card-cost">${c.cost}</span><div><span class="card-type">${c.type}</span><div class="card-title">${c.name}</div><div class="card-desc">${c.desc}</div></div>`;
+          btn.addEventListener("click", () => {
+            deck.push(k);
+            $("rewardOverlay").classList.remove("show");
+            startEncounter(gIdx + 1);
+          });
+          wrap.appendChild(btn);
+        });
+        $("rewardOverlay").classList.add("show");
+      }
+
+      function endTurn() {
+        discard.push(...hand);
+        hand = [];
+
+        // Guardian executes intent
+        const g = GUARDIANS[gIdx];
+        const act = g.intents[intentStep % g.intents.length];
+        intentStep++;
+        eBlock = 0;
+        if (act.t === "atk") {
+          let dmg = act.v;
+          const blk = Math.min(pBlock, dmg);
+          pBlock -= blk; dmg -= blk;
+          pHp = Math.max(0, pHp - dmg);
+          $("battleLog").textContent = `${g.name} struck for ${dmg} (${blk} blocked)!`;
+        } else {
+          eBlock += act.v;
+          $("battleLog").textContent = `${g.name} fortified +${act.v} Block!`;
+        }
+        if (eVuln > 0) eVuln--;
+
+        if (pHp <= 0) { finishRun(false); return; }
+
+        // Next player turn
+        pBlock = 0;
+        energy = 3;
+        drawCards(5);
+        renderUI();
+      }
+
+      function finishRun(won) {
+        if (score > bestScore) {
+          bestScore = score;
+          try { localStorage.setItem(STORAGE_KEY, String(bestScore)); } catch (_e) {}
+        }
+        $("endKicker").textContent = won ? "GAUNTLET CONQUERED" : "SHINOBI FALLEN";
+        $("endTitle").textContent = won ? "VICTORY" : "DEFEATED";
+        $("endScore").textContent = score.toLocaleString();
+        $("endBest").textContent = bestScore.toLocaleString();
+        $("startBest").textContent = bestScore.toLocaleString();
+        $("endOverlay").classList.add("show");
+      }
+
+      function renderUI() {
+        const g = GUARDIANS[gIdx];
+        const nextIntent = g.intents[intentStep % g.intents.length];
+        $("duelNum").textContent = `${gIdx + 1} / ${GUARDIANS.length}`;
+        $("scoreEl").textContent = score.toLocaleString();
+        $("pHpText").textContent = `${pHp} / ${pMax}`;
+        $("pHpBar").style.width = `${(pHp / pMax) * 100}%`;
+        $("pBlockText").textContent = pBlock;
+
+        $("eName").textContent = g.name + (eVuln > 0 ? ` [VULN ${eVuln}]` : "");
+        $("eHpText").textContent = `${eHp} / ${eMax}`;
+        $("eHpBar").style.width = `${(eHp / eMax) * 100}%`;
+        $("eBlockText").textContent = eBlock;
+        $("eIntent").textContent = nextIntent.t === "atk" ? `⚔️ Attack ${nextIntent.v}` : `🛡️ Guard +${nextIntent.v}`;
+
+        $("energyText").textContent = `${energy} / 3`;
+        $("drawCount").textContent = drawPile.length;
+        $("discardCount").textContent = discard.length;
+
+        const wrap = $("handEl");
+        wrap.innerHTML = "";
+        hand.forEach((k, idx) => {
+          const c = CARDS[k];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "card";
+          btn.disabled = c.cost > energy;
+          btn.innerHTML = `<span class="card-cost">${c.cost}</span><div><span class="card-type">${c.type}</span><div class="card-title">${c.name}</div><div class="card-desc">${c.desc}</div></div>`;
+          btn.addEventListener("click", () => playCard(idx));
+          wrap.appendChild(btn);
+        });
+      }
+
+      $("endTurnBtn").addEventListener("click", endTurn);
+      $("startBtn").addEventListener("click", startRun);
+      $("retryBtn").addEventListener("click", startRun);
+
+      window.onload = function () {
+        $("startBest").textContent = bestScore.toLocaleString();
+      };
+    })();
+  </script>
+</body>
+</html>
