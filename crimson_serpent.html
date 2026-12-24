@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CRIMSON SERPENT // Hyper-Arcade Arena Snake</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Cpath d='M14 42 Q26 16 38 34 T52 22' fill='none' stroke='%23ef4444' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='52' cy='22' r='4' fill='%23fde68a'/%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #050508; --panel: rgba(11,12,18,0.92); --border: rgba(255,255,255,0.12); --red: #ef4444; --gold: #f59e0b; --text: #f4f4f6; --muted: #94a3b8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Inter", sans-serif; touch-action: none; }
+    #snkCanvas { display: block; width: 100vw; height: 100vh; }
+
+    .back-link {
+      position: fixed; top: 14px; left: 14px; z-index: 60;
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 700; color: #cbd5e1;
+      text-decoration: none; padding: 8px 14px; border-radius: 999px; background: rgba(11,12,18,0.86); border: 1px solid var(--border);
+    }
+    .back-link.hidden { display: none; }
+
+    .hud {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 20; pointer-events: none;
+      padding: 12px 16px; display: flex; justify-content: space-between; align-items: flex-start; opacity: 0;
+    }
+    .hud.active { opacity: 1; }
+    .glass {
+      background: rgba(11,12,18,0.8); border: 1px solid var(--border); backdrop-filter: blur(12px);
+      border-radius: 14px; padding: 8px 14px; display: flex; gap: 14px; align-items: center;
+    }
+    .lbl { display: block; font-family: "JetBrains Mono", monospace; font-size: 0.56rem; color: var(--muted); text-transform: uppercase; }
+    .val { font-family: "Syne", sans-serif; font-size: 1.2rem; font-weight: 800; }
+
+    .boost-btn {
+      pointer-events: auto; padding: 10px 16px; border-radius: 999px; border: 1.5px solid #f59e0b;
+      background: rgba(245,158,11,0.18); color: #fde68a; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+
+    .overlay { position: fixed; inset: 0; z-index: 40; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(5,5,8,0.88); backdrop-filter: blur(10px); }
+    .overlay.show { display: flex; }
+    .modal { width: 100%; max-width: 450px; background: var(--panel); border: 1px solid var(--border); border-top: 1px solid rgba(239,68,68,0.55); border-radius: 22px; padding: 26px 22px; text-align: center; }
+    .title { font-family: "Syne", sans-serif; font-size: 2.2rem; font-weight: 800; background: linear-gradient(180deg, #fff 20%, #fca5a5 75%, #dc2626 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+    .btn-main { width: 100%; padding: 14px; border-radius: 999px; border: none; cursor: pointer; background: linear-gradient(135deg, #b91c1c, #ef4444); color: #fff; font-family: "Syne", sans-serif; font-weight: 800; letter-spacing: 0.12em; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <canvas id="snkCanvas"></canvas>
+  <a href="games.html" class="back-link" id="backLink">← GAMES</a>
+
+  <div class="hud" id="hud">
+    <div class="glass">
+      <div><span class="lbl">Score</span><span class="val" style="color:#fde68a;" id="hudScore">0</span></div>
+      <div><span class="lbl">Length</span><span class="val" style="color:#ef4444;" id="hudLen">12</span></div>
+      <div><span class="lbl">Combo</span><span class="val" style="color:#38bdf8;" id="hudCombo">x1</span></div>
+    </div>
+    <button class="boost-btn" id="boostBtn" type="button">⚡ TURBO [SPACE]</button>
+  </div>
+
+  <div class="overlay show" id="titleOverlay">
+    <div class="modal">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.66rem;color:#fca5a5;margin-bottom:8px;">13 // HYPER-ARCADE ARENA SNAKE</div>
+      <h1 class="title">CRIMSON SERPENT</h1>
+      <p style="font-size:0.84rem;color:#94a3b8;line-height:1.55;">
+        Steer toward your <strong>Mouse / Touch</strong> (or <strong>A / D</strong> keys). Hold <strong>SPACE / Click</strong> for Turbo Boost, cut off rival AI Hunter-Snakes to shatter them into golden orbs, and survive the shrinking crimson laser boundary!
+      </p>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:#fde68a;margin-top:12px;">
+        BEST SCORE: <strong id="startBest">0</strong>
+      </div>
+      <button class="btn-main" id="startBtn" type="button">ENTER ARENA</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overOverlay">
+    <div class="modal">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:#ef4444;margin-bottom:6px;">SERPENT SHATTERED</div>
+      <h2 class="title">GAME OVER</h2>
+      <p style="font-size:0.86rem;color:#cbd5e1;margin-top:8px;">
+        Peak Length: <strong id="overLen">12</strong> • Score: <strong id="overScore" style="color:#fde68a;">0</strong>
+      </p>
+      <button class="btn-main" id="retryBtn" type="button">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+      const STORAGE_KEY = "crimson_serpent_best_v1";
+      let bestScore = 0;
+      try { bestScore = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10) || 0; } catch (_e) {}
+
+      const canvas = document.getElementById("snkCanvas");
+      const ctx = canvas.getContext("2d");
+      const $ = (id) => document.getElementById(id);
+
+      let W = 800, H = 600, DPR = 1;
+      function resize() {
+        W = window.innerWidth; H = window.innerHeight;
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(W * DPR); canvas.height = Math.floor(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+
+      let state = "title", score = 0, combo = 1, comboTimer = 0, arenaPad = 24;
+      let player = null, rivals = [], foods = [];
+      const pointer = { x: 400, y: 300, active: false, boost: false };
+      const keys = {};
+
+      function makeSnake(x, y, len, col, angle) {
+        const segs = Array.from({ length: len }, (_, i) => ({ x: x - Math.cos(angle) * i * 7, y: y - Math.sin(angle) * i * 7 }));
+        return { x, y, angle, segs, targetLen: len, col };
+      }
+
+      function spawnFood(x, y, val = 1) {
+        foods.push({
+          x: x ?? arenaPad + 30 + Math.random() * (W - arenaPad * 2 - 60),
+          y: y ?? arenaPad + 70 + Math.random() * (H - arenaPad * 2 - 100),
+          val
+        });
+      }
+
+      function spawnRival() {
+        const x = arenaPad + 60 + Math.random() * (W - arenaPad * 2 - 120);
+        const y = arenaPad + 90 + Math.random() * (H - arenaPad * 2 - 150);
+        rivals.push(makeSnake(x, y, 14, "#38bdf8", Math.random() * Math.PI * 2));
+      }
+
+      function startGame() {
+        score = 0; combo = 1; comboTimer = 0; arenaPad = 24;
+        player = makeSnake(W / 2, H / 2, 16, "#ef4444", 0);
+        rivals = []; foods = [];
+        for (let i = 0; i < 16; i++) spawnFood();
+        spawnRival(); spawnRival();
+        $("titleOverlay").classList.remove("show");
+        $("overOverlay").classList.remove("show");
+        $("hud").classList.add("active");
+        $("backLink").classList.add("hidden");
+        state = "play";
+      }
+
+      function endGame() {
+        state = "over";
+        const finalScore = Math.floor(score);
+        if (finalScore > bestScore) { bestScore = finalScore; try { localStorage.setItem(STORAGE_KEY, String(bestScore)); } catch (_e) {} }
+        $("overLen").textContent = player.segs.length;
+        $("overScore").textContent = finalScore.toLocaleString();
+        $("startBest").textContent = bestScore.toLocaleString();
+        $("overOverlay").classList.add("show");
+        $("hud").classList.remove("active");
+        $("backLink").classList.remove("hidden");
+      }
+
+      function stepSnake(s, spd, dt) {
+        s.x += Math.cos(s.angle) * spd * dt;
+        s.y += Math.sin(s.angle) * spd * dt;
+        s.segs.unshift({ x: s.x, y: s.y });
+        while (s.segs.length > s.targetLen) s.segs.pop();
+      }
+
+      function update(dt) {
+        if (state !== "play") return;
+
+        // Slowly shrinking laser arena walls
+        const maxPad = Math.min(W, H) * 0.22;
+        arenaPad = Math.min(maxPad, arenaPad + dt * 2.2);
+
+        if (comboTimer > 0) { comboTimer -= dt; if (comboTimer <= 0) combo = 1; }
+
+        // Player steering
+        if (keys.KeyA || keys.ArrowLeft) player.angle -= 4.2 * dt;
+        else if (keys.KeyD || keys.ArrowRight) player.angle += 4.2 * dt;
+        else if (pointer.active) {
+          const targetA = Math.atan2(pointer.y - player.y, pointer.x - player.x);
+          let diff = (targetA - player.angle) % (Math.PI * 2);
+          if (diff > Math.PI) diff -= Math.PI * 2;
+          if (diff < -Math.PI) diff += Math.PI * 2;
+          player.angle += Math.max(-5.5 * dt, Math.min(5.5 * dt, diff * 9 * dt));
+        }
+
+        const boosting = (keys.Space || keys.ShiftLeft || pointer.boost) && player.targetLen > 12;
+        const pSpd = boosting ? 330 : 210;
+        if (boosting && Math.random() < dt * 4) player.targetLen = Math.max(12, player.targetLen - 1);
+        stepSnake(player, pSpd, dt);
+
+        // Laser wall collision
+        if (player.x < arenaPad || player.x > W - arenaPad || player.y < arenaPad || player.y > H - arenaPad) {
+          endGame(); return;
+        }
+
+        // Food pickups
+        for (let i = foods.length - 1; i >= 0; i--) {
+          const f = foods[i];
+          if (Math.hypot(player.x - f.x, player.y - f.y) < 16) {
+            score += 45 * f.val * combo;
+            player.targetLen += 2 * f.val;
+            combo = Math.min(8, combo + 1);
+            comboTimer = 2.6;
+            foods.splice(i, 1);
+            spawnFood();
+          }
+        }
+
+        // Rival AI Hunter-Snakes
+        if (rivals.length < 2 && Math.random() < dt * 0.35) spawnRival();
+        for (let i = rivals.length - 1; i >= 0; i--) {
+          const r = rivals[i];
+          // Aim toward nearest food or stay inside laser walls
+          let tx = W / 2, ty = H / 2;
+          if (foods.length) { tx = foods[0].x; ty = foods[0].y; }
+          if (r.x < arenaPad + 50 || r.x > W - arenaPad - 50 || r.y < arenaPad + 50 || r.y > H - arenaPad - 50) {
+            tx = W / 2; ty = H / 2;
+          }
+          const ta = Math.atan2(ty - r.y, tx - r.x);
+          let diff = (ta - r.angle) % (Math.PI * 2);
+          if (diff > Math.PI) diff -= Math.PI * 2;
+          if (diff < -Math.PI) diff += Math.PI * 2;
+          r.angle += Math.max(-3.6 * dt, Math.min(3.6 * dt, diff * 5 * dt));
+          stepSnake(r, 175, dt);
+
+          // Check if rival head hits player body -> rival shatters into golden orbs!
+          let rivalDied = false;
+          for (let k = 2; k < player.segs.length; k += 2) {
+            if (Math.hypot(r.x - player.segs[k].x, r.y - player.segs[k].y) < 12) { rivalDied = true; break; }
+          }
+          if (rivalDied) {
+            score += 350 * combo;
+            for (let k = 0; k < r.segs.length; k += 3) spawnFood(r.segs[k].x, r.segs[k].y, 2);
+            rivals.splice(i, 1);
+            continue;
+          }
+
+          // Check if player head hits rival body
+          for (let k = 0; k < r.segs.length; k += 2) {
+            if (Math.hypot(player.x - r.segs[k].x, player.y - r.segs[k].y) < 11) { endGame(); return; }
+          }
+        }
+
+        $("hudScore").textContent = Math.floor(score).toLocaleString();
+        $("hudLen").textContent = player.segs.length;
+        $("hudCombo").textContent = `x${combo}`;
+      }
+
+      function render() {
+        ctx.fillStyle = "#050508";
+        ctx.fillRect(0, 0, W, H);
+
+        // Shrinking Crimson Laser Boundary
+        ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 3;
+        ctx.strokeRect(arenaPad, arenaPad, W - arenaPad * 2, H - arenaPad * 2);
+
+        // Foods
+        for (const f of foods) {
+          ctx.fillStyle = f.val > 1 ? "#fde68a" : "#f59e0b";
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.val > 1 ? 6.5 : 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Draw Snakes
+        const drawSnake = (s) => {
+          for (let i = s.segs.length - 1; i >= 0; i--) {
+            const p = s.segs[i];
+            ctx.fillStyle = i === 0 ? "#ffffff" : s.col;
+            ctx.beginPath(); ctx.arc(p.x, p.y, i === 0 ? 8 : 6.2, 0, Math.PI * 2); ctx.fill();
+          }
+        };
+        rivals.forEach(drawSnake);
+        if (player && state === "play") drawSnake(player);
+      }
+
+      window.addEventListener("mousemove", (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true; });
+      window.addEventListener("mousedown", () => { pointer.boost = true; });
+      window.addEventListener("mouseup", () => { pointer.boost = false; });
+      canvas.addEventListener("touchmove", (e) => { if (e.touches.length) { pointer.x = e.touches[0].clientX; pointer.y = e.touches[0].clientY; pointer.active = true; } }, { passive: true });
+      canvas.addEventListener("touchstart", (e) => { if (e.touches.length) { pointer.x = e.touches[0].clientX; pointer.y = e.touches[0].clientY; pointer.active = true; } }, { passive: true });
+      window.addEventListener("keydown", (e) => { keys[e.code] = true; });
+      window.addEventListener("keyup", (e) => { keys[e.code] = false; });
+
+      $("boostBtn").addEventListener("touchstart", (e) => { e.preventDefault(); pointer.boost = true; }, { passive: false });
+      $("boostBtn").addEventListener("touchend", () => { pointer.boost = false; });
+      $("boostBtn").addEventListener("mousedown", () => { pointer.boost = true; });
+      $("boostBtn").addEventListener("mouseup", () => { pointer.boost = false; });
+      $("startBtn").addEventListener("click", startGame);
+      $("retryBtn").addEventListener("click", startGame);
+      window.addEventListener("resize", resize);
+
+      let lastTs = 0;
+      function loop(ts) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+        lastTs = ts;
+        update(dt);
+        render();
+        requestAnimationFrame(loop);
+      }
+      window.onload = function () {
+        resize();
+        $("startBest").textContent = bestScore.toLocaleString();
+        lastTs = performance.now();
+        requestAnimationFrame(loop);
+      };
+    })();
+  </script>
+</body>
+</html>

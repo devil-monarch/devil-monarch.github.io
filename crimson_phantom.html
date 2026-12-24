@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CRIMSON PHANTOM // Tactical Stealth Heist</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Cpath d='M32 14 L52 46 L12 46 Z' fill='none' stroke='%23ef4444' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='34' r='5' fill='%2310b981'/%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #050508; --panel: rgba(11,12,18,0.92); --border: rgba(255,255,255,0.12); --red: #ef4444; --emerald: #10b981; --text: #f4f4f6; --muted: #94a3b8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Inter", sans-serif; touch-action: none; }
+    .app { display: flex; flex-direction: column; height: 100vh; width: 100vw; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; background: rgba(11,12,18,0.92); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .back-link { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 700; color: #cbd5e1; text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); }
+    .pill { font-family: "JetBrains Mono", monospace; font-size: 0.74rem; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+    .emp-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid #38bdf8; background: rgba(56,189,248,0.16); color: #bae6fd; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 8px; overflow: hidden; position: relative; }
+    #phCanvas { max-width: 100%; max-height: 100%; border-radius: 16px; border: 1px solid var(--border); }
+
+    .dpad { display: none; padding: 8px; justify-content: center; gap: 8px; background: rgba(11,12,18,0.92); border-top: 1px solid var(--border); }
+    @media (max-width: 820px) { .dpad { display: flex; } }
+    .dbtn { width: 54px; height: 48px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: #fff; font-weight: 800; cursor: pointer; }
+
+    .overlay { position: fixed; inset: 0; z-index: 40; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(5,5,8,0.9); backdrop-filter: blur(10px); }
+    .overlay.show { display: flex; }
+    .modal { width: 100%; max-width: 460px; background: var(--panel); border: 1px solid var(--border); border-top: 1px solid rgba(16,185,129,0.5); border-radius: 22px; padding: 24px; text-align: center; }
+    .title { font-family: "Syne", sans-serif; font-size: 2.1rem; font-weight: 800; background: linear-gradient(180deg, #fff 20%, #6ee7b7 75%, #10b981 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+    .btn-main { width: 100%; padding: 13px; border-radius: 999px; border: none; cursor: pointer; background: linear-gradient(135deg, #b91c1c, #ef4444); color: #fff; font-family: "Syne", sans-serif; font-weight: 800; letter-spacing: 0.12em; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a href="games.html" class="back-link">← GAMES</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="pill">FLOOR <strong id="floorEl">1</strong></span>
+        <span class="pill" style="color:#6ee7b7;">NODES <strong id="nodesEl">0/3</strong></span>
+        <span class="pill" style="color:#fde68a;">SCORE <strong id="scoreEl">0</strong></span>
+      </div>
+      <button class="emp-btn" id="empBtn" type="button">⚡ EMP [SPACE] (<span id="empCount">2</span>)</button>
+    </header>
+    <div class="stage">
+      <canvas id="phCanvas" width="840" height="500"></canvas>
+    </div>
+    <div class="dpad">
+      <button class="dbtn" data-dir="left" type="button">◀</button>
+      <button class="dbtn" data-dir="up" type="button">▲</button>
+      <button class="dbtn" data-dir="down" type="button">▼</button>
+      <button class="dbtn" data-dir="right" type="button">▶</button>
+    </div>
+  </div>
+
+  <div class="overlay show" id="startOverlay">
+    <div class="modal">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.66rem;color:#6ee7b7;margin-bottom:8px;">11 // TACTICAL STEALTH HEIST</div>
+      <h1 class="title">CRIMSON PHANTOM</h1>
+      <p style="font-size:0.84rem;color:#94a3b8;line-height:1.55;">
+        Move with <strong>WASD / Arrows</strong> to slip past rotating red security cones and pulsing laser grids. Hack all <strong>cyan Data Nodes</strong>, use <strong>SPACE</strong> to drop an EMP pulse that disables cameras for 3.5s, and reach the green Extraction Zone unseen!
+      </p>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:#fde68a;margin-top:12px;">
+        BEST SCORE: <strong id="startBest">0</strong>
+      </div>
+      <button class="btn-main" id="startBtn" type="button">INFILTRATE VAULT</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overOverlay">
+    <div class="modal">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:#ef4444;margin-bottom:6px;">ALARM TRIGGERED</div>
+      <h2 class="title" style="background:linear-gradient(180deg,#fff,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">DETECTED</h2>
+      <p style="font-size:0.86rem;color:#cbd5e1;margin-top:8px;">
+        Reached Floor <strong id="overFloor">1</strong> • Score: <strong id="overScore" style="color:#fde68a;">0</strong>
+      </p>
+      <button class="btn-main" id="retryBtn" type="button">RETRY HEIST</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+      const STORAGE_KEY = "crimson_phantom_best_v1";
+      let bestScore = 0;
+      try { bestScore = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10) || 0; } catch (_e) {}
+
+      const canvas = document.getElementById("phCanvas");
+      const ctx = canvas.getContext("2d");
+      const $ = (id) => document.getElementById(id);
+
+      let state = "start", floor = 1, score = 0, empCharges = 2, empTimer = 0;
+      let player = { x: 54, y: 250, r: 12 };
+      let walls = [], cameras = [], lasers = [], nodes = [], exitZone = { x: 770, y: 250, r: 26 };
+      const keys = {}, dpad = { up: false, down: false, left: false, right: false };
+
+      function buildFloor(num) {
+        player = { x: 54, y: 250, r: 12 };
+        empCharges = 2; empTimer = 0;
+        walls = [
+          { x: 180, y: 40,  w: 28, h: 170 }, { x: 180, y: 290, w: 28, h: 170 },
+          { x: 395, y: 120, w: 28, h: 260 }, { x: 600, y: 40,  w: 28, h: 165 },
+          { x: 600, y: 295, w: 28, h: 165 }
+        ];
+        cameras = [
+          { x: 290, y: 95,  a: 1.2, spd: (0.85 + num * 0.14), range: 165, fov: 0.55 },
+          { x: 290, y: 405, a: -1.2, spd: -(0.85 + num * 0.14), range: 165, fov: 0.55 },
+          { x: 510, y: 250, a: 0, spd: (1.0 + num * 0.16), range: 175, fov: 0.58 }
+        ];
+        if (num >= 2) cameras.push({ x: 700, y: 120, a: 2.2, spd: 1.1 + num * 0.12, range: 155, fov: 0.52 });
+
+        lasers = [
+          { x1: 194, y1: 210, x2: 194, y2: 290, period: Math.max(1.6, 2.8 - num * 0.15), phase: 0 },
+          { x1: 614, y1: 205, x2: 614, y2: 295, period: Math.max(1.5, 2.6 - num * 0.15), phase: 1.1 }
+        ];
+        nodes = [
+          { x: 290, y: 250, hacked: false },
+          { x: 505, y: 85,  hacked: false },
+          { x: 505, y: 415, hacked: false }
+        ];
+        syncHud();
+      }
+
+      function syncHud() {
+        $("floorEl").textContent = floor;
+        $("nodesEl").textContent = `${nodes.filter((n) => n.hacked).length}/${nodes.length}`;
+        $("scoreEl").textContent = score.toLocaleString();
+        $("empCount").textContent = empCharges;
+      }
+
+      function triggerEmp() {
+        if (state !== "play" || empCharges <= 0) return;
+        empCharges--;
+        empTimer = 3.5;
+        syncHud();
+      }
+
+      function startGame() {
+        floor = 1; score = 0;
+        buildFloor(1);
+        $("startOverlay").classList.remove("show");
+        $("overOverlay").classList.remove("show");
+        state = "play";
+      }
+
+      function failHeist() {
+        state = "over";
+        if (score > bestScore) { bestScore = score; try { localStorage.setItem(STORAGE_KEY, String(bestScore)); } catch (_e) {} }
+        $("overFloor").textContent = floor;
+        $("overScore").textContent = score.toLocaleString();
+        $("startBest").textContent = bestScore.toLocaleString();
+        $("overOverlay").classList.add("show");
+      }
+
+      function hitsWall(x, y, r) {
+        for (const w of walls) {
+          const cx = Math.max(w.x, Math.min(x, w.x + w.w));
+          const cy = Math.max(w.y, Math.min(y, w.y + w.h));
+          if (Math.hypot(x - cx, y - cy) < r) return true;
+        }
+        return false;
+      }
+
+      function update(dt) {
+        if (state !== "play") return;
+        empTimer = Math.max(0, empTimer - dt);
+
+        let dx = (keys.KeyD || keys.ArrowRight || dpad.right ? 1 : 0) - (keys.KeyA || keys.ArrowLeft || dpad.left ? 1 : 0);
+        let dy = (keys.KeyS || keys.ArrowDown || dpad.down ? 1 : 0) - (keys.KeyW || keys.ArrowUp || dpad.up ? 1 : 0);
+        const len = Math.hypot(dx, dy);
+        if (len > 1) { dx /= len; dy /= len; }
+
+        const nx = Math.max(16, Math.min(824, player.x + dx * 220 * dt));
+        if (!hitsWall(nx, player.y, player.r)) player.x = nx;
+        const ny = Math.max(16, Math.min(484, player.y + dy * 220 * dt));
+        if (!hitsWall(player.x, ny, player.r)) player.y = ny;
+
+        // Hack data nodes
+        for (const n of nodes) {
+          if (!n.hacked && Math.hypot(player.x - n.x, player.y - n.y) < 26) {
+            n.hacked = true; score += 250; syncHud();
+          }
+        }
+
+        // Extraction check
+        if (nodes.every((n) => n.hacked) && Math.hypot(player.x - exitZone.x, player.y - exitZone.y) < 32) {
+          score += 500 + empCharges * 150;
+          floor++;
+          buildFloor(floor);
+          return;
+        }
+
+        // Security vision cones (disabled during EMP)
+        const now = performance.now() / 1000;
+        if (empTimer <= 0) {
+          for (const c of cameras) {
+            c.a += c.spd * dt;
+            const d = Math.hypot(player.x - c.x, player.y - c.y);
+            if (d < c.range) {
+              let diff = (Math.atan2(player.y - c.y, player.x - c.x) - c.a) % (Math.PI * 2);
+              if (diff > Math.PI) diff -= Math.PI * 2;
+              if (diff < -Math.PI) diff += Math.PI * 2;
+              if (Math.abs(diff) < c.fov / 2) { failHeist(); return; }
+            }
+          }
+          // Pulsing laser gates
+          for (const l of lasers) {
+            const on = ((now + l.phase) % l.period) < l.period * 0.55;
+            if (on && Math.abs(player.x - l.x1) < player.r + 4 && player.y > l.y1 && player.y < l.y2) {
+              failHeist(); return;
+            }
+          }
+        }
+      }
+
+      function render() {
+        ctx.fillStyle = "#06070c";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Floor grid
+        ctx.strokeStyle = "rgba(255,255,255,0.04)";
+        for (let x = 0; x < 840; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 500); ctx.stroke(); }
+        for (let y = 0; y < 500; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(840, y); ctx.stroke(); }
+
+        // Extraction Zone
+        const ready = nodes.every((n) => n.hacked);
+        ctx.beginPath(); ctx.arc(exitZone.x, exitZone.y, exitZone.r, 0, Math.PI * 2);
+        ctx.fillStyle = ready ? "rgba(16,185,129,0.22)" : "rgba(255,255,255,0.04)";
+        ctx.strokeStyle = ready ? "#10b981" : "#52525b"; ctx.lineWidth = 2.5; ctx.fill(); ctx.stroke();
+
+        // Walls
+        for (const w of walls) {
+          ctx.fillStyle = "#181a26"; ctx.strokeStyle = "rgba(255,255,255,0.16)"; ctx.lineWidth = 1.5;
+          ctx.fillRect(w.x, w.y, w.w, w.h); ctx.strokeRect(w.x, w.y, w.w, w.h);
+        }
+
+        // Lasers
+        const now = performance.now() / 1000;
+        for (const l of lasers) {
+          const on = empTimer <= 0 && ((now + l.phase) % l.period) < l.period * 0.55;
+          ctx.strokeStyle = on ? "#ef4444" : "rgba(239,68,68,0.18)";
+          ctx.lineWidth = on ? 4 : 1.5;
+          ctx.beginPath(); ctx.moveTo(l.x1, l.y1); ctx.lineTo(l.x2, l.y2); ctx.stroke();
+        }
+
+        // Cameras & Vision Cones
+        for (const c of cameras) {
+          if (empTimer <= 0) {
+            ctx.beginPath(); ctx.moveTo(c.x, c.y);
+            ctx.arc(c.x, c.y, c.range, c.a - c.fov / 2, c.a + c.fov / 2);
+            ctx.closePath(); ctx.fillStyle = "rgba(239,68,68,0.22)"; ctx.fill();
+          }
+          ctx.beginPath(); ctx.arc(c.x, c.y, 9, 0, Math.PI * 2);
+          ctx.fillStyle = empTimer > 0 ? "#38bdf8" : "#ef4444"; ctx.fill();
+        }
+
+        // Data Nodes
+        for (const n of nodes) {
+          if (n.hacked) continue;
+          ctx.beginPath(); ctx.arc(n.x, n.y, 11, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(56,189,248,0.25)"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
+          ctx.fill(); ctx.stroke();
+        }
+
+        // Player Phantom
+        ctx.beginPath(); ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
+        ctx.fillStyle = "#10b981"; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.fill(); ctx.stroke();
+      }
+
+      window.addEventListener("keydown", (e) => {
+        keys[e.code] = true;
+        if (e.code === "Space") { e.preventDefault(); triggerEmp(); }
+      });
+      window.addEventListener("keyup", (e) => { keys[e.code] = false; });
+
+      document.querySelectorAll(".dbtn").forEach((b) => {
+        const d = b.dataset.dir;
+        const on = (e) => { e.preventDefault(); dpad[d] = true; };
+        const off = () => { dpad[d] = false; };
+        b.addEventListener("touchstart", on, { passive: false }); b.addEventListener("touchend", off);
+        b.addEventListener("mousedown", on); b.addEventListener("mouseup", off); b.addEventListener("mouseleave", off);
+      });
+
+      $("empBtn").addEventListener("click", triggerEmp);
+      $("startBtn").addEventListener("click", startGame);
+      $("retryBtn").addEventListener("click", startGame);
+
+      let lastTs = 0;
+      function loop(ts) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+        lastTs = ts;
+        update(dt);
+        render();
+        requestAnimationFrame(loop);
+      }
+      window.onload = function () {
+        $("startBest").textContent = bestScore.toLocaleString();
+        buildFloor(1);
+        lastTs = performance.now();
+        requestAnimationFrame(loop);
+      };
+    })();
+  </script>
+</body>
+</html>
