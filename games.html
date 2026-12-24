@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Games Arcade // Avinaba Maity</title>
-  <meta name="description" content="8 playable browser games built in HTML5 Canvas, Three.js, and procedural Web Audio by Avinaba Maity — Crimson Drift, Spindle, Rush, Pulse, Citadel, Breaker, Deck, and Orbit." />
+  <meta name="description" content="13 playable browser games built in HTML5 Canvas, Three.js, and procedural Web Audio by Avinaba Maity." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Cpolygon points='32,12 52,32 32,52 12,32' fill='none' stroke='%23dc2626' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ef4444'/%3E%3C/svg%3E" />
 
   <!-- Google Fonts: Inter (Primary UI) & JetBrains Mono (Technical Accents) -->
@@ -145,7 +145,7 @@
     <section class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/10 border border-red-500/30 font-mono text-xs tracking-widest uppercase text-red-300 mb-5">
         <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-        Browser Arcade • 8 Playable Titles • Zero Downloads
+        Browser Arcade • 13 Playable Titles • Zero Downloads
       </div>
       <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
         Choose Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-red-500 to-amber-400">Arena</span>
@@ -157,16 +157,16 @@
       <!-- Category Filter Pills -->
       <div class="mt-7 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-panel/80 border border-white/10" role="tablist" aria-label="Filter games by genre">
         <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-red-600 text-white shadow-lg shadow-red-600/25 transition">
-          All Games (8)
+          All Games (13)
         </button>
         <button type="button" data-filter="arcade" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
-          Arcade &amp; Reflex (4)
+          Arcade &amp; Action (7)
         </button>
         <button type="button" data-filter="platformer" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
-          Platformer &amp; Runner (2)
+          Platformer &amp; Racing (3)
         </button>
         <button type="button" data-filter="strategy" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
-          Strategy &amp; Cards (2)
+          Strategy &amp; Stealth (3)
         </button>
       </div>
     </section>
@@ -698,39 +698,194 @@
         </div>
       </article>
 
-    </section>
+      <!-- GAME CARD 09: CRIMSON VANGUARD (TWIN-STICK CYBER-SHOOTER) -->
+      <article data-genre="arcade" class="game-card group relative rounded-3xl bg-panel/90 border border-white/10 hover:border-red-500/50 overflow-hidden shadow-2xl shadow-black/60 flex flex-col transition duration-300 hover:-translate-y-1">
+        <a href="crimson_vanguard.html" class="block relative aspect-[16/9] w-full overflow-hidden bg-obsidian border-b border-white/10">
+          <svg class="w-full h-full object-cover transition duration-500 group-hover:scale-105" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crimson Vanguard twin-stick shooter preview">
+            <rect width="640" height="360" fill="#050508" />
+            <circle cx="430" cy="175" r="72" fill="none" stroke="#f59e0b" stroke-opacity="0.4" stroke-width="4" stroke-dasharray="26 14" />
+            <circle cx="430" cy="175" r="30" fill="#12131c" stroke="#fde68a" stroke-width="3" />
+            <line x1="175" y1="190" x2="430" y2="175" stroke="#ef4444" stroke-width="5" />
+            <circle cx="310" cy="125" r="14" fill="#f59e0b" stroke="#fef08a" stroke-width="2" />
+            <g transform="translate(170 190) rotate(-4)"><polygon points="26,0 -16,14 -8,0 -16,-14" fill="#fff" stroke="#38bdf8" stroke-width="2.5" /></g>
+          </svg>
+          <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold text-zinc-200">09 // NEW</span>
+            <span class="px-2.5 py-1 rounded-full bg-red-600/90 font-mono text-[11px] font-semibold text-white">SHOOTER</span>
+          </div>
+          <div id="vanguardBestBadge" class="hidden absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full bg-obsidian/90 border border-amber-500/40 font-mono text-[11px] font-semibold text-amber-300">BEST: 0</div>
+        </a>
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h2 class="text-2xl font-extrabold tracking-tight text-white">CRIMSON VANGUARD</h2>
+              <span class="font-mono text-xs text-red-400">Twin-Stick • Auto-Aim</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">High-octane twin-stick cyber-shooter. Swap between Pulse Rifle, Shotgun, and Piercing Railgun, detonate plasma barrels, and Dash-Reload through Dreadnought waves.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">3 Cyber Weapons</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Plasma Barrels</span>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="crimson_vanguard.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm shadow-lg shadow-red-600/30 transition">Play Crimson Vanguard →</a>
+            <button type="button" data-modal="vanguard" class="open-modal-btn px-4 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">Controls</button>
+          </div>
+        </div>
+      </article>
 
-    <!-- Bottom Portfolio & Freelance Callout -->
-    <section class="mt-12 sm:mt-16 rounded-3xl bg-gradient-to-br from-panel via-panel to-red-950/25 border border-white/10 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div>
-        <span class="font-mono text-xs uppercase tracking-widest text-red-400">Built by Avinaba Maity</span>
-        <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">Want a custom web prototype, UI/UX, or Python bot?</h3>
-        <p class="text-sm text-zinc-400 mt-1.5 max-w-xl">
-          Test my live Discord Bot Simulator, estimate your custom project scope &amp; timeline in seconds, or explore my interactive AI &amp; OS Labs.
-        </p>
-      </div>
-      <div class="flex flex-wrap gap-3 shrink-0">
-        <a href="studio.html" class="px-5 py-3 rounded-full bg-gradient-to-r from-red-700 to-red-500 hover:brightness-110 text-sm font-bold text-white shadow-lg shadow-red-600/25 transition">
-          Quote Estimator &amp; Bot Demo →
+      <!-- GAME CARD 10: CRIMSON APEX (TOP-DOWN DRIFT RACER) -->
+      <article data-genre="platformer" class="game-card group relative rounded-3xl bg-panel/90 border border-white/10 hover:border-red-500/50 overflow-hidden shadow-2xl shadow-black/60 flex flex-col transition duration-300 hover:-translate-y-1">
+        <a href="crimson_apex.html" class="block relative aspect-[16/9] w-full overflow-hidden bg-obsidian border-b border-white/10">
+          <svg class="w-full h-full object-cover transition duration-500 group-hover:scale-105" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crimson Apex drift racer preview">
+            <rect width="640" height="360" fill="#050508" />
+            <path d="M90 270 Q180 70 360 110 T550 250" fill="none" stroke="#dc2626" stroke-width="74" stroke-linecap="round" />
+            <path d="M90 270 Q180 70 360 110 T550 250" fill="none" stroke="#11131d" stroke-width="62" stroke-linecap="round" />
+            <path d="M90 270 Q180 70 360 110 T550 250" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-dasharray="14 14" />
+            <g transform="translate(330 118) rotate(22)"><rect x="-24" y="-13" width="48" height="26" rx="6" fill="#ef4444" stroke="#fff" stroke-width="2" /><rect x="18" y="-9" width="5" height="5" fill="#fef08a" /><rect x="18" y="4" width="5" height="5" fill="#fef08a" /></g>
+          </svg>
+          <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold text-zinc-200">10 // NEW</span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-600/90 font-mono text-[11px] font-semibold text-white">DRIFT RACER</span>
+          </div>
+          <div id="apexBestBadge" class="hidden absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full bg-obsidian/90 border border-amber-500/40 font-mono text-[11px] font-semibold text-amber-300">BEST: 0</div>
         </a>
-        <a href="ai-lab.html" class="px-5 py-3 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-sm font-semibold text-white transition">
-          AI Lab
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h2 class="text-2xl font-extrabold tracking-tight text-white">CRIMSON APEX</h2>
+              <span class="font-mono text-xs text-amber-300">WASD • Touch Pads</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">Tear around a neon obsidian circuit with real lateral drift physics, tire-smoke trails, Nitro Boost recharging, and 3-lap time attack scoring.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Drift Physics</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Nitro Boost</span>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="crimson_apex.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm shadow-lg shadow-red-600/30 transition">Play Crimson Apex →</a>
+            <button type="button" data-modal="apex" class="open-modal-btn px-4 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">Controls</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- GAME CARD 11: CRIMSON PHANTOM (TACTICAL STEALTH HEIST) -->
+      <article data-genre="strategy" class="game-card group relative rounded-3xl bg-panel/90 border border-white/10 hover:border-red-500/50 overflow-hidden shadow-2xl shadow-black/60 flex flex-col transition duration-300 hover:-translate-y-1">
+        <a href="crimson_phantom.html" class="block relative aspect-[16/9] w-full overflow-hidden bg-obsidian border-b border-white/10">
+          <svg class="w-full h-full object-cover transition duration-500 group-hover:scale-105" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crimson Phantom stealth heist preview">
+            <rect width="640" height="360" fill="#06070c" />
+            <polygon points="320,90 480,260 220,260" fill="#ef4444" fill-opacity="0.22" />
+            <circle cx="320" cy="90" r="10" fill="#ef4444" />
+            <rect x="190" y="60" width="22" height="220" fill="#181a26" stroke="#ffffff" stroke-opacity="0.2" />
+            <circle cx="480" cy="180" r="14" fill="#38bdf8" fill-opacity="0.3" stroke="#38bdf8" stroke-width="3" />
+            <circle cx="120" cy="180" r="12" fill="#10b981" stroke="#fff" stroke-width="2" />
+          </svg>
+          <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold text-zinc-200">11 // NEW</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-600/90 font-mono text-[11px] font-semibold text-white">STEALTH</span>
+          </div>
+          <div id="phantomBestBadge" class="hidden absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full bg-obsidian/90 border border-amber-500/40 font-mono text-[11px] font-semibold text-amber-300">BEST: 0</div>
         </a>
-        <a href="systems-lab.html" class="px-5 py-3 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-sm font-semibold text-white transition">
-          Systems Lab
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h2 class="text-2xl font-extrabold tracking-tight text-white">CRIMSON PHANTOM</h2>
+              <span class="font-mono text-xs text-emerald-400">WASD • D-Pad</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">Slip past rotating security cones and pulsing laser grids, hack cyan Data Nodes, fire EMP pulses to blind cameras, and extract unseen.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">EMP Blackout</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Vision Cones</span>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="crimson_phantom.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm shadow-lg shadow-red-600/30 transition">Play Crimson Phantom →</a>
+            <button type="button" data-modal="phantom" class="open-modal-btn px-4 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">Controls</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- GAME CARD 12: CRIMSON TETRA (FALLING-BLOCK PUZZLE) -->
+      <article data-genre="arcade" class="game-card group relative rounded-3xl bg-panel/90 border border-white/10 hover:border-red-500/50 overflow-hidden shadow-2xl shadow-black/60 flex flex-col transition duration-300 hover:-translate-y-1">
+        <a href="crimson_tetra.html" class="block relative aspect-[16/9] w-full overflow-hidden bg-obsidian border-b border-white/10">
+          <svg class="w-full h-full object-cover transition duration-500 group-hover:scale-105" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crimson Tetra falling block puzzle preview">
+            <rect width="640" height="360" fill="#050508" />
+            <rect x="210" y="30" width="220" height="300" rx="12" fill="#0a0b12" stroke="#ef4444" stroke-opacity="0.45" stroke-width="2" />
+            <rect x="275" y="95" width="32" height="32" rx="4" fill="#a855f7" /><rect x="243" y="127" width="32" height="32" rx="4" fill="#a855f7" />
+            <rect x="275" y="127" width="32" height="32" rx="4" fill="#a855f7" /><rect x="307" y="127" width="32" height="32" rx="4" fill="#a855f7" />
+            <rect x="220" y="285" width="32" height="32" rx="4" fill="#ef4444" /><rect x="252" y="285" width="32" height="32" rx="4" fill="#ef4444" />
+            <rect x="284" y="285" width="32" height="32" rx="4" fill="#f59e0b" /><rect x="316" y="285" width="32" height="32" rx="4" fill="#38bdf8" />
+            <rect x="348" y="285" width="32" height="32" rx="4" fill="#38bdf8" />
+          </svg>
+          <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold text-zinc-200">12 // NEW</span>
+            <span class="px-2.5 py-1 rounded-full bg-purple-600/90 font-mono text-[11px] font-semibold text-white">PUZZLE</span>
+          </div>
+          <div id="tetraBestBadge" class="hidden absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full bg-obsidian/90 border border-amber-500/40 font-mono text-[11px] font-semibold text-amber-300">BEST: 0</div>
         </a>
-        <a href="https://github.com/devil-monarch" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full bg-white text-obsidian hover:bg-zinc-200 text-sm font-bold transition">
-          GitHub ↗
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h2 class="text-2xl font-extrabold tracking-tight text-white">CRIMSON TETRA</h2>
+              <span class="font-mono text-xs text-purple-300">KB • Touch Pads</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">High-speed obsidian block-stacker with Ghost Piece preview, Hold Queue, instant Hard-Drop slam, and multi-line screen-shake combos.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Hold &amp; Ghost</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Hard-Drop Slam</span>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="crimson_tetra.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm shadow-lg shadow-red-600/30 transition">Play Crimson Tetra →</a>
+            <button type="button" data-modal="tetra" class="open-modal-btn px-4 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">Controls</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- GAME CARD 13: CRIMSON SERPENT (HYPER-ARCADE ARENA SNAKE) -->
+      <article data-genre="arcade" class="game-card group relative rounded-3xl bg-panel/90 border border-white/10 hover:border-red-500/50 overflow-hidden shadow-2xl shadow-black/60 flex flex-col transition duration-300 hover:-translate-y-1">
+        <a href="crimson_serpent.html" class="block relative aspect-[16/9] w-full overflow-hidden bg-obsidian border-b border-white/10">
+          <svg class="w-full h-full object-cover transition duration-500 group-hover:scale-105" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crimson Serpent arena snake preview">
+            <rect width="640" height="360" fill="#050508" />
+            <rect x="44" y="34" width="552" height="292" fill="none" stroke="#ef4444" stroke-width="3" />
+            <path d="M130 230 Q220 110 310 190 T470 155" fill="none" stroke="#ef4444" stroke-width="18" stroke-linecap="round" />
+            <circle cx="470" cy="155" r="11" fill="#ffffff" />
+            <path d="M510 265 Q410 245 360 280" fill="none" stroke="#38bdf8" stroke-width="13" stroke-linecap="round" />
+            <circle cx="520" cy="120" r="8" fill="#fde68a" /><circle cx="240" cy="260" r="7" fill="#f59e0b" />
+          </svg>
+          <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold text-zinc-200">13 // NEW</span>
+            <span class="px-2.5 py-1 rounded-full bg-rose-600/90 font-mono text-[11px] font-semibold text-white">ARENA SNAKE</span>
+          </div>
+          <div id="serpentBestBadge" class="hidden absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full bg-obsidian/90 border border-amber-500/40 font-mono text-[11px] font-semibold text-amber-300">BEST: 0</div>
         </a>
-      </div>
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h2 class="text-2xl font-extrabold tracking-tight text-white">CRIMSON SERPENT</h2>
+              <span class="font-mono text-xs text-rose-400">Mouse • Touch • KB</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">Classic snake supercharged with Turbo Boost, rival AI Hunter-Snakes you can cut off for golden orb showers, and shrinking laser walls.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">AI Hunter-Snakes</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Shrinking Arena</span>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="crimson_serpent.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm shadow-lg shadow-red-600/30 transition">Play Crimson Serpent →</a>
+            <button type="button" data-modal="serpent" class="open-modal-btn px-4 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">Controls</button>
+          </div>
+        </div>
+      </article>
+
     </section>
   </main>
 
   <!-- Minimal Footer -->
   <footer class="border-t border-white/10 py-6 mt-auto">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 font-mono">
-      <span>© 2026 Avinaba Maity // Devil-Monarch Arcade (8 Titles)</span>
-      <div class="flex flex-wrap items-center gap-4">
+      <span>© 2026 Avinaba Maity // Devil-Monarch Arcade (13 Titles)</span>
+      <div class="flex flex-wrap items-center gap-3">
         <a href="crimson_drift.html" class="hover:text-zinc-200 transition">Drift</a>
         <a href="crimson_spindle.html" class="hover:text-zinc-200 transition">Spindle</a>
         <a href="crimson_rush.html" class="hover:text-zinc-200 transition">Rush</a>
@@ -739,6 +894,11 @@
         <a href="crimson_breaker.html" class="hover:text-zinc-200 transition">Breaker</a>
         <a href="crimson_deck.html" class="hover:text-zinc-200 transition">Deck</a>
         <a href="crimson_orbit.html" class="hover:text-zinc-200 transition">Orbit</a>
+        <a href="crimson_vanguard.html" class="hover:text-zinc-200 transition">Vanguard</a>
+        <a href="crimson_apex.html" class="hover:text-zinc-200 transition">Apex</a>
+        <a href="crimson_phantom.html" class="hover:text-zinc-200 transition">Phantom</a>
+        <a href="crimson_tetra.html" class="hover:text-zinc-200 transition">Tetra</a>
+        <a href="crimson_serpent.html" class="hover:text-zinc-200 transition">Serpent</a>
         <a href="index.html" class="hover:text-zinc-200 transition">Home</a>
       </div>
     </div>
@@ -1125,14 +1285,19 @@
          ----------------------------------------------------------------------- */
       const PROFILE_KEY = "crimson_arcade_profile_v1";
       const GAME_META = {
-        drift:   { id: "drift",   title: "CRIMSON DRIFT",   href: "crimson_drift.html" },
-        spindle: { id: "spindle", title: "CRIMSON SPINDLE", href: "crimson_spindle.html" },
-        rush:    { id: "rush",    title: "CRIMSON RUSH",    href: "crimson_rush.html" },
-        pulse:   { id: "pulse",   title: "CRIMSON PULSE",   href: "crimson_pulse.html" },
-        citadel: { id: "citadel", title: "CRIMSON CITADEL", href: "crimson_citadel.html" },
-        breaker: { id: "breaker", title: "CRIMSON BREAKER", href: "crimson_breaker.html" },
-        deck:    { id: "deck",    title: "CRIMSON DECK",    href: "crimson_deck.html" },
-        orbit:   { id: "orbit",   title: "CRIMSON ORBIT",   href: "crimson_orbit.html" }
+        drift:    { id: "drift",    title: "CRIMSON DRIFT",    href: "crimson_drift.html" },
+        spindle:  { id: "spindle",  title: "CRIMSON SPINDLE",  href: "crimson_spindle.html" },
+        rush:     { id: "rush",     title: "CRIMSON RUSH",     href: "crimson_rush.html" },
+        pulse:    { id: "pulse",    title: "CRIMSON PULSE",    href: "crimson_pulse.html" },
+        citadel:  { id: "citadel",  title: "CRIMSON CITADEL",  href: "crimson_citadel.html" },
+        breaker:  { id: "breaker",  title: "CRIMSON BREAKER",  href: "crimson_breaker.html" },
+        deck:     { id: "deck",     title: "CRIMSON DECK",     href: "crimson_deck.html" },
+        orbit:    { id: "orbit",    title: "CRIMSON ORBIT",    href: "crimson_orbit.html" },
+        vanguard: { id: "vanguard", title: "CRIMSON VANGUARD", href: "crimson_vanguard.html" },
+        apex:     { id: "apex",     title: "CRIMSON APEX",     href: "crimson_apex.html" },
+        phantom:  { id: "phantom",  title: "CRIMSON PHANTOM",  href: "crimson_phantom.html" },
+        tetra:    { id: "tetra",    title: "CRIMSON TETRA",    href: "crimson_tetra.html" },
+        serpent:  { id: "serpent",  title: "CRIMSON SERPENT",  href: "crimson_serpent.html" }
       };
 
       const RANKS = [
@@ -1154,7 +1319,7 @@
 
       function loadProfile() {
         const today = getTodayKey();
-        const zeroMap = { drift: 0, spindle: 0, rush: 0, pulse: 0, citadel: 0, breaker: 0, deck: 0, orbit: 0 };
+        const zeroMap = { drift: 0, spindle: 0, rush: 0, pulse: 0, citadel: 0, breaker: 0, deck: 0, orbit: 0, vanguard: 0, apex: 0, phantom: 0, tetra: 0, serpent: 0 };
         const fallback = {
           callsign: "SHADOW RUNNER",
           lastPlayed: null,
@@ -1206,15 +1371,20 @@
         const getNum = (k) => {
           try { return parseInt(localStorage.getItem(k) || "0", 10) || 0; } catch (_e) { return 0; }
         };
-        const bestDrift   = getNum("crimson_drift_best_v1");
-        const bestRush    = getNum("crimson_rush_best_v1");
-        const bestPulse   = getNum("crimson_pulse_best_v1");
-        const bestCitadel = getNum("crimson_citadel_best_v1");
-        const bestBreaker = getNum("crimson_breaker_best_v1");
-        const bestDeck    = getNum("crimson_deck_best_v1");
-        const bestOrbit   = getNum("crimson_orbit_best_v1");
-        const totalCombined = bestDrift + bestRush + bestPulse + bestCitadel + bestBreaker + bestDeck + bestOrbit;
-        return { bestDrift, bestRush, bestPulse, bestCitadel, bestBreaker, bestDeck, bestOrbit, totalCombined };
+        const bestDrift    = getNum("crimson_drift_best_v1");
+        const bestRush     = getNum("crimson_rush_best_v1");
+        const bestPulse    = getNum("crimson_pulse_best_v1");
+        const bestCitadel  = getNum("crimson_citadel_best_v1");
+        const bestBreaker  = getNum("crimson_breaker_best_v1");
+        const bestDeck     = getNum("crimson_deck_best_v1");
+        const bestOrbit    = getNum("crimson_orbit_best_v1");
+        const bestVanguard = getNum("crimson_vanguard_best_v1");
+        const bestApex     = getNum("crimson_apex_best_v1");
+        const bestPhantom  = getNum("crimson_phantom_best_v1");
+        const bestTetra    = getNum("crimson_tetra_best_v1");
+        const bestSerpent  = getNum("crimson_serpent_best_v1");
+        const totalCombined = bestDrift + bestRush + bestPulse + bestCitadel + bestBreaker + bestDeck + bestOrbit + bestVanguard + bestApex + bestPhantom + bestTetra + bestSerpent;
+        return { bestDrift, bestRush, bestPulse, bestCitadel, bestBreaker, bestDeck, bestOrbit, bestVanguard, bestApex, bestPhantom, bestTetra, bestSerpent, totalCombined };
       }
 
       function getDailyBounties(p, scores) {
@@ -1278,10 +1448,10 @@
           {
             id: "high_roller",
             title: "Score Hunter",
-            desc: "Hold 2,500+ Combined Best Score",
+            desc: "Hold 2,000+ Combined Best Score",
             xp: 110,
-            done: scores.totalCombined >= 2500,
-            prog: scores.totalCombined >= 2500 ? "Done" : `${scores.totalCombined}/2.5k`
+            done: scores.totalCombined >= 2000,
+            prog: scores.totalCombined >= 2000 ? "Done" : `${scores.totalCombined}/2k`
           }
         ];
 
@@ -1500,7 +1670,7 @@
 
         renderRivalChallenge(scores);
 
-        // Update all 7 live BEST score badges
+        // Update all 12 live BEST score badges
         const badgePairs = [
           ["driftBestBadge", scores.bestDrift],
           ["rushBestBadge", scores.bestRush],
@@ -1508,7 +1678,12 @@
           ["citadelBestBadge", scores.bestCitadel],
           ["breakerBestBadge", scores.bestBreaker],
           ["deckBestBadge", scores.bestDeck],
-          ["orbitBestBadge", scores.bestOrbit]
+          ["orbitBestBadge", scores.bestOrbit],
+          ["vanguardBestBadge", scores.bestVanguard],
+          ["apexBestBadge", scores.bestApex],
+          ["phantomBestBadge", scores.bestPhantom],
+          ["tetraBestBadge", scores.bestTetra],
+          ["serpentBestBadge", scores.bestSerpent]
         ];
         badgePairs.forEach(([id, val]) => {
           const el = document.getElementById(id);
@@ -1617,7 +1792,12 @@
           "crimson_citadel.html": "citadel",
           "crimson_breaker.html": "breaker",
           "crimson_deck.html": "deck",
-          "crimson_orbit.html": "orbit"
+          "crimson_orbit.html": "orbit",
+          "crimson_vanguard.html": "vanguard",
+          "crimson_apex.html": "apex",
+          "crimson_phantom.html": "phantom",
+          "crimson_tetra.html": "tetra",
+          "crimson_serpent.html": "serpent"
         };
         if (hrefToId[href]) recordGameLaunch(hrefToId[href]);
       });
@@ -1730,7 +1910,7 @@
 
         ctx.font = "600 18px 'JetBrains Mono', monospace";
         ctx.fillStyle = "#f87171";
-        ctx.fillText("DEVIL-MONARCH ARCADE // 8-ARENA PLAYER CARD", 112, 92);
+        ctx.fillText("DEVIL-MONARCH ARCADE // 13-ARENA PLAYER CARD", 112, 92);
 
         ctx.font = "800 58px 'Inter', sans-serif";
         ctx.fillStyle = "#ffffff";
@@ -1762,26 +1942,26 @@
         const cards = [
           {
             num: "01",
-            title: "ACTION & RUNNERS",
-            sub: "Drift • Spindle • Rush",
-            val: (scores.bestDrift + scores.bestRush).toLocaleString(),
-            foot: `${profile.plays.drift + profile.plays.spindle + profile.plays.rush} Runs Logged`,
+            title: "ACTION & SHOOTERS",
+            sub: "Drift • Vanguard • Rush • Apex",
+            val: (scores.bestDrift + scores.bestVanguard + scores.bestRush + scores.bestApex).toLocaleString(),
+            foot: `${profile.plays.drift + profile.plays.vanguard + profile.plays.rush + profile.plays.apex + profile.plays.spindle} Runs Logged`,
             color: "#ef4444"
           },
           {
             num: "02",
-            title: "ARCADE & REFLEX",
-            sub: "Pulse • Breaker • Orbit",
-            val: (scores.bestPulse + scores.bestBreaker + scores.bestOrbit).toLocaleString(),
-            foot: `${profile.plays.pulse + profile.plays.breaker + profile.plays.orbit} Runs Logged`,
+            title: "ARCADE & PUZZLE",
+            sub: "Pulse • Breaker • Orbit • Tetra • Serpent",
+            val: (scores.bestPulse + scores.bestBreaker + scores.bestOrbit + scores.bestTetra + scores.bestSerpent).toLocaleString(),
+            foot: `${profile.plays.pulse + profile.plays.breaker + profile.plays.orbit + profile.plays.tetra + profile.plays.serpent} Runs Logged`,
             color: "#f59e0b"
           },
           {
             num: "03",
-            title: "STRATEGY & CARDS",
-            sub: "Citadel • Crimson Deck",
-            val: (scores.bestCitadel + scores.bestDeck).toLocaleString(),
-            foot: `${profile.plays.citadel + profile.plays.deck} Runs Logged`,
+            title: "STRATEGY & STEALTH",
+            sub: "Citadel • Deck • Phantom",
+            val: (scores.bestCitadel + scores.bestDeck + scores.bestPhantom).toLocaleString(),
+            foot: `${profile.plays.citadel + profile.plays.deck + profile.plays.phantom} Runs Logged`,
             color: "#38bdf8"
           }
         ];
@@ -1822,7 +2002,7 @@
 
         ctx.font = "600 17px 'JetBrains Mono', monospace";
         ctx.fillStyle = "#71717a";
-        ctx.fillText("PLAY ALL 8 FREE IN BROWSER → devil-monarch.github.io/games.html", 64, 566);
+        ctx.fillText("PLAY ALL 13 FREE IN BROWSER → devil-monarch.github.io/games.html", 64, 566);
         ctx.fillStyle = "#ef4444";
         ctx.fillText("AVINABA MAITY", 988, 566);
       }
@@ -2033,6 +2213,58 @@
             ["Space / Left Click / ↺", "Reverse orbital rotation direction"],
             ["Shift / Right Click / ◎", "Snap between Inner & Outer rings with brief i-frames"],
             ["Auto-Cannons", "Automatically fire outward to shred incoming shards"]
+          ]
+        },
+        vanguard: {
+          kicker: "09 // Twin-Stick Cyber-Shooter",
+          title: "CRIMSON VANGUARD",
+          href: "crimson_vanguard.html",
+          items: [
+            ["WASD / Touch Stick", "Move around the cyber-arena"],
+            ["Mouse Aim & LMB", "Aim & fire (automatic lock-on on mobile touch)"],
+            ["1 / 2 / 3 Keys", "Swap Pulse Rifle, Scatter Shotgun & Piercing Railgun"],
+            ["Space / Shift", "Dash-Reload with brief invulnerability"]
+          ]
+        },
+        apex: {
+          kicker: "10 // Top-Down Drift Racer",
+          title: "CRIMSON APEX",
+          href: "crimson_apex.html",
+          items: [
+            ["W / S or Gas Pad", "Accelerate & brake into obsidian hairpins"],
+            ["A / D or ◀ / ▶", "Steer & initiate lateral drift combos"],
+            ["Shift / Space / NITRO", "Burn Nitro Boost (recharges while drifting)"]
+          ]
+        },
+        phantom: {
+          kicker: "11 // Tactical Stealth Heist",
+          title: "CRIMSON PHANTOM",
+          href: "crimson_phantom.html",
+          items: [
+            ["WASD / Arrows / D-Pad", "Slip past rotating security cones & pulsing lasers"],
+            ["Cyan Data Nodes", "Hack all 3 nodes to unlock the green Extraction Zone"],
+            ["Space / EMP Button", "Fire an EMP blackout disabling cameras & lasers for 3.5s"]
+          ]
+        },
+        tetra: {
+          kicker: "12 // Cyber-Arcade Block Stacker",
+          title: "CRIMSON TETRA",
+          href: "crimson_tetra.html",
+          items: [
+            ["A / D or ◀ / ▶", "Shift falling tetromino left & right"],
+            ["W / Up / ↻ ROT", "Rotate piece with wall-kick support"],
+            ["Space / ⬇ DROP", "Instant Hard-Drop slam onto ghost silhouette"],
+            ["C / Shift / HOLD", "Swap active piece into your Hold Queue"]
+          ]
+        },
+        serpent: {
+          kicker: "13 // Hyper-Arcade Arena Snake",
+          title: "CRIMSON SERPENT",
+          href: "crimson_serpent.html",
+          items: [
+            ["Mouse / Touch / A-D", "Steer your serpent across the shrinking laser arena"],
+            ["Space / Hold Click", "Turbo Boost to cut off rival AI Hunter-Snakes"],
+            ["Golden Orbs", "Shattered rivals drop high-value combo orbs"]
           ]
         }
       };
