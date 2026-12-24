@@ -21,6 +21,28 @@
   const CV_URL = "avinaba_maity_cv.pdf";
 
   /**
+   * Auto-enable Installable PWA (Manifest + Service Worker) across every page.
+   */
+  let deferredInstallPrompt = null;
+  function initPWA() {
+    try {
+      if (document.head && !document.querySelector('link[rel="manifest"]')) {
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = "manifest.json";
+        document.head.appendChild(link);
+      }
+      if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      }
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+    } catch (_err) {}
+  }
+
+  /**
    * Safely copy text to clipboard using Clipboard API with a textarea fallback.
    */
   function copyTextSafe(text, onDone) {
@@ -851,6 +873,94 @@
         font-size: 0.8rem;
         outline: none;
       }
+      /* Raycast-Style Global Command Palette (Ctrl+K / Cmd+K) */
+      .am-cmd-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 10010;
+        background: rgba(3, 4, 8, 0.78);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        display: none;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 10vh 16px 16px;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      .am-cmd-backdrop.open { display: flex; }
+      .am-cmd-box {
+        width: min(580px, 100%);
+        background: rgba(11, 12, 18, 0.97);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-top: 1px solid rgba(239, 68, 68, 0.65);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 32px 95px rgba(0, 0, 0, 0.9), 0 0 42px rgba(220, 38, 38, 0.16);
+      }
+      .am-cmd-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .am-cmd-input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: #ffffff;
+        font-size: 0.92rem;
+        font-family: inherit;
+      }
+      .am-cmd-list {
+        max-height: 360px;
+        overflow-y: auto;
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .am-cmd-item {
+        width: 100%;
+        text-align: left;
+        padding: 10px 12px;
+        border-radius: 11px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        cursor: pointer;
+        transition: all 0.12s ease;
+      }
+      .am-cmd-item.selected,
+      .am-cmd-item:hover {
+        background: rgba(220, 38, 38, 0.18);
+        border-color: rgba(239, 68, 68, 0.45);
+        color: #ffffff;
+      }
+      .am-cmd-tag {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 0.64rem;
+        color: #94a3b8;
+        padding: 2px 7px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.06);
+        flex-shrink: 0;
+      }
+      .am-cmd-foot {
+        padding: 8px 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 0.64rem;
+        color: #71717a;
+        background: #06070c;
+      }
       @media (max-width: 520px) {
         .am-concierge-root {
           right: 12px;
@@ -877,6 +987,7 @@
       if (document.getElementById("amConciergeRoot")) return;
 
       injectStyles();
+      initPWA();
       const ctx = getPageContext();
       const initStatus = getKolkataStatus();
 
@@ -908,6 +1019,9 @@
           </form>
         </div>
         <div class="am-fab-stack">
+          <button type="button" class="am-cli-fab" id="amCmdFab" title="Command Palette (Ctrl + K)">
+            <span style="color:#f59e0b;">⌘K</span>
+          </button>
           <button type="button" class="am-cli-fab" id="amCliFab" title="Open Interactive Linux Terminal (Alt + T)">
             <span style="color:#ef4444;">&gt;_</span> CLI
           </button>
@@ -956,9 +1070,32 @@
       `;
       document.body.appendChild(termBackdrop);
 
+      // Mount Raycast-Style Global Command Palette (Ctrl + K / Cmd + K)
+      const cmdBackdrop = document.createElement("div");
+      cmdBackdrop.className = "am-cmd-backdrop";
+      cmdBackdrop.id = "amCmdBackdrop";
+      cmdBackdrop.setAttribute("role", "dialog");
+      cmdBackdrop.setAttribute("aria-label", "Global Command Palette");
+      cmdBackdrop.innerHTML = `
+        <div class="am-cmd-box">
+          <div class="am-cmd-head">
+            <span style="color:#ef4444;font-family:'JetBrains Mono',monospace;font-weight:700;">⌘K</span>
+            <input type="text" class="am-cmd-input" id="amCmdInput" placeholder="Search 15 games, AI Lab, OS Lab, Monarch OS, GitHub repos, or actions..." autocomplete="off" />
+            <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#71717a;">ESC</span>
+          </div>
+          <div class="am-cmd-list" id="amCmdList"></div>
+          <div class="am-cmd-foot">
+            <span>↑↓ Navigate • Enter to Run</span>
+            <span>MONARCH COMMAND PALETTE</span>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(cmdBackdrop);
+
       const panel = document.getElementById("amConciergePanel");
       const fab = document.getElementById("amConciergeFab");
       const cliFab = document.getElementById("amCliFab");
+      const cmdFab = document.getElementById("amCmdFab");
       const closeBtn = document.getElementById("amConciergeClose");
       const log = document.getElementById("amConciergeLog");
       const chipsWrap = document.getElementById("amConciergeChips");
@@ -1222,6 +1359,113 @@
       termBackdrop.addEventListener("click", (e) => {
         if (e.target === termBackdrop) setTermOpen(false);
       });
+
+      /* ---------------------------------------------------------------------
+         GLOBAL RAYCAST COMMAND PALETTE CONTROLLER (Ctrl+K / Cmd+K)
+         --------------------------------------------------------------------- */
+      const cmdInput = document.getElementById("amCmdInput");
+      const cmdList = document.getElementById("amCmdList");
+      let cmdSelIdx = 0;
+      let cmdFiltered = [];
+
+      const ALL_GAMES_LIST = [
+        ["Crimson Drift", "crimson_drift.html", "Boss Rush"],
+        ["Crimson Spindle", "crimson_spindle.html", "2D Platformer"],
+        ["Crimson Rush", "crimson_rush.html", "3D Runner"],
+        ["Crimson Pulse", "crimson_pulse.html", "Rhythm"],
+        ["Crimson Citadel", "crimson_citadel.html", "Tower Defense"],
+        ["Crimson Breaker", "crimson_breaker.html", "Brick-Breaker"],
+        ["Crimson Deck", "crimson_deck.html", "Card Battler"],
+        ["Crimson Orbit", "crimson_orbit.html", "Bullet-Hell"],
+        ["Crimson Vanguard", "crimson_vanguard.html", "Twin-Stick Shooter"],
+        ["Crimson Apex", "crimson_apex.html", "Drift Racer"],
+        ["Crimson Phantom", "crimson_phantom.html", "Stealth Heist"],
+        ["Crimson Tetra", "crimson_tetra.html", "Puzzle"],
+        ["Crimson Serpent", "crimson_serpent.html", "Arena Snake"],
+        ["Crimson Echo", "crimson_echo.html", "Time-Loop Co-Op"],
+        ["Crimson Ricochet", "crimson_ricochet.html", "Mirror Assassin"]
+      ];
+
+      const CMD_ITEMS = [
+        { label: "🖥️ Boot MONARCH OS (Web Desktop + GitHub Pulse)", tag: "OS", keys: "desktop os hyprland github pulse", run: () => { window.location.href = "os.html"; } },
+        { label: "🧠 Open AI & ML Mini-Lab v2 (Transformer + Digit Net)", tag: "LAB", keys: "ai ml neural transformer digit astar kmeans", run: () => { window.location.href = "ai-lab.html"; } },
+        { label: "⚙️ Open OS & Systems Lab (CPU, MMU, x86, VM-Exit, CrackMe)", tag: "LAB", keys: "systems os cpu memory assembly kernel crackme", run: () => { window.location.href = "systems-lab.html"; } },
+        { label: "🎮 Open Crimson Arcade Hub (15 Playable Games)", tag: "ARCADE", keys: "games arcade hub scores", run: () => { window.location.href = "games.html"; } },
+        { label: "🎲 Launch Random Crimson Arcade Game", tag: "PLAY", keys: "random surprise game play", run: () => { const pick = ALL_GAMES_LIST[Math.floor(Math.random() * ALL_GAMES_LIST.length)]; window.location.href = pick[1]; } },
+        { label: "💼 Open Client Studio (Quote Estimator & Bot Simulator)", tag: "STUDIO", keys: "studio quote estimator discord bot", run: () => { window.location.href = "studio.html"; } },
+        { label: "📄 Download Avinaba Maity ATS Resume (PDF)", tag: "CV", keys: "cv resume pdf hire", run: () => { const a = document.createElement("a"); a.href = CV_URL; a.download = ""; a.click(); } },
+        { label: "📅 Book Discovery Call (.ics Calendar Invite)", tag: "ACTION", keys: "book call meeting ics schedule", run: () => { downloadDiscoveryCallICS(); } },
+        { label: "📋 Copy Email (avinaba.maity0@gmail.com)", tag: "ACTION", keys: "copy email contact", run: () => { copyTextSafe(EMAIL); } },
+        { label: "💻 Open Interactive Linux Terminal (Alt+T)", tag: "CLI", keys: "terminal cli shell neofetch", run: () => { setCmdOpen(false); setTermOpen(true); } },
+        { label: "🔧 GitHub Repo: tiny-x86-bootloader (NASM / QEMU)", tag: "GITHUB", keys: "github repo bootloader asm nasm", run: () => { window.open("https://github.com/devil-monarch/tiny-x86-bootloader", "_blank", "noopener"); } },
+        { label: "🔧 GitHub Repo: my-malloc-c (Custom C Heap Allocator)", tag: "GITHUB", keys: "github repo malloc c heap", run: () => { window.open("https://github.com/devil-monarch/my-malloc-c", "_blank", "noopener"); } },
+        { label: "🏠 Portfolio Home", tag: "PAGE", keys: "home index portfolio", run: () => { window.location.href = "index.html"; } },
+        ...ALL_GAMES_LIST.map(([name, href, genre]) => ({
+          label: `🎮 Play ${name}`,
+          tag: genre.toUpperCase(),
+          keys: `play game ${name.toLowerCase()} ${genre.toLowerCase()}`,
+          run: () => { window.location.href = href; }
+        }))
+      ];
+
+      function renderCmdItems(query) {
+        const q = (query || "").trim().toLowerCase();
+        const extra = deferredInstallPrompt
+          ? [{ label: "📲 Install Portfolio & Arcade as App (PWA)", tag: "PWA", keys: "install pwa app offline", run: () => { deferredInstallPrompt.prompt(); deferredInstallPrompt = null; } }]
+          : [];
+        const all = [...extra, ...CMD_ITEMS];
+        cmdFiltered = q
+          ? all.filter((it) => it.label.toLowerCase().includes(q) || it.keys.includes(q) || it.tag.toLowerCase().includes(q))
+          : all.slice(0, 14);
+        cmdSelIdx = Math.min(cmdSelIdx, Math.max(0, cmdFiltered.length - 1));
+
+        cmdList.innerHTML = "";
+        if (!cmdFiltered.length) {
+          cmdList.innerHTML = `<div style="padding:18px;text-align:center;color:#71717a;font-family:'JetBrains Mono',monospace;font-size:0.76rem;">No matching commands or games.</div>`;
+          return;
+        }
+        cmdFiltered.forEach((it, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "am-cmd-item" + (idx === cmdSelIdx ? " selected" : "");
+          btn.innerHTML = `<span style="font-size:0.82rem;font-weight:600;">${it.label}</span><span class="am-cmd-tag">${it.tag}</span>`;
+          btn.addEventListener("click", () => { setCmdOpen(false); it.run(); });
+          cmdList.appendChild(btn);
+        });
+      }
+
+      function setCmdOpen(open) {
+        cmdBackdrop.classList.toggle("open", open);
+        if (open) {
+          setOpen(false);
+          setTermOpen(false);
+          cmdInput.value = "";
+          cmdSelIdx = 0;
+          renderCmdItems("");
+          setTimeout(() => cmdInput.focus(), 30);
+        }
+      }
+
+      if (cmdFab) cmdFab.addEventListener("click", () => setCmdOpen(true));
+      cmdBackdrop.addEventListener("click", (e) => { if (e.target === cmdBackdrop) setCmdOpen(false); });
+      cmdInput.addEventListener("input", () => { cmdSelIdx = 0; renderCmdItems(cmdInput.value); });
+      cmdInput.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          cmdSelIdx = (cmdSelIdx + 1) % Math.max(1, cmdFiltered.length);
+          renderCmdItems(cmdInput.value);
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          cmdSelIdx = (cmdSelIdx - 1 + Math.max(1, cmdFiltered.length)) % Math.max(1, cmdFiltered.length);
+          renderCmdItems(cmdInput.value);
+        } else if (e.key === "Enter" && cmdFiltered[cmdSelIdx]) {
+          e.preventDefault();
+          const chosen = cmdFiltered[cmdSelIdx];
+          setCmdOpen(false);
+          chosen.run();
+        }
+      });
+
       termBackdrop.querySelectorAll("[data-tcmd]").forEach((btn) => {
         btn.addEventListener("click", () => runCliCommand(btn.getAttribute("data-tcmd")));
       });
@@ -1245,11 +1489,15 @@
 
       window.addEventListener("keydown", (e) => {
         const key = (e.key || "").toLowerCase();
-        if (e.altKey && key === "t") {
+        if ((e.ctrlKey || e.metaKey) && key === "k") {
+          e.preventDefault();
+          setCmdOpen(!cmdBackdrop.classList.contains("open"));
+        } else if (e.altKey && key === "t") {
           e.preventDefault();
           setTermOpen(!termBackdrop.classList.contains("open"));
         } else if (key === "escape") {
-          if (termBackdrop.classList.contains("open")) setTermOpen(false);
+          if (cmdBackdrop.classList.contains("open")) setCmdOpen(false);
+          else if (termBackdrop.classList.contains("open")) setTermOpen(false);
           else if (panel.classList.contains("open")) setOpen(false);
         }
       });
