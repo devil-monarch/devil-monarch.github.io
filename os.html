@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MONARCH OS // Bootable Web Desktop — Avinaba Maity</title>
+  <meta name="description" content="Bootable Arch/Hyprland-style Web Desktop Environment by Avinaba Maity featuring live GitHub Engineering Pulse, AI & ML Lab, OS & Systems Lab, Client Studio, and 15-game Crimson Arcade." />
+  <meta name="theme-color" content="#050507" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Cpolygon points='32,10 54,32 32,54 10,32' fill='none' stroke='%23dc2626' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ef4444'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== "undefined") {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+              mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+            colors: {
+              obsidian: '#050507',
+              panel: '#0b0c12',
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #050507;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Animated Hyprland Obsidian Grid Wallpaper */
+    .os-wallpaper {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(220, 38, 38, 0.22), transparent 44%),
+        radial-gradient(circle at 82% 76%, rgba(56, 189, 248, 0.14), transparent 46%),
+        radial-gradient(circle at 50% 50%, #090a10 0%, #050507 100%);
+    }
+    .os-grid-lines {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Draggable Glass Window */
+    .os-window {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      background: rgba(10, 11, 18, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1px solid rgba(239, 68, 68, 0.55);
+      border-radius: 16px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78), 0 0 36px rgba(220, 38, 38, 0.12);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      overflow: hidden;
+      min-width: 320px;
+      min-height: 240px;
+      transition: box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .os-window.focused {
+      border-color: rgba(239, 68, 68, 0.65);
+      box-shadow: 0 34px 95px rgba(0, 0, 0, 0.88), 0 0 42px rgba(220, 38, 38, 0.22);
+    }
+    .os-window.maximized {
+      top: 44px !important;
+      left: 8px !important;
+      width: calc(100vw - 16px) !important;
+      height: calc(100vh - 120px) !important;
+      border-radius: 14px;
+    }
+    .os-titlebar {
+      height: 38px;
+      padding: 0 12px;
+      background: rgba(18, 20, 30, 0.94);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: grab;
+      flex-shrink: 0;
+    }
+    .os-titlebar:active { cursor: grabbing; }
+    .os-win-body {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow: auto;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .os-win-body iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #050507;
+    }
+    /* Transparent drag shield over iframes while dragging */
+    body.is-dragging iframe { pointer-events: none; }
+
+    /* Resize Corner Grip */
+    .os-resize-grip {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 18px;
+      height: 18px;
+      cursor: nwse-resize;
+      z-index: 10;
+    }
+    .os-resize-grip::after {
+      content: "";
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      width: 7px;
+      height: 7px;
+      border-right: 2px solid rgba(255, 255, 255, 0.28);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.28);
+    }
+
+    /* Dock Hover Scale */
+    .dock-item {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s ease, border-color 0.16s ease;
+    }
+    .dock-item:hover { transform: translateY(-4px) scale(1.06); }
+
+    @media (max-width: 767px) {
+      .os-window {
+        top: 46px !important;
+        left: 6px !important;
+        width: calc(100vw - 12px) !important;
+        height: calc(100vh - 128px) !important;
+      }
+      .os-resize-grip { display: none; }
+    }
+  </style>
+</head>
+<body class="text-zinc-100 font-sans antialiased">
+
+  <!-- =========================================================================
+       1. 2-SECOND BIOS / boot.asm BOOT SEQUENCE SPLASH
+       ========================================================================= -->
+  <div id="biosSplash" class="fixed inset-0 z-[100] bg-black flex flex-col justify-between p-6 sm:p-10 font-mono text-xs sm:text-sm text-zinc-200 transition-opacity duration-500">
+    <div class="max-w-3xl space-y-1.5">
+      <div class="text-red-500 font-bold tracking-widest">DEVIL-MONARCH BIOS v2.6 // x86_64 UEFI BOOTLOADER</div>
+      <div class="text-zinc-500">Memory Test: 65536K OK (my_malloc.c 64KB Arena Verified)</div>
+      <div id="biosLog" class="pt-3 space-y-1.5 text-emerald-400"></div>
+    </div>
+    <div class="flex items-center justify-between gap-4 border-t border-white/10 pt-4 text-xs text-zinc-500">
+      <span>Press any key or wait to enter Hyprland Web Desktop...</span>
+      <button id="skipBiosBtn" type="button" class="px-3.5 py-1.5 rounded-lg border border-white/15 bg-white/5 hover:bg-red-600/20 hover:border-red-500/50 text-zinc-200 transition">
+        Skip Boot →
+      </button>
+    </div>
+  </div>
+
+  <!-- Wallpaper Layers -->
+  <div class="os-wallpaper" aria-hidden="true"></div>
+  <div class="os-grid-lines" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       2. HYPRLAND-STYLE TRANSLUCENT TOP STATUS BAR
+       ========================================================================= -->
+  <header class="fixed top-0 left-0 right-0 h-10 z-50 bg-obsidian/80 backdrop-blur-xl border-b border-white/10 px-3 sm:px-4 flex items-center justify-between gap-3 text-xs font-mono">
+    <div class="flex items-center gap-3 min-w-0">
+      <button id="osMenuBtn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-red-600/20 border border-red-500/40 text-red-200 font-bold hover:bg-red-600/30 transition">
+        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+        MONARCH OS
+      </button>
+      <a href="index.html" class="hidden sm:inline-flex items-center gap-1 text-zinc-400 hover:text-white transition" title="Return to Standard Portfolio">
+        ← Classic Site
+      </a>
+      <span id="activeWinLabel" class="hidden md:inline text-zinc-500 truncate max-w-[220px]">// Desktop</span>
+    </div>
+
+    <!-- Live Simulated CPU/RAM Telemetry & Kolkata Clock -->
+    <div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+      <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px]">
+        <span class="text-zinc-400">CPU</span>
+        <span id="topCpuVal" class="text-emerald-400 font-bold">14%</span>
+        <span class="text-zinc-600">|</span>
+        <span class="text-zinc-400">RAM</span>
+        <span id="topRamVal" class="text-amber-300 font-bold">1.8G</span>
+      </div>
+      <button id="openPaletteTopBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 text-[11px] transition" title="Open Command Palette (Ctrl+K)">
+        ⌘K Search
+      </button>
+      <span id="osClock" class="text-zinc-200 font-semibold">00:00 IST</span>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       3. DESKTOP SHORTCUTS & WINDOW LAYER
+       ========================================================================= -->
+  <main id="desktopLayer" class="fixed inset-0 top-10 bottom-16 z-10 overflow-hidden">
+    <!-- Subtle Watermark Centerpiece -->
+    <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none opacity-25 px-4 text-center">
+      <div class="font-mono text-xs tracking-[0.35em] text-red-400 uppercase mb-2">Arch // Hyprland Web Environment</div>
+      <div class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white">MONARCH <span class="text-red-500">OS</span></div>
+      <div class="font-mono text-xs text-zinc-400 mt-2">Click any dock icon or press Ctrl+K to launch apps</div>
+    </div>
+
+    <!-- Desktop Quick Icons (Top-Left Grid) -->
+    <div class="relative z-10 p-4 grid grid-cols-2 sm:grid-cols-1 gap-2.5 w-fit">
+      <button type="button" data-launch="pulse" class="desktop-icon w-24 p-2.5 rounded-2xl hover:bg-white/10 border border-transparent hover:border-white/15 flex flex-col items-center gap-1.5 transition">
+        <span class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-lg">📡</span>
+        <span class="font-mono text-[10px] text-zinc-200 text-center leading-tight">GitHub Pulse</span>
+      </button>
+      <button type="button" data-launch="systems" class="desktop-icon w-24 p-2.5 rounded-2xl hover:bg-white/10 border border-transparent hover:border-white/15 flex flex-col items-center gap-1.5 transition">
+        <span class="w-11 h-11 rounded-xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-lg">⚙️</span>
+        <span class="font-mono text-[10px] text-zinc-200 text-center leading-tight">Systems Lab</span>
+      </button>
+      <button type="button" data-launch="ai" class="desktop-icon w-24 p-2.5 rounded-2xl hover:bg-white/10 border border-transparent hover:border-white/15 flex flex-col items-center gap-1.5 transition">
+        <span class="w-11 h-11 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-lg">🧠</span>
+        <span class="font-mono text-[10px] text-zinc-200 text-center leading-tight">AI &amp; ML Lab</span>
+      </button>
+      <button type="button" data-launch="games" class="desktop-icon w-24 p-2.5 rounded-2xl hover:bg-white/10 border border-transparent hover:border-white/15 flex flex-col items-center gap-1.5 transition">
+        <span class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-lg">🎮</span>
+        <span class="font-mono text-[10px] text-zinc-200 text-center leading-tight">15 Games</span>
+      </button>
+    </div>
+
+    <!-- Dynamic Windows Container -->
+    <div id="windowsContainer" class="absolute inset-0 pointer-events-none"></div>
+  </main>
+
+  <!-- =========================================================================
+       4. FLOATING GLASS DOCK (BOTTOM CENTER)
+       ========================================================================= -->
+  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 z-50 max-w-[96vw] overflow-x-auto px-2.5 py-2 rounded-2xl bg-panel/85 backdrop-blur-xl border border-white/15 shadow-2xl shadow-black/80 flex items-center gap-2" aria-label="Monarch OS Dock">
+    <button type="button" data-launch="pulse" class="dock-item px-3 py-2 rounded-xl bg-white/5 hover:bg-emerald-500/20 border border-white/10 flex items-center gap-2 shrink-0" title="Live GitHub Engineering Pulse">
+      <span>📡</span><span class="hidden sm:inline font-mono text-xs font-semibold">GitHub</span>
+    </button>
+    <button type="button" data-launch="ai" class="dock-item px-3 py-2 rounded-xl bg-white/5 hover:bg-cyan-500/20 border border-white/10 flex items-center gap-2 shrink-0" title="AI & ML Mini-Lab v2">
+      <span>🧠</span><span class="hidden sm:inline font-mono text-xs font-semibold">AI Lab</span>
+    </button>
+    <button type="button" data-launch="systems" class="dock-item px-3 py-2 rounded-xl bg-white/5 hover:bg-red-600/20 border border-white/10 flex items-center gap-2 shrink-0" title="OS & Systems Lab">
+      <span>⚙️</span><span class="hidden sm:inline font-mono text-xs font-semibold">OS Lab</span>
+    </button>
+    <button type="button" data-launch="games" class="dock-item px-3 py-2 rounded-xl bg-white/5 hover:bg-amber-500/20 border border-white/10 flex items-center gap-2 shrink-0" title="Crimson Arcade (15 Games)">
+      <span>🎮</span><span class="hidden sm:inline font-mono text-xs font-semibold">Arcade</span>
+    </button>
+    <button type="button" data-launch="studio" class="dock-item px-3 py-2 rounded-xl bg-white/5 hover:bg-indigo-500/20 border border-white/10 flex items-center gap-2 shrink-0" title="Client Studio & Bot Demo">
+      <span>💼</span><span class="hidden sm:inline font-mono text-xs font-semibold">Studio</span>
+    </button>
+    <button type="button" data-launch="cv" class="dock-item px-3 py-2 rounded-xl bg-white/5 hover:bg-rose-500/20 border border-white/10 flex items-center gap-2 shrink-0" title="ATS Resume / CV">
+      <span>📄</span><span class="hidden sm:inline font-mono text-xs font-semibold">CV</span>
+    </button>
+  </nav>
+
+  <!-- =========================================================================
+       MONARCH OS WINDOW MANAGER + LIVE GITHUB TELEMETRY ENGINE
+       ========================================================================= -->
+  <script>
+    (() => {
+      "use strict";
+
+      /* -----------------------------------------------------------------------
+         1. BIOS / boot.asm SPLASH SEQUENCE
+         ----------------------------------------------------------------------- */
+      const biosSplash = document.getElementById("biosSplash");
+      const biosLog = document.getElementById("biosLog");
+      const skipBiosBtn = document.getElementById("skipBiosBtn");
+      let biosDismissed = false;
+
+      const BOOT_LINES = [
+        "[OK] Loaded 512-byte boot sector at 0x7C00 (0xAA55 signature valid)",
+        "[OK] Protected Mode & Paging enabled (FIFO / LRU / Optimal MMU)",
+        "[OK] Mounted AI & ML Lab v2 (MLP, A*, K-Means, Transformer, Digit Net)",
+        "[OK] Mounted Crimson Arcade (15 HTML5 Canvas / Three.js titles)",
+        "[OK] Syncing Live GitHub Engineering Pulse (devil-monarch)...",
+        "[READY] Starting MONARCH OS Hyprland Desktop..."
+      ];
+
+      function dismissBios() {
+        if (biosDismissed) return;
+        biosDismissed = true;
+        biosSplash.style.opacity = "0";
+        setTimeout(() => {
+          biosSplash.style.display = "none";
+          openApp("pulse"); // Auto-open Live GitHub Pulse & System Welcome window
+        }, 420);
+      }
+
+      BOOT_LINES.forEach((line, i) => {
+        setTimeout(() => {
+          if (biosDismissed) return;
+          const div = document.createElement("div");
+          div.textContent = line;
+          biosLog.appendChild(div);
+        }, i * 240);
+      });
+      setTimeout(dismissBios, 1850);
+
+      if (skipBiosBtn) skipBiosBtn.addEventListener("click", dismissBios);
+      window.addEventListener("keydown", () => { if (!biosDismissed) dismissBios(); }, { once: true });
+
+      /* -----------------------------------------------------------------------
+         2. TOP BAR CLOCK & LIVE CPU/RAM TELEMETRY
+         ----------------------------------------------------------------------- */
+      const osClock = document.getElementById("osClock");
+      const topCpuVal = document.getElementById("topCpuVal");
+      const topRamVal = document.getElementById("topRamVal");
+
+      function updateClockAndMetrics() {
+        try {
+          const ist = new Intl.DateTimeFormat("en-US", {
+            timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: true
+          }).format(new Date());
+          osClock.textContent = `${ist} IST`;
+        } catch (_e) {
+          osClock.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        }
+        const openCount = document.querySelectorAll(".os-window").length;
+        const cpu = Math.min(92, 8 + openCount * 7 + Math.floor(Math.random() * 9));
+        const ram = (1.2 + openCount * 0.35 + Math.random() * 0.15).toFixed(1);
+        if (topCpuVal) topCpuVal.textContent = `${cpu}%`;
+        if (topRamVal) topRamVal.textContent = `${ram}G`;
+      }
+      updateClockAndMetrics();
+      setInterval(updateClockAndMetrics, 2500);
+
+      /* -----------------------------------------------------------------------
+         3. LIVE GITHUB ENGINEERING PULSE (api.github.com + 15-MIN CACHE)
+         ----------------------------------------------------------------------- */
+      const GH_CACHE_KEY = "monarch_gh_pulse_v1";
+      const GH_USER = "devil-monarch";
+
+      const FALLBACK_GH = {
+        profile: {
+          login: "devil-monarch",
+          name: "Avinaba Maity",
+          public_repos: 6,
+          followers: 12,
+          bio: "B.Tech CSE (AI & ML) • Python Automation, Low-Level C/Assembly, UI/UX & Interactive Web"
+        },
+        repos: [
+          { name: "devil-monarch.github.io", language: "HTML", html_url: "https://github.com/devil-monarch/devil-monarch.github.io", description: "Interactive Portfolio, AI Lab, Systems Lab, Client Studio & 15-Game Arcade", stargazers_count: 3, pushed_at: new Date().toISOString() },
+          { name: "tiny-x86-bootloader", language: "Assembly", html_url: "https://github.com/devil-monarch/tiny-x86-bootloader", description: "512-byte 16-bit x86 real-mode bootloader (NASM + QEMU)", stargazers_count: 2, pushed_at: new Date().toISOString() },
+          { name: "my-malloc-c", language: "C", html_url: "https://github.com/devil-monarch/my-malloc-c", description: "Custom C heap allocator with 8-byte alignment, splitting & coalescing", stargazers_count: 2, pushed_at: new Date().toISOString() }
+        ],
+        cached: false,
+        fallback: true
+      };
+
+      async function fetchGitHubPulse(force = false) {
+        try {
+          if (!force) {
+            const raw = localStorage.getItem(GH_CACHE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (Date.now() - parsed.ts < 15 * 60 * 1000) return { ...parsed.data, cached: true };
+            }
+          }
+          const [uRes, rRes] = await Promise.all([
+            fetch(`https://api.github.com/users/${GH_USER}`),
+            fetch(`https://api.github.com/users/${GH_USER}/repos?sort=pushed&per_page=8`)
+          ]);
+          if (!uRes.ok || !rRes.ok) throw new Error("GitHub API rate limit or network error");
+          const profile = await uRes.json();
+          const repos = await rRes.json();
+          const data = { profile, repos, cached: false, fallback: false };
+          try { localStorage.setItem(GH_CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch (_e) {}
+          return data;
+        } catch (_err) {
+          return FALLBACK_GH;
+        }
+      }
+
+      const LANG_COLORS = {
+        JavaScript: "#f59e0b", HTML: "#ef4444", Python: "#38bdf8",
+        C: "#10b981", Assembly: "#a855f7", CSS: "#ec4899", "C++": "#f43f5e"
+      };
+
+      function buildGitHubPulseHTML(data) {
+        const p = data.profile || FALLBACK_GH.profile;
+        const repos = Array.isArray(data.repos) && data.repos.length ? data.repos : FALLBACK_GH.repos;
+
+        // Language distribution
+        const langCounts = {};
+        repos.forEach((r) => {
+          if (r.language) langCounts[r.language] = (langCounts[r.language] || 0) + 1;
+        });
+        const totalLangs = Object.values(langCounts).reduce((a, b) => a + b, 0) || 1;
+        const langEntries = Object.entries(langCounts).sort((a, b) => b[1] - a[1]);
+
+        const langBar = langEntries.map(([lang, cnt]) => {
+          const pct = Math.max(6, Math.round((cnt / totalLangs) * 100));
+          const col = LANG_COLORS[lang] || "#94a3b8";
+          return `<div style="width:${pct}%;background:${col};" title="${lang}: ${pct}%"></div>`;
+        }).join("");
+
+        const langLegend = langEntries.map(([lang, cnt]) => {
+          const col = LANG_COLORS[lang] || "#94a3b8";
+          return `<span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-zinc-300"><span class="w-2.5 h-2.5 rounded-full" style="background:${col};"></span>${lang} (${Math.round((cnt / totalLangs) * 100)}%)</span>`;
+        }).join("");
+
+        const repoCards = repos.slice(0, 6).map((r) => {
+          const col = LANG_COLORS[r.language] || "#94a3b8";
+          const pushed = r.pushed_at ? new Date(r.pushed_at).toLocaleDateString() : "Recent";
+          return `
+            <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="block p-3.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-red-500/45 transition">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-bold text-white truncate">${r.name}</span>
+                <span class="font-mono text-[10px] text-amber-300 shrink-0">★ ${r.stargazers_count || 0}</span>
+              </div>
+              <p class="text-[11px] text-zinc-400 mt-1 line-clamp-2">${r.description || "Systems & software engineering repository."}</p>
+              <div class="mt-2.5 flex items-center justify-between font-mono text-[10px] text-zinc-500">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:${col};"></span>${r.language || "Code"}</span>
+                <span>Updated ${pushed}</span>
+              </div>
+            </a>
+          `;
+        }).join("");
+
+        return `
+          <div class="p-5 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full ${data.fallback ? "bg-amber-400" : "bg-emerald-400 animate-pulse"}"></span>
+                  <span class="font-mono text-[11px] uppercase tracking-widest text-emerald-300">${data.fallback ? "Cached Engineering Snapshot" : "Live GitHub API Telemetry"}</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">${p.name || "Avinaba Maity"} <span class="font-mono text-sm font-normal text-zinc-400">@${p.login}</span></h2>
+                <p class="text-xs text-zinc-400 mt-1">${p.bio || "B.Tech CSE (AI & ML) • Python Automation, Systems & Interactive Web"}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-center">
+                  <span class="block font-mono text-[10px] text-zinc-400">REPOS</span>
+                  <strong class="font-mono text-base text-white">${p.public_repos ?? repos.length}</strong>
+                </div>
+                <div class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-center">
+                  <span class="block font-mono text-[10px] text-zinc-400">FOLLOWERS</span>
+                  <strong class="font-mono text-base text-amber-300">${p.followers ?? 0}</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Language Breakdown Bar -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between font-mono text-[11px]">
+                <span class="text-zinc-400 uppercase tracking-wider">Active Language Mix</span>
+                <button type="button" id="refreshGhBtn" class="text-red-400 hover:text-red-300 underline">Refresh Live</button>
+              </div>
+              <div class="h-2.5 rounded-full overflow-hidden flex bg-white/10">${langBar}</div>
+              <div class="flex flex-wrap gap-3 pt-1">${langLegend}</div>
+            </div>
+
+            <!-- Recently Pushed Repositories -->
+            <div>
+              <span class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-2.5">Recently Pushed Repositories</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${repoCards}</div>
+            </div>
+
+            <!-- Quick Launch Desktop Apps -->
+            <div class="pt-3 border-t border-white/10 flex flex-wrap gap-2">
+              <button type="button" data-inline-launch="ai" class="px-3.5 py-2 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-200 font-mono text-xs transition">Open AI Lab v2 →</button>
+              <button type="button" data-inline-launch="systems" class="px-3.5 py-2 rounded-full bg-red-600/20 hover:bg-red-600/30 border border-red-500/45 text-red-200 font-mono text-xs transition">Open OS &amp; Systems Lab →</button>
+              <button type="button" data-inline-launch="games" class="px-3.5 py-2 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 font-mono text-xs transition">Open 15-Game Arcade →</button>
+            </div>
+          </div>
+        `;
+      }
+
+      /* -----------------------------------------------------------------------
+         4. DRAGGABLE & RESIZABLE WINDOW MANAGER
+         ----------------------------------------------------------------------- */
+      const windowsContainer = document.getElementById("windowsContainer");
+      const activeWinLabel = document.getElementById("activeWinLabel");
+      let topZ = 20;
+      const openWindows = new Map();
+
+      const APP_DEFS = {
+        pulse:   { title: "📡 Live GitHub Engineering Pulse", w: 720, h: 520, type: "github" },
+        ai:      { title: "🧠 AI & ML Mini-Lab v2",           w: 960, h: 610, type: "iframe", src: "ai-lab.html" },
+        systems: { title: "⚙️ OS & Systems Lab (5 Modules)",  w: 960, h: 610, type: "iframe", src: "systems-lab.html" },
+        games:   { title: "🎮 Crimson Arcade (15 Games)",     w: 980, h: 620, type: "iframe", src: "games.html" },
+        studio:  { title: "💼 Client Studio & Bot Simulator", w: 940, h: 600, type: "iframe", src: "studio.html" },
+        cv:      { title: "📄 Avinaba Maity — ATS Resume",    w: 780, h: 600, type: "iframe", src: "avinaba_maity_cv.pdf" }
+      };
+
+      function focusWindow(winEl, title) {
+        topZ++;
+        document.querySelectorAll(".os-window").forEach((w) => w.classList.remove("focused"));
+        winEl.style.zIndex = String(topZ);
+        winEl.classList.add("focused");
+        if (activeWinLabel) activeWinLabel.textContent = `// ${title}`;
+      }
+
+      function openApp(appId) {
+        const def = APP_DEFS[appId];
+        if (!def) return;
+
+        if (openWindows.has(appId)) {
+          const existing = openWindows.get(appId);
+          existing.classList.remove("hidden");
+          focusWindow(existing, def.title);
+          return;
+        }
+
+        const win = document.createElement("section");
+        win.className = "os-window pointer-events-auto";
+        const offset = (openWindows.size % 5) * 26;
+        const maxW = Math.min(def.w, window.innerWidth - 40);
+        const maxH = Math.min(def.h, window.innerHeight - 130);
+        win.style.width = `${maxW}px`;
+        win.style.height = `${maxH}px`;
+        win.style.left = `${Math.max(16, Math.round((window.innerWidth - maxW) / 2) + offset)}px`;
+        win.style.top = `${Math.max(14, 24 + offset)}px`;
+
+        const extLink = def.src
+          ? `<a href="${def.src}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-white/5 hover:bg-white/15 text-zinc-400 hover:text-white font-mono text-[10px] transition" title="Open in full browser tab">↗ Tab</a>`
+          : "";
+
+        win.innerHTML = `
+          <div class="os-titlebar">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" class="win-close w-3 h-3 rounded-full bg-red-500 hover:brightness-125" aria-label="Close window"></button>
+                <button type="button" class="win-min w-3 h-3 rounded-full bg-amber-400 hover:brightness-125" aria-label="Minimize window"></button>
+                <button type="button" class="win-max w-3 h-3 rounded-full bg-emerald-400 hover:brightness-125" aria-label="Maximize window"></button>
+              </div>
+              <span class="font-mono text-xs font-bold text-zinc-200 truncate ml-1">${def.title}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">${extLink}</div>
+          </div>
+          <div class="os-win-body"></div>
+          <div class="os-resize-grip"></div>
+        `;
+
+        const body = win.querySelector(".os-win-body");
+        if (def.type === "iframe") {
+          body.innerHTML = `<iframe src="${def.src}" title="${def.title}" loading="lazy"></iframe>`;
+        } else if (def.type === "github") {
+          body.innerHTML = `<div class="p-8 text-center font-mono text-xs text-zinc-400">Syncing live telemetry from api.github.com/users/${GH_USER}...</div>`;
+          const loadPulse = (force = false) => {
+            fetchGitHubPulse(force).then((data) => {
+              body.innerHTML = buildGitHubPulseHTML(data);
+              const refBtn = body.querySelector("#refreshGhBtn");
+              if (refBtn) refBtn.addEventListener("click", () => loadPulse(true));
+              body.querySelectorAll("[data-inline-launch]").forEach((btn) => {
+                btn.addEventListener("click", () => openApp(btn.getAttribute("data-inline-launch")));
+              });
+            });
+          };
+          loadPulse(false);
+        }
+
+        // Window Controls
+        win.addEventListener("mousedown", () => focusWindow(win, def.title));
+        win.querySelector(".win-close").addEventListener("click", (e) => {
+          e.stopPropagation();
+          win.remove();
+          openWindows.delete(appId);
+        });
+        win.querySelector(".win-min").addEventListener("click", (e) => {
+          e.stopPropagation();
+          win.classList.add("hidden");
+        });
+        win.querySelector(".win-max").addEventListener("click", (e) => {
+          e.stopPropagation();
+          win.classList.toggle("maximized");
+        });
+
+        // Dragging Logic
+        const bar = win.querySelector(".os-titlebar");
+        let dragging = false, startX = 0, startY = 0, origL = 0, origT = 0;
+        bar.addEventListener("mousedown", (e) => {
+          if (e.target.closest("button, a") || win.classList.contains("maximized")) return;
+          dragging = true;
+          document.body.classList.add("is-dragging");
+          startX = e.clientX; startY = e.clientY;
+          origL = win.offsetLeft; origT = win.offsetTop;
+          focusWindow(win, def.title);
+        });
+        window.addEventListener("mousemove", (e) => {
+          if (!dragging) return;
+          win.style.left = `${origL + (e.clientX - startX)}px`;
+          win.style.top = `${Math.max(4, origT + (e.clientY - startY))}px`;
+        });
+        window.addEventListener("mouseup", () => {
+          if (dragging) { dragging = false; document.body.classList.remove("is-dragging"); }
+        });
+
+        // Resizing Logic
+        const grip = win.querySelector(".os-resize-grip");
+        let resizing = false, rX = 0, rY = 0, rW = 0, rH = 0;
+        grip.addEventListener("mousedown", (e) => {
+          e.stopPropagation();
+          resizing = true;
+          document.body.classList.add("is-dragging");
+          rX = e.clientX; rY = e.clientY;
+          rW = win.offsetWidth; rH = win.offsetHeight;
+        });
+        window.addEventListener("mousemove", (e) => {
+          if (!resizing) return;
+          win.style.width = `${Math.max(340, rW + (e.clientX - rX))}px`;
+          win.style.height = `${Math.max(260, rH + (e.clientY - rY))}px`;
+        });
+        window.addEventListener("mouseup", () => {
+          if (resizing) { resizing = false; document.body.classList.remove("is-dragging"); }
+        });
+
+        windowsContainer.appendChild(win);
+        openWindows.set(appId, win);
+        focusWindow(win, def.title);
+        updateClockAndMetrics();
+      }
+
+      // Wire Dock & Desktop Shortcuts
+      document.querySelectorAll("[data-launch]").forEach((btn) => {
+        btn.addEventListener("click", () => openApp(btn.getAttribute("data-launch")));
+      });
+      document.getElementById("osMenuBtn").addEventListener("click", () => openApp("pulse"));
+      document.getElementById("openPaletteTopBtn").addEventListener("click", () => {
+        window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true }));
+      });
+    })();
+  </script>
+  <script src="concierge.js" defer></script>
+</body>
+</html>
