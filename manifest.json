@@ -1,0 +1,41 @@
+{
+"name": "Avinaba Maity // MONARCH OS & Crimson Arcade",
+"short_name": "Monarch OS",
+"description": "Interactive CSE (AI & ML) Portfolio, Bootable Web Desktop, OS & Systems Lab, AI Lab v2, and 15-Game Offline Crimson Arcade.",
+"start_url": "./os.html",
+"scope": "./",
+"display": "standalone",
+"orientation": "any",
+"background_color": "#050507",
+"theme_color": "#050507",
+"icons": [
+{
+"src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23050507'/%3E%3Cpolygon points='256,72 440,256 256,440 72,256' fill='none' stroke='%23dc2626' stroke-width='28'/%3E%3Ccircle cx='256' cy='256' r='44' fill='%23ef4444'/%3E%3C/svg%3E",
+"sizes": "512x512",
+"type": "image/svg+xml",
+"purpose": "any maskable"
+}
+],
+"shortcuts": [
+{
+"name": "MONARCH OS Desktop",
+"short_name": "OS",
+"url": "./os.html"
+},
+{
+"name": "Crimson Arcade (15 Games)",
+"short_name": "Arcade",
+"url": "./games.html"
+},
+{
+"name": "AI & ML Lab v2",
+"short_name": "AI Lab",
+"url": "./ai-lab.html"
+},
+{
+"name": "OS & Systems Lab",
+"short_name": "Systems",
+"url": "./systems-lab.html"
+}
+]
+}
