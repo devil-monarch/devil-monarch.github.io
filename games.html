@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Games Arcade // Avinaba Maity</title>
-  <meta name="description" content="13 playable browser games built in HTML5 Canvas, Three.js, and procedural Web Audio by Avinaba Maity." />
+  <meta name="description" content="15 playable browser games built in HTML5 Canvas, Three.js, and procedural Web Audio by Avinaba Maity." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Cpolygon points='32,12 52,32 32,52 12,32' fill='none' stroke='%23dc2626' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ef4444'/%3E%3C/svg%3E" />
 
   <!-- Google Fonts: Inter (Primary UI) & JetBrains Mono (Technical Accents) -->
@@ -145,7 +145,7 @@
     <section class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/10 border border-red-500/30 font-mono text-xs tracking-widest uppercase text-red-300 mb-5">
         <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-        Browser Arcade • 13 Playable Titles • Zero Downloads
+        Browser Arcade • 15 Playable Titles • Zero Downloads
       </div>
       <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
         Choose Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-red-500 to-amber-400">Arena</span>
@@ -157,7 +157,7 @@
       <!-- Category Filter Pills -->
       <div class="mt-7 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-panel/80 border border-white/10" role="tablist" aria-label="Filter games by genre">
         <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-red-600 text-white shadow-lg shadow-red-600/25 transition">
-          All Games (13)
+          All Games (15)
         </button>
         <button type="button" data-filter="arcade" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
           Arcade &amp; Action (7)
@@ -166,7 +166,7 @@
           Platformer &amp; Racing (3)
         </button>
         <button type="button" data-filter="strategy" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
-          Strategy &amp; Stealth (3)
+          Strategy &amp; Tactical (5)
         </button>
       </div>
     </section>
@@ -878,13 +878,85 @@
         </div>
       </article>
 
+      <!-- GAME CARD 14: CRIMSON ECHO (TIME-LOOP GHOST CO-OP) -->
+      <article data-genre="strategy" class="game-card group relative rounded-3xl bg-panel/90 border border-white/10 hover:border-red-500/50 overflow-hidden shadow-2xl shadow-black/60 flex flex-col transition duration-300 hover:-translate-y-1">
+        <a href="crimson_echo.html" class="block relative aspect-[16/9] w-full overflow-hidden bg-obsidian border-b border-white/10">
+          <svg class="w-full h-full object-cover transition duration-500 group-hover:scale-105" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crimson Echo time-loop co-op preview">
+            <rect width="640" height="360" fill="#06070c" />
+            <circle cx="215" cy="180" r="44" fill="#ef4444" fill-opacity="0.16" stroke="#ef4444" stroke-width="3" stroke-dasharray="10 6" />
+            <circle cx="320" cy="180" r="44" fill="#ef4444" fill-opacity="0.24" stroke="#f59e0b" stroke-width="3" stroke-dasharray="10 6" />
+            <circle cx="425" cy="180" r="44" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="4" />
+            <line x1="215" y1="180" x2="425" y2="180" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 6" />
+            <rect x="520" y="95" width="16" height="170" rx="6" fill="#10b981" fill-opacity="0.45" stroke="#10b981" stroke-width="2" />
+          </svg>
+          <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold text-zinc-200">14 // NEW</span>
+            <span class="px-2.5 py-1 rounded-full bg-cyan-600/90 font-mono text-[11px] font-semibold text-white">TIME-LOOP</span>
+          </div>
+          <div id="echoBestBadge" class="hidden absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full bg-obsidian/90 border border-amber-500/40 font-mono text-[11px] font-semibold text-amber-300">BEST: 0</div>
+        </a>
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h2 class="text-2xl font-extrabold tracking-tight text-white">CRIMSON ECHO</h2>
+              <span class="font-mono text-xs text-cyan-300">WASD • R to Loop</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">Team up with up to 4 recorded Crimson Holograms of your past selves across 10-second time loops to hold pressure plates and unlock multi-gate vaults.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Ghost Co-Op</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">6 Temporal Vaults</span>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="crimson_echo.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm shadow-lg shadow-red-600/30 transition">Play Crimson Echo →</a>
+            <button type="button" data-modal="echo" class="open-modal-btn px-4 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">Controls</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- GAME CARD 15: CRIMSON RICOCHET (ONE-SHOT MIRROR-BOUNCE ASSASSIN) -->
+      <article data-genre="strategy" class="game-card group relative rounded-3xl bg-panel/90 border border-white/10 hover:border-red-500/50 overflow-hidden shadow-2xl shadow-black/60 flex flex-col transition duration-300 hover:-translate-y-1">
+        <a href="crimson_ricochet.html" class="block relative aspect-[16/9] w-full overflow-hidden bg-obsidian border-b border-white/10">
+          <svg class="w-full h-full object-cover transition duration-500 group-hover:scale-105" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crimson Ricochet mirror bounce assassin preview">
+            <rect width="640" height="360" fill="#06070c" />
+            <line x1="260" y1="68" x2="410" y2="122" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" />
+            <polyline points="110,285 335,95 490,265 555,140" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="10 6" />
+            <circle cx="335" cy="95" r="7" fill="#fde68a" />
+            <circle cx="490" cy="265" r="16" fill="#18121b" stroke="#ef4444" stroke-width="3" />
+            <rect x="543" y="128" width="24" height="24" transform="rotate(45 555 140)" fill="#f59e0b" fill-opacity="0.35" stroke="#fde68a" stroke-width="2.5" />
+          </svg>
+          <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/15 font-mono text-[11px] font-semibold text-zinc-200">15 // NEW</span>
+            <span class="px-2.5 py-1 rounded-full bg-red-600/90 font-mono text-[11px] font-semibold text-white">ONE-SHOT</span>
+          </div>
+          <div id="ricochetBestBadge" class="hidden absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full bg-obsidian/90 border border-amber-500/40 font-mono text-[11px] font-semibold text-amber-300">BEST: 0</div>
+        </a>
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h2 class="text-2xl font-extrabold tracking-tight text-white">CRIMSON RICOCHET</h2>
+              <span class="font-mono text-xs text-red-400">Mouse • 1-Finger Touch</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">John Wick meets Neon Billiards. Aim a live multi-bounce laser sight and fire ONE slow-mo rail-shot off chrome mirrors to wipe the entire room.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Slow-Mo Ricochet</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">Energy Prisms</span>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="crimson_ricochet.html" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:brightness-110 text-white font-semibold text-sm shadow-lg shadow-red-600/30 transition">Play Crimson Ricochet →</a>
+            <button type="button" data-modal="ricochet" class="open-modal-btn px-4 py-3.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs uppercase tracking-wider transition">Controls</button>
+          </div>
+        </div>
+      </article>
+
     </section>
   </main>
 
   <!-- Minimal Footer -->
   <footer class="border-t border-white/10 py-6 mt-auto">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 font-mono">
-      <span>© 2026 Avinaba Maity // Devil-Monarch Arcade (13 Titles)</span>
+      <span>© 2026 Avinaba Maity // Devil-Monarch Arcade (15 Titles)</span>
       <div class="flex flex-wrap items-center gap-3">
         <a href="crimson_drift.html" class="hover:text-zinc-200 transition">Drift</a>
         <a href="crimson_spindle.html" class="hover:text-zinc-200 transition">Spindle</a>
@@ -899,6 +971,8 @@
         <a href="crimson_phantom.html" class="hover:text-zinc-200 transition">Phantom</a>
         <a href="crimson_tetra.html" class="hover:text-zinc-200 transition">Tetra</a>
         <a href="crimson_serpent.html" class="hover:text-zinc-200 transition">Serpent</a>
+        <a href="crimson_echo.html" class="hover:text-zinc-200 transition">Echo</a>
+        <a href="crimson_ricochet.html" class="hover:text-zinc-200 transition">Ricochet</a>
         <a href="index.html" class="hover:text-zinc-200 transition">Home</a>
       </div>
     </div>
@@ -1297,7 +1371,9 @@
         apex:     { id: "apex",     title: "CRIMSON APEX",     href: "crimson_apex.html" },
         phantom:  { id: "phantom",  title: "CRIMSON PHANTOM",  href: "crimson_phantom.html" },
         tetra:    { id: "tetra",    title: "CRIMSON TETRA",    href: "crimson_tetra.html" },
-        serpent:  { id: "serpent",  title: "CRIMSON SERPENT",  href: "crimson_serpent.html" }
+        serpent:  { id: "serpent",  title: "CRIMSON SERPENT",  href: "crimson_serpent.html" },
+        echo:     { id: "echo",     title: "CRIMSON ECHO",     href: "crimson_echo.html" },
+        ricochet: { id: "ricochet", title: "CRIMSON RICOCHET", href: "crimson_ricochet.html" }
       };
 
       const RANKS = [
@@ -1319,7 +1395,7 @@
 
       function loadProfile() {
         const today = getTodayKey();
-        const zeroMap = { drift: 0, spindle: 0, rush: 0, pulse: 0, citadel: 0, breaker: 0, deck: 0, orbit: 0, vanguard: 0, apex: 0, phantom: 0, tetra: 0, serpent: 0 };
+        const zeroMap = { drift: 0, spindle: 0, rush: 0, pulse: 0, citadel: 0, breaker: 0, deck: 0, orbit: 0, vanguard: 0, apex: 0, phantom: 0, tetra: 0, serpent: 0, echo: 0, ricochet: 0 };
         const fallback = {
           callsign: "SHADOW RUNNER",
           lastPlayed: null,
@@ -1383,8 +1459,10 @@
         const bestPhantom  = getNum("crimson_phantom_best_v1");
         const bestTetra    = getNum("crimson_tetra_best_v1");
         const bestSerpent  = getNum("crimson_serpent_best_v1");
-        const totalCombined = bestDrift + bestRush + bestPulse + bestCitadel + bestBreaker + bestDeck + bestOrbit + bestVanguard + bestApex + bestPhantom + bestTetra + bestSerpent;
-        return { bestDrift, bestRush, bestPulse, bestCitadel, bestBreaker, bestDeck, bestOrbit, bestVanguard, bestApex, bestPhantom, bestTetra, bestSerpent, totalCombined };
+        const bestEcho     = getNum("crimson_echo_best_v1");
+        const bestRicochet = getNum("crimson_ricochet_best_v1");
+        const totalCombined = bestDrift + bestRush + bestPulse + bestCitadel + bestBreaker + bestDeck + bestOrbit + bestVanguard + bestApex + bestPhantom + bestTetra + bestSerpent + bestEcho + bestRicochet;
+        return { bestDrift, bestRush, bestPulse, bestCitadel, bestBreaker, bestDeck, bestOrbit, bestVanguard, bestApex, bestPhantom, bestTetra, bestSerpent, bestEcho, bestRicochet, totalCombined };
       }
 
       function getDailyBounties(p, scores) {
@@ -1683,7 +1761,9 @@
           ["apexBestBadge", scores.bestApex],
           ["phantomBestBadge", scores.bestPhantom],
           ["tetraBestBadge", scores.bestTetra],
-          ["serpentBestBadge", scores.bestSerpent]
+          ["serpentBestBadge", scores.bestSerpent],
+          ["echoBestBadge", scores.bestEcho],
+          ["ricochetBestBadge", scores.bestRicochet]
         ];
         badgePairs.forEach(([id, val]) => {
           const el = document.getElementById(id);
@@ -1797,7 +1877,9 @@
           "crimson_apex.html": "apex",
           "crimson_phantom.html": "phantom",
           "crimson_tetra.html": "tetra",
-          "crimson_serpent.html": "serpent"
+          "crimson_serpent.html": "serpent",
+          "crimson_echo.html": "echo",
+          "crimson_ricochet.html": "ricochet"
         };
         if (hrefToId[href]) recordGameLaunch(hrefToId[href]);
       });
@@ -1910,7 +1992,7 @@
 
         ctx.font = "600 18px 'JetBrains Mono', monospace";
         ctx.fillStyle = "#f87171";
-        ctx.fillText("DEVIL-MONARCH ARCADE // 13-ARENA PLAYER CARD", 112, 92);
+        ctx.fillText("DEVIL-MONARCH ARCADE // 15-ARENA PLAYER CARD", 112, 92);
 
         ctx.font = "800 58px 'Inter', sans-serif";
         ctx.fillStyle = "#ffffff";
@@ -1958,10 +2040,10 @@
           },
           {
             num: "03",
-            title: "STRATEGY & STEALTH",
-            sub: "Citadel • Deck • Phantom",
-            val: (scores.bestCitadel + scores.bestDeck + scores.bestPhantom).toLocaleString(),
-            foot: `${profile.plays.citadel + profile.plays.deck + profile.plays.phantom} Runs Logged`,
+            title: "STRATEGY & TACTICAL",
+            sub: "Citadel • Deck • Phantom • Echo • Ricochet",
+            val: (scores.bestCitadel + scores.bestDeck + scores.bestPhantom + scores.bestEcho + scores.bestRicochet).toLocaleString(),
+            foot: `${profile.plays.citadel + profile.plays.deck + profile.plays.phantom + profile.plays.echo + profile.plays.ricochet} Runs Logged`,
             color: "#38bdf8"
           }
         ];
@@ -2002,7 +2084,7 @@
 
         ctx.font = "600 17px 'JetBrains Mono', monospace";
         ctx.fillStyle = "#71717a";
-        ctx.fillText("PLAY ALL 13 FREE IN BROWSER → devil-monarch.github.io/games.html", 64, 566);
+        ctx.fillText("PLAY ALL 15 FREE IN BROWSER → devil-monarch.github.io/games.html", 64, 566);
         ctx.fillStyle = "#ef4444";
         ctx.fillText("AVINABA MAITY", 988, 566);
       }
@@ -2265,6 +2347,26 @@
             ["Mouse / Touch / A-D", "Steer your serpent across the shrinking laser arena"],
             ["Space / Hold Click", "Turbo Boost to cut off rival AI Hunter-Snakes"],
             ["Golden Orbs", "Shattered rivals drop high-value combo orbs"]
+          ]
+        },
+        echo: {
+          kicker: "14 // Time-Loop Ghost Co-Op",
+          title: "CRIMSON ECHO",
+          href: "crimson_echo.html",
+          items: [
+            ["WASD / Arrows / D-Pad", "Navigate temporal vaults and stand on pressure plates"],
+            ["R / LOOP Button", "End loop early — saves your run as a Crimson Hologram"],
+            ["C / CLEAR Button", "Wipe all Echoes and restart the current chamber"]
+          ]
+        },
+        ricochet: {
+          kicker: "15 // One-Shot Mirror-Bounce Assassin",
+          title: "CRIMSON RICOCHET",
+          href: "crimson_ricochet.html",
+          items: [
+            ["Mouse Move / Touch Drag", "Aim your live 4-bounce laser trajectory preview"],
+            ["Left Click / Release Touch", "Fire ONE hyper-velocity slow-mo rail-shot"],
+            ["R / Reset Room", "Instantly reload the chamber for a fresh angle"]
           ]
         }
       };
