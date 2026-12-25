@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Client Studio // Avinaba Maity — Quote Estimator &amp; Live Bot Demo</title>
   <meta name="description" content="Estimate your custom Discord bot, Python web scraper, or Figma UI/UX project scope and test an interactive live Discord bot simulator." />
+  <meta name="theme-color" content="#050507" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Cpolygon points='32,12 52,32 32,52 12,32' fill='none' stroke='%23dc2626' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ef4444'/%3E%3C/svg%3E" />
 
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Fonts: Inter, Syne & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -36,8 +38,93 @@
       };
     }
   </script>
+  <style>
+    /* Safe fallbacks before style.css loads (overridden by style.css on GitHub Pages) */
+    body.cinematic-body { margin: 0; background: #050507; color: #f4f4f6; }
+    .edge-label { display: none; }
+    .mobile-menu { display: none; }
+    .mobile-menu.open { display: flex; flex-direction: column; gap: 6px; padding: 12px 16px; background: rgba(11, 12, 18, 0.96); border-top: 1px solid rgba(255, 255, 255, 0.1); }
+    .cine-nav { position: sticky; top: 0; z-index: 40; background: rgba(5, 5, 7, 0.85); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .nav-inner { max-width: 1180px; margin: 0 auto; padding: 0 1rem; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .nav-links { display: flex; align-items: center; gap: 1rem; font-size: 0.85rem; }
+    .menu-toggle { display: none; background: transparent; border: 1px solid rgba(255, 255, 255, 0.15); color: #fff; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+    @media (max-width: 900px) { .nav-links { display: none; } .menu-toggle { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Unified Glass Dropdown (Matches index.html) */
+    .nav-dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-drop-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      padding: 6px 2px;
+    }
+    .nav-drop-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      min-width: 225px;
+      padding: 8px;
+      border-radius: 16px;
+      background: rgba(11, 12, 18, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1px solid rgba(239, 68, 68, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 60;
+    }
+    .nav-dropdown:hover .nav-drop-menu,
+    .nav-dropdown:focus-within .nav-drop-menu {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .nav-drop-menu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .nav-drop-menu a:hover,
+    .nav-drop-menu a.active-drop {
+      background: rgba(220, 38, 38, 0.2);
+      color: #ffffff;
+    }
+  </style>
 </head>
-<body class="bg-obsidian text-zinc-100 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col selection:bg-red-600/30 selection:text-white">
+<body class="cinematic-body bg-obsidian text-zinc-100 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col selection:bg-red-600/30 selection:text-white">
+  <!-- Custom Magnetic Cursor, Scroll Progress & Ambient Particle Canvas -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <div class="edge-label edge-left" aria-hidden="true">CLIENT STUDIO // SANDBOX</div>
+  <div class="edge-label edge-right" aria-hidden="true">QUOTES • LIVE BOT DEMO</div>
 
   <!-- Ambient Glows -->
   <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
@@ -47,81 +134,89 @@
   </div>
 
   <!-- =========================================================================
-       STICKY NAVIGATION BAR (CONSISTENT WITH PORTFOLIO & GAMES HUB)
+       UNIFIED CINEMATIC GLASS NAVBAR (MATCHES index.html)
        ========================================================================= -->
-  <header class="sticky top-0 z-40 bg-obsidian/80 backdrop-blur-xl border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-2.5 group">
-        <span class="w-8 h-8 rounded-lg bg-red-600/15 border border-red-500/40 flex items-center justify-center group-hover:bg-red-600/25 transition">
-          <svg class="w-4 h-4 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <polygon points="12 2 22 12 12 22 2 12"></polygon>
-            <circle cx="12" cy="12" r="2.5" fill="currentColor"></circle>
-          </svg>
-        </span>
-        <span class="font-bold tracking-tight text-base sm:text-lg text-white">
-          Avinaba<span class="text-red-500">.</span>
-          <span class="hidden sm:inline font-mono text-xs font-medium text-zinc-400 ml-1.5 tracking-widest uppercase">// Studio</span>
-        </span>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-zinc-400" aria-label="Primary">
-        <a href="index.html" class="hover:text-white transition">Home</a>
-        <a href="discord-bots.html" class="hover:text-white transition">Discord Bots</a>
-        <a href="web-scraping.html" class="hover:text-white transition">Web Scraping</a>
-        <a href="ui-ux.html" class="hover:text-white transition">UI/UX</a>
-        <a href="ai-lab.html" class="hover:text-white transition">AI Lab</a>
-        <a href="studio.html" class="text-white px-3 py-1.5 rounded-full bg-red-600/15 border border-red-500/40" aria-current="page">Client Studio</a>
-        <a href="games.html" class="hover:text-white transition">Games</a>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <a href="games.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider px-3.5 py-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-zinc-200 transition">
-          Arcade Hub →
+  <nav class="cine-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-dot"></span>AVINABA</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="discord-bots.html">Discord Bots</a>
+        <a href="web-scraping.html">Web Scraping</a>
+        <a href="ui-ux.html">UI/UX</a>
+        <div class="nav-dropdown">
+          <a href="studio.html" class="nav-drop-trigger active">Labs ▾</a>
+          <div class="nav-drop-menu" role="menu">
+            <a href="ai-lab.html">🧠 AI &amp; ML Lab v2</a>
+            <a href="systems-lab.html">⚙️ OS &amp; Systems Lab</a>
+            <a href="net-lab.html">🌐 Networks &amp; Security</a>
+            <a href="ide.html">🐍 Python WASM IDE</a>
+            <a href="shader-lab.html">✨ GPU Shader Studio</a>
+            <a href="studio.html" class="active-drop">💼 Client Studio</a>
+          </div>
+        </div>
+        <a href="games.html">Games</a>
+        <a href="os.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(220,38,38,0.18);border:1px solid rgba(239,68,68,0.55);color:#fecaca;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.05em;">
+          <span style="width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;"></span>
+          MONARCH OS
         </a>
-        <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-xl border border-white/10 bg-white/5 text-zinc-200 hover:bg-white/10 transition" aria-label="Toggle Navigation" aria-expanded="false">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-        </button>
+        <a href="world.html" style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.45);color:#bae6fd;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;">
+          🏛️ 3D World
+        </a>
+        <a href="avinaba_maity_cv.pdf" download class="nav-cv">Resume ↓</a>
       </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="os.html" onclick="closeMobileMenu()" style="color:#fecaca;font-weight:700;">🖥️ Boot MONARCH OS</a>
+      <a href="world.html" onclick="closeMobileMenu()" style="color:#bae6fd;font-weight:700;">🏛️ Enter 3D Cyber-Sanctuary</a>
+      <a href="index.html" onclick="closeMobileMenu()">Home</a>
+      <a href="discord-bots.html" onclick="closeMobileMenu()">Discord Bots</a>
+      <a href="web-scraping.html" onclick="closeMobileMenu()">Web Scraping</a>
+      <a href="ui-ux.html" onclick="closeMobileMenu()">UI/UX</a>
+      <a href="ai-lab.html" onclick="closeMobileMenu()">🧠 AI &amp; ML Lab v2</a>
+      <a href="systems-lab.html" onclick="closeMobileMenu()">⚙️ OS &amp; Systems Lab</a>
+      <a href="net-lab.html" onclick="closeMobileMenu()">🌐 Networks &amp; Security Lab</a>
+      <a href="ide.html" onclick="closeMobileMenu()">🐍 Python WASM IDE</a>
+      <a href="shader-lab.html" onclick="closeMobileMenu()">✨ GPU Shader Studio</a>
+      <a href="studio.html" class="active" onclick="closeMobileMenu()">💼 Client Studio</a>
+      <a href="games.html" onclick="closeMobileMenu()">🎮 Crimson Arcade (15 Games)</a>
+      <a href="index.html#contact" onclick="closeMobileMenu()">Contact</a>
+      <a href="avinaba_maity_cv.pdf" download class="nav-cv" onclick="closeMobileMenu()">Resume ↓</a>
+    </div>
+  </nav>
+
+  <!-- Cinematic 3D Parallax Sub-Hero -->
+  <header class="scene-hero" style="min-height: 62vh;">
+    <div class="scene-bg-wrap" id="sceneBgWrap">
+      <img src="images/discord-studio.png" alt="" class="scene-bg-img" style="filter: brightness(0.36) contrast(1.15);" onerror="this.style.display='none'" />
+      <div class="scene-tint" style="background: radial-gradient(circle at 50% 30%, rgba(220, 38, 38, 0.24), transparent 65%);"></div>
+      <div class="scene-vignette"></div>
     </div>
 
-    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-panel/95 backdrop-blur-xl px-4 py-3 space-y-1">
-      <a href="index.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Home</a>
-      <a href="discord-bots.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Discord Bots</a>
-      <a href="web-scraping.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Web Scraping</a>
-      <a href="ui-ux.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">UI/UX</a>
-      <a href="ai-lab.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">AI Lab</a>
-      <a href="studio.html" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-red-400 bg-red-600/10 border border-red-500/25">Client Studio (Active)</a>
-      <a href="games.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Games</a>
+    <div class="scene-title-layer" id="sceneTitleLayer" style="top: 30%;">
+      <span class="scene-kicker">INTERACTIVE CLIENT SANDBOX // QUOTE ESTIMATOR &amp; BOT SIMULATOR</span>
+      <h1 class="scene-giant-title" style="font-size: clamp(2.8rem, 9.5vw, 8rem);">CLIENT STUDIO</h1>
+    </div>
+
+    <div class="scene-fog"></div>
+
+    <div class="container scene-hud">
+      <div class="scene-info">
+        <div class="breadcrumb"><a href="index.html">← Back to Home</a> / <span>Client Studio</span></div>
+        <p class="scene-desc">
+          Calculate an instant USD/INR project quote and delivery timeline below, or test my live interactive Discord Bot Simulator right in your browser.
+        </p>
+        <div class="btn-row">
+          <a href="#estimator" class="btn btn-primary">1. Quote Estimator ↓</a>
+          <a href="#bot-demo" class="btn btn-secondary">2. Live Discord Bot Demo ↓</a>
+          <a href="https://www.fiverr.com/devilmonarch" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Order on Fiverr ↗</a>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16">
-
-    <!-- Page Hero -->
-    <section class="text-center max-w-3xl mx-auto">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/10 border border-red-500/30 font-mono text-xs tracking-widest uppercase text-red-300 mb-5">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        Interactive Client Sandbox
-      </div>
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
-        Scope Your Build &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-red-500 to-amber-400">Test Live Demos</span>
-      </h1>
-      <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
-        Calculate an instant project quote and delivery timeline below, or test my interactive Discord Bot Simulator right in your browser.
-      </p>
-      <div class="mt-6 flex flex-wrap justify-center gap-3">
-        <a href="#estimator" class="px-5 py-2.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-sm font-semibold shadow-lg shadow-red-600/25 transition">
-          1. Quote Estimator ↓
-        </a>
-        <a href="#bot-demo" class="px-5 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 text-sm font-semibold transition">
-          2. Live Discord Bot Demo ↓
-        </a>
-      </div>
-    </section>
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16 relative z-10">
 
     <!-- =======================================================================
          SECTION 1: INTERACTIVE PROJECT QUOTE & SCOPE ESTIMATOR
@@ -369,14 +464,18 @@
     </section>
   </main>
 
-  <!-- Minimal Footer -->
-  <footer class="border-t border-white/10 py-6 mt-auto">
+  <!-- Unified Footer -->
+  <footer class="border-t border-white/10 py-6 mt-auto relative z-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 font-mono">
       <span>© 2026 Avinaba Maity // Devil-Monarch Client Studio</span>
-      <div class="flex items-center gap-5">
+      <div class="flex flex-wrap items-center gap-4">
         <a href="index.html" class="hover:text-zinc-200 transition">Portfolio</a>
+        <a href="os.html" class="hover:text-zinc-200 transition">Monarch OS</a>
+        <a href="world.html" class="hover:text-zinc-200 transition">3D World</a>
         <a href="ai-lab.html" class="hover:text-zinc-200 transition">AI Lab</a>
-        <a href="games.html" class="hover:text-zinc-200 transition">Games Arcade</a>
+        <a href="systems-lab.html" class="hover:text-zinc-200 transition">Systems Lab</a>
+        <a href="net-lab.html" class="hover:text-zinc-200 transition">Networks Lab</a>
+        <a href="games.html" class="hover:text-zinc-200 transition">15 Games</a>
         <a href="mailto:avinaba.maity0@gmail.com" class="hover:text-zinc-200 transition">Email</a>
       </div>
     </div>
@@ -387,6 +486,12 @@
     <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
     <span id="studioToastMsg">Copied!</span>
   </div>
+
+  <!-- Smooth Scroll & Cinematic Cursor / Particle Scripts -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js" onerror="console.info('Standalone preview mode without external script.js')"></script>
 
   <!-- =========================================================================
        INTERACTIVE ESTIMATOR & DISCORD BOT SIMULATOR SCRIPT
@@ -399,10 +504,21 @@
       const USD_TO_INR = 84;
 
       /* -----------------------------------------------------------------------
-         1. MOBILE MENU & TOAST NOTIFICATION
+         1. MOBILE MENU FALLBACK & TOAST NOTIFICATION
          ----------------------------------------------------------------------- */
-      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      if (typeof window.closeMobileMenu !== "function") {
+        window.closeMobileMenu = function () {
+          const m = document.getElementById("mobileMenu");
+          if (m) m.classList.remove("open", "active");
+        };
+      }
+      const menuToggle = document.getElementById("menuToggle");
       const mobileMenu = document.getElementById("mobileMenu");
+      if (menuToggle && mobileMenu && typeof window.lenis === "undefined") {
+        menuToggle.addEventListener("click", () => {
+          mobileMenu.classList.toggle("open");
+        });
+      }
       const toastEl = document.getElementById("studioToast");
       const toastMsg = document.getElementById("studioToastMsg");
       let toastTimer = null;
@@ -434,13 +550,6 @@
         } catch (_err) {
           showToast("Copy unavailable — please select text manually.");
         }
-      }
-
-      if (mobileMenuBtn && mobileMenu) {
-        mobileMenuBtn.addEventListener("click", () => {
-          const isHidden = mobileMenu.classList.toggle("hidden");
-          mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
-        });
       }
 
       /* -----------------------------------------------------------------------
@@ -974,6 +1083,6 @@
       seedWelcome("bot-playground");
     })();
   </script>
-  <script src="concierge.js" defer></script>
+  <script src="concierge.js" defer onerror="console.info('Standalone preview mode without external concierge.js')"></script>
 </body>
 </html>
