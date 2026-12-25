@@ -1163,8 +1163,70 @@
             drop-shadow(0 26px 52px rgba(165, 16, 24, 0.72));
         }
       }
+
+      /* =====================================================================
+         GLOBAL LABS DROPDOWN HOVER-BRIDGE & GRACEFUL OPEN STATE (ALL PAGES)
+         ===================================================================== */
+      .nav-dropdown {
+        padding-bottom: 12px !important;
+        margin-bottom: -12px !important;
+      }
+      .nav-drop-menu {
+        top: 100% !important;
+        margin-top: 2px !important;
+      }
+      .nav-drop-menu::before {
+        content: "" !important;
+        position: absolute !important;
+        top: -18px !important;
+        left: -12px !important;
+        right: -12px !important;
+        height: 20px !important;
+        background: transparent !important;
+      }
+      .nav-dropdown.is-open .nav-drop-menu {
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        transform: translateX(-50%) translateY(0) !important;
+      }
     `;
     document.head.appendChild(style);
+  }
+
+  /**
+   * Add a smooth 200ms hover-leave grace timer & click-to-toggle to all
+   * navbar `.nav-dropdown` menus so they never vanish mid-cursor movement.
+   */
+  function enhanceNavDropdowns() {
+    document.querySelectorAll(".nav-dropdown").forEach((dd) => {
+      if (dd.dataset.amDropBound) return;
+      dd.dataset.amDropBound = "1";
+      let closeTimer = null;
+
+      const openMenu = () => {
+        clearTimeout(closeTimer);
+        dd.classList.add("is-open");
+      };
+      const scheduleClose = () => {
+        clearTimeout(closeTimer);
+        closeTimer = setTimeout(() => dd.classList.remove("is-open"), 200);
+      };
+
+      dd.addEventListener("mouseenter", openMenu);
+      dd.addEventListener("mouseleave", scheduleClose);
+
+      const trigger = dd.querySelector(".nav-drop-trigger");
+      if (trigger) {
+        trigger.addEventListener("click", (e) => {
+          e.preventDefault();
+          dd.classList.toggle("is-open");
+        });
+      }
+
+      document.addEventListener("click", (e) => {
+        if (!dd.contains(e.target)) dd.classList.remove("is-open");
+      });
+    });
   }
 
   /**
@@ -1179,6 +1241,7 @@
       if (document.getElementById("amConciergeRoot")) return;
 
       injectStyles();
+      enhanceNavDropdowns();
       /* Force-clear any inline or stylesheet text-stroke on hero headlines */
       document.querySelectorAll(".scene-giant-title").forEach((el) => {
         el.style.setProperty("-webkit-text-stroke", "0px transparent", "important");
