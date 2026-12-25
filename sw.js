@@ -6,7 +6,7 @@
  * Pages deploy when online, while still being able to open the portfolio and
  * play the Crimson Arcade offline.
  */
-const CACHE_NAME = "monarch-pwa-v1";
+const CACHE_NAME = "monarch-pwa-v2";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
