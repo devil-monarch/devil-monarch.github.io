@@ -1900,4 +1900,182 @@
   } else {
     mountConcierge();
   }
+  /* ============================================================================
+   1. ROCK-SOLID LABS DROPDOWN (ZERO-GAP BRIDGE + 300MS GRACE + CLICK TOGGLE)
+   2. SITE-WIDE INTERACTIVE MOTION (SCROLL REVEAL + CRIMSON SPOTLIGHT GLOW)
+   ============================================================================ */
+(function initGlobalPolish() {
+  const style = document.createElement("style");
+  style.id = "monarch-global-polish";
+  style.textContent = `
+    /* Prevent navbar from clipping dropdown */
+    .cine-nav, .cine-nav .nav-inner, .nav-links {
+      overflow: visible !important;
+    }
+
+    .nav-drop {
+      position: relative !important;
+      display: inline-flex !important;
+      align-items: center !important;
+    }
+
+    /* Invisible bridge covering the gap between button & menu */
+    .nav-drop::after {
+      content: "";
+      position: absolute;
+      left: -12px;
+      right: -12px;
+      top: 100%;
+      height: 18px;
+      display: none;
+    }
+    .nav-drop.is-open::after {
+      display: block;
+    }
+
+    .nav-drop-menu {
+      position: absolute !important;
+      top: calc(100% + 8px) !important;
+      left: 50% !important;
+      transform: translateX(-50%) translateY(6px) !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      z-index: 99999 !important;
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease !important;
+    }
+
+    .nav-drop.is-open .nav-drop-menu {
+      display: flex !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      transform: translateX(-50%) translateY(0) !important;
+    }
+
+    /* Scroll-reveal animation for newer lab/studio/arcade panels */
+    .monarch-reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .monarch-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mouse-tracking crimson spotlight for Tailwind cards & panels */
+    .monarch-spot {
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+    .monarch-spot::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(220, 38, 38, 0.15),
+        transparent 60%
+      );
+      z-index: 0;
+    }
+    .monarch-spot:hover::before {
+      opacity: 1;
+    }
+    .monarch-spot:hover {
+      border-color: rgba(239, 68, 68, 0.45) !important;
+      box-shadow: 0 18px 45px rgba(220, 38, 38, 0.12) !important;
+    }
+    .monarch-spot > * {
+      position: relative;
+      z-index: 1;
+    }
+  `;
+  document.head.appendChild(style);
+
+  function bindAll() {
+    // 1. Reliable Labs Dropdown (hover with 300ms grace + click toggle)
+    document.querySelectorAll(".nav-drop").forEach((drop) => {
+      let closeTimer = null;
+      const btn = drop.querySelector(".nav-drop-btn, button, a");
+
+      const open = () => {
+        clearTimeout(closeTimer);
+        drop.classList.add("is-open");
+      };
+      const scheduleClose = () => {
+        clearTimeout(closeTimer);
+        closeTimer = setTimeout(() => drop.classList.remove("is-open"), 300);
+      };
+
+      drop.addEventListener("mouseenter", open);
+      drop.addEventListener("mouseleave", scheduleClose);
+
+      if (btn) {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          drop.classList.toggle("is-open");
+        });
+      }
+
+      document.addEventListener("click", (e) => {
+        if (!drop.contains(e.target)) drop.classList.remove("is-open");
+      });
+    });
+
+    // 2. Scroll-Reveal for newer page sections & cards
+    const revealTargets = document.querySelectorAll(
+      "main section:not(.reveal), main article:not(.reveal), .sys-panel, .lab-panel, .net-panel, .game-card"
+    );
+
+    if ("IntersectionObserver" in window && revealTargets.length) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.06, rootMargin: "0px 0px -30px 0px" }
+      );
+
+      revealTargets.forEach((el) => {
+        // Don't hide hidden tab panels
+        if (el.classList.contains("hidden")) return;
+        el.classList.add("monarch-reveal");
+        io.observe(el);
+      });
+    }
+
+    // 3. Mouse-tracking Crimson Spotlight on panels & cards (safe for canvas coords)
+    const spotTargets = document.querySelectorAll(
+      ".sys-panel, .lab-panel, .net-panel, .game-card, main article, aside"
+    );
+    spotTargets.forEach((card) => {
+      if (card.classList.contains("spotlight")) return;
+      card.classList.add("monarch-spot");
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindAll);
+  } else {
+    bindAll();
+  }
+})();
 })();
