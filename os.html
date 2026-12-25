@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>MONARCH OS // Bootable Web Desktop — Avinaba Maity</title>
-  <meta name="description" content="Bootable Arch/Hyprland-style Web Desktop Environment by Avinaba Maity featuring live GitHub Engineering Pulse, AI & ML Lab, OS & Systems Lab, Client Studio, and 15-game Crimson Arcade." />
+  <meta name="description" content="Bootable Arch/Hyprland-style Web Desktop Environment by Avinaba Maity featuring live GitHub Engineering Pulse, Kernel eBPF/Seccomp Syscall Guard, AI & ML Lab, OS & Systems Lab, Client Studio, and 15-game Crimson Arcade." />
   <meta name="theme-color" content="#050507" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Cpolygon points='32,10 54,32 32,54 10,32' fill='none' stroke='%23dc2626' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ef4444'/%3E%3C/svg%3E" />
@@ -72,7 +72,7 @@
       position: absolute;
       display: flex;
       flex-direction: column;
-      background: rgba(10, 11, 18, 0.92);
+      background: rgba(10, 11, 18, 0.94);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-top: 1px solid rgba(239, 68, 68, 0.55);
       border-radius: 16px;
@@ -123,7 +123,6 @@
       display: block;
       background: #050507;
     }
-    /* Transparent drag shield over iframes while dragging */
     body.is-dragging iframe { pointer-events: none; }
 
     /* Resize Corner Grip */
@@ -171,8 +170,8 @@
        ========================================================================= -->
   <div id="biosSplash" class="fixed inset-0 z-[100] bg-black flex flex-col justify-between p-6 sm:p-10 font-mono text-xs sm:text-sm text-zinc-200 transition-opacity duration-500">
     <div class="max-w-3xl space-y-1.5">
-      <div class="text-red-500 font-bold tracking-widest">DEVIL-MONARCH BIOS v2.6 // x86_64 UEFI BOOTLOADER</div>
-      <div class="text-zinc-500">Memory Test: 65536K OK (my_malloc.c 64KB Arena Verified)</div>
+      <div class="text-red-500 font-bold tracking-widest">DEVIL-MONARCH BIOS v3.0 // x86_64 UEFI BOOTLOADER</div>
+      <div class="text-zinc-500">Memory Test: 65536K OK (my_malloc.c 64KB Arena • 4-Level Long Mode Paging Verified)</div>
       <div id="biosLog" class="pt-3 space-y-1.5 text-emerald-400"></div>
     </div>
     <div class="flex items-center justify-between gap-4 border-t border-white/10 pt-4 text-xs text-zinc-500">
@@ -199,11 +198,15 @@
       <a href="index.html" class="hidden sm:inline-flex items-center gap-1 text-zinc-400 hover:text-white transition" title="Return to Standard Portfolio">
         ← Classic Site
       </a>
-      <span id="activeWinLabel" class="hidden md:inline text-zinc-500 truncate max-w-[220px]">// Desktop</span>
+      <span id="activeWinLabel" class="hidden md:inline text-zinc-500 truncate max-w-[240px]">// Desktop</span>
     </div>
 
-    <!-- Live Simulated CPU/RAM Telemetry & Kolkata Clock -->
-    <div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+    <!-- Live Telemetry, eBPF Status Pill & Kolkata Clock -->
+    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <button type="button" data-launch="ebpf" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/35 text-emerald-300 text-[11px] font-bold transition" title="Open Kernel eBPF / Seccomp Syscall Guard">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        eBPF: <span id="topEbpfState">SANDBOX</span>
+      </button>
       <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px]">
         <span class="text-zinc-400">CPU</span>
         <span id="topCpuVal" class="text-emerald-400 font-bold">14%</span>
@@ -235,6 +238,10 @@
         <span class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-lg">📡</span>
         <span class="font-mono text-[10px] text-zinc-200 text-center leading-tight">GitHub Pulse</span>
       </button>
+      <button type="button" data-launch="ebpf" class="desktop-icon w-24 p-2.5 rounded-2xl hover:bg-white/10 border border-transparent hover:border-white/15 flex flex-col items-center gap-1.5 transition">
+        <span class="w-11 h-11 rounded-xl bg-purple-500/20 border border-purple-400/45 flex items-center justify-center text-lg">🛡️</span>
+        <span class="font-mono text-[10px] text-zinc-200 text-center leading-tight">eBPF Guard</span>
+      </button>
       <button type="button" data-launch="systems" class="desktop-icon w-24 p-2.5 rounded-2xl hover:bg-white/10 border border-transparent hover:border-white/15 flex flex-col items-center gap-1.5 transition">
         <span class="w-11 h-11 rounded-xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-lg">⚙️</span>
         <span class="font-mono text-[10px] text-zinc-200 text-center leading-tight">Systems Lab</span>
@@ -260,11 +267,14 @@
     <button type="button" data-launch="pulse" class="dock-item px-3 py-2 rounded-xl bg-white/5 hover:bg-emerald-500/20 border border-white/10 flex items-center gap-2 shrink-0" title="Live GitHub Engineering Pulse">
       <span>📡</span><span class="hidden sm:inline font-mono text-xs font-semibold">GitHub</span>
     </button>
+    <button type="button" data-launch="ebpf" class="dock-item px-3 py-2 rounded-xl bg-purple-500/15 hover:bg-purple-500/30 border border-purple-500/40 flex items-center gap-2 shrink-0" title="Kernel eBPF / Seccomp-BPF Syscall Filter">
+      <span>🛡️</span><span class="hidden sm:inline font-mono text-xs font-semibold text-purple-200">eBPF</span>
+    </button>
+    <button type="button" data-launch="systems" class="dock-item px-3 py-2 rounded-xl bg-white/5 hover:bg-red-600/20 border border-white/10 flex items-center gap-2 shrink-0" title="OS & Systems Lab (VT-x / EPT)">
+      <span>⚙️</span><span class="hidden sm:inline font-mono text-xs font-semibold">OS Lab</span>
+    </button>
     <button type="button" data-launch="ai" class="dock-item px-3 py-2 rounded-xl bg-white/5 hover:bg-cyan-500/20 border border-white/10 flex items-center gap-2 shrink-0" title="AI & ML Mini-Lab v2">
       <span>🧠</span><span class="hidden sm:inline font-mono text-xs font-semibold">AI Lab</span>
-    </button>
-    <button type="button" data-launch="systems" class="dock-item px-3 py-2 rounded-xl bg-white/5 hover:bg-red-600/20 border border-white/10 flex items-center gap-2 shrink-0" title="OS & Systems Lab">
-      <span>⚙️</span><span class="hidden sm:inline font-mono text-xs font-semibold">OS Lab</span>
     </button>
     <button type="button" data-launch="net" class="dock-item px-3 py-2 rounded-xl bg-white/5 hover:bg-purple-500/20 border border-white/10 flex items-center gap-2 shrink-0" title="Networks & Security Lab">
       <span>🌐</span><span class="hidden sm:inline font-mono text-xs font-semibold">Net Lab</span>
@@ -290,7 +300,7 @@
   </nav>
 
   <!-- =========================================================================
-       MONARCH OS WINDOW MANAGER + LIVE GITHUB TELEMETRY ENGINE
+       MONARCH OS WINDOW MANAGER + GITHUB PULSE + KERNEL eBPF / SECCOMP ENGINE
        ========================================================================= -->
   <script>
     (() => {
@@ -306,9 +316,9 @@
 
       const BOOT_LINES = [
         "[OK] Loaded 512-byte boot sector at 0x7C00 (0xAA55 signature valid)",
-        "[OK] Protected Mode & Paging enabled (FIFO / LRU / Optimal MMU)",
-        "[OK] Mounted AI & ML Lab v2 (MLP, A*, K-Means, Transformer, Digit Net)",
-        "[OK] Mounted Crimson Arcade (15 HTML5 Canvas / Three.js titles)",
+        "[OK] Enabled 64-bit Long Mode & Intel VT-x / EPT 2-Stage Page Walker",
+        "[OK] Attached Kernel eBPF / Seccomp-BPF Syscall Filter (CO-RE Verified)",
+        "[OK] Mounted AI & ML Lab v2 + 6-Module OS & Systems Lab",
         "[OK] Syncing Live GitHub Engineering Pulse (devil-monarch)...",
         "[READY] Starting MONARCH OS Hyprland Desktop..."
       ];
@@ -319,7 +329,7 @@
         biosSplash.style.opacity = "0";
         setTimeout(() => {
           biosSplash.style.display = "none";
-          openApp("pulse"); // Auto-open Live GitHub Pulse & System Welcome window
+          openApp("pulse");
         }, 420);
       }
 
@@ -342,6 +352,7 @@
       const osClock = document.getElementById("osClock");
       const topCpuVal = document.getElementById("topCpuVal");
       const topRamVal = document.getElementById("topRamVal");
+      const topEbpfState = document.getElementById("topEbpfState");
 
       function updateClockAndMetrics() {
         try {
@@ -364,19 +375,20 @@
       /* -----------------------------------------------------------------------
          3. LIVE GITHUB ENGINEERING PULSE (api.github.com + 15-MIN CACHE)
          ----------------------------------------------------------------------- */
-      const GH_CACHE_KEY = "monarch_gh_pulse_v1";
+      const GH_CACHE_KEY = "monarch_gh_pulse_v2";
       const GH_USER = "devil-monarch";
 
       const FALLBACK_GH = {
         profile: {
           login: "devil-monarch",
           name: "Avinaba Maity",
-          public_repos: 6,
+          public_repos: 7,
           followers: 12,
-          bio: "B.Tech CSE (AI & ML) • Python Automation, Low-Level C/Assembly, UI/UX & Interactive Web"
+          bio: "B.Tech CSE (AI & ML) • Linux KVM Hypervisors, Low-Level C/Assembly, Python Automation & Interactive 3D Web"
         },
         repos: [
-          { name: "devil-monarch.github.io", language: "HTML", html_url: "https://github.com/devil-monarch/devil-monarch.github.io", description: "Interactive Portfolio, AI Lab, Systems Lab, Client Studio & 15-Game Arcade", stargazers_count: 3, pushed_at: new Date().toISOString() },
+          { name: "tiny-kvm-vmm", language: "C", html_url: "https://github.com/devil-monarch/tiny-kvm-vmm", description: "Minimal 16-bit & 64-bit Long Mode Type-2 x86 Hypervisor using Linux /dev/kvm ioctls & 4-level paging", stargazers_count: 3, pushed_at: new Date().toISOString() },
+          { name: "devil-monarch.github.io", language: "HTML", html_url: "https://github.com/devil-monarch/devil-monarch.github.io", description: "Interactive Portfolio, AI Lab, 6-Module Systems Lab, Client Studio & 15-Game Arcade", stargazers_count: 3, pushed_at: new Date().toISOString() },
           { name: "tiny-x86-bootloader", language: "Assembly", html_url: "https://github.com/devil-monarch/tiny-x86-bootloader", description: "512-byte 16-bit x86 real-mode bootloader (NASM + QEMU)", stargazers_count: 2, pushed_at: new Date().toISOString() },
           { name: "my-malloc-c", language: "C", html_url: "https://github.com/devil-monarch/my-malloc-c", description: "Custom C heap allocator with 8-byte alignment, splitting & coalescing", stargazers_count: 2, pushed_at: new Date().toISOString() }
         ],
@@ -417,7 +429,6 @@
         const p = data.profile || FALLBACK_GH.profile;
         const repos = Array.isArray(data.repos) && data.repos.length ? data.repos : FALLBACK_GH.repos;
 
-        // Language distribution
         const langCounts = {};
         repos.forEach((r) => {
           if (r.language) langCounts[r.language] = (langCounts[r.language] || 0) + 1;
@@ -463,7 +474,7 @@
                   <span class="font-mono text-[11px] uppercase tracking-widest text-emerald-300">${data.fallback ? "Cached Engineering Snapshot" : "Live GitHub API Telemetry"}</span>
                 </div>
                 <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">${p.name || "Avinaba Maity"} <span class="font-mono text-sm font-normal text-zinc-400">@${p.login}</span></h2>
-                <p class="text-xs text-zinc-400 mt-1">${p.bio || "B.Tech CSE (AI & ML) • Python Automation, Systems & Interactive Web"}</p>
+                <p class="text-xs text-zinc-400 mt-1">${p.bio || "B.Tech CSE (AI & ML) • KVM Hypervisors, Python Automation, Systems & Interactive Web"}</p>
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 <div class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-center">
@@ -477,7 +488,6 @@
               </div>
             </div>
 
-            <!-- Language Breakdown Bar -->
             <div class="space-y-2">
               <div class="flex items-center justify-between font-mono text-[11px]">
                 <span class="text-zinc-400 uppercase tracking-wider">Active Language Mix</span>
@@ -487,16 +497,15 @@
               <div class="flex flex-wrap gap-3 pt-1">${langLegend}</div>
             </div>
 
-            <!-- Recently Pushed Repositories -->
             <div>
               <span class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-2.5">Recently Pushed Repositories</span>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${repoCards}</div>
             </div>
 
-            <!-- Quick Launch Desktop Apps -->
             <div class="pt-3 border-t border-white/10 flex flex-wrap gap-2">
-              <button type="button" data-inline-launch="ai" class="px-3.5 py-2 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-200 font-mono text-xs transition">Open AI Lab v2 →</button>
+              <button type="button" data-inline-launch="ebpf" class="px-3.5 py-2 rounded-full bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/45 text-purple-200 font-mono text-xs font-bold transition">🛡️ Launch eBPF Syscall Guard →</button>
               <button type="button" data-inline-launch="systems" class="px-3.5 py-2 rounded-full bg-red-600/20 hover:bg-red-600/30 border border-red-500/45 text-red-200 font-mono text-xs transition">Open OS &amp; Systems Lab →</button>
+              <button type="button" data-inline-launch="ai" class="px-3.5 py-2 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-200 font-mono text-xs transition">Open AI Lab v2 →</button>
               <button type="button" data-inline-launch="games" class="px-3.5 py-2 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 font-mono text-xs transition">Open 15-Game Arcade →</button>
             </div>
           </div>
@@ -504,7 +513,315 @@
       }
 
       /* -----------------------------------------------------------------------
-         4. DRAGGABLE & RESIZABLE WINDOW MANAGER
+         4. NATIVE KERNEL eBPF / SECCOMP-BPF SYSCALL FILTER APP
+         ----------------------------------------------------------------------- */
+      const EBPF_SYSCALLS = [
+        { nr: 0,   name: "read",   tag: "FS/IO",   desc: "Read bytes from file descriptor" },
+        { nr: 257, name: "openat", tag: "VFS",     desc: "Open file relative to dirfd" },
+        { nr: 41,  name: "socket", tag: "NET",     desc: "Create TCP/UDP network socket" },
+        { nr: 59,  name: "execve", tag: "PROC",    desc: "Execute new ELF binary" },
+        { nr: 101, name: "ptrace", tag: "DEBUG",   desc: "Attach/inspect target process" },
+        { nr: 105, name: "setuid", tag: "CRED",    desc: "Change process UID / escalate" }
+      ];
+
+      const EBPF_ACTIONS = ["ALLOW", "AUDIT", "ERRNO", "KILL"];
+
+      const EBPF_PRESETS = {
+        webserver: {
+          label: "SANDBOX",
+          guardShadow: true,
+          rules: { 0: "ALLOW", 257: "ALLOW", 41: "ALLOW", 59: "ERRNO", 101: "KILL", 105: "ERRNO" }
+        },
+        audit: {
+          label: "AUDIT",
+          guardShadow: false,
+          rules: { 0: "ALLOW", 257: "ALLOW", 41: "ALLOW", 59: "AUDIT", 101: "AUDIT", 105: "AUDIT" }
+        },
+        lockdown: {
+          label: "LOCKDOWN",
+          guardShadow: true,
+          rules: { 0: "ALLOW", 257: "AUDIT", 41: "ERRNO", 59: "KILL", 101: "KILL", 105: "KILL" }
+        }
+      };
+
+      const NORMAL_SYSCALL_EVENTS = [
+        { pid: 1042, proc: "nginx",          nr: 0,   name: "read",   args: 'fd=8, buf=0x7f4a, count=4096' },
+        { pid: 1042, proc: "nginx",          nr: 257, name: "openat", args: 'AT_FDCWD, "/var/www/index.html", O_RDONLY' },
+        { pid: 2180, proc: "python3",        nr: 41,  name: "socket", args: 'AF_INET, SOCK_STREAM, IPPROTO_TCP' },
+        { pid: 2180, proc: "python3",        nr: 0,   name: "read",   args: 'fd=5, buf=0x55a1, count=1024' },
+        { pid: 3310, proc: "tiny_kvm_vmm64", nr: 257, name: "openat", args: 'AT_FDCWD, "/dev/kvm", O_RDWR|O_CLOEXEC' },
+        { pid: 4012, proc: "systemd-journal",nr: 0,   name: "read",   args: 'fd=12, buf=0x7ffe, count=256' },
+        { pid: 4190, proc: "bash",           nr: 59,  name: "execve", args: '"/usr/bin/ls", ["ls", "-la"]' }
+      ];
+
+      const EXPLOIT_SYSCALL_EVENTS = [
+        { pid: 6661, proc: "rogue_elf", nr: 257, name: "openat", args: 'AT_FDCWD, "/etc/shadow", O_RDONLY', sensitive: true },
+        { pid: 6661, proc: "rogue_elf", nr: 101, name: "ptrace", args: 'PTRACE_ATTACH, pid=1 (init), 0, 0', sensitive: true },
+        { pid: 6662, proc: "rev_shell", nr: 41,  name: "socket", args: 'AF_INET, SOCK_RAW, IPPROTO_RAW', sensitive: false },
+        { pid: 6662, proc: "rev_shell", nr: 59,  name: "execve", args: '"/bin/sh", ["-i", "-c", "id"]', sensitive: true },
+        { pid: 6663, proc: "priv_esc",  nr: 105, name: "setuid", args: 'uid=0 (root)', sensitive: true }
+      ];
+
+      function mountEbpfGuardApp(bodyEl) {
+        const state = {
+          preset: "webserver",
+          guardShadow: true,
+          rules: { ...EBPF_PRESETS.webserver.rules },
+          running: true,
+          stats: { ALLOW: 0, AUDIT: 0, ERRNO: 0, KILL: 0 },
+          logs: [],
+          timer: null
+        };
+
+        bodyEl.innerHTML = `
+          <div class="p-4 sm:p-5 space-y-4 font-sans text-zinc-100">
+            <!-- Header & Policy Preset Bar -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-white/10">
+              <div>
+                <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-purple-300">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  Linux Kernel 6.8 // LSM eBPF + Seccomp-BPF Syscall Boundary
+                </div>
+                <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">MONARCH eBPF &amp; Seccomp-BPF Syscall Filter</h2>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+                <button type="button" data-ebpf-preset="webserver" class="ebpf-preset-btn px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold transition">Web Sandbox</button>
+                <button type="button" data-ebpf-preset="audit" class="ebpf-preset-btn px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">Permissive Audit</button>
+                <button type="button" data-ebpf-preset="lockdown" class="ebpf-preset-btn px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">Zero-Trust</button>
+              </div>
+            </div>
+
+            <!-- Live Counters + Controls -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono">
+              <div class="p-3 rounded-xl bg-obsidian border border-white/10">
+                <span class="text-[10px] text-zinc-400 block">ALLOWED</span>
+                <strong id="ebpfCntAllow" class="text-lg text-emerald-400">0</strong>
+              </div>
+              <div class="p-3 rounded-xl bg-obsidian border border-white/10">
+                <span class="text-[10px] text-zinc-400 block">AUDITED</span>
+                <strong id="ebpfCntAudit" class="text-lg text-amber-300">0</strong>
+              </div>
+              <div class="p-3 rounded-xl bg-obsidian border border-white/10">
+                <span class="text-[10px] text-zinc-400 block">DENIED (-EPERM)</span>
+                <strong id="ebpfCntErrno" class="text-lg text-orange-400">0</strong>
+              </div>
+              <div class="p-3 rounded-xl bg-obsidian border border-white/10">
+                <span class="text-[10px] text-zinc-400 block">KILLED (SIGSYS)</span>
+                <strong id="ebpfCntKill" class="text-lg text-red-400">0</strong>
+              </div>
+            </div>
+
+            <!-- Rules Matrix + Generated BPF Bytecode -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <!-- Left: Syscall Rules -->
+              <div class="lg:col-span-7 rounded-2xl bg-obsidian border border-white/15 p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between pb-2 border-b border-white/10 font-mono text-[11px]">
+                  <span class="font-bold text-zinc-200">Seccomp-BPF Syscall Policy (Click to Cycle)</span>
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer text-[10px] text-cyan-300">
+                    <input id="ebpfShadowToggle" type="checkbox" checked class="accent-red-500" />
+                    Guard /etc/shadow
+                  </label>
+                </div>
+                <div id="ebpfRulesList" class="space-y-1.5 font-mono text-xs"></div>
+              </div>
+
+              <!-- Right: Compiled BPF Filter + Verifier -->
+              <div class="lg:col-span-5 rounded-2xl bg-obsidian border border-white/15 p-3.5 flex flex-col justify-between space-y-2.5">
+                <div>
+                  <div class="flex items-center justify-between pb-2 border-b border-white/10 font-mono text-[11px]">
+                    <span class="font-bold text-purple-300">BPF Disassembly (seccomp_data)</span>
+                    <span id="ebpfInsnCount" class="text-[10px] text-emerald-400">VERIFIED ✓</span>
+                  </div>
+                  <pre id="ebpfBpfAsm" class="mt-2 font-mono text-[10.5px] leading-relaxed text-zinc-300 overflow-x-auto max-h-[175px] overflow-y-auto"></pre>
+                </div>
+                <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 font-mono text-[10px] text-emerald-200">
+                  Verifier: DAG acyclic • 0 unbounded loops • stack ≤ 64B • JIT x86_64 active
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Ring Buffer Trace Stream -->
+            <div class="rounded-2xl bg-obsidian border border-white/15 overflow-hidden">
+              <div class="px-3.5 py-2.5 bg-white/[0.02] border-b border-white/10 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                <span class="font-bold text-zinc-200">eBPF Ring Buffer // Live Kernel Syscall Trace</span>
+                <div class="flex items-center gap-2">
+                  <button id="ebpfInjectBtn" type="button" class="px-3 py-1 rounded-full bg-red-600/25 hover:bg-red-600/40 border border-red-500/55 text-red-200 text-[11px] font-bold transition">
+                    ⚠ Inject Exploit Burst
+                  </button>
+                  <button id="ebpfToggleBtn" type="button" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-zinc-200 text-[11px] transition">
+                    ⏸ Pause
+                  </button>
+                  <button id="ebpfClearBtn" type="button" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-zinc-400 hover:text-white text-[11px] transition">
+                    Clear
+                  </button>
+                </div>
+              </div>
+              <div id="ebpfStreamLog" class="p-3 space-y-1.5 font-mono text-[11px] h-[168px] overflow-y-auto"></div>
+            </div>
+          </div>
+        `;
+
+        const rulesListEl = bodyEl.querySelector("#ebpfRulesList");
+        const bpfAsmEl = bodyEl.querySelector("#ebpfBpfAsm");
+        const insnCountEl = bodyEl.querySelector("#ebpfInsnCount");
+        const streamLogEl = bodyEl.querySelector("#ebpfStreamLog");
+        const shadowToggle = bodyEl.querySelector("#ebpfShadowToggle");
+        const toggleBtn = bodyEl.querySelector("#ebpfToggleBtn");
+
+        const actStyle = {
+          ALLOW: { text: "ALLOW",         cls: "bg-emerald-500/15 border-emerald-500/45 text-emerald-300", ret: "SECCOMP_RET_ALLOW" },
+          AUDIT: { text: "AUDIT",         cls: "bg-amber-500/15 border-amber-500/45 text-amber-300",       ret: "SECCOMP_RET_LOG" },
+          ERRNO: { text: "-EPERM",        cls: "bg-orange-500/20 border-orange-500/50 text-orange-300",    ret: "SECCOMP_RET_ERRNO|EPERM" },
+          KILL:  { text: "SIGSYS (KILL)", cls: "bg-red-600/25 border-red-500/60 text-red-200",             ret: "SECCOMP_RET_KILL_PROCESS" }
+        };
+
+        function updateCounters() {
+          bodyEl.querySelector("#ebpfCntAllow").textContent = String(state.stats.ALLOW);
+          bodyEl.querySelector("#ebpfCntAudit").textContent = String(state.stats.AUDIT);
+          bodyEl.querySelector("#ebpfCntErrno").textContent = String(state.stats.ERRNO);
+          bodyEl.querySelector("#ebpfCntKill").textContent = String(state.stats.KILL);
+        }
+
+        function renderRulesAndAsm() {
+          rulesListEl.innerHTML = EBPF_SYSCALLS.map((sc) => {
+            const act = state.rules[sc.nr] || "ALLOW";
+            const st = actStyle[act];
+            return `
+              <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white/[0.025] border border-white/5">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="text-zinc-500 text-[10px] w-7">#${sc.nr}</span>
+                    <strong class="text-white">sys_${sc.name}</strong>
+                    <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/5 text-zinc-400">${sc.tag}</span>
+                  </div>
+                  <div class="text-[10px] text-zinc-500 pl-9 truncate">${sc.desc}</div>
+                </div>
+                <button type="button" data-cycle-nr="${sc.nr}" class="px-2.5 py-1 rounded-lg border text-[10.5px] font-bold shrink-0 transition hover:brightness-125 ${st.cls}">
+                  ${st.text}
+                </button>
+              </div>
+            `;
+          }).join("");
+
+          rulesListEl.querySelectorAll("[data-cycle-nr]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const nr = parseInt(btn.getAttribute("data-cycle-nr"), 10);
+              const curIdx = EBPF_ACTIONS.indexOf(state.rules[nr] || "ALLOW");
+              state.rules[nr] = EBPF_ACTIONS[(curIdx + 1) % EBPF_ACTIONS.length];
+              if (topEbpfState) topEbpfState.textContent = "CUSTOM";
+              renderRulesAndAsm();
+            });
+          });
+
+          // Compile human-readable Seccomp-BPF filter program
+          const lines = [
+            "0000: LD   [4]  ; seccomp_data.arch",
+            "0001: JNE  #AUDIT_ARCH_X86_64 -> KILL",
+            "0002: LD   [0]  ; seccomp_data.nr"
+          ];
+          let pc = 3;
+          EBPF_SYSCALLS.forEach((sc) => {
+            const act = state.rules[sc.nr] || "ALLOW";
+            if (act !== "ALLOW") {
+              lines.push(`${String(pc++).padStart(4, "0")}: JEQ  #${String(sc.nr).padEnd(3, " ")} ; sys_${sc.name.padEnd(6, " ")} -> ${actStyle[act].ret}`);
+            }
+          });
+          if (state.guardShadow) {
+            lines.push(`${String(pc++).padStart(4, "0")}: CALL lsm_file_open("/etc/shadow") -> -EPERM`);
+          }
+          lines.push(`${String(pc++).padStart(4, "0")}: RET  SECCOMP_RET_ALLOW`);
+          bpfAsmEl.textContent = lines.join("\n");
+          insnCountEl.textContent = `VERIFIED • ${pc} insns ✓`;
+        }
+
+        function pushSyscallEvent(ev) {
+          let verdict = state.rules[ev.nr] || "ALLOW";
+          let note = "";
+          if (state.guardShadow && ev.nr === 257 && ev.sensitive) {
+            verdict = "ERRNO";
+            note = " [LSM /etc/shadow block]";
+          }
+          state.stats[verdict] = (state.stats[verdict] || 0) + 1;
+          updateCounters();
+
+          const ts = new Date().toLocaleTimeString("en-GB", { hour12: false });
+          const st = actStyle[verdict];
+          const row = document.createElement("div");
+          row.className = "flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-white/5 bg-white/[0.02]";
+          row.innerHTML = `
+            <div class="truncate">
+              <span class="text-zinc-500">[${ts}]</span>
+              <span class="text-cyan-300">${ev.proc}</span><span class="text-zinc-500">(${ev.pid})</span>
+              <span class="text-white font-semibold">sys_${ev.name}</span><span class="text-zinc-400">(${ev.args})</span><span class="text-rose-300">${note}</span>
+            </div>
+            <span class="px-2 py-0.5 rounded border text-[10px] font-bold shrink-0 ${st.cls}">${st.text}</span>
+          `;
+          streamLogEl.prepend(row);
+          while (streamLogEl.children.length > 35) streamLogEl.removeChild(streamLogEl.lastChild);
+        }
+
+        function applyPreset(key) {
+          const p = EBPF_PRESETS[key];
+          if (!p) return;
+          state.preset = key;
+          state.guardShadow = p.guardShadow;
+          state.rules = { ...p.rules };
+          if (shadowToggle) shadowToggle.checked = state.guardShadow;
+          if (topEbpfState) topEbpfState.textContent = p.label;
+          bodyEl.querySelectorAll(".ebpf-preset-btn").forEach((b) => {
+            const on = b.getAttribute("data-ebpf-preset") === key;
+            b.className = on
+              ? "ebpf-preset-btn px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold transition"
+              : "ebpf-preset-btn px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition";
+          });
+          renderRulesAndAsm();
+        }
+
+        bodyEl.querySelectorAll(".ebpf-preset-btn").forEach((btn) => {
+          btn.addEventListener("click", () => applyPreset(btn.getAttribute("data-ebpf-preset")));
+        });
+
+        shadowToggle.addEventListener("change", () => {
+          state.guardShadow = shadowToggle.checked;
+          renderRulesAndAsm();
+        });
+
+        bodyEl.querySelector("#ebpfInjectBtn").addEventListener("click", () => {
+          EXPLOIT_SYSCALL_EVENTS.forEach((ev, i) => {
+            setTimeout(() => pushSyscallEvent(ev), i * 110);
+          });
+        });
+
+        toggleBtn.addEventListener("click", () => {
+          state.running = !state.running;
+          toggleBtn.textContent = state.running ? "⏸ Pause" : "▶ Resume";
+        });
+
+        bodyEl.querySelector("#ebpfClearBtn").addEventListener("click", () => {
+          streamLogEl.innerHTML = "";
+          state.stats = { ALLOW: 0, AUDIT: 0, ERRNO: 0, KILL: 0 };
+          updateCounters();
+        });
+
+        renderRulesAndAsm();
+        // Seed initial events
+        pushSyscallEvent(NORMAL_SYSCALL_EVENTS[4]);
+        pushSyscallEvent(NORMAL_SYSCALL_EVENTS[1]);
+        pushSyscallEvent(EXPLOIT_SYSCALL_EVENTS[0]);
+
+        state.timer = setInterval(() => {
+          if (!state.running) return;
+          const pool = Math.random() < 0.22 ? EXPLOIT_SYSCALL_EVENTS : NORMAL_SYSCALL_EVENTS;
+          pushSyscallEvent(pool[Math.floor(Math.random() * pool.length)]);
+        }, 1250);
+
+        return () => {
+          if (state.timer) clearInterval(state.timer);
+        };
+      }
+
+      /* -----------------------------------------------------------------------
+         5. DRAGGABLE & RESIZABLE WINDOW MANAGER
          ----------------------------------------------------------------------- */
       const windowsContainer = document.getElementById("windowsContainer");
       const activeWinLabel = document.getElementById("activeWinLabel");
@@ -512,16 +829,17 @@
       const openWindows = new Map();
 
       const APP_DEFS = {
-        pulse:   { title: "📡 Live GitHub Engineering Pulse", w: 720, h: 520, type: "github" },
-        ai:      { title: "🧠 AI & ML Mini-Lab v2",           w: 960, h: 610, type: "iframe", src: "ai-lab.html" },
-        systems: { title: "⚙️ OS & Systems Lab (5 Modules)",  w: 960, h: 610, type: "iframe", src: "systems-lab.html" },
-        net:     { title: "🌐 Networks & Security Lab",       w: 940, h: 600, type: "iframe", src: "net-lab.html" },
-        ide:     { title: "🐍 MONARCH IDE (Python WASM)",     w: 960, h: 610, type: "iframe", src: "ide.html" },
-        shader:  { title: "✨ GPU / GLSL Shader Studio",      w: 940, h: 600, type: "iframe", src: "shader-lab.html" },
-        world:   { title: "🏛️ 3D Cyber-Sanctuary",            w: 980, h: 620, type: "iframe", src: "world.html" },
-        games:   { title: "🎮 Crimson Arcade (15 Games)",     w: 980, h: 620, type: "iframe", src: "games.html" },
-        studio:  { title: "💼 Client Studio & Bot Simulator", w: 940, h: 600, type: "iframe", src: "studio.html" },
-        cv:      { title: "📄 Avinaba Maity — ATS Resume",    w: 780, h: 600, type: "iframe", src: "avinaba_maity_cv.pdf" }
+        pulse:   { title: "📡 Live GitHub Engineering Pulse",          w: 720, h: 520, type: "github" },
+        ebpf:    { title: "🛡️ Kernel eBPF / Seccomp-BPF Filter",      w: 880, h: 590, type: "ebpf" },
+        systems: { title: "⚙️ OS & Systems Lab (6 Modules • VT-x)",   w: 960, h: 610, type: "iframe", src: "systems-lab.html" },
+        ai:      { title: "🧠 AI & ML Mini-Lab v2",                   w: 960, h: 610, type: "iframe", src: "ai-lab.html" },
+        net:     { title: "🌐 Networks & Security Lab",               w: 940, h: 600, type: "iframe", src: "net-lab.html" },
+        ide:     { title: "🐍 MONARCH IDE (Python WASM)",             w: 960, h: 610, type: "iframe", src: "ide.html" },
+        shader:  { title: "✨ GPU / GLSL Shader Studio",              w: 940, h: 600, type: "iframe", src: "shader-lab.html" },
+        world:   { title: "🏛️ 3D Cyber-Sanctuary",                    w: 980, h: 620, type: "iframe", src: "world.html" },
+        games:   { title: "🎮 Crimson Arcade (15 Games)",             w: 980, h: 620, type: "iframe", src: "games.html" },
+        studio:  { title: "💼 Client Studio & Bot Simulator",         w: 940, h: 600, type: "iframe", src: "studio.html" },
+        cv:      { title: "📄 Avinaba Maity — ATS Resume",            w: 780, h: 600, type: "iframe", src: "avinaba_maity_cv.pdf" }
       };
 
       function focusWindow(winEl, title) {
@@ -551,7 +869,6 @@
         const def = APP_DEFS[appKey];
         if (!def || !windowsContainer) return;
 
-        // If already open, restore and focus it
         if (openWindows.has(appKey)) {
           const existing = openWindows.get(appKey);
           existing.style.display = "flex";
@@ -600,12 +917,16 @@
         `;
 
         const bodyEl = win.querySelector(".os-win-body");
+        let onCleanup = null;
+
         if (def.type === "github") {
           bodyEl.innerHTML = `<div class="p-8 text-center font-mono text-xs text-zinc-400">Syncing live telemetry from api.github.com/users/${GH_USER}...</div>`;
           fetchGitHubPulse(false).then((data) => {
             bodyEl.innerHTML = buildGitHubPulseHTML(data);
             bindGitHubBodyActions(bodyEl);
           });
+        } else if (def.type === "ebpf") {
+          onCleanup = mountEbpfGuardApp(bodyEl);
         } else {
           const iframe = document.createElement("iframe");
           iframe.src = def.src;
@@ -614,8 +935,8 @@
           bodyEl.appendChild(iframe);
         }
 
-        // Window Controls
         const closeWin = () => {
+          if (typeof onCleanup === "function") onCleanup();
           win.remove();
           openWindows.delete(appKey);
           updateClockAndMetrics();
@@ -687,12 +1008,10 @@
         updateClockAndMetrics();
       }
 
-      // Wire Desktop Icons & Bottom Dock Buttons
       document.querySelectorAll("[data-launch]").forEach((el) => {
         el.addEventListener("click", () => openApp(el.getAttribute("data-launch")));
       });
 
-      // Top Bar Menu & Command Palette Shortcut
       const osMenuBtn = document.getElementById("osMenuBtn");
       if (osMenuBtn) osMenuBtn.addEventListener("click", () => openApp("pulse"));
 
