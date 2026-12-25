@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OS &amp; Systems Lab // Avinaba Maity</title>
-  <meta name="description" content="Interactive Operating Systems & Low-Level Systems Lab by Avinaba Maity — CPU Process Scheduler, Virtual Memory Page Replacement, Live x86 Assembly Debugger, Kernel Privilege Rings & Hypervisor VM-Exit, and Reverse-Engineering CrackMe." />
+  <meta name="description" content="Interactive Operating Systems & Low-Level Systems Lab by Avinaba Maity — CPU Process Scheduler, Virtual Memory Page Replacement, Live x86 Assembly Debugger, Kernel Privilege Rings & Hypervisor VM-Exit, Reverse-Engineering CrackMe, and Intel VT-x VMCS & EPT 2-Stage Page Walker." />
   <meta name="theme-color" content="#050507" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Cpolygon points='32,12 52,32 32,52 12,32' fill='none' stroke='%23dc2626' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ef4444'/%3E%3C/svg%3E" />
@@ -35,7 +35,6 @@
     }
   </script>
   <style>
-    /* Safe fallbacks before style.css loads (overridden by style.css on GitHub Pages) */
     body.cinematic-body { margin: 0; background: #050507; color: #f4f4f6; }
     .edge-label { display: none; }
     .mobile-menu { display: none; }
@@ -48,68 +47,18 @@
   </style>
   <link rel="stylesheet" href="style.css" />
   <style>
-    /* Unified Glass Dropdown (Matches index.html) */
-    .nav-dropdown {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-    }
-    .nav-drop-trigger {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: transparent;
-      border: none;
-      color: inherit;
-      font: inherit;
-      cursor: pointer;
-      padding: 6px 2px;
-    }
+    .nav-dropdown { position: relative; display: inline-flex; align-items: center; }
+    .nav-drop-trigger { display: inline-flex; align-items: center; gap: 4px; background: transparent; border: none; color: inherit; font: inherit; cursor: pointer; padding: 6px 2px; }
     .nav-drop-menu {
-      position: absolute;
-      top: calc(100% + 10px);
-      left: 50%;
-      transform: translateX(-50%) translateY(6px);
-      min-width: 225px;
-      padding: 8px;
-      border-radius: 16px;
-      background: rgba(11, 12, 18, 0.96);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-top: 1px solid rgba(239, 68, 68, 0.55);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.16s ease, transform 0.16s ease;
-      z-index: 60;
+      position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%) translateY(6px);
+      min-width: 225px; padding: 8px; border-radius: 16px;
+      background: rgba(11, 12, 18, 0.96); border: 1px solid rgba(255, 255, 255, 0.14); border-top: 1px solid rgba(239, 68, 68, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      display: flex; flex-direction: column; gap: 2px; opacity: 0; pointer-events: none; transition: opacity 0.16s ease, transform 0.16s ease; z-index: 60;
     }
-    .nav-dropdown:hover .nav-drop-menu,
-    .nav-dropdown:focus-within .nav-drop-menu {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateX(-50%) translateY(0);
-    }
-    .nav-drop-menu a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 11px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      color: #cbd5e1;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background 0.14s ease, color 0.14s ease;
-    }
-    .nav-drop-menu a:hover,
-    .nav-drop-menu a.active-drop {
-      background: rgba(220, 38, 38, 0.2);
-      color: #ffffff;
-    }
+    .nav-dropdown:hover .nav-drop-menu, .nav-dropdown:focus-within .nav-drop-menu { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+    .nav-drop-menu a { display: flex; align-items: center; justify-content: space-between; padding: 8px 11px; border-radius: 10px; font-size: 0.8rem; color: #cbd5e1; text-decoration: none; white-space: nowrap; transition: background 0.14s ease, color 0.14s ease; }
+    .nav-drop-menu a:hover, .nav-drop-menu a.active-drop { background: rgba(220, 38, 38, 0.2); color: #ffffff; }
   </style>
 </head>
 <body class="cinematic-body bg-obsidian text-zinc-100 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col selection:bg-red-600/30 selection:text-white">
@@ -120,7 +69,7 @@
   <canvas id="particle-canvas" aria-hidden="true"></canvas>
 
   <div class="edge-label edge-left" aria-hidden="true">LAB 02 // OS &amp; SYSTEMS</div>
-  <div class="edge-label edge-right" aria-hidden="true">KERNEL • ASM • VM-EXIT</div>
+  <div class="edge-label edge-right" aria-hidden="true">KERNEL • VT-x • EPT • KVM</div>
 
   <!-- Ambient Atmospheric Glows -->
   <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
@@ -129,9 +78,7 @@
     <div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-amber-600/10 blur-3xl"></div>
   </div>
 
-  <!-- =========================================================================
-       UNIFIED CINEMATIC GLASS NAVBAR (MATCHES index.html)
-       ========================================================================= -->
+  <!-- UNIFIED CINEMATIC GLASS NAVBAR -->
   <nav class="cine-nav">
     <div class="container nav-inner">
       <a href="index.html" class="logo"><span class="logo-dot"></span>AVINABA</a>
@@ -191,7 +138,7 @@
     </div>
 
     <div class="scene-title-layer" id="sceneTitleLayer" style="top: 30%;">
-      <span class="scene-kicker">LAB 02 // KERNEL • ASSEMBLY • VIRTUALIZATION • REVERSE ENG</span>
+      <span class="scene-kicker">LAB 02 // KERNEL • ASSEMBLY • VT-x / EPT • REVERSE ENG</span>
       <h1 class="scene-giant-title" style="font-size: clamp(2.8rem, 9.5vw, 8rem);">SYSTEMS LAB</h1>
     </div>
 
@@ -201,24 +148,24 @@
       <div class="scene-info">
         <div class="breadcrumb"><a href="index.html">← Back to Home</a> / <span>OS &amp; Systems Lab</span></div>
         <p class="scene-desc">
-          Inspect kernel scheduling, virtual memory paging, live x86 assembly execution, Ring 0/3 &amp; Hypervisor VM-Exits, and a reverse-engineering CrackMe binary inspector—all running 100% client-side.
+          Inspect kernel scheduling, virtual memory paging, live x86 assembly execution, Ring 0/3 &amp; Hypervisor VM-Exits, CrackMe binary patching, and an Intel VT-x VMCS &amp; EPT 2-Stage Page Walker—all running 100% client-side.
         </p>
         <div class="btn-row">
-          <a href="#sysModules" class="btn btn-primary">Launch 5 Simulators ↓</a>
+          <a href="#sysModules" class="btn btn-primary">Launch 6 Simulators ↓</a>
           <a href="net-lab.html" class="btn btn-secondary">Networks &amp; Security Lab →</a>
-          <a href="https://github.com/devil-monarch/tiny-x86-bootloader" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">x86 Bootloader ↗</a>
+          <a href="https://github.com/devil-monarch/tiny-kvm-vmm" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">KVM Hypervisor Repo ↗</a>
         </div>
       </div>
     </div>
   </header>
 
   <!-- =========================================================================
-       MAIN CONTENT: 5 INTERACTIVE SYSTEMS MODULES + GITHUB REPOS
+       MAIN CONTENT: 6 INTERACTIVE SYSTEMS MODULES + GITHUB REPOS
        ========================================================================= -->
   <main id="sysModules" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 relative z-10">
 
     <!-- Module Switcher Tabs -->
-    <section class="text-center max-w-4xl mx-auto mb-8">
+    <section class="text-center max-w-5xl mx-auto mb-8">
       <div class="inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-panel/90 border border-white/10 backdrop-blur-xl shadow-xl shadow-black/40" role="tablist" aria-label="Select OS Systems Simulator">
         <button type="button" data-sys-tab="cpu" class="sys-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-red-600 text-white shadow-lg shadow-red-600/25 transition">
           01 // CPU Scheduler
@@ -234,6 +181,9 @@
         </button>
         <button type="button" data-sys-tab="crack" class="sys-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
           05 // CrackMe &amp; Hex
+        </button>
+        <button type="button" data-sys-tab="vtx" class="sys-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
+          06 // VT-x &amp; EPT
         </button>
       </div>
     </section>
@@ -660,20 +610,122 @@
     </section>
 
     <!-- =======================================================================
-         OPEN-SOURCE LOW-LEVEL REPOSITORIES (REAL C & x86 ASSEMBLY ON GITHUB)
+         MODULE 06: INTEL VT-x VMCS & EPT 2-STAGE PAGE WALKER
+         ======================================================================= -->
+    <section id="sysPanel-vtx" class="sys-panel hidden rounded-3xl bg-panel/90 border border-white/10 p-5 sm:p-7 shadow-2xl shadow-black/60 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/10">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-purple-400">Intel VT-x // GVA → GPA → HPA &amp; Live VMCS Decoder</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Hypervisor EPT 2-Stage Page Walker &amp; VMCS Inspector</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="vtxPresetSelect" class="px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-xs font-mono text-white focus:border-red-500 focus:outline-none">
+            <option value="valid">Preset 01: Clean 2-Stage Translation (No VM-Exit)</option>
+            <option value="ept_write">Preset 02: EPT Violation (Write to Read-Only Page)</option>
+            <option value="ept_nx">Preset 03: EPT Violation (Execute NX Page)</option>
+            <option value="guest_pf">Preset 04: Guest #PF (Handled in Guest Ring 0)</option>
+            <option value="kvm_io">Preset 05: Guest OUT 0x3F8 → KVM_EXIT_IO</option>
+          </select>
+          <button id="vtxRunBtn" type="button" class="px-4 py-2 rounded-full bg-gradient-to-r from-red-700 to-red-500 hover:brightness-110 text-white text-xs font-mono font-bold shadow-lg shadow-red-600/25 transition">
+            ▶ Run 2D Walk
+          </button>
+          <button id="vtxStepBtn" type="button" class="px-3.5 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 font-mono text-xs transition">
+            Step +1 →
+          </button>
+        </div>
+      </div>
+
+      <!-- GVA Input + Bit-Split + Permission Toggles -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-6 rounded-2xl bg-obsidian border border-white/15 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <label for="vtxGvaInput" class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">48-Bit Guest Virtual Address (GVA)</label>
+            <span class="font-mono text-[10px] text-cyan-300">4-Level Paging (4 KB)</span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="vtxGvaInput" type="text" value="0x00007FF800201040" class="flex-1 px-3.5 py-2 rounded-xl bg-panel border border-white/15 focus:border-red-500 focus:outline-none font-mono text-xs sm:text-sm text-amber-300" />
+            <div class="inline-flex p-1 rounded-xl bg-panel border border-white/10 shrink-0" role="group" aria-label="Memory Access Type">
+              <button type="button" data-vtx-op="READ" class="vtx-op-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold bg-red-600 text-white">READ</button>
+              <button type="button" data-vtx-op="WRITE" class="vtx-op-btn px-2.5 py-1 rounded-lg font-mono text-[11px] text-zinc-400 hover:text-white">WRITE</button>
+              <button type="button" data-vtx-op="EXEC" class="vtx-op-btn px-2.5 py-1 rounded-lg font-mono text-[11px] text-zinc-400 hover:text-white">EXEC</button>
+            </div>
+          </div>
+          <div id="vtxBitSplit" class="grid grid-cols-5 gap-1.5 font-mono text-[10px] text-center"></div>
+        </div>
+
+        <div class="lg:col-span-6 rounded-2xl bg-obsidian border border-white/15 p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-amber-300 block">Stage 1: Guest PTE Bits</span>
+            <div class="flex flex-wrap gap-1.5 font-mono text-xs">
+              <button type="button" data-bit="gP" class="vtx-bit-btn px-2.5 py-1.5 rounded-lg border border-emerald-500/45 bg-emerald-500/15 text-emerald-300 font-bold">P = 1</button>
+              <button type="button" data-bit="gW" class="vtx-bit-btn px-2.5 py-1.5 rounded-lg border border-emerald-500/45 bg-emerald-500/15 text-emerald-300 font-bold">R/W = 1</button>
+              <button type="button" data-bit="gU" class="vtx-bit-btn px-2.5 py-1.5 rounded-lg border border-emerald-500/45 bg-emerald-500/15 text-emerald-300 font-bold">U/S = 1</button>
+            </div>
+            <p class="text-[11px] text-zinc-500 leading-snug">Faults here inject <code class="text-amber-300">#PF (Vec 14)</code> into Guest Ring 0.</p>
+          </div>
+          <div class="space-y-2">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-red-400 block">Stage 2: Hypervisor EPT Bits</span>
+            <div class="flex flex-wrap gap-1.5 font-mono text-xs">
+              <button type="button" data-bit="eR" class="vtx-bit-btn px-2.5 py-1.5 rounded-lg border border-emerald-500/45 bg-emerald-500/15 text-emerald-300 font-bold">R = 1</button>
+              <button type="button" data-bit="eW" class="vtx-bit-btn px-2.5 py-1.5 rounded-lg border border-emerald-500/45 bg-emerald-500/15 text-emerald-300 font-bold">W = 1</button>
+              <button type="button" data-bit="eX" class="vtx-bit-btn px-2.5 py-1.5 rounded-lg border border-emerald-500/45 bg-emerald-500/15 text-emerald-300 font-bold">X = 1</button>
+            </div>
+            <p class="text-[11px] text-zinc-500 leading-snug">Faults here trap via <code class="text-red-300">VM-EXIT #48</code> to VMX Root.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-Stage Pipeline Visual + Decoded VMCS Register Dump -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <div class="rounded-2xl bg-obsidian border border-white/15 p-4 space-y-3">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="font-bold text-zinc-200">2-Stage Hardware MMU Pipeline</span>
+              <span id="vtxResultBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold">READY</span>
+            </div>
+            <div id="vtxPipelineCards" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 font-mono text-xs"></div>
+          </div>
+
+          <div class="rounded-2xl bg-obsidian border border-white/15 p-4 flex-1 flex flex-col">
+            <div class="flex items-center justify-between pb-2 mb-2 border-b border-white/10 font-mono text-xs">
+              <span class="font-bold text-zinc-200">KVM_RUN / VM-Exit Hardware Trace</span>
+              <span id="vtxStepBadge" class="text-zinc-400">Step 0 / 0</span>
+            </div>
+            <div id="vtxTraceLog" class="space-y-1.5 font-mono text-xs max-h-[210px] overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-2xl bg-obsidian border border-white/15 p-4 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between pb-2 mb-3 border-b border-white/10 font-mono text-xs">
+              <span class="font-bold text-purple-300">VMCS // Active Control Structure</span>
+              <span class="text-[10px] text-zinc-500">VPID = 0x0001</span>
+            </div>
+            <div id="vtxVmcsGrid" class="space-y-2 font-mono text-xs"></div>
+          </div>
+          <div id="vtxQualDecode" class="p-3 rounded-xl bg-white/[0.03] border border-white/10 font-mono text-[11px] text-zinc-300 leading-relaxed">
+            Toggle EPT permission bits above or select a preset to trigger a live <strong class="text-red-300">EPT Violation</strong> or <strong class="text-cyan-300">KVM_EXIT_IO</strong> trap.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         OPEN-SOURCE LOW-LEVEL REPOSITORIES (REAL C, KVM & x86 ASSEMBLY ON GITHUB)
          ======================================================================= -->
     <section class="mt-10">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
         <div>
           <span class="font-mono text-[11px] uppercase tracking-widest text-amber-400">Open-Source Systems Code // GitHub</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Companion C &amp; x86 Assembly Repositories</h2>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Companion C, KVM &amp; x86 Assembly Repositories</h2>
         </div>
         <a href="https://github.com/devil-monarch" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-zinc-400 hover:text-white transition">
           github.com/devil-monarch ↗
         </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <!-- Repo 1: Tiny x86 Bootloader -->
         <article class="rounded-3xl bg-panel/90 border border-white/10 hover:border-red-500/45 p-6 flex flex-col justify-between gap-5 shadow-xl shadow-black/50 transition">
           <div>
@@ -683,11 +735,11 @@
             </div>
             <h3 class="text-lg sm:text-xl font-extrabold text-white">tiny-x86-bootloader</h3>
             <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">
-              A 512-byte 16-bit real-mode x86 bootloader written in NASM Assembly. Initializes segment registers and stack at <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-amber-300">0x7C00</code>, resets VGA text mode via BIOS <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-amber-300">INT 0x10</code>, prints a custom boot banner, and appends the <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-amber-300">0xAA55</code> magic signature for QEMU.
+              A 512-byte 16-bit real-mode x86 bootloader written in NASM Assembly. Initializes segment registers and stack at <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-amber-300">0x7C00</code>, resets VGA text mode via BIOS <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-amber-300">INT 0x10</code>, prints a custom boot banner, and appends the <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-amber-300">0xAA55</code> signature for QEMU.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-3">
-            <a href="https://github.com/devil-monarch/tiny-x86-bootloader" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-red-700 to-red-500 hover:brightness-110 text-xs sm:text-sm font-bold text-white shadow-lg shadow-red-600/25 transition">
+            <a href="https://github.com/devil-monarch/tiny-x86-bootloader" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-red-700 to-red-500 hover:brightness-110 text-xs font-bold text-white shadow-lg shadow-red-600/25 transition">
               View Bootloader Repo ↗
             </a>
             <span class="font-mono text-[11px] text-zinc-500">boot.asm + Makefile</span>
@@ -706,6 +758,56 @@
               From-scratch dynamic memory allocator (<code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-emerald-300">my_malloc</code>, <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-emerald-300">my_calloc</code>, <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-emerald-300">my_free</code>) featuring 8-byte alignment, doubly-linked block headers, automatic block splitting, forward/backward coalescing, and a live <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-emerald-300">dump_heap()</code> inspector.
             </p>
           </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://github.com/devil-monarch/my-malloc-c" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-emerald-500/45 bg-emerald-500/15 hover:bg-emerald-500/25 text-xs font-bold text-emerald-200 transition">
+              View Heap Allocator Repo ↗
+            </a>
+            <span class="font-mono text-[11px] text-zinc-500">my_malloc.c + Makefile</span>
+          </div>
+        </article>
+
+        <!-- Repo 3: Minimal Linux KVM Hypervisor -->
+        <article class="rounded-3xl bg-panel/90 border border-white/10 hover:border-purple-500/45 p-6 flex flex-col justify-between gap-5 shadow-xl shadow-black/50 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-500/35 font-mono text-[11px] font-bold text-purple-300">C • Linux KVM • VT-x</span>
+              <span class="font-mono text-[11px] text-zinc-500">/dev/kvm API</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">tiny-kvm-vmm</h3>
+            <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">
+              From-scratch Type-2 Virtual Machine Monitor in pure C using Linux <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-purple-300">/dev/kvm</code> ioctls (<code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-purple-300">KVM_CREATE_VM</code>, <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-purple-300">KVM_RUN</code>). Boots a raw x86 guest in Ring 0, intercepts serial <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-purple-300">OUT 0x3F8</code> VM-Exits, and inspects final vCPU state on <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-purple-300">HLT</code>.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://github.com/devil-monarch/tiny-kvm-vmm" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-purple-500/45 bg-purple-500/15 hover:bg-purple-500/25 text-xs font-bold text-purple-200 transition">
+              View KVM Hypervisor Repo ↗
+            </a>
+            <span class="font-mono text-[11px] text-zinc-500">vmm.c + guest.asm</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bottom Recruiter & Portfolio Callout -->
+    <section class="mt-10 rounded-3xl bg-gradient-to-br from-panel via-panel to-red-950/25 border border-white/10 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest text-red-400">Core CS Fundamentals • C / C++ / Assembly / KVM / Linux / Python</span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">Explore Both Halves of My CSE (AI &amp; ML) Degree</h3>
+        <p class="text-sm text-zinc-400 mt-1.5 max-w-xl">
+          Jump into my AI &amp; ML Mini-Lab for live Neural Network backpropagation and Transformer Attention, download my ATS-ready CV, or launch the interactive Linux CLI (<code class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs text-red-300">Alt + T</code>).
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href="ai-lab.html" class="px-5 py-3 rounded-full bg-gradient-to-r from-red-700 to-red-500 hover:brightness-110 text-sm font-bold text-white shadow-lg shadow-red-600/25 transition">
+          Open AI &amp; ML Lab →
+        </a>
+        <a href="avinaba_maity_cv.pdf" download class="px-5 py-3 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-sm font-semibold text-white transition">
+          Download CV ↓
+        </a>
+      </div>
+    </section>
+  </main>
+
   <footer class="border-t border-white/10 py-6 mt-auto relative z-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 font-mono">
       <span>© 2026 Avinaba Maity // Interactive OS &amp; Systems Lab</span>
@@ -728,7 +830,7 @@
   <script src="script.js" onerror="console.info('Standalone preview mode without external script.js')"></script>
 
   <!-- =========================================================================
-       5-MODULE OS, ASSEMBLY, KERNEL, HYPERVISOR & CRACKME ENGINE
+       6-MODULE OS, ASSEMBLY, KERNEL, HYPERVISOR, CRACKME & VT-x/EPT ENGINE
        ========================================================================= -->
   <script>
     (() => {
@@ -751,7 +853,6 @@
         });
       }
 
-      /* Safe rounded-rect canvas helper for older/sandboxed browsers */
       function drawRoundRect(c, x, y, w, h, r) {
         c.beginPath();
         if (typeof c.roundRect === "function") {
@@ -773,7 +874,8 @@
         mem: document.getElementById("sysPanel-mem"),
         asm: document.getElementById("sysPanel-asm"),
         ring: document.getElementById("sysPanel-ring"),
-        crack: document.getElementById("sysPanel-crack")
+        crack: document.getElementById("sysPanel-crack"),
+        vtx: document.getElementById("sysPanel-vtx")
       };
 
       sysTabs.forEach((btn) => {
@@ -906,9 +1008,7 @@
             if (rrCurrent && rrCurrent.rem > 0 && rrSliceLeft > 0) {
               chosen = rrCurrent;
             } else {
-              if (rrCurrent && rrCurrent.rem > 0) {
-                rrQueue.push(rrCurrent);
-              }
+              if (rrCurrent && rrCurrent.rem > 0) rrQueue.push(rrCurrent);
               rrCurrent = rrQueue.length ? rrQueue.shift() : null;
               rrSliceLeft = quantum;
               chosen = rrCurrent;
@@ -922,13 +1022,9 @@
               if (activeNonPreempt && activeNonPreempt.rem > 0) {
                 chosen = activeNonPreempt;
               } else if (ready.length) {
-                if (algo === "FCFS") {
-                  ready.sort((a, b) => a.arrival - b.arrival || a.idx - b.idx);
-                } else if (algo === "SJF") {
-                  ready.sort((a, b) => a.burst - b.burst || a.arrival - b.arrival || a.idx - b.idx);
-                } else if (algo === "PRIORITY") {
-                  ready.sort((a, b) => a.priority - b.priority || a.arrival - b.arrival || a.idx - b.idx);
-                }
+                if (algo === "FCFS") ready.sort((a, b) => a.arrival - b.arrival || a.idx - b.idx);
+                else if (algo === "SJF") ready.sort((a, b) => a.burst - b.burst || a.arrival - b.arrival || a.idx - b.idx);
+                else if (algo === "PRIORITY") ready.sort((a, b) => a.priority - b.priority || a.arrival - b.arrival || a.idx - b.idx);
                 activeNonPreempt = ready[0];
                 chosen = activeNonPreempt;
               }
@@ -949,15 +1045,11 @@
               chosen.finish = t + 1;
               completed++;
               if (chosen === activeNonPreempt) activeNonPreempt = null;
-              if (chosen === rrCurrent) {
-                rrCurrent = null;
-                rrSliceLeft = 0;
-              }
+              if (chosen === rrCurrent) { rrCurrent = null; rrSliceLeft = 0; }
             }
           } else {
             timeline.push({ pid: "IDLE", color: "#27272a" });
           }
-
           t++;
         }
 
@@ -968,9 +1060,7 @@
         for (let i = 0; i < timeline.length; i++) {
           const item = timeline[i];
           if (item.pid !== "IDLE") busyTicks++;
-          if (prevPid !== null && prevPid !== item.pid && item.pid !== "IDLE" && prevPid !== "IDLE") {
-            switches++;
-          }
+          if (prevPid !== null && prevPid !== item.pid && item.pid !== "IDLE" && prevPid !== "IDLE") switches++;
           prevPid = item.pid;
 
           if (segments.length && segments[segments.length - 1].pid === item.pid) {
@@ -1102,9 +1192,7 @@
       function renderProcessTable() {
         procTableBody.innerHTML = "";
         const metricsMap = new Map();
-        if (scheduleResult) {
-          scheduleResult.metrics.forEach((m) => metricsMap.set(m.pid, m));
-        }
+        if (scheduleResult) scheduleResult.metrics.forEach((m) => metricsMap.set(m.pid, m));
 
         processes.forEach((p, idx) => {
           const m = metricsMap.get(p.pid);
@@ -1117,15 +1205,9 @@
                 <span class="w-2.5 h-2.5 rounded-full" style="background:${color};"></span>${p.pid}
               </span>
             </td>
-            <td class="py-2 px-3">
-              <input type="number" min="0" max="20" value="${p.arrival}" data-idx="${idx}" data-field="arrival" class="proc-in w-14 px-2 py-1 rounded-lg bg-panel border border-white/15 text-white text-center focus:border-red-500 focus:outline-none" />
-            </td>
-            <td class="py-2 px-3">
-              <input type="number" min="1" max="15" value="${p.burst}" data-idx="${idx}" data-field="burst" class="proc-in w-14 px-2 py-1 rounded-lg bg-panel border border-white/15 text-white text-center focus:border-red-500 focus:outline-none" />
-            </td>
-            <td class="py-2 px-3">
-              <input type="number" min="1" max="9" value="${p.priority}" data-idx="${idx}" data-field="priority" class="proc-in w-14 px-2 py-1 rounded-lg bg-panel border border-white/15 text-white text-center focus:border-red-500 focus:outline-none" />
-            </td>
+            <td class="py-2 px-3"><input type="number" min="0" max="20" value="${p.arrival}" data-idx="${idx}" data-field="arrival" class="proc-in w-14 px-2 py-1 rounded-lg bg-panel border border-white/15 text-white text-center focus:border-red-500 focus:outline-none" /></td>
+            <td class="py-2 px-3"><input type="number" min="1" max="15" value="${p.burst}" data-idx="${idx}" data-field="burst" class="proc-in w-14 px-2 py-1 rounded-lg bg-panel border border-white/15 text-white text-center focus:border-red-500 focus:outline-none" /></td>
+            <td class="py-2 px-3"><input type="number" min="1" max="9" value="${p.priority}" data-idx="${idx}" data-field="priority" class="proc-in w-14 px-2 py-1 rounded-lg bg-panel border border-white/15 text-white text-center focus:border-red-500 focus:outline-none" /></td>
             <td class="py-2 px-3 text-emerald-300">${m ? m.finish : "-"}</td>
             <td class="py-2 px-3 text-amber-300">${m ? m.tat : "-"}</td>
             <td class="py-2 px-3 text-red-300">${m ? m.wt : "-"}</td>
@@ -1189,10 +1271,7 @@
       }
 
       function stopCpuAnim() {
-        if (cpuAnimTimer) {
-          clearInterval(cpuAnimTimer);
-          cpuAnimTimer = null;
-        }
+        if (cpuAnimTimer) { clearInterval(cpuAnimTimer); cpuAnimTimer = null; }
         if (cpuPlayBtn) cpuPlayBtn.textContent = "▶ Animate Gantt";
       }
 
@@ -1247,29 +1326,19 @@
       document.getElementById("addProcBtn").addEventListener("click", () => {
         if (processes.length >= 8) return;
         const nextNum = processes.length + 1;
-        processes.push({
-          pid: `P${nextNum}`,
-          arrival: Math.min(10, nextNum),
-          burst: 2 + (nextNum % 4),
-          priority: 1 + (nextNum % 3)
-        });
+        processes.push({ pid: `P${nextNum}`, arrival: Math.min(10, nextNum), burst: 2 + (nextNum % 4), priority: 1 + (nextNum % 3) });
         recomputeCPU(true);
       });
 
       cpuPlayBtn.addEventListener("click", () => {
-        if (cpuAnimTimer) {
-          stopCpuAnim();
-          return;
-        }
+        if (cpuAnimTimer) { stopCpuAnim(); return; }
         if (cpuClock >= scheduleResult.totalTime) cpuClock = 0;
         cpuPlayBtn.textContent = "⏸ Pause";
         drawGantt();
         cpuAnimTimer = setInterval(() => {
           cpuClock++;
           drawGantt();
-          if (cpuClock >= scheduleResult.totalTime) {
-            stopCpuAnim();
-          }
+          if (cpuClock >= scheduleResult.totalTime) stopCpuAnim();
         }, 240);
       });
 
@@ -1318,28 +1387,18 @@
       const memMatrixTable = document.getElementById("memMatrixTable");
 
       function parseReferenceString(str) {
-        const tokens = (str || "")
-          .split(/[\s,]+/)
-          .map((s) => s.trim())
-          .filter((s) => s.length > 0)
-          .slice(0, 24);
+        const tokens = (str || "").split(/[\s,]+/).map((s) => s.trim()).filter((s) => s.length > 0).slice(0, 24);
         return tokens.length ? tokens : ["1", "2", "3", "1", "4"];
       }
 
       function runPageReplacement(algo, refs, frameCount) {
-        const frames = [];
-        const fifoQueue = [];
-        const lastUsed = new Map();
-        const steps = [];
-        let hits = 0;
-        let faults = 0;
+        const frames = [], fifoQueue = [], lastUsed = new Map(), steps = [];
+        let hits = 0, faults = 0;
 
         for (let i = 0; i < refs.length; i++) {
           const page = refs[i];
           const hitIdx = frames.indexOf(page);
-          let isHit = hitIdx !== -1;
-          let evicted = null;
-          let targetSlot = hitIdx;
+          let isHit = hitIdx !== -1, evicted = null, targetSlot = hitIdx;
 
           if (isHit) {
             hits++;
@@ -1358,20 +1417,14 @@
                 let oldestTime = Infinity;
                 for (const fp of frames) {
                   const usedAt = lastUsed.has(fp) ? lastUsed.get(fp) : -1;
-                  if (usedAt < oldestTime) {
-                    oldestTime = usedAt;
-                    victimPage = fp;
-                  }
+                  if (usedAt < oldestTime) { oldestTime = usedAt; victimPage = fp; }
                 }
               } else if (algo === "OPT") {
                 let farthest = -1;
                 for (const fp of frames) {
                   let nextUse = refs.indexOf(fp, i + 1);
                   if (nextUse === -1) nextUse = Infinity;
-                  if (nextUse > farthest) {
-                    farthest = nextUse;
-                    victimPage = fp;
-                  }
+                  if (nextUse > farthest) { farthest = nextUse; victimPage = fp; }
                 }
               }
               evicted = victimPage;
@@ -1381,28 +1434,16 @@
             }
             lastUsed.set(page, i);
           }
-
           const padded = Array.from({ length: frameCount }, (_, idx) => (idx < frames.length ? frames[idx] : null));
           steps.push({ step: i + 1, page, isHit, evicted, targetSlot, frames: padded, hits, faults });
         }
 
         const total = refs.length || 1;
-        return {
-          refs,
-          frameCount,
-          steps,
-          hits,
-          faults,
-          hitRate: (hits / total) * 100,
-          faultRate: (faults / total) * 100
-        };
+        return { refs, frameCount, steps, hits, faults, hitRate: (hits / total) * 100, faultRate: (faults / total) * 100 };
       }
 
       function stopMemAnim() {
-        if (memAnimTimer) {
-          clearInterval(memAnimTimer);
-          memAnimTimer = null;
-        }
+        if (memAnimTimer) { clearInterval(memAnimTimer); memAnimTimer = null; }
         if (memPlayBtn) memPlayBtn.textContent = "▶ Animate Accesses";
       }
 
@@ -1430,9 +1471,7 @@
           memEventBadge.className = "ml-auto font-mono text-xs px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold";
           memStepExplain.textContent = `Page [${curStep.page}] is already resident in Frame ${curStep.targetSlot + 1} — zero disk I/O required.`;
         } else {
-          memEventBadge.textContent = curStep.evicted !== null
-            ? `PAGE ${curStep.page} → FAULT (Evicted ${curStep.evicted})`
-            : `PAGE ${curStep.page} → COLD FAULT`;
+          memEventBadge.textContent = curStep.evicted !== null ? `PAGE ${curStep.page} → FAULT (Evicted ${curStep.evicted})` : `PAGE ${curStep.page} → COLD FAULT`;
           memEventBadge.className = "ml-auto font-mono text-xs px-3 py-1.5 rounded-full bg-red-600/20 border border-red-500/45 text-red-200 font-bold";
           memStepExplain.textContent = curStep.evicted !== null
             ? `Page Fault: RAM full. ${memAlgo} evicted Page [${curStep.evicted}] from Frame ${curStep.targetSlot + 1} and loaded Page [${curStep.page}].`
@@ -1442,10 +1481,8 @@
         const frameVals = curStep ? curStep.frames : Array(memFramesCount).fill(null);
         memLiveFrames.innerHTML = frameVals.map((val, idx) => {
           const isTarget = curStep && curStep.targetSlot === idx;
-          const borderCls = !isTarget
-            ? "border-white/10 bg-white/[0.03]"
-            : curStep.isHit
-            ? "border-emerald-400 bg-emerald-500/15 shadow-lg shadow-emerald-500/20"
+          const borderCls = !isTarget ? "border-white/10 bg-white/[0.03]"
+            : curStep.isHit ? "border-emerald-400 bg-emerald-500/15 shadow-lg shadow-emerald-500/20"
             : "border-red-500 bg-red-600/20 shadow-lg shadow-red-600/20";
           return `
             <div class="p-3 rounded-2xl border ${borderCls} text-center transition">
@@ -1465,15 +1502,10 @@
         for (let f = 0; f < memFramesCount; f++) {
           html += `<tr class="border-b border-white/5"><td class="py-1.5 px-2.5 text-left text-zinc-500">Frame ${f + 1}</td>`;
           for (let s = 0; s < total; s++) {
-            if (s >= memCursor) {
-              html += `<td class="py-1.5 px-2 text-zinc-700">·</td>`;
-            } else {
-              const st = memSim.steps[s];
-              const v = st.frames[f];
-              const isChanged = st.targetSlot === f;
-              const cls = isChanged
-                ? (st.isHit ? "text-emerald-300 font-bold bg-emerald-500/10" : "text-red-300 font-bold bg-red-600/15")
-                : "text-zinc-300";
+            if (s >= memCursor) html += `<td class="py-1.5 px-2 text-zinc-700">·</td>`;
+            else {
+              const st = memSim.steps[s], v = st.frames[f], isChanged = st.targetSlot === f;
+              const cls = isChanged ? (st.isHit ? "text-emerald-300 font-bold bg-emerald-500/10" : "text-red-300 font-bold bg-red-600/15") : "text-zinc-300";
               html += `<td class="py-1.5 px-2 ${cls}">${v === null ? "—" : v}</td>`;
             }
           }
@@ -1482,13 +1514,10 @@
 
         html += `<tr><td class="py-2 px-2.5 text-left text-zinc-400">Status</td>`;
         for (let s = 0; s < total; s++) {
-          if (s >= memCursor) {
-            html += `<td class="py-2 px-2 text-zinc-700">·</td>`;
-          } else {
+          if (s >= memCursor) html += `<td class="py-2 px-2 text-zinc-700">·</td>`;
+          else {
             const st = memSim.steps[s];
-            html += st.isHit
-              ? `<td class="py-2 px-2 text-emerald-400 font-bold">H</td>`
-              : `<td class="py-2 px-2 text-red-400 font-bold">F</td>`;
+            html += st.isHit ? `<td class="py-2 px-2 text-emerald-400 font-bold">H</td>` : `<td class="py-2 px-2 text-red-400 font-bold">F</td>`;
           }
         }
         html += `</tr></tbody>`;
@@ -1497,15 +1526,8 @@
 
       function renderMemComparison() {
         const refs = parseReferenceString(memRefInput.value);
-        const algos = [
-          { key: "FIFO", label: "FIFO" },
-          { key: "LRU", label: "LRU" },
-          { key: "OPT", label: "Optimal (Theoretical Best)" }
-        ];
-        const results = algos.map((a) => ({
-          ...a,
-          sim: runPageReplacement(a.key, refs, memFramesCount)
-        }));
+        const algos = [{ key: "FIFO", label: "FIFO" }, { key: "LRU", label: "LRU" }, { key: "OPT", label: "Optimal (Theoretical Best)" }];
+        const results = algos.map((a) => ({ ...a, sim: runPageReplacement(a.key, refs, memFramesCount) }));
 
         memCompareBars.innerHTML = results.map((r) => {
           const isCur = r.key === memAlgo;
@@ -1541,14 +1563,8 @@
           memAlgo = btn.getAttribute("data-mem-algo") || "FIFO";
           document.querySelectorAll(".mem-algo-btn").forEach((b) => {
             const on = b === btn;
-            b.classList.toggle("bg-red-600", on);
-            b.classList.toggle("text-white", on);
-            b.classList.toggle("font-bold", on);
-            b.classList.toggle("shadow-md", on);
-            b.classList.toggle("bg-white/5", !on);
-            b.classList.toggle("border", !on);
-            b.classList.toggle("border-white/10", !on);
-            b.classList.toggle("text-zinc-300", !on);
+            b.classList.toggle("bg-red-600", on); b.classList.toggle("text-white", on); b.classList.toggle("font-bold", on); b.classList.toggle("shadow-md", on);
+            b.classList.toggle("bg-white/5", !on); b.classList.toggle("border", !on); b.classList.toggle("border-white/10", !on); b.classList.toggle("text-zinc-300", !on);
           });
           recomputeMem(true);
         });
@@ -1564,17 +1580,11 @@
 
       document.getElementById("memPresetSelect").addEventListener("change", (e) => {
         const key = e.target.value;
-        if (MEM_PRESETS[key]) {
-          memRefInput.value = MEM_PRESETS[key];
-          recomputeMem(true);
-        }
+        if (MEM_PRESETS[key]) { memRefInput.value = MEM_PRESETS[key]; recomputeMem(true); }
       });
 
       memPlayBtn.addEventListener("click", () => {
-        if (memAnimTimer) {
-          stopMemAnim();
-          return;
-        }
+        if (memAnimTimer) { stopMemAnim(); return; }
         if (memCursor >= memSim.steps.length) memCursor = 0;
         memPlayBtn.textContent = "⏸ Pause";
         renderMemState();
@@ -1592,17 +1602,8 @@
         renderMemState();
       });
 
-      document.getElementById("memShowAllBtn").addEventListener("click", () => {
-        stopMemAnim();
-        memCursor = memSim.steps.length;
-        renderMemState();
-      });
-
-      document.getElementById("memResetBtn").addEventListener("click", () => {
-        stopMemAnim();
-        memCursor = 0;
-        renderMemState();
-      });
+      document.getElementById("memShowAllBtn").addEventListener("click", () => { stopMemAnim(); memCursor = memSim.steps.length; renderMemState(); });
+      document.getElementById("memResetBtn").addEventListener("click", () => { stopMemAnim(); memCursor = 0; renderMemState(); });
 
       /* =======================================================================
          4. MODULE 03 — LIVE x86 ASSEMBLY & REGISTER / STACK SIMULATOR
@@ -1654,10 +1655,7 @@
       let asmRegs = { EAX: 0, EBX: 0, ECX: 0, EDX: 0, ESP: 0x00FF00, EIP: 0 };
       let asmPrevRegs = { ...asmRegs };
       let asmFlags = { ZF: 0, SF: 0 };
-      let asmStack = [];
-      let asmOut = [];
-      let asmHalted = false;
-      let asmTimer = null;
+      let asmStack = [], asmOut = [], asmHalted = false, asmTimer = null;
 
       const asmCodeList = document.getElementById("asmCodeList");
       const asmRegGrid = document.getElementById("asmRegGrid");
@@ -1679,77 +1677,35 @@
         asmRegs = { EAX: 0, EBX: 0, ECX: 0, EDX: 0, ESP: 0x00FF00, EIP: 0 };
         asmPrevRegs = { ...asmRegs };
         asmFlags = { ZF: 0, SF: 0 };
-        asmStack = [];
-        asmOut = [];
-        asmHalted = false;
+        asmStack = []; asmOut = []; asmHalted = false;
         renderAsmUI();
       }
 
-      function resolveVal(token) {
-        if (token in asmRegs) return asmRegs[token];
-        return parseInt(token, 10) || 0;
-      }
-
-      function updateFlags(val) {
-        asmFlags.ZF = val === 0 ? 1 : 0;
-        asmFlags.SF = val < 0 ? 1 : 0;
-      }
+      function resolveVal(token) { return token in asmRegs ? asmRegs[token] : (parseInt(token, 10) || 0); }
+      function updateFlags(val) { asmFlags.ZF = val === 0 ? 1 : 0; asmFlags.SF = val < 0 ? 1 : 0; }
 
       function stepAsm() {
         if (asmHalted || asmRegs.EIP >= asmProg.length) {
-          asmHalted = true;
-          stopAsmAuto();
-          renderAsmUI();
-          return;
+          asmHalted = true; stopAsmAuto(); renderAsmUI(); return;
         }
         asmPrevRegs = { ...asmRegs };
         const ins = asmProg[asmRegs.EIP];
         let nextEip = asmRegs.EIP + 1;
 
-        if (ins.op === "MOV") {
-          asmRegs[ins.a] = resolveVal(ins.b);
-        } else if (ins.op === "ADD") {
-          asmRegs[ins.a] = (asmRegs[ins.a] + resolveVal(ins.b)) | 0;
-          updateFlags(asmRegs[ins.a]);
-        } else if (ins.op === "SUB") {
-          asmRegs[ins.a] = (asmRegs[ins.a] - resolveVal(ins.b)) | 0;
-          updateFlags(asmRegs[ins.a]);
-        } else if (ins.op === "XOR") {
-          asmRegs[ins.a] = (asmRegs[ins.a] ^ resolveVal(ins.b)) | 0;
-          updateFlags(asmRegs[ins.a]);
-        } else if (ins.op === "DEC") {
-          asmRegs[ins.a] = (asmRegs[ins.a] - 1) | 0;
-          updateFlags(asmRegs[ins.a]);
-        } else if (ins.op === "INC") {
-          asmRegs[ins.a] = (asmRegs[ins.a] + 1) | 0;
-          updateFlags(asmRegs[ins.a]);
-        } else if (ins.op === "JNZ") {
-          if (asmFlags.ZF === 0) nextEip = parseInt(ins.a, 10);
-        } else if (ins.op === "JZ") {
-          if (asmFlags.ZF === 1) nextEip = parseInt(ins.a, 10);
-        } else if (ins.op === "PUSH") {
-          asmRegs.ESP -= 4;
-          asmStack.unshift({ addr: `0x${asmRegs.ESP.toString(16).toUpperCase()}`, val: resolveVal(ins.a) });
-        } else if (ins.op === "POP") {
-          const top = asmStack.shift();
-          asmRegs.ESP += 4;
-          asmRegs[ins.a] = top ? top.val : 0;
-        } else if (ins.op === "CALL") {
-          asmRegs.ESP -= 4;
-          asmStack.unshift({ addr: `0x${asmRegs.ESP.toString(16).toUpperCase()}`, val: nextEip, isRet: true });
-          nextEip = parseInt(ins.a, 10);
-        } else if (ins.op === "RET") {
-          const top = asmStack.shift();
-          asmRegs.ESP += 4;
-          nextEip = top ? top.val : asmProg.length;
-        } else if (ins.op === "OUT") {
-          const v = resolveVal(ins.a);
-          asmOut.push(`${v} (0x${(v >>> 0).toString(16).toUpperCase()})`);
-        } else if (ins.op === "HLT") {
-          asmHalted = true;
-          stopAsmAuto();
-          nextEip = asmRegs.EIP;
-        }
+        if (ins.op === "MOV") asmRegs[ins.a] = resolveVal(ins.b);
+        else if (ins.op === "ADD") { asmRegs[ins.a] = (asmRegs[ins.a] + resolveVal(ins.b)) | 0; updateFlags(asmRegs[ins.a]); }
+        else if (ins.op === "SUB") { asmRegs[ins.a] = (asmRegs[ins.a] - resolveVal(ins.b)) | 0; updateFlags(asmRegs[ins.a]); }
+        else if (ins.op === "XOR") { asmRegs[ins.a] = (asmRegs[ins.a] ^ resolveVal(ins.b)) | 0; updateFlags(asmRegs[ins.a]); }
+        else if (ins.op === "DEC") { asmRegs[ins.a] = (asmRegs[ins.a] - 1) | 0; updateFlags(asmRegs[ins.a]); }
+        else if (ins.op === "INC") { asmRegs[ins.a] = (asmRegs[ins.a] + 1) | 0; updateFlags(asmRegs[ins.a]); }
+        else if (ins.op === "JNZ") { if (asmFlags.ZF === 0) nextEip = parseInt(ins.a, 10); }
+        else if (ins.op === "JZ") { if (asmFlags.ZF === 1) nextEip = parseInt(ins.a, 10); }
+        else if (ins.op === "PUSH") { asmRegs.ESP -= 4; asmStack.unshift({ addr: `0x${asmRegs.ESP.toString(16).toUpperCase()}`, val: resolveVal(ins.a) }); }
+        else if (ins.op === "POP") { const top = asmStack.shift(); asmRegs.ESP += 4; asmRegs[ins.a] = top ? top.val : 0; }
+        else if (ins.op === "CALL") { asmRegs.ESP -= 4; asmStack.unshift({ addr: `0x${asmRegs.ESP.toString(16).toUpperCase()}`, val: nextEip, isRet: true }); nextEip = parseInt(ins.a, 10); }
+        else if (ins.op === "RET") { const top = asmStack.shift(); asmRegs.ESP += 4; nextEip = top ? top.val : asmProg.length; }
+        else if (ins.op === "OUT") { const v = resolveVal(ins.a); asmOut.push(`${v} (0x${(v >>> 0).toString(16).toUpperCase()})`); }
+        else if (ins.op === "HLT") { asmHalted = true; stopAsmAuto(); nextEip = asmRegs.EIP; }
 
         asmRegs.EIP = nextEip;
         renderAsmUI();
@@ -1777,10 +1733,8 @@
         const regNames = ["EAX", "EBX", "ECX", "EDX", "ESP", "EIP"];
         asmRegGrid.innerHTML = regNames.map((r) => {
           const changed = asmRegs[r] !== asmPrevRegs[r];
-          const val = r === "EIP"
-            ? (asmProg[asmRegs.EIP] ? asmProg[asmRegs.EIP].addr : "HALT")
-            : r === "ESP"
-            ? `0x${asmRegs.ESP.toString(16).toUpperCase().padStart(6, "0")}`
+          const val = r === "EIP" ? (asmProg[asmRegs.EIP] ? asmProg[asmRegs.EIP].addr : "HALT")
+            : r === "ESP" ? `0x${asmRegs.ESP.toString(16).toUpperCase().padStart(6, "0")}`
             : `${asmRegs[r]} (0x${(asmRegs[r] >>> 0).toString(16).toUpperCase()})`;
           return `
             <div class="p-2.5 rounded-xl border ${changed ? "border-amber-400/60 bg-amber-500/10" : "border-white/10 bg-white/[0.025]"}">
@@ -1808,10 +1762,7 @@
         asmConsole.textContent = asmOut.length ? asmOut.join("  →  ") : "—";
       }
 
-      document.getElementById("asmPresetSelect").addEventListener("change", (e) => {
-        asmProg = ASM_PRESETS[e.target.value] || ASM_PRESETS.fib;
-        resetAsm();
-      });
+      document.getElementById("asmPresetSelect").addEventListener("change", (e) => { asmProg = ASM_PRESETS[e.target.value] || ASM_PRESETS.fib; resetAsm(); });
       document.getElementById("asmStepBtn").addEventListener("click", stepAsm);
       document.getElementById("asmResetBtn").addEventListener("click", resetAsm);
       asmRunBtn.addEventListener("click", () => {
@@ -1821,10 +1772,7 @@
         asmTimer = setInterval(stepAsm, 380);
       });
       window.addEventListener("keydown", (e) => {
-        if (e.key === "F10" && sysPanels.asm && !sysPanels.asm.classList.contains("hidden")) {
-          e.preventDefault();
-          stepAsm();
-        }
+        if (e.key === "F10" && sysPanels.asm && !sysPanels.asm.classList.contains("hidden")) { e.preventDefault(); stepAsm(); }
       });
 
       /* =======================================================================
@@ -1837,9 +1785,7 @@
       const trapStateBadge = document.getElementById("trapStateBadge");
       const ringTraceLog = document.getElementById("ringTraceLog");
 
-      let hvType = "type1";
-      let ringAnim = null;
-      let activeLayerIdx = 0;
+      let hvType = "type1", ringAnim = null, activeLayerIdx = 0;
 
       function getRingLayers() {
         return hvType === "type1"
@@ -1852,7 +1798,7 @@
           : [
               { id: 0, label: "GUEST RING 3 // VM USER PROCESS", col: "#38bdf8", cpl: "CPL = 3 (GUEST USER)" },
               { id: 1, label: "GUEST RING 0 // VIRTUALIZED KERNEL", col: "#f59e0b", cpl: "CPL = 0 (GUEST KERNEL)" },
-              { id: 2, label: "HOST OS + TYPE-2 VMM (VirtualBox / Host)", col: "#ef4444", cpl: "HOST RING 0 / VMM" },
+              { id: 2, label: "HOST OS + TYPE-2 VMM (tiny-kvm-vmm / Host)", col: "#ef4444", cpl: "HOST RING 0 / VMM" },
               { id: 3, label: "HARDWARE // x86 CPU, APIC & MMU", col: "#10b981", cpl: "HOST HARDWARE" }
             ];
       }
@@ -1916,8 +1862,7 @@
 
       const TRAP_SCRIPTS = {
         syscall: {
-          badge: "SYSCALL TRAP",
-          col: "#10b981",
+          badge: "SYSCALL TRAP", col: "#10b981",
           steps: [
             { layer: 0, msg: "[CPL=3] User app invokes SYSCALL (sys_read, fd=0)." },
             { layer: 1, msg: "[CPL=0] CPU jumps to MSR_LSTAR; Kernel validates user buffer." },
@@ -1927,8 +1872,7 @@
           ]
         },
         gpf: {
-          badge: "GPF #13 FAULT",
-          col: "#ef4444",
+          badge: "GPF #13 FAULT", col: "#ef4444",
           steps: [
             { layer: 0, msg: "[CPL=3] Rogue process attempts privileged `CLI` / `HLT` instruction!" },
             { layer: 3, msg: "[CPU] Hardware protection check FAILS (CPL 3 > IOPL 0)." },
@@ -1937,8 +1881,7 @@
           ]
         },
         irq: {
-          badge: "HW TIMER IRQ",
-          col: "#f59e0b",
+          badge: "HW TIMER IRQ", col: "#f59e0b",
           steps: [
             { layer: 3, msg: "[APIC] Hardware timer fires IRQ 0 (1000Hz scheduler tick)." },
             { layer: 1, msg: "[CPL=0] CPU saves RIP/RSP/RFLAGS & enters IDT timer ISR." },
@@ -1947,8 +1890,7 @@
           ]
         },
         vmexit: {
-          badge: "VMX VM-EXIT",
-          col: "#38bdf8",
+          badge: "VMX VM-EXIT", col: "#38bdf8",
           steps: [
             { layer: 0, msg: "[GUEST R3] App inside VM triggers privileged device I/O." },
             { layer: 1, msg: "[GUEST R0] Guest kernel executes sensitive `IN/OUT` or `CPUID`." },
@@ -1979,15 +1921,9 @@
           ringTraceLog.appendChild(line);
           ringTraceLog.scrollTop = ringTraceLog.scrollHeight;
           drawRingCanvas(st.layer / 3, sc.col);
-
           stepIdx++;
-          if (stepIdx >= sc.steps.length) {
-            clearInterval(ringAnim);
-            ringAnim = null;
-            trapStateBadge.textContent = "COMPLETE ✓";
-          }
+          if (stepIdx >= sc.steps.length) { clearInterval(ringAnim); ringAnim = null; trapStateBadge.textContent = "COMPLETE ✓"; }
         };
-
         runStep();
         ringAnim = setInterval(runStep, 680);
       }
@@ -1997,14 +1933,11 @@
           hvType = btn.getAttribute("data-hv-type") || "type1";
           document.querySelectorAll(".hv-type-btn").forEach((b) => {
             const on = b === btn;
-            b.classList.toggle("bg-red-600", on);
-            b.classList.toggle("text-white", on);
-            b.classList.toggle("font-bold", on);
-            b.classList.toggle("text-zinc-400", !on);
+            b.classList.toggle("bg-red-600", on); b.classList.toggle("text-white", on); b.classList.toggle("font-bold", on); b.classList.toggle("text-zinc-400", !on);
           });
           hvModeLabel.textContent = hvType === "type1"
             ? "Architecture: Type-1 Bare-Metal Hypervisor (KVM / Xen / ESXi)"
-            : "Architecture: Type-2 Hosted Hypervisor (VirtualBox / VMware)";
+            : "Architecture: Type-2 Hosted Hypervisor (tiny-kvm-vmm / VirtualBox)";
           drawRingCanvas();
         });
       });
@@ -2018,8 +1951,7 @@
          ======================================================================= */
       const SECRET_KEY = "MONARCH01";
       const XOR_MASK = 0x2A;
-      let crackShowXor = false;
-      let crackPatched = false;
+      let crackShowXor = false, crackPatched = false;
 
       const crackDisasm = document.getElementById("crackDisasm");
       const crackHexDump = document.getElementById("crackHexDump");
@@ -2057,10 +1989,7 @@
         const row0 = Array.from("DEVIL-OS_v2.6\0\0\0").map((c) => c.charCodeAt(0));
         const encKey = Array.from(SECRET_KEY).map((c) => c.charCodeAt(0) ^ XOR_MASK);
         const row1 = [...encKey, 0x00, 0x56, 0x41, 0x55, 0x4C, 0x54, 0x00];
-        const rows = [
-          { base: 0x00402000, bytes: row0, isKeyRow: false },
-          { base: 0x00402010, bytes: row1, isKeyRow: true }
-        ];
+        const rows = [{ base: 0x00402000, bytes: row0, isKeyRow: false }, { base: 0x00402010, bytes: row1, isKeyRow: true }];
 
         crackHexDump.innerHTML = rows.map((row) => {
           const hexCells = row.bytes.map((b, idx) => {
@@ -2092,11 +2021,7 @@
         });
       }
 
-      document.getElementById("crackXorToggleBtn").addEventListener("click", () => {
-        crackShowXor = !crackShowXor;
-        renderCrackMe();
-      });
-
+      document.getElementById("crackXorToggleBtn").addEventListener("click", () => { crackShowXor = !crackShowXor; renderCrackMe(); });
       document.getElementById("crackPatchBtn").addEventListener("click", () => {
         crackPatched = !crackPatched;
         renderCrackMe();
@@ -2104,7 +2029,6 @@
           ? "Binary patched at 0x00401015 (75 0E -> 90 90 NOP). Any key will now bypass the vault!"
           : "Original JNZ instruction restored at 0x00401015.";
       });
-
       document.getElementById("crackForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const attempt = (crackKeyInput.value || "").trim().toUpperCase();
@@ -2120,6 +2044,291 @@
           crackFeedback.innerHTML = `<span class="text-red-400">JNZ taken -> 0x00401025 (ACCESS_DENIED).</span> Tip: Click "Toggle XOR 0x2A Decoder" or click the highlighted red bytes in .rodata!`;
         }
       });
+
+      /* =======================================================================
+         7. MODULE 06 — INTEL VT-x VMCS & EPT 2-STAGE PAGE WALKER
+         ======================================================================= */
+      const vtxGvaInput = document.getElementById("vtxGvaInput");
+      const vtxBitSplit = document.getElementById("vtxBitSplit");
+      const vtxPipelineCards = document.getElementById("vtxPipelineCards");
+      const vtxTraceLog = document.getElementById("vtxTraceLog");
+      const vtxVmcsGrid = document.getElementById("vtxVmcsGrid");
+      const vtxQualDecode = document.getElementById("vtxQualDecode");
+      const vtxResultBadge = document.getElementById("vtxResultBadge");
+      const vtxStepBadge = document.getElementById("vtxStepBadge");
+
+      const vtxState = {
+        op: "READ",
+        mode: "mem",
+        bits: { gP: 1, gW: 1, gU: 1, eR: 1, eW: 1, eX: 1 },
+        steps: [],
+        cursor: 0,
+        timer: null,
+        vmcs: {}
+      };
+
+      function parseHexBigInt(str) {
+        try {
+          const clean = (str || "").replace(/[_\s]/g, "");
+          const val = BigInt(clean.startsWith("0x") || clean.startsWith("0X") ? clean : "0x" + clean);
+          return val & 0x0000FFFFFFFFFFFFn;
+        } catch (_e) {
+          return 0x00007FF800201040n;
+        }
+      }
+
+      function hexPad(bn, digits = 12) {
+        return "0x" + bn.toString(16).toUpperCase().padStart(digits, "0");
+      }
+
+      function computeVtxWalk() {
+        const gva = parseHexBigInt(vtxGvaInput ? vtxGvaInput.value : "0x00007FF800201040");
+        const pml4 = Number((gva >> 39n) & 0x1FFn);
+        const pdpt = Number((gva >> 30n) & 0x1FFn);
+        const pd   = Number((gva >> 21n) & 0x1FFn);
+        const pt   = Number((gva >> 12n) & 0x1FFn);
+        const off  = Number(gva & 0xFFFn);
+
+        const gpa = ((BigInt((pml4 ^ pd) & 0x3F) << 20n) | (BigInt(pt) << 12n) | BigInt(off)) + 0x00100000n;
+        const hpa = gpa + 0x00000140000000n;
+
+        if (vtxBitSplit) {
+          const cols = [
+            ["PML4 [47:39]", pml4],
+            ["PDPT [38:30]", pdpt],
+            ["PD [29:21]", pd],
+            ["PT [20:12]", pt],
+            ["OFFSET [11:0]", `0x${off.toString(16).toUpperCase().padStart(3, "0")}`]
+          ];
+          vtxBitSplit.innerHTML = cols.map(([lbl, v]) => `
+            <div class="p-1.5 rounded-lg bg-panel border border-white/10">
+              <div class="text-[9px] text-zinc-500">${lbl}</div>
+              <div class="text-white font-bold mt-0.5">${v}</div>
+            </div>
+          `).join("");
+        }
+
+        const { gP, gW, gU, eR, eW, eX } = vtxState.bits;
+        const op = vtxState.op;
+        const guestFault = (gP === 0) || (op === "WRITE" && gW === 0);
+        const eptFault = (op === "READ" && eR === 0) || (op === "WRITE" && eW === 0) || (op === "EXEC" && eX === 0);
+
+        const steps = [];
+        let outcome = "SUCCESS";
+        let vmExitReason = "NONE (Remained in VMX Non-Root)";
+        let exitQual = 0;
+        let decodeMsg = "Both Guest Page Tables and Hypervisor EPT permitted access. Translation cached in TLB tagged with VPID=0x0001 (zero VM-Exit overhead).";
+
+        if (vtxState.mode === "io") {
+          outcome = "KVM_EXIT_IO";
+          vmExitReason = "30 [0x1E] — IO_INSTRUCTION (OUT DX, AL)";
+          exitQual = (0x03F8 << 16) | 0x0000;
+          steps.push(
+            { stage: 0, status: "ok",  msg: `[VMX Non-Root] Guest executes OUT 0x3F8, AL ('H') at RIP = 0x100B.` },
+            { stage: 1, status: "ok",  msg: `[CPU] Checks VMCS I/O Bitmap B for port 0x03F8 -> Intercept bit = 1.` },
+            { stage: 2, status: "err", msg: `[VM-EXIT #30] Hardware saves guest state to VMCS & transitions to VMX Root.` },
+            { stage: 3, status: "ok",  msg: `[tiny-kvm-vmm] ioctl(vcpu_fd, KVM_RUN) returns KVM_EXIT_IO -> writes 'H' to host stdout & resumes!` }
+          );
+          decodeMsg = `VM-Exit Qualification <strong>0x${exitQual.toString(16).toUpperCase().padStart(8, "0")}</strong>: Port = <strong class="text-cyan-300">0x03F8 (COM1)</strong>, Direction = <strong>OUT</strong>, Size = <strong>1 byte</strong>. Identical to the exit handled in <code>tiny-kvm-vmm/vmm.c</code>.`;
+        } else {
+          steps.push({ stage: 0, status: "ok", msg: `[CPU] Guest ${op} request for GVA ${hexPad(gva, 12)} (VPID 0x0001 TLB miss).` });
+
+          if (guestFault) {
+            outcome = "GUEST_PF";
+            vmExitReason = "NONE — Injected #PF (Vector 14) to Guest IDT";
+            steps.push(
+              { stage: 1, status: "err", msg: `[Stage 1 FAIL] Guest CR3 walk -> PTE[P=${gP}, R/W=${gW}, U/S=${gU}] rejected ${op} access!` },
+              { stage: 1, status: "err", msg: `[Guest Ring 0] Hardware delivers #PF directly to Guest OS page fault handler (no VM-Exit needed).` }
+            );
+            decodeMsg = `Stage-1 Guest Page Fault (<strong class="text-amber-300">#PF</strong>): Guest OS handles demand paging / copy-on-write internally without trapping to the hypervisor.`;
+          } else {
+            steps.push({ stage: 1, status: "ok", msg: `[Stage 1 OK] Guest CR3 (PML4:${pml4}→PDPT:${pdpt}→PD:${pd}→PT:${pt}) maps GVA → GPA ${hexPad(gpa, 10)}.` });
+
+            if (eptFault) {
+              outcome = "EPT_VIOLATION";
+              vmExitReason = "48 [0x30] — EPT_VIOLATION";
+              const accessBit = op === "READ" ? 1 : op === "WRITE" ? 2 : 4;
+              const permBits = (eR << 3) | (eW << 4) | (eX << 5);
+              exitQual = accessBit | permBits | (1 << 7);
+              steps.push(
+                { stage: 2, status: "err", msg: `[Stage 2 FAIL] Hypervisor EPTP walk for GPA ${hexPad(gpa, 10)} failed: EPT[R=${eR}, W=${eW}, X=${eX}] denies ${op}!` },
+                { stage: 3, status: "err", msg: `[VM-EXIT #48] CPU traps to VMX Root! VMCS records EXIT_QUAL = 0x${exitQual.toString(16).toUpperCase().padStart(4, "0")}.` }
+              );
+              decodeMsg = `EPT Violation (<strong class="text-red-300">EXIT_REASON 48</strong>) • Qual <strong>0x${exitQual.toString(16).toUpperCase().padStart(4, "0")}</strong>: Attempted <strong>${op}</strong>, EPT Allowed [R=${eR}, W=${eW}, X=${eX}], GLA Valid=1. Hypervisor can now emulate MMIO, allocate host RAM, or terminate the VM.`;
+            } else {
+              steps.push(
+                { stage: 2, status: "ok", msg: `[Stage 2 OK] Hypervisor EPTP walk maps GPA ${hexPad(gpa, 10)} → HPA ${hexPad(hpa, 12)} (WB).` },
+                { stage: 3, status: "ok", msg: `[DRAM HIT] Physical access completes at HPA ${hexPad(hpa, 12)} — cached in combined TLB.` }
+              );
+            }
+          }
+        }
+
+        vtxState.steps = steps;
+        vtxState.vmcs = {
+          gva: hexPad(gva, 12),
+          gpa: hexPad(gpa, 10),
+          hpa: (outcome === "SUCCESS") ? hexPad(hpa, 12) : "BLOCKED / TRAPPED",
+          outcome,
+          vmExitReason,
+          exitQual: "0x" + exitQual.toString(16).toUpperCase().padStart(8, "0"),
+          decodeMsg
+        };
+      }
+
+      function renderVtxUI() {
+        if (!vtxPipelineCards || !vtxVmcsGrid || !vtxTraceLog) return;
+        const { steps, cursor, vmcs } = vtxState;
+        const shown = steps.slice(0, cursor);
+        const last = shown[shown.length - 1] || null;
+
+        if (vtxStepBadge) vtxStepBadge.textContent = `Step ${cursor} / ${steps.length}`;
+
+        const stageDefs = [
+          { idx: 0, k: "STAGE 0", title: "GVA / vCPU", val: vtxState.mode === "io" ? "OUT 0x3F8" : vmcs.gva.slice(0, 14) },
+          { idx: 1, k: "STAGE 1", title: "Guest CR3 → GPA", val: vtxState.mode === "io" ? "I/O Bitmap" : vmcs.gpa },
+          { idx: 2, k: "STAGE 2", title: "EPTP → HPA", val: vtxState.mode === "io" ? "VM-EXIT #30" : vmcs.hpa.slice(0, 14) },
+          { idx: 3, k: "TARGET",  title: "Host RAM / VMM", val: vmcs.outcome }
+        ];
+
+        vtxPipelineCards.innerHTML = stageDefs.map((st) => {
+          const hitStep = shown.find((s) => s.stage === st.idx);
+          const cls = !hitStep ? "border-white/10 bg-white/[0.02] text-zinc-400"
+            : hitStep.status === "err" ? "border-red-500 bg-red-600/20 text-red-200 shadow-lg shadow-red-600/15"
+            : "border-emerald-400/60 bg-emerald-500/15 text-emerald-200";
+          return `
+            <div class="p-3 rounded-xl border ${cls} transition">
+              <div class="text-[9px] uppercase tracking-wider opacity-75">${st.k}</div>
+              <div class="font-bold text-white mt-0.5">${st.title}</div>
+              <div class="text-[10px] mt-1 truncate">${st.val}</div>
+            </div>
+          `;
+        }).join("");
+
+        vtxTraceLog.innerHTML = shown.length
+          ? shown.map((s) => `<div class="p-2 rounded-lg border ${s.status === "err" ? "border-red-500/40 bg-red-600/15 text-red-200" : "border-white/10 bg-white/[0.03] text-zinc-200"}">${s.msg}</div>`).join("")
+          : `<div class="text-zinc-500">Click "▶ Run 2D Walk" or "Step +1" to trace hardware translation.</div>`;
+        vtxTraceLog.scrollTop = vtxTraceLog.scrollHeight;
+
+        const isDone = cursor >= steps.length && steps.length > 0;
+        const vmcsRows = [
+          ["GUEST_CR3", "0x000000000010A000", "text-amber-300"],
+          ["EPT_POINTER (EPTP)", "0x0000000024F0101E (4-Lvl WB)", "text-cyan-300"],
+          ["GUEST_LINEAR_ADDR", vmcs.gva, "text-zinc-200"],
+          ["GUEST_PHYS_ADDR", vmcs.gpa, "text-zinc-200"],
+          ["VM_EXIT_REASON", isDone ? vmcs.vmExitReason : "Running VMX Non-Root...", isDone && vmcs.outcome !== "SUCCESS" ? "text-red-400 font-bold" : "text-emerald-300"],
+          ["EXIT_QUALIFICATION", isDone ? vmcs.exitQual : "0x00000000", isDone && vmcs.outcome !== "SUCCESS" ? "text-amber-300 font-bold" : "text-zinc-400"],
+          ["HOST_RIP (VMM)", "0xFFFFFFFF81004A20 (vmm_loop)", "text-purple-300"]
+        ];
+        vtxVmcsGrid.innerHTML = vmcsRows.map(([k, v, cls]) => `
+          <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-white/[0.025] border border-white/5">
+            <span class="text-zinc-400 text-[11px]">${k}</span>
+            <span class="${cls} text-[11px] truncate">${v}</span>
+          </div>
+        `).join("");
+
+        if (vtxResultBadge) {
+          if (!isDone) {
+            vtxResultBadge.textContent = last ? "WALKING..." : "READY";
+            vtxResultBadge.className = "px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-zinc-300 font-bold";
+          } else if (vmcs.outcome === "SUCCESS") {
+            vtxResultBadge.textContent = "HPA RESOLVED ✓";
+            vtxResultBadge.className = "px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold";
+          } else {
+            vtxResultBadge.textContent = vmcs.outcome;
+            vtxResultBadge.className = "px-2.5 py-0.5 rounded-full bg-red-600/20 border border-red-500/45 text-red-300 font-bold";
+          }
+        }
+        if (vtxQualDecode && isDone) vtxQualDecode.innerHTML = vmcs.decodeMsg;
+      }
+
+      function syncVtxBitButtons() {
+        const labels = { gP: "P", gW: "R/W", gU: "U/S", eR: "R", eW: "W", eX: "X" };
+        document.querySelectorAll(".vtx-bit-btn").forEach((btn) => {
+          const k = btn.dataset.bit;
+          const on = vtxState.bits[k] === 1;
+          btn.textContent = `${labels[k]} = ${on ? 1 : 0}`;
+          btn.className = on
+            ? "vtx-bit-btn px-2.5 py-1.5 rounded-lg border border-emerald-500/45 bg-emerald-500/15 text-emerald-300 font-bold"
+            : "vtx-bit-btn px-2.5 py-1.5 rounded-lg border border-red-500/50 bg-red-600/20 text-red-300 font-bold";
+        });
+        document.querySelectorAll(".vtx-op-btn").forEach((btn) => {
+          const on = btn.dataset.vtxOp === vtxState.op;
+          btn.classList.toggle("bg-red-600", on);
+          btn.classList.toggle("text-white", on);
+          btn.classList.toggle("font-bold", on);
+          btn.classList.toggle("text-zinc-400", !on);
+        });
+      }
+
+      function stopVtxAnim() {
+        if (vtxState.timer) { clearInterval(vtxState.timer); vtxState.timer = null; }
+      }
+
+      function runVtxAnim() {
+        stopVtxAnim();
+        computeVtxWalk();
+        vtxState.cursor = 0;
+        renderVtxUI();
+        vtxState.timer = setInterval(() => {
+          vtxState.cursor++;
+          renderVtxUI();
+          if (vtxState.cursor >= vtxState.steps.length) stopVtxAnim();
+        }, 420);
+      }
+
+      function initVtxLab() {
+        if (!vtxGvaInput) return;
+        document.querySelectorAll(".vtx-bit-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            vtxState.mode = "mem";
+            const k = btn.dataset.bit;
+            vtxState.bits[k] = vtxState.bits[k] ? 0 : 1;
+            syncVtxBitButtons();
+            computeVtxWalk();
+            vtxState.cursor = vtxState.steps.length;
+            renderVtxUI();
+          });
+        });
+        document.querySelectorAll(".vtx-op-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            vtxState.mode = "mem";
+            vtxState.op = btn.dataset.vtxOp;
+            syncVtxBitButtons();
+            computeVtxWalk();
+            vtxState.cursor = vtxState.steps.length;
+            renderVtxUI();
+          });
+        });
+        vtxGvaInput.addEventListener("change", () => {
+          vtxState.mode = "mem";
+          computeVtxWalk();
+          vtxState.cursor = vtxState.steps.length;
+          renderVtxUI();
+        });
+        document.getElementById("vtxPresetSelect").addEventListener("change", (e) => {
+          const v = e.target.value;
+          vtxState.mode = v === "kvm_io" ? "io" : "mem";
+          vtxState.bits = { gP: 1, gW: 1, gU: 1, eR: 1, eW: 1, eX: 1 };
+          vtxState.op = "READ";
+          if (v === "ept_write") { vtxState.op = "WRITE"; vtxState.bits.eW = 0; }
+          else if (v === "ept_nx") { vtxState.op = "EXEC"; vtxState.bits.eX = 0; }
+          else if (v === "guest_pf") { vtxState.op = "WRITE"; vtxState.bits.gP = 0; }
+          syncVtxBitButtons();
+          runVtxAnim();
+        });
+        document.getElementById("vtxRunBtn").addEventListener("click", runVtxAnim);
+        document.getElementById("vtxStepBtn").addEventListener("click", () => {
+          stopVtxAnim();
+          computeVtxWalk();
+          vtxState.cursor = vtxState.cursor >= vtxState.steps.length ? 1 : vtxState.cursor + 1;
+          renderVtxUI();
+        });
+        syncVtxBitButtons();
+        computeVtxWalk();
+        vtxState.cursor = vtxState.steps.length;
+        renderVtxUI();
+      }
 
       window.addEventListener("resize", () => {
         resizeGanttCanvas();
@@ -2139,6 +2348,7 @@
           resizeRingCanvas();
           drawRingCanvas();
           renderCrackMe();
+          initVtxLab();
         } catch (err) {
           console.error("Systems Lab initialization error:", err);
         }
