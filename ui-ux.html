@@ -1178,12 +1178,20 @@
   <script>
     (function () {
       "use strict";
+      try {
 
       if (typeof window.closeMobileMenu !== "function") {
         window.closeMobileMenu = function () {
           const m = document.getElementById("mobileMenu");
           if (m) m.classList.remove("open", "active");
         };
+      }
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (menuToggle && mobileMenu && typeof window.lenis === "undefined") {
+        menuToggle.addEventListener("click", () => {
+          mobileMenu.classList.toggle("open");
+        });
       }
 
       function copyTextSafe(text, onDone) {
@@ -1198,7 +1206,7 @@
           document.execCommand("copy");
           document.body.removeChild(ta);
           if (onDone) onDone(true);
-        } catch (err) {
+        } catch (_err) {
           if (onDone) onDone(false);
         }
       }
@@ -1421,6 +1429,9 @@
       }
 
       syncDesignSystem();
+      } catch (err) {
+        console.error("UI/UX showcase initialization error:", err);
+      }
     })();
   </script>
 </body>
