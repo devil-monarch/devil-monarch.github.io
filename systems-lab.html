@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OS &amp; Systems Lab // Avinaba Maity</title>
   <meta name="description" content="Interactive Operating Systems & Low-Level Systems Lab by Avinaba Maity — CPU Process Scheduler, Virtual Memory Page Replacement, Live x86 Assembly Debugger, Kernel Privilege Rings & Hypervisor VM-Exit, and Reverse-Engineering CrackMe." />
+  <meta name="theme-color" content="#050507" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Cpolygon points='32,12 52,32 32,52 12,32' fill='none' stroke='%23dc2626' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ef4444'/%3E%3C/svg%3E" />
 
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Fonts: Inter, Syne & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -32,8 +34,93 @@
       };
     }
   </script>
+  <style>
+    /* Safe fallbacks before style.css loads (overridden by style.css on GitHub Pages) */
+    body.cinematic-body { margin: 0; background: #050507; color: #f4f4f6; }
+    .edge-label { display: none; }
+    .mobile-menu { display: none; }
+    .mobile-menu.open { display: flex; flex-direction: column; gap: 6px; padding: 12px 16px; background: rgba(11, 12, 18, 0.96); border-top: 1px solid rgba(255, 255, 255, 0.1); }
+    .cine-nav { position: sticky; top: 0; z-index: 40; background: rgba(5, 5, 7, 0.85); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .nav-inner { max-width: 1180px; margin: 0 auto; padding: 0 1rem; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .nav-links { display: flex; align-items: center; gap: 1rem; font-size: 0.85rem; }
+    .menu-toggle { display: none; background: transparent; border: 1px solid rgba(255, 255, 255, 0.15); color: #fff; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+    @media (max-width: 900px) { .nav-links { display: none; } .menu-toggle { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Unified Glass Dropdown (Matches index.html) */
+    .nav-dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-drop-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      padding: 6px 2px;
+    }
+    .nav-drop-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      min-width: 225px;
+      padding: 8px;
+      border-radius: 16px;
+      background: rgba(11, 12, 18, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1px solid rgba(239, 68, 68, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 60;
+    }
+    .nav-dropdown:hover .nav-drop-menu,
+    .nav-dropdown:focus-within .nav-drop-menu {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .nav-drop-menu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .nav-drop-menu a:hover,
+    .nav-drop-menu a.active-drop {
+      background: rgba(220, 38, 38, 0.2);
+      color: #ffffff;
+    }
+  </style>
 </head>
-<body class="bg-obsidian text-zinc-100 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col selection:bg-red-600/30 selection:text-white">
+<body class="cinematic-body bg-obsidian text-zinc-100 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col selection:bg-red-600/30 selection:text-white">
+  <!-- Custom Magnetic Cursor, Scroll Progress & Ambient Particle Canvas -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <div class="edge-label edge-left" aria-hidden="true">LAB 02 // OS &amp; SYSTEMS</div>
+  <div class="edge-label edge-right" aria-hidden="true">KERNEL • ASM • VM-EXIT</div>
 
   <!-- Ambient Atmospheric Glows -->
   <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
@@ -43,80 +130,96 @@
   </div>
 
   <!-- =========================================================================
-       STICKY NAVIGATION BAR
+       UNIFIED CINEMATIC GLASS NAVBAR (MATCHES index.html)
        ========================================================================= -->
-  <header class="sticky top-0 z-40 bg-obsidian/80 backdrop-blur-xl border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-2.5 group">
-        <span class="w-8 h-8 rounded-lg bg-red-600/15 border border-red-500/40 flex items-center justify-center group-hover:bg-red-600/25 transition">
-          <svg class="w-4 h-4 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <polygon points="12 2 22 12 12 22 2 12"></polygon>
-            <circle cx="12" cy="12" r="2.5" fill="currentColor"></circle>
-          </svg>
-        </span>
-        <span class="font-bold tracking-tight text-base sm:text-lg text-white">
-          Avinaba<span class="text-red-500">.</span>
-          <span class="hidden sm:inline font-mono text-xs font-medium text-zinc-400 ml-1.5 tracking-widest uppercase">// OS Lab</span>
-        </span>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-4 lg:gap-5 text-sm font-medium text-zinc-400" aria-label="Primary">
-        <a href="index.html" class="hover:text-white transition">Home</a>
-        <a href="discord-bots.html" class="hover:text-white transition">Bots</a>
-        <a href="web-scraping.html" class="hover:text-white transition">Scraping</a>
-        <a href="ui-ux.html" class="hover:text-white transition">UI/UX</a>
-        <a href="ai-lab.html" class="hover:text-white transition">AI Lab</a>
-        <a href="systems-lab.html" class="text-white px-3 py-1.5 rounded-full bg-red-600/15 border border-red-500/40" aria-current="page">Systems Lab</a>
-        <a href="studio.html" class="hover:text-white transition">Studio</a>
-        <a href="games.html" class="hover:text-white transition">Games</a>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <a href="ai-lab.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider px-3.5 py-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-zinc-200 transition">
-          AI Lab →
+  <nav class="cine-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-dot"></span>AVINABA</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="discord-bots.html">Discord Bots</a>
+        <a href="web-scraping.html">Web Scraping</a>
+        <a href="ui-ux.html">UI/UX</a>
+        <div class="nav-dropdown">
+          <a href="systems-lab.html" class="nav-drop-trigger active">Labs ▾</a>
+          <div class="nav-drop-menu" role="menu">
+            <a href="ai-lab.html">🧠 AI &amp; ML Lab v2</a>
+            <a href="systems-lab.html" class="active-drop">⚙️ OS &amp; Systems Lab</a>
+            <a href="net-lab.html">🌐 Networks &amp; Security</a>
+            <a href="ide.html">🐍 Python WASM IDE</a>
+            <a href="shader-lab.html">✨ GPU Shader Studio</a>
+            <a href="studio.html">💼 Client Studio</a>
+          </div>
+        </div>
+        <a href="games.html">Games</a>
+        <a href="os.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(220,38,38,0.18);border:1px solid rgba(239,68,68,0.55);color:#fecaca;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.05em;">
+          <span style="width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;"></span>
+          MONARCH OS
         </a>
-        <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-xl border border-white/10 bg-white/5 text-zinc-200 hover:bg-white/10 transition" aria-label="Toggle Navigation" aria-expanded="false">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-        </button>
+        <a href="world.html" style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.45);color:#bae6fd;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;">
+          🏛️ 3D World
+        </a>
+        <a href="avinaba_maity_cv.pdf" download class="nav-cv">Resume ↓</a>
       </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="os.html" onclick="closeMobileMenu()" style="color:#fecaca;font-weight:700;">🖥️ Boot MONARCH OS</a>
+      <a href="world.html" onclick="closeMobileMenu()" style="color:#bae6fd;font-weight:700;">🏛️ Enter 3D Cyber-Sanctuary</a>
+      <a href="index.html" onclick="closeMobileMenu()">Home</a>
+      <a href="discord-bots.html" onclick="closeMobileMenu()">Discord Bots</a>
+      <a href="web-scraping.html" onclick="closeMobileMenu()">Web Scraping</a>
+      <a href="ui-ux.html" onclick="closeMobileMenu()">UI/UX</a>
+      <a href="ai-lab.html" onclick="closeMobileMenu()">🧠 AI &amp; ML Lab v2</a>
+      <a href="systems-lab.html" class="active" onclick="closeMobileMenu()">⚙️ OS &amp; Systems Lab</a>
+      <a href="net-lab.html" onclick="closeMobileMenu()">🌐 Networks &amp; Security Lab</a>
+      <a href="ide.html" onclick="closeMobileMenu()">🐍 Python WASM IDE</a>
+      <a href="shader-lab.html" onclick="closeMobileMenu()">✨ GPU Shader Studio</a>
+      <a href="studio.html" onclick="closeMobileMenu()">💼 Client Studio</a>
+      <a href="games.html" onclick="closeMobileMenu()">🎮 Crimson Arcade (15 Games)</a>
+      <a href="index.html#contact" onclick="closeMobileMenu()">Contact</a>
+      <a href="avinaba_maity_cv.pdf" download class="nav-cv" onclick="closeMobileMenu()">Resume ↓</a>
+    </div>
+  </nav>
+
+  <!-- Cinematic 3D Parallax Sub-Hero -->
+  <header class="scene-hero" style="min-height: 62vh;">
+    <div class="scene-bg-wrap" id="sceneBgWrap">
+      <img src="images/hero-scene.png" alt="" class="scene-bg-img" style="filter: brightness(0.35) contrast(1.15);" onerror="this.style.display='none'" />
+      <div class="scene-tint" style="background: radial-gradient(circle at 50% 30%, rgba(220, 38, 38, 0.24), transparent 65%);"></div>
+      <div class="scene-vignette"></div>
     </div>
 
-    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-panel/95 backdrop-blur-xl px-4 py-3 space-y-1">
-      <a href="index.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Home</a>
-      <a href="discord-bots.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Discord Bots</a>
-      <a href="web-scraping.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Web Scraping</a>
-      <a href="ui-ux.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">UI/UX</a>
-      <a href="ai-lab.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">AI &amp; ML Lab</a>
-      <a href="systems-lab.html" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-red-400 bg-red-600/10 border border-red-500/25">OS &amp; Systems Lab (Active)</a>
-      <a href="studio.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Client Studio</a>
-      <a href="games.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Games Arcade</a>
+    <div class="scene-title-layer" id="sceneTitleLayer" style="top: 30%;">
+      <span class="scene-kicker">LAB 02 // KERNEL • ASSEMBLY • VIRTUALIZATION • REVERSE ENG</span>
+      <h1 class="scene-giant-title" style="font-size: clamp(2.8rem, 9.5vw, 8rem);">SYSTEMS LAB</h1>
+    </div>
+
+    <div class="scene-fog"></div>
+
+    <div class="container scene-hud">
+      <div class="scene-info">
+        <div class="breadcrumb"><a href="index.html">← Back to Home</a> / <span>OS &amp; Systems Lab</span></div>
+        <p class="scene-desc">
+          Inspect kernel scheduling, virtual memory paging, live x86 assembly execution, Ring 0/3 &amp; Hypervisor VM-Exits, and a reverse-engineering CrackMe binary inspector—all running 100% client-side.
+        </p>
+        <div class="btn-row">
+          <a href="#sysModules" class="btn btn-primary">Launch 5 Simulators ↓</a>
+          <a href="net-lab.html" class="btn btn-secondary">Networks &amp; Security Lab →</a>
+          <a href="https://github.com/devil-monarch/tiny-x86-bootloader" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">x86 Bootloader ↗</a>
+        </div>
+      </div>
     </div>
   </header>
 
   <!-- =========================================================================
-       MAIN CONTENT: HERO + 5 INTERACTIVE SYSTEMS MODULES + GITHUB REPOS
+       MAIN CONTENT: 5 INTERACTIVE SYSTEMS MODULES + GITHUB REPOS
        ========================================================================= -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+  <main id="sysModules" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 relative z-10">
 
-    <!-- Hero Header -->
-    <section class="text-center max-w-3xl mx-auto mb-9">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/10 border border-red-500/30 font-mono text-xs tracking-widest uppercase text-red-300 mb-4">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        Kernel • Assembly • Virtualization • Reverse Engineering
-      </div>
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-3 leading-tight">
-        Interactive <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-red-500 to-amber-400">OS &amp; Systems Lab</span>
-      </h1>
-      <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
-        Inspect kernel scheduling, virtual memory paging, live x86 assembly execution, Ring 0/3 &amp; Hypervisor VM-Exits, and a reverse-engineering CrackMe binary inspector—all running 100% client-side.
-      </p>
-
-      <!-- Module Switcher Tabs -->
-      <div class="mt-7 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-panel/90 border border-white/10" role="tablist" aria-label="Select OS Systems Simulator">
+    <!-- Module Switcher Tabs -->
+    <section class="text-center max-w-4xl mx-auto mb-8">
+      <div class="inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-panel/90 border border-white/10 backdrop-blur-xl shadow-xl shadow-black/40" role="tablist" aria-label="Select OS Systems Simulator">
         <button type="button" data-sys-tab="cpu" class="sys-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-red-600 text-white shadow-lg shadow-red-600/25 transition">
           01 // CPU Scheduler
         </button>
@@ -603,47 +706,26 @@
               From-scratch dynamic memory allocator (<code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-emerald-300">my_malloc</code>, <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-emerald-300">my_calloc</code>, <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-emerald-300">my_free</code>) featuring 8-byte alignment, doubly-linked block headers, automatic block splitting, forward/backward coalescing, and a live <code class="px-1 py-0.5 rounded bg-white/10 font-mono text-xs text-emerald-300">dump_heap()</code> inspector.
             </p>
           </div>
-          <div class="flex flex-wrap items-center gap-3">
-            <a href="https://github.com/devil-monarch/my-malloc-c" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-emerald-500/45 bg-emerald-500/15 hover:bg-emerald-500/25 text-xs sm:text-sm font-bold text-emerald-200 transition">
-              View Heap Allocator Repo ↗
-            </a>
-            <span class="font-mono text-[11px] text-zinc-500">my_malloc.c + Makefile</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Bottom Recruiter & Portfolio Callout -->
-    <section class="mt-10 rounded-3xl bg-gradient-to-br from-panel via-panel to-red-950/25 border border-white/10 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div>
-        <span class="font-mono text-xs uppercase tracking-widest text-red-400">Core CS Fundamentals • C / C++ / Assembly / Linux / Python</span>
-        <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">Explore Both Halves of My CSE (AI &amp; ML) Degree</h3>
-        <p class="text-sm text-zinc-400 mt-1.5 max-w-xl">
-          Jump into my AI &amp; ML Mini-Lab for live Neural Network backpropagation and A* Search, download my ATS-ready CV, or launch the interactive Linux CLI (<code class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs text-red-300">Alt + T</code>).
-        </p>
-      </div>
-      <div class="flex flex-wrap gap-3 shrink-0">
-        <a href="ai-lab.html" class="px-5 py-3 rounded-full bg-gradient-to-r from-red-700 to-red-500 hover:brightness-110 text-sm font-bold text-white shadow-lg shadow-red-600/25 transition">
-          Open AI &amp; ML Lab →
-        </a>
-        <a href="avinaba_maity_cv.pdf" download class="px-5 py-3 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-sm font-semibold text-white transition">
-          Download CV ↓
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="border-t border-white/10 py-6 mt-auto">
+  <footer class="border-t border-white/10 py-6 mt-auto relative z-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 font-mono">
       <span>© 2026 Avinaba Maity // Interactive OS &amp; Systems Lab</span>
-      <div class="flex items-center gap-5">
+      <div class="flex flex-wrap items-center gap-4">
         <a href="index.html" class="hover:text-zinc-200 transition">Portfolio</a>
+        <a href="os.html" class="hover:text-zinc-200 transition">Monarch OS</a>
+        <a href="world.html" class="hover:text-zinc-200 transition">3D World</a>
         <a href="ai-lab.html" class="hover:text-zinc-200 transition">AI Lab</a>
-        <a href="studio.html" class="hover:text-zinc-200 transition">Client Studio</a>
-        <a href="games.html" class="hover:text-zinc-200 transition">Games Arcade</a>
+        <a href="net-lab.html" class="hover:text-zinc-200 transition">Networks Lab</a>
+        <a href="ide.html" class="hover:text-zinc-200 transition">Python IDE</a>
+        <a href="games.html" class="hover:text-zinc-200 transition">15 Games</a>
       </div>
     </div>
   </footer>
+
+  <!-- Smooth Scroll & Cinematic Cursor / Particle Scripts -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js" onerror="console.info('Standalone preview mode without external script.js')"></script>
 
   <!-- =========================================================================
        5-MODULE OS, ASSEMBLY, KERNEL, HYPERVISOR & CRACKME ENGINE
@@ -653,15 +735,36 @@
       "use strict";
 
       /* -----------------------------------------------------------------------
-         1. MOBILE MENU & MODULE TAB SWITCHING
+         1. MOBILE MENU FALLBACK & MODULE TAB SWITCHING
          ----------------------------------------------------------------------- */
-      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      if (typeof window.closeMobileMenu !== "function") {
+        window.closeMobileMenu = function () {
+          const m = document.getElementById("mobileMenu");
+          if (m) m.classList.remove("open", "active");
+        };
+      }
+      const menuToggle = document.getElementById("menuToggle");
       const mobileMenu = document.getElementById("mobileMenu");
-      if (mobileMenuBtn && mobileMenu) {
-        mobileMenuBtn.addEventListener("click", () => {
-          const isHidden = mobileMenu.classList.toggle("hidden");
-          mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+      if (menuToggle && mobileMenu && typeof window.lenis === "undefined") {
+        menuToggle.addEventListener("click", () => {
+          mobileMenu.classList.toggle("open");
         });
+      }
+
+      /* Safe rounded-rect canvas helper for older/sandboxed browsers */
+      function drawRoundRect(c, x, y, w, h, r) {
+        c.beginPath();
+        if (typeof c.roundRect === "function") {
+          c.roundRect(x, y, w, h, r);
+        } else {
+          const rad = Math.min(r, w / 2, h / 2);
+          c.moveTo(x + rad, y);
+          c.arcTo(x + w, y, x + w, y + h, rad);
+          c.arcTo(x + w, y + h, x, y + h, rad);
+          c.arcTo(x, y + h, x, y, rad);
+          c.arcTo(x, y, x + w, y, rad);
+          c.closePath();
+        }
       }
 
       const sysTabs = document.querySelectorAll(".sys-tab");
@@ -938,8 +1041,7 @@
           ganttCtx.save();
           ganttCtx.fillStyle = seg.pid === "IDLE" ? "rgba(63, 63, 70, 0.45)" : seg.color;
           ganttCtx.globalAlpha = seg.pid === "IDLE" ? 0.7 : 0.88;
-          ganttCtx.beginPath();
-          ganttCtx.roundRect(sx + 1, barY, Math.max(2, sw - 2), barH, 8);
+          drawRoundRect(ganttCtx, sx + 1, barY, Math.max(2, sw - 2), barH, 8);
           ganttCtx.fill();
 
           ganttCtx.fillStyle = "rgba(255,255,255,0.22)";
@@ -1785,8 +1887,7 @@
           ringCtx.fillStyle = isActive ? "rgba(255,255,255,0.09)" : "rgba(255,255,255,0.025)";
           ringCtx.strokeStyle = isActive ? ly.col : "rgba(255,255,255,0.12)";
           ringCtx.lineWidth = isActive ? 2.5 : 1.2;
-          ringCtx.beginPath();
-          ringCtx.roundRect(padX, y, W - padX * 2, boxH, 14);
+          drawRoundRect(ringCtx, padX, y, W - padX * 2, boxH, 14);
           ringCtx.fill();
           ringCtx.stroke();
 
@@ -2027,16 +2128,29 @@
         drawRingCanvas();
       });
 
-      window.onload = function () {
-        recomputeCPU(true);
-        recomputeMem(true);
-        resetAsm();
-        resizeRingCanvas();
-        drawRingCanvas();
-        renderCrackMe();
-      };
+      let sysLabStarted = false;
+      function initSystemsLab() {
+        if (sysLabStarted) return;
+        sysLabStarted = true;
+        try {
+          recomputeCPU(true);
+          recomputeMem(true);
+          resetAsm();
+          resizeRingCanvas();
+          drawRingCanvas();
+          renderCrackMe();
+        } catch (err) {
+          console.error("Systems Lab initialization error:", err);
+        }
+      }
+
+      if (document.readyState === "complete") {
+        initSystemsLab();
+      } else {
+        window.addEventListener("load", initSystemsLab);
+      }
     })();
   </script>
-  <script src="concierge.js" defer></script>
+  <script src="concierge.js" defer onerror="console.info('Standalone preview mode without external concierge.js')"></script>
 </body>
 </html>
