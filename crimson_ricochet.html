@@ -7,7 +7,17 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Cpolyline points='12,48 34,16 52,44' fill='none' stroke='%23ef4444' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='34' cy='16' r='5' fill='%23fde68a'/%3E%3C/svg%3E" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg: #050508; --panel: rgba(11,12,18,0.92); --border: rgba(255,255,255,0.12); --red: #ef4444; --gold: #f59e0b; --cyan: #38bdf8; --text: #f4f4f6; --muted: #94a3b8; }
+    :root {
+      --bg: #050508;
+      --panel: rgba(11,12,18,0.92);
+      --border: rgba(255,255,255,0.12);
+      --red: #ef4444;
+      --gold: #f59e0b;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --text: #f4f4f6;
+      --muted: #94a3b8;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
     html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Inter", sans-serif; touch-action: none; }
     .app { display: flex; flex-direction: column; height: 100vh; width: 100vw; }
@@ -17,33 +27,43 @@
     }
     .back-link {
       font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 700; color: #cbd5e1;
-      text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+      text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); transition: 0.2s;
     }
     .back-link:hover { border-color: var(--red); color: #fff; }
     .pill { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
     .retry-sm {
       padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(239,68,68,0.5); background: rgba(220,38,38,0.18);
-      color: #fecaca; font-family: "JetBrains Mono", monospace; font-size: 0.7rem; font-weight: 700; cursor: pointer;
+      color: #fecaca; font-family: "JetBrains Mono", monospace; font-size: 0.7rem; font-weight: 700; cursor: pointer; transition: 0.2s;
     }
+    .retry-sm:hover { background: rgba(220,38,38,0.35); color: #fff; }
 
-    .stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px; overflow: hidden; position: relative; }
-    #ricCanvas { max-width: 100%; max-height: 100%; border-radius: 16px; border: 1px solid var(--border); cursor: crosshair; background: #06070c; }
+    .stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; gap: 8px; overflow: hidden; position: relative; }
+    #ricCanvas { max-width: 100%; max-height: calc(100% - 26px); border-radius: 16px; border: 1px solid var(--border); cursor: crosshair; background: #06070c; box-shadow: 0 24px 60px rgba(0,0,0,0.65), 0 0 30px rgba(220,38,38,0.08); }
+    .controls-bar {
+      font-family: "JetBrains Mono", monospace; font-size: 0.68rem; color: var(--muted);
+      text-align: center; letter-spacing: 0.02em; opacity: 0.9;
+    }
+    .controls-bar strong { color: #fde68a; font-weight: 600; }
 
     .overlay { position: fixed; inset: 0; z-index: 40; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(5,5,8,0.9); backdrop-filter: blur(10px); }
     .overlay.show { display: flex; }
-    .modal { width: 100%; max-width: 470px; background: var(--panel); border: 1px solid var(--border); border-top: 1px solid rgba(239,68,68,0.55); border-radius: 22px; padding: 24px; text-align: center; }
-    .title { font-family: "Syne", sans-serif; font-size: 2.15rem; font-weight: 800; background: linear-gradient(180deg, #fff 20%, #fca5a5 75%, #dc2626 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
-    .btn-main { width: 100%; padding: 13px; border-radius: 999px; border: none; cursor: pointer; background: linear-gradient(135deg, #b91c1c, #ef4444); color: #fff; font-family: "Syne", sans-serif; font-weight: 800; letter-spacing: 0.12em; margin-top: 14px; }
+    .modal { width: 100%; max-width: 490px; background: var(--panel); border: 1px solid var(--border); border-top: 1px solid rgba(239,68,68,0.55); border-radius: 22px; padding: 26px; text-align: center; box-shadow: 0 30px 90px rgba(0,0,0,0.85); }
+    .title { font-family: "Syne", sans-serif; font-size: 2.15rem; font-weight: 800; background: linear-gradient(180deg, #fff 15%, #fca5a5 68%, #dc2626 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+    .legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; font-family: "JetBrains Mono", monospace; font-size: 0.66rem; }
+    .legend-card { padding: 8px 6px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); }
+    .btn-main { width: 100%; padding: 13px; border-radius: 999px; border: none; cursor: pointer; background: linear-gradient(135deg, #b91c1c, #ef4444); color: #fff; font-family: "Syne", sans-serif; font-weight: 800; letter-spacing: 0.12em; margin-top: 16px; transition: filter 0.18s; }
+    .btn-main:hover { filter: brightness(1.12); }
   </style>
 </head>
 <body>
   <div class="app">
     <header class="topbar">
       <a href="games.html" class="back-link">← GAMES</a>
-      <div style="display:flex;gap:7px;flex-wrap:wrap;">
-        <span class="pill">ROOM <strong id="roomEl">1/6</strong></span>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+        <span class="pill">ROOM <strong id="roomEl">1/8</strong></span>
         <span class="pill" style="color:#fca5a5;">TARGETS <strong id="targetsEl">0</strong></span>
         <span class="pill" style="color:#38bdf8;">BOUNCES <strong id="bounceEl">0</strong></span>
+        <span class="pill" style="color:#6ee7b7;">RANK <strong id="rankEl">—</strong></span>
         <span class="pill" style="color:#fde68a;">SCORE <strong id="scoreEl">0</strong></span>
       </div>
       <button class="retry-sm" id="resetShotBtn" type="button">↺ RESET ROOM [R]</button>
@@ -51,18 +71,26 @@
 
     <div class="stage">
       <canvas id="ricCanvas" width="840" height="500"></canvas>
+      <div class="controls-bar">
+        <strong>Mouse / Touch</strong> Aim &amp; Fire • <strong>← / →</strong> Fine-Tune • <strong>Space</strong> Fire • <strong>Click Gold Mirror</strong> Rotate ±15° • <strong>R</strong> Reset
+      </div>
     </div>
   </div>
 
   <!-- Title Overlay -->
   <div class="overlay show" id="startOverlay">
     <div class="modal">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:0.66rem;color:#fca5a5;margin-bottom:8px;">15 // ONE-SHOT MIRROR-BOUNCE ASSASSIN</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.66rem;color:#fca5a5;margin-bottom:8px;">15 // ONE-SHOT MIRROR-BOUNCE ASSASSIN • CCD v2</div>
       <h1 class="title">CRIMSON RICOCHET</h1>
       <p style="font-size:0.84rem;color:#94a3b8;line-height:1.58;">
-        <em>John Wick</em> meets <em>Neon Billiards</em>. Aim your live multi-bounce laser sight with <strong>Mouse or Touch</strong>, then fire <strong>ONE hyper-velocity rail-shot</strong>! Ricochet off chrome mirrors and detonate golden <strong>Energy Prisms</strong> to eliminate every guard in a single chain reaction.
+        <em>John Wick</em> meets <em>Neon Billiards</em>. Line up a precision multi-bounce rail-shot across <strong>8 tactical vaults</strong>. Rotate gold mirrors, split beams with cyan prisms, and detonate blast cores in one chain reaction.
       </p>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:#fde68a;margin-top:12px;">
+      <div class="legend">
+        <div class="legend-card"><strong style="color:#fde68a;display:block;margin-bottom:2px;">GOLD MIRROR</strong>Click to rotate</div>
+        <div class="legend-card"><strong style="color:#38bdf8;display:block;margin-bottom:2px;">SPLIT PRISM</strong>Forks into 2 beams</div>
+        <div class="legend-card"><strong style="color:#f59e0b;display:block;margin-bottom:2px;">BLAST CORE</strong>Shockwave wipe</div>
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:#fde68a;margin-top:14px;">
         BEST SCORE: <strong id="startBest">0</strong>
       </div>
       <button class="btn-main" id="startBtn" type="button">LOAD RAILGUN</button>
@@ -72,11 +100,12 @@
   <!-- Victory Overlay -->
   <div class="overlay" id="winOverlay">
     <div class="modal">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:#fde68a;margin-bottom:6px;">ALL 6 CONTRACTS CLEARED</div>
-      <h2 class="title">MASTER ASSASSIN</h2>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:#fde68a;margin-bottom:6px;">ALL 8 CONTRACTS CLEARED</div>
+      <h2 class="title" id="winRankTitle">MASTER ASSASSIN</h2>
       <p style="font-size:0.86rem;color:#cbd5e1;margin-top:8px;">
         Final Score: <strong id="winScore" style="color:#fde68a;">0</strong> • Best: <strong id="winBest">0</strong>
       </p>
+      <p id="winGradeNote" style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:#6ee7b7;margin-top:8px;"></p>
       <button class="btn-main" id="replayBtn" type="button">NEW CONTRACT</button>
     </div>
   </div>
@@ -92,133 +121,234 @@
       const ctx = canvas.getContext("2d");
       const $ = (id) => document.getElementById(id);
 
+      const W = 840, H = 500;
+      const MIN_X = 20, MAX_X = 820, MIN_Y = 20, MAX_Y = 480;
+
+      // Sealed outer reflective steel walls (CCD guaranteed)
+      const BOUNDS = [
+        { id: "wall-top",    x1: MIN_X, y1: MIN_Y, x2: MAX_X, y2: MIN_Y, isWall: true },
+        { id: "wall-right",  x1: MAX_X, y1: MIN_Y, x2: MAX_X, y2: MAX_Y, isWall: true },
+        { id: "wall-bottom", x1: MAX_X, y1: MAX_Y, x2: MIN_X, y2: MAX_Y, isWall: true },
+        { id: "wall-left",   x1: MIN_X, y1: MAX_Y, x2: MIN_X, y2: MIN_Y, isWall: true }
+      ];
+
       let audioCtx = null;
       function playSfx(f1, f2, dur = 0.1, type = "sawtooth", vol = 0.14) {
         try {
           if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
           if (audioCtx.state === "suspended") audioCtx.resume();
           const t = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
-          o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(Math.max(30, f2), t + dur);
-          g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-          o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + dur + 0.01);
+          o.type = type;
+          o.frequency.setValueAtTime(f1, t);
+          o.frequency.exponentialRampToValueAtTime(Math.max(30, f2), t + dur);
+          g.gain.setValueAtTime(vol, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(t); o.stop(t + dur + 0.01);
         } catch (_e) {}
       }
 
-      // 6 Handcrafted Mirror-Ricochet Rooms
-      // Each mirror is a line segment { x1, y1, x2, y2 } (walls also reflect!)
+      // 8 Handcrafted Tactical Mirror-Ricochet Vaults
+      // Mirror modes: fixed ({x1,y1,x2,y2}), rotatable ({cx,cy,len,angle,rotatable:true}), moving ({cx,cy,len,angle,moveAxis,moveAmp,moveSpeed})
       const ROOMS = [
         {
           name: "01 // BANK SHOT",
-          hint: "Bank your shot off the angled chrome mirror to pierce both guards!",
-          shooter: { x: 100, y: 400 },
-          mirrors: [{ x1: 360, y1: 70, x2: 520, y2: 140 }],
-          guards: [{ x: 460, y: 260 }, { x: 640, y: 390 }],
-          prisms: []
+          hint: "Bank off the angled chrome mirror to pierce both guards in one clean shot.",
+          shooter: { x: 95, y: 400 },
+          mirrors: [{ x1: 350, y1: 72, x2: 520, y2: 142 }],
+          guards: [{ x: 460, y: 265 }, { x: 645, y: 390 }],
+          prisms: [],
+          splitters: []
         },
         {
           name: "02 // PRISM DETONATION",
-          hint: "Ricochet off the top wall into the golden Energy Prism to blast the clustered guards!",
-          shooter: { x: 95, y: 380 },
-          mirrors: [{ x1: 310, y1: 230, x2: 310, y2: 480 }],
+          hint: "Ricochet off the top steel wall over the divider into the golden Blast Core!",
+          shooter: { x: 95, y: 385 },
+          mirrors: [{ x1: 310, y1: 215, x2: 310, y2: 478 }],
           guards: [{ x: 580, y: 330 }, { x: 655, y: 380 }, { x: 635, y: 270 }],
-          prisms: [{ x: 615, y: 330, r: 16 }]
+          prisms: [{ x: 615, y: 330, r: 16 }],
+          splitters: []
         },
         {
-          name: "03 // ZIG-ZAG CORRIDOR",
-          hint: "Chain two angled mirrors to thread the obsidian hallway in one shot!",
+          name: "03 // TACTICAL PIVOT",
+          hint: "CLICK the gold-pivoted mirror to rotate it ±15°, then bank through both targets!",
+          shooter: { x: 95, y: 395 },
+          mirrors: [
+            { cx: 420, cy: 135, len: 145, angle: 0.45, rotatable: true },
+            { x1: 420, y1: 280, x2: 420, y2: 478 }
+          ],
+          guards: [{ x: 255, y: 215 }, { x: 660, y: 340 }, { x: 730, y: 410 }],
+          prisms: [],
+          splitters: []
+        },
+        {
+          name: "04 // SPLIT PRISM FORK",
+          hint: "Fire into the cyan Split Prism to fork 1 shot into 2 simultaneous beams!",
+          shooter: { x: 90, y: 250 },
+          mirrors: [
+            { x1: 550, y1: 75, x2: 665, y2: 140 },
+            { x1: 550, y1: 425, x2: 665, y2: 360 }
+          ],
+          guards: [{ x: 470, y: 155 }, { x: 470, y: 345 }, { x: 715, y: 210 }, { x: 715, y: 290 }],
+          prisms: [],
+          splitters: [{ x: 350, y: 250, r: 17 }]
+        },
+        {
+          name: "05 // ZIG-ZAG CORRIDOR",
+          hint: "Adjust the lower gold mirror if needed and chain two banks across the hallway!",
           shooter: { x: 90, y: 420 },
           mirrors: [
-            { x1: 240, y1: 70, x2: 380, y2: 120 },
-            { x1: 420, y1: 410, x2: 570, y2: 350 }
+            { x1: 235, y1: 72, x2: 385, y2: 124 },
+            { cx: 500, cy: 385, len: 155, angle: -0.38, rotatable: true }
           ],
-          guards: [{ x: 350, y: 250 }, { x: 690, y: 150 }],
-          prisms: []
+          guards: [{ x: 350, y: 255 }, { x: 690, y: 155 }, { x: 735, y: 300 }],
+          prisms: [],
+          splitters: []
         },
         {
-          name: "04 // TWIN PRISMS",
-          hint: "Pierce the first guard and bounce into both prisms for a room-wide wipe!",
+          name: "06 // MOVING BAFFLE",
+          hint: "Time your shot past the oscillating mirror to bounce into the corner Blast Core!",
           shooter: { x: 95, y: 250 },
           mirrors: [
-            { x1: 420, y1: 150, x2: 420, y2: 350 },
-            { x1: 680, y1: 40, x2: 790, y2: 140 }
+            { cx: 415, cy: 250, len: 155, angle: Math.PI / 2, moveAxis: "y", moveAmp: 95, moveSpeed: 1.55 },
+            { x1: 665, y1: 46, x2: 790, y2: 155 }
           ],
-          guards: [{ x: 255, y: 135 }, { x: 615, y: 150 }, { x: 650, y: 390 }, { x: 560, y: 400 }],
-          prisms: [{ x: 605, y: 385, r: 16 }]
+          guards: [{ x: 255, y: 140 }, { x: 615, y: 155 }, { x: 650, y: 390 }, { x: 560, y: 400 }],
+          prisms: [{ x: 605, y: 385, r: 16 }],
+          splitters: []
         },
         {
-          name: "05 // DIAMOND VAULT",
-          hint: "Use the central chrome diamond to bend your shot around the barricade!",
-          shooter: { x: 90, y: 420 },
+          name: "07 // DIAMOND VAULT",
+          hint: "Use the Split Prism and chrome diamond to flank both sides of the vault at once!",
+          shooter: { x: 90, y: 415 },
           mirrors: [
-            { x1: 420, y1: 160, x2: 500, y2: 240 },
-            { x1: 420, y1: 340, x2: 500, y2: 260 },
-            { x1: 260, y1: 60, x2: 380, y2: 60 }
+            { x1: 415, y1: 155, x2: 495, y2: 235 },
+            { x1: 415, y1: 345, x2: 495, y2: 265 },
+            { cx: 310, cy: 76, len: 130, angle: 0.05, rotatable: true }
           ],
-          guards: [{ x: 240, y: 150 }, { x: 680, y: 140 }, { x: 690, y: 380 }],
-          prisms: [{ x: 680, y: 365, r: 16 }]
+          guards: [{ x: 245, y: 145 }, { x: 685, y: 140 }, { x: 695, y: 380 }, { x: 570, y: 250 }],
+          prisms: [{ x: 685, y: 365, r: 16 }],
+          splitters: [{ x: 250, y: 270, r: 16 }]
         },
         {
-          name: "06 // CRIMSON SANCTUM",
-          hint: "Final Contract: Bounce through the upper corridor and detonate the Sanctum core!",
+          name: "08 // CRIMSON SANCTUM",
+          hint: "Final Contract: Thread the upper corridor, fork the beam, and detonate the Sanctum core!",
           shooter: { x: 85, y: 410 },
           mirrors: [
-            { x1: 280, y1: 180, x2: 280, y2: 480 },
-            { x1: 520, y1: 20, x2: 520, y2: 320 },
-            { x1: 690, y1: 380, x2: 800, y2: 290 }
+            { x1: 275, y1: 180, x2: 275, y2: 478 },
+            { x1: 525, y1: 22, x2: 525, y2: 315 },
+            { cx: 740, cy: 340, len: 140, angle: -0.68, rotatable: true }
           ],
-          guards: [{ x: 400, y: 140 }, { x: 400, y: 360 }, { x: 680, y: 140 }, { x: 740, y: 200 }],
-          prisms: [{ x: 700, y: 170, r: 16 }]
+          guards: [{ x: 400, y: 145 }, { x: 400, y: 360 }, { x: 675, y: 140 }, { x: 745, y: 205 }],
+          prisms: [{ x: 705, y: 170, r: 16 }],
+          splitters: [{ x: 400, y: 250, r: 16 }]
         }
       ];
 
-      // Outer bounding wall segments
-      const BOUNDS = [
-        { x1: 16, y1: 16, x2: 824, y2: 16 },
-        { x1: 824, y1: 16, x2: 824, y2: 484 },
-        { x1: 824, y1: 484, x2: 16, y2: 484 },
-        { x1: 16, y1: 484, x2: 16, y2: 16 }
-      ];
+      let state = "start", roomIdx = 0, score = 0, roomTime = 0;
+      let aimAngle = -0.5, bullets = [], guards = [], prisms = [], splitters = [], mirrors = [];
+      let particles = [], rings = [], popups = [];
+      let slowMoTimer = 0, hitstopTimer = 0, shake = 0, roomDoneTimer = 0, failBannerTimer = 0;
+      let totalBouncesThisRoom = 0, totalKillsThisShot = 0, hoveredMirror = null;
+      const keys = {};
 
-      let state = "start", roomIdx = 0, score = 0;
-      let aimAngle = -0.5, bullet = null, trail = [], guards = [], prisms = [], particles = [], rings = [];
-      let slowMoTimer = 0, shake = 0, roomDoneTimer = 0, failBannerTimer = 0;
+      function buildMirrorObj(def, idx) {
+        if (def.cx !== undefined) {
+          return {
+            id: `m-${idx}`,
+            cx: def.cx, cy: def.cy, baseCx: def.cx, baseCy: def.cy,
+            len: def.len, angle: def.angle,
+            rotatable: !!def.rotatable,
+            moveAxis: def.moveAxis || null,
+            moveAmp: def.moveAmp || 0,
+            moveSpeed: def.moveSpeed || 0,
+            x1: 0, y1: 0, x2: 0, y2: 0
+          };
+        }
+        return { id: `m-${idx}`, x1: def.x1, y1: def.y1, x2: def.x2, y2: def.y2, rotatable: false };
+      }
+
+      function syncMirrorEndpoints(t) {
+        for (const m of mirrors) {
+          if (m.cx !== undefined) {
+            if (m.moveAxis === "y") m.cy = m.baseCy + Math.sin(t * m.moveSpeed) * m.moveAmp;
+            if (m.moveAxis === "x") m.cx = m.baseCx + Math.sin(t * m.moveSpeed) * m.moveAmp;
+            const half = m.len * 0.5;
+            const ca = Math.cos(m.angle), sa = Math.sin(m.angle);
+            m.x1 = m.cx - ca * half;
+            m.y1 = m.cy - sa * half;
+            m.x2 = m.cx + ca * half;
+            m.y2 = m.cy + sa * half;
+          }
+        }
+      }
 
       function loadRoom(idx) {
         roomIdx = idx;
+        roomTime = 0;
         const rm = ROOMS[idx];
+        mirrors = rm.mirrors.map(buildMirrorObj);
+        syncMirrorEndpoints(0);
         guards = rm.guards.map((g) => ({ x: g.x, y: g.y, r: 15, alive: true }));
         prisms = rm.prisms.map((p) => ({ x: p.x, y: p.y, r: p.r, alive: true }));
-        bullet = null; trail = []; rings = [];
-        slowMoTimer = 0; roomDoneTimer = 0; failBannerTimer = 0;
+        splitters = (rm.splitters || []).map((s) => ({ x: s.x, y: s.y, r: s.r, used: false }));
+        bullets = []; rings = []; popups = [];
+        slowMoTimer = 0; hitstopTimer = 0; roomDoneTimer = 0; failBannerTimer = 0;
+        totalBouncesThisRoom = 0; totalKillsThisShot = 0;
         syncHud();
+      }
+
+      function getStyleRank(sc) {
+        if (sc >= 14000) return "S+ MONARCH";
+        if (sc >= 10000) return "S ASSASSIN";
+        if (sc >= 6500) return "A PHANTOM";
+        if (sc >= 3000) return "B MARKSMAN";
+        return "C INITIATE";
       }
 
       function syncHud() {
         $("roomEl").textContent = `${roomIdx + 1}/${ROOMS.length}`;
         $("targetsEl").textContent = guards.filter((g) => g.alive).length;
-        $("bounceEl").textContent = bullet ? bullet.bounces : 0;
+        $("bounceEl").textContent = totalBouncesThisRoom;
+        $("rankEl").textContent = score > 0 ? getStyleRank(score).split(" ")[0] : "—";
         $("scoreEl").textContent = score.toLocaleString();
+      }
+
+      function addPopup(x, y, text, col = "#fde68a") {
+        popups.push({ x, y, text, col, life: 0.95 });
       }
 
       function burst(x, y, col, n = 16) {
         for (let i = 0; i < n; i++) {
-          const a = Math.random() * Math.PI * 2, s = 60 + Math.random() * 240;
-          particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 0.42, col });
+          const a = Math.random() * Math.PI * 2, s = 60 + Math.random() * 250;
+          particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 0.44, col });
         }
       }
 
-      // Ray-segment intersection for live laser sight & exact mirror reflection
-      function raycast(ox, oy, dx, dy, segs) {
+      // Distance from point (px,py) to line segment (x1,y1)-(x2,y2)
+      function distPointToSeg(px, py, x1, y1, x2, y2) {
+        const vx = x2 - x1, vy = y2 - y1;
+        const l2 = vx * vx + vy * vy;
+        if (l2 < 1e-6) return Math.hypot(px - x1, py - y1);
+        let t = ((px - x1) * vx + (py - y1) * vy) / l2;
+        t = Math.max(0, Math.min(1, t));
+        return Math.hypot(px - (x1 + t * vx), py - (y1 + t * vy));
+      }
+
+      // Bulletproof Ray-Segment Intersection (zero t>0.5 tunneling gap, corner-tolerant u)
+      function raycast(ox, oy, dx, dy, segs, ignoreSegId = null) {
         let bestT = Infinity, hitSeg = null;
         for (const s of segs) {
           const vx = s.x2 - s.x1, vy = s.y2 - s.y1;
           const denom = dx * vy - dy * vx;
-          if (Math.abs(denom) < 1e-6) continue;
+          if (Math.abs(denom) < 1e-8) continue;
           const qpx = s.x1 - ox, qpy = s.y1 - oy;
           const t = (qpx * vy - qpy * vx) / denom;
           const u = (qpx * dy - qpy * dx) / denom;
-          if (t > 0.5 && u >= 0 && u <= 1 && t < bestT) {
-            bestT = t; hitSeg = s;
+          const minT = (s.id === ignoreSegId) ? 0.08 : 1e-5;
+          if (t > minT && u >= -1e-4 && u <= 1 + 1e-4 && t < bestT) {
+            bestT = t;
+            hitSeg = s;
           }
         }
         if (!hitSeg) return null;
@@ -228,48 +358,204 @@
         let nx = -sy / len, ny = sx / len;
         if (dx * nx + dy * ny > 0) { nx = -nx; ny = -ny; }
         const dot = dx * nx + dy * ny;
-        return { x: hx, y: hy, t: bestT, rx: dx - 2 * dot * nx, ry: dy - 2 * dot * ny };
+        const rx = dx - 2 * dot * nx, ry = dy - 2 * dot * ny;
+        const rLen = Math.hypot(rx, ry) || 1;
+        return { x: hx, y: hy, t: bestT, nx, ny, rx: rx / rLen, ry: ry / rLen, seg: hitSeg };
+      }
+
+      function spawnBullet(x, y, angle, bounces = 0, maxBounces = 9, color = "#ef4444") {
+        const spd = 960;
+        bullets.push({
+          x, y,
+          vx: Math.cos(angle) * spd,
+          vy: Math.sin(angle) * spd,
+          bounces,
+          maxBounces,
+          alive: true,
+          lastSegId: null,
+          color,
+          trail: [{ x, y }],
+          killsOnSegment: 0
+        });
       }
 
       function fireShot() {
-        if (state !== "play" || bullet || roomDoneTimer > 0) return;
+        if (state !== "play" || bullets.length > 0 || roomDoneTimer > 0) return;
         const rm = ROOMS[roomIdx];
-        const spd = 920;
-        bullet = {
-          x: rm.shooter.x, y: rm.shooter.y,
-          vx: Math.cos(aimAngle) * spd, vy: Math.sin(aimAngle) * spd,
-          bounces: 0, maxBounces: 8
-        };
-        trail = [{ x: bullet.x, y: bullet.y }];
+        totalBouncesThisRoom = 0;
+        totalKillsThisShot = 0;
+        spawnBullet(rm.shooter.x, rm.shooter.y, aimAngle, 0, 9, "#ef4444");
         shake = 8;
-        playSfx(960, 140, 0.18, "sawtooth", 0.18);
+        playSfx(980, 140, 0.18, "sawtooth", 0.18);
         syncHud();
       }
 
       function detonatePrism(p) {
         p.alive = false;
-        const R = 130;
-        rings.push({ x: p.x, y: p.y, r: 10, maxR: R, life: 0.4, col: "#fde68a" });
-        burst(p.x, p.y, "#f59e0b", 26);
-        shake = 14;
-        slowMoTimer = 0.28;
-        playSfx(180, 35, 0.3, "sawtooth", 0.22);
+        const R = 135;
+        rings.push({ x: p.x, y: p.y, r: 10, maxR: R, life: 0.42, col: "#fde68a" });
+        burst(p.x, p.y, "#f59e0b", 28);
+        shake = 15;
+        slowMoTimer = 0.30;
+        hitstopTimer = 0.045;
+        playSfx(180, 34, 0.32, "sawtooth", 0.22);
+        let blastKills = 0;
         for (const g of guards) {
           if (g.alive && Math.hypot(g.x - p.x, g.y - p.y) <= R + g.r) {
             g.alive = false;
+            blastKills++;
+            totalKillsThisShot++;
             score += 350;
             burst(g.x, g.y, "#ef4444", 18);
           }
         }
+        if (blastKills > 0) addPopup(p.x, p.y - 22, `PRISM WIPE ×${blastKills}!`, "#fde68a");
+      }
+
+      function checkTargetsAlongSegment(b, x1, y1, x2, y2) {
+        // Guard hits
+        for (const g of guards) {
+          if (g.alive && distPointToSeg(g.x, g.y, x1, y1, x2, y2) <= g.r + 7) {
+            g.alive = false;
+            b.killsOnSegment++;
+            totalKillsThisShot++;
+            const pts = 250 + b.bounces * 150 + (b.killsOnSegment > 1 ? 250 : 0);
+            score += pts;
+            slowMoTimer = 0.24;
+            hitstopTimer = 0.038;
+            shake = 10;
+            burst(g.x, g.y, "#ef4444", 20);
+            playSfx(240, 60, 0.14, "sawtooth", 0.16);
+            const tag = b.killsOnSegment > 1
+              ? `COLLATERAL +${pts}`
+              : b.bounces >= 2
+              ? `BANK ×${b.bounces} +${pts}`
+              : `+${pts}`;
+            addPopup(g.x, g.y - 18, tag, b.bounces >= 2 ? "#38bdf8" : "#fca5a5");
+            syncHud();
+          }
+        }
+
+        // Golden Blast Prisms
+        for (const p of prisms) {
+          if (p.alive && distPointToSeg(p.x, p.y, x1, y1, x2, y2) <= p.r + 7) {
+            detonatePrism(p);
+            syncHud();
+          }
+        }
+
+        // Cyan Split Prisms (forks 1 shot into 2 simultaneous beams!)
+        for (const sp of splitters) {
+          if (!sp.used && distPointToSeg(sp.x, sp.y, x1, y1, x2, y2) <= sp.r + 7) {
+            sp.used = true;
+            const baseAng = Math.atan2(b.vy, b.vx);
+            const spread = 0.42; // ±24 deg
+            b.alive = false;
+            b.trail.push({ x: sp.x, y: sp.y });
+            spawnBullet(sp.x + Math.cos(baseAng - spread) * 6, sp.y + Math.sin(baseAng - spread) * 6, baseAng - spread, b.bounces, b.maxBounces, "#38bdf8");
+            spawnBullet(sp.x + Math.cos(baseAng + spread) * 6, sp.y + Math.sin(baseAng + spread) * 6, baseAng + spread, b.bounces, b.maxBounces, "#ef4444");
+            rings.push({ x: sp.x, y: sp.y, r: 8, maxR: 54, life: 0.28, col: "#38bdf8" });
+            burst(sp.x, sp.y, "#38bdf8", 18);
+            addPopup(sp.x, sp.y - 20, "BEAM SPLIT ×2!", "#38bdf8");
+            playSfx(740, 1480, 0.14, "triangle", 0.16);
+            break;
+          }
+        }
+      }
+
+      // Continuous Collision Detection (CCD) step: mathematically impossible to escape box
+      function stepBulletCCD(b, dt, allSegs) {
+        const spd = Math.hypot(b.vx, b.vy);
+        if (spd < 1) return;
+        let remDist = spd * dt;
+        let safety = 0;
+
+        while (remDist > 1e-3 && b.alive && safety < 10) {
+          safety++;
+          const curSpd = Math.hypot(b.vx, b.vy) || spd;
+          const dx = b.vx / curSpd, dy = b.vy / curSpd;
+          const prevX = b.x, prevY = b.y;
+          const hit = raycast(b.x, b.y, dx, dy, allSegs, b.lastSegId);
+
+          if (hit && hit.t <= remDist) {
+            // Check targets between prev position and bounce point
+            checkTargetsAlongSegment(b, prevX, prevY, hit.x, hit.y);
+            if (!b.alive) break;
+
+            b.trail.push({ x: hit.x, y: hit.y });
+            b.bounces++;
+            totalBouncesThisRoom++;
+            b.killsOnSegment = 0;
+            burst(hit.x, hit.y, hit.seg.rotatable ? "#fde68a" : "#38bdf8", 8);
+            playSfx(1050 + b.bounces * 95, 600, 0.06, "triangle", 0.11);
+
+            if (b.bounces > b.maxBounces) {
+              b.x = hit.x;
+              b.y = hit.y;
+              b.alive = false;
+              syncHud();
+              break;
+            }
+
+            // Reflect velocity and nudge safely along inward normal + clamp inside box
+            b.vx = hit.rx * curSpd;
+            b.vy = hit.ry * curSpd;
+            b.x = Math.max(MIN_X + 0.35, Math.min(MAX_X - 0.35, hit.x + hit.nx * 0.35));
+            b.y = Math.max(MIN_Y + 0.35, Math.min(MAX_Y - 0.35, hit.y + hit.ny * 0.35));
+            b.lastSegId = hit.seg.id;
+            remDist -= hit.t;
+            syncHud();
+          } else {
+            const nextX = b.x + dx * remDist;
+            const nextY = b.y + dy * remDist;
+            checkTargetsAlongSegment(b, prevX, prevY, nextX, nextY);
+            b.x = nextX;
+            b.y = nextY;
+
+            // Ultimate arena boundary fail-safe clamp
+            if (b.x < MIN_X + 0.35) { b.x = MIN_X + 0.35; b.vx = Math.abs(b.vx); b.bounces++; totalBouncesThisRoom++; b.trail.push({ x: b.x, y: b.y }); }
+            else if (b.x > MAX_X - 0.35) { b.x = MAX_X - 0.35; b.vx = -Math.abs(b.vx); b.bounces++; totalBouncesThisRoom++; b.trail.push({ x: b.x, y: b.y }); }
+            if (b.y < MIN_Y + 0.35) { b.y = MIN_Y + 0.35; b.vy = Math.abs(b.vy); b.bounces++; totalBouncesThisRoom++; b.trail.push({ x: b.x, y: b.y }); }
+            else if (b.y > MAX_Y - 0.35) { b.y = MAX_Y - 0.35; b.vy = -Math.abs(b.vy); b.bounces++; totalBouncesThisRoom++; b.trail.push({ x: b.x, y: b.y }); }
+
+            b.lastSegId = null;
+            remDist = 0;
+          }
+        }
+        if (b.alive) b.trail.push({ x: b.x, y: b.y });
       }
 
       function update(rawDt) {
-        shake = Math.max(0, shake - rawDt * 30);
+        shake = Math.max(0, shake - rawDt * 32);
         if (failBannerTimer > 0) failBannerTimer -= rawDt;
 
-        // Cinematic slow-motion on kills & prism blasts
-        const dt = slowMoTimer > 0 ? rawDt * 0.28 : rawDt;
+        // Keyboard fine-tune aiming
+        if (state === "play" && bullets.length === 0 && roomDoneTimer <= 0) {
+          if (keys.ArrowLeft || keys.KeyA) aimAngle -= rawDt * 0.75;
+          if (keys.ArrowRight || keys.KeyD) aimAngle += rawDt * 0.75;
+        }
+
+        // Hitstop micro-freeze on kills
+        if (hitstopTimer > 0) {
+          hitstopTimer -= rawDt;
+          return;
+        }
+
+        // Auto proximity bullet-time when bullet passes close to a live guard
+        let nearTarget = false;
+        for (const b of bullets) {
+          if (!b.alive) continue;
+          for (const g of guards) {
+            if (g.alive && Math.hypot(b.x - g.x, b.y - g.y) < 52) { nearTarget = true; break; }
+          }
+        }
+        const dt = (slowMoTimer > 0 || nearTarget) ? rawDt * 0.28 : rawDt;
         if (slowMoTimer > 0) slowMoTimer = Math.max(0, slowMoTimer - rawDt);
+
+        if (state === "play") {
+          roomTime += dt;
+          syncMirrorEndpoints(roomTime);
+        }
 
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
@@ -278,6 +564,10 @@
         for (let i = rings.length - 1; i >= 0; i--) {
           const rg = rings[i]; rg.life -= rawDt; rg.r += (rg.maxR - rg.r) * rawDt * 12;
           if (rg.life <= 0) rings.splice(i, 1);
+        }
+        for (let i = popups.length - 1; i >= 0; i--) {
+          const pop = popups[i]; pop.y -= 28 * rawDt; pop.life -= rawDt;
+          if (pop.life <= 0) popups.splice(i, 1);
         }
 
         if (state !== "play") return;
@@ -288,8 +578,11 @@
             if (roomIdx >= ROOMS.length - 1) {
               state = "win";
               if (score > bestScore) { bestScore = score; try { localStorage.setItem(STORAGE_KEY, String(bestScore)); } catch (_e) {} }
+              const finalRank = getStyleRank(score);
+              $("winRankTitle").textContent = finalRank;
               $("winScore").textContent = score.toLocaleString();
               $("winBest").textContent = bestScore.toLocaleString();
+              $("winGradeNote").textContent = `Style Rating: ${finalRank} • 8/8 Vaults Cleared`;
               $("startBest").textContent = bestScore.toLocaleString();
               $("winOverlay").classList.add("show");
             } else {
@@ -299,139 +592,156 @@
           return;
         }
 
-        if (!bullet) return;
+        if (bullets.length === 0) return;
 
-        const rm = ROOMS[roomIdx];
-        const allSegs = [...BOUNDS, ...rm.mirrors];
-        const subSteps = 6;
-        const subDt = dt / subSteps;
-
-        for (let step = 0; step < subSteps && bullet; step++) {
-          const spd = Math.hypot(bullet.vx, bullet.vy);
-          const dx = bullet.vx / spd, dy = bullet.vy / spd;
-          const stepDist = spd * subDt;
-
-          const hit = raycast(bullet.x, bullet.y, dx, dy, allSegs);
-          if (hit && hit.t <= stepDist) {
-            bullet.x = hit.x + hit.rx * 0.6;
-            bullet.y = hit.y + hit.ry * 0.6;
-            bullet.vx = hit.rx * spd;
-            bullet.vy = hit.ry * spd;
-            bullet.bounces++;
-            trail.push({ x: hit.x, y: hit.y });
-            burst(hit.x, hit.y, "#38bdf8", 8);
-            playSfx(1100 + bullet.bounces * 110, 620, 0.06, "triangle", 0.12);
-            syncHud();
-
-            if (bullet.bounces > bullet.maxBounces) {
-              bullet = null;
-              if (guards.some((g) => g.alive)) {
-                failBannerTimer = 1.4;
-                setTimeout(() => { if (state === "play" && !bullet && roomDoneTimer <= 0) loadRoom(roomIdx); }, 950);
-              }
-              break;
-            }
-          } else {
-            bullet.x += bullet.vx * subDt;
-            bullet.y += bullet.vy * subDt;
-          }
-
-          // Check Guard kills
-          for (const g of guards) {
-            if (g.alive && Math.hypot(bullet.x - g.x, bullet.y - g.y) < g.r + 7) {
-              g.alive = false;
-              score += 250 + bullet.bounces * 125;
-              slowMoTimer = 0.22;
-              shake = 10;
-              burst(g.x, g.y, "#ef4444", 20);
-              playSfx(240, 60, 0.14, "sawtooth", 0.16);
-              syncHud();
-            }
-          }
-
-          // Check Prism detonations
-          for (const p of prisms) {
-            if (p.alive && Math.hypot(bullet.x - p.x, bullet.y - p.y) < p.r + 7) {
-              detonatePrism(p);
-              syncHud();
-            }
-          }
-
-          // Check Room Cleared!
-          if (guards.every((g) => !g.alive)) {
-            score += 400;
-            bullet = null;
-            roomDoneTimer = 0.9;
-            playSfx(540, 1080, 0.24, "sine", 0.16);
-            syncHud();
-            break;
-          }
+        const allSegs = [...BOUNDS, ...mirrors];
+        // Snapshot current bullets (splitter may push new bullets mid-step)
+        const activeSnapshot = bullets.slice();
+        for (const b of activeSnapshot) {
+          if (b.alive) stepBulletCCD(b, dt, allSegs);
         }
-        if (bullet) trail.push({ x: bullet.x, y: bullet.y });
+
+        // Check Room Cleared!
+        if (guards.every((g) => !g.alive)) {
+          score += 450;
+          bullets.forEach((b) => { b.alive = false; });
+          roomDoneTimer = 0.95;
+          playSfx(540, 1080, 0.25, "sine", 0.16);
+          syncHud();
+          return;
+        }
+
+        // Check if all bullets finished bouncing with guards still alive
+        if (bullets.every((b) => !b.alive)) {
+          bullets = [];
+          failBannerTimer = 1.25;
+          setTimeout(() => {
+            if (state === "play" && bullets.length === 0 && roomDoneTimer <= 0) loadRoom(roomIdx);
+          }, 920);
+        }
+      }
+
+      // Draw recursive laser preview (even previews cyan Split Prism forks!)
+      function drawLaserPreview(ox, oy, dx, dy, maxBounces, depth, allSegs, col) {
+        if (depth > 1) return;
+        ctx.save();
+        ctx.strokeStyle = col;
+        ctx.lineWidth = depth === 0 ? 1.8 : 1.5;
+        ctx.setLineDash([7, 7]);
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+
+        let ignoreId = null;
+        for (let b = 0; b < maxBounces; b++) {
+          const hit = raycast(ox, oy, dx, dy, allSegs, ignoreId);
+          if (!hit) break;
+
+          // Check if ray hits a cyan Split Prism before hitting the wall
+          let splitHit = null;
+          let splitDist = hit.t;
+          for (const sp of splitters) {
+            if (sp.used) continue;
+            const d = distPointToSeg(sp.x, sp.y, ox, oy, hit.x, hit.y);
+            if (d <= sp.r + 5) {
+              const proj = (sp.x - ox) * dx + (sp.y - oy) * dy;
+              if (proj > 4 && proj < splitDist) {
+                splitDist = proj;
+                splitHit = sp;
+              }
+            }
+          }
+
+          if (splitHit) {
+            ctx.lineTo(splitHit.x, splitHit.y);
+            ctx.stroke();
+            ctx.restore();
+            const ang = Math.atan2(dy, dx);
+            const spread = 0.42;
+            drawLaserPreview(splitHit.x + Math.cos(ang - spread) * 6, splitHit.y + Math.sin(ang - spread) * 6, Math.cos(ang - spread), Math.sin(ang - spread), 3, depth + 1, allSegs, "rgba(56,189,248,0.62)");
+            drawLaserPreview(splitHit.x + Math.cos(ang + spread) * 6, splitHit.y + Math.sin(ang + spread) * 6, Math.cos(ang + spread), Math.sin(ang + spread), 3, depth + 1, allSegs, "rgba(239,68,68,0.62)");
+            return;
+          }
+
+          ctx.lineTo(hit.x, hit.y);
+          ox = Math.max(MIN_X + 0.35, Math.min(MAX_X - 0.35, hit.x + hit.nx * 0.35));
+          oy = Math.max(MIN_Y + 0.35, Math.min(MAX_Y - 0.35, hit.y + hit.ny * 0.35));
+          dx = hit.rx; dy = hit.ry;
+          ignoreId = hit.seg.id;
+        }
+        ctx.stroke();
+        ctx.restore();
       }
 
       function render() {
         const rm = ROOMS[roomIdx];
         ctx.save();
         ctx.fillStyle = "#06070c";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillRect(0, 0, W, H);
         if (shake > 0.2) ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
 
         // Tactical Floor Grid
-        ctx.strokeStyle = "rgba(255,255,255,0.04)";
+        ctx.strokeStyle = "rgba(255,255,255,0.038)";
         ctx.lineWidth = 1;
-        for (let x = 0; x < 840; x += 42) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 500); ctx.stroke(); }
-        for (let y = 0; y < 500; y += 42) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(840, y); ctx.stroke(); }
+        for (let x = 20; x < 820; x += 40) { ctx.beginPath(); ctx.moveTo(x, 20); ctx.lineTo(x, 480); ctx.stroke(); }
+        for (let y = 20; y < 480; y += 40) { ctx.beginPath(); ctx.moveTo(20, y); ctx.lineTo(820, y); ctx.stroke(); }
 
-        // Outer reflective steel walls
-        ctx.strokeStyle = "rgba(239,68,68,0.45)";
+        // Sealed Outer Reflective Steel Walls
+        ctx.strokeStyle = "rgba(239,68,68,0.52)";
         ctx.lineWidth = 3;
-        ctx.strokeRect(16, 16, 808, 468);
+        ctx.strokeRect(MIN_X, MIN_Y, MAX_X - MIN_X, MAX_Y - MIN_Y);
 
         // Room header
         ctx.fillStyle = "#94a3b8";
         ctx.font = "600 12px 'JetBrains Mono', monospace";
         ctx.textAlign = "left";
-        ctx.fillText(`${rm.name} — ${rm.hint}`, 28, 38);
+        ctx.fillText(`${rm.name} — ${rm.hint}`, 32, 42);
 
-        // Chrome Angled Mirrors
-        for (const m of rm.mirrors) {
-          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 7; ctx.lineCap = "round";
-          ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 12;
+        // Mirrors (Fixed Chrome, Moving Teal, Rotatable Gold)
+        for (const m of mirrors) {
+          const isHover = hoveredMirror === m && bullets.length === 0;
+          const col = m.rotatable ? "#f59e0b" : m.moveAxis ? "#2dd4bf" : "#38bdf8";
+          ctx.strokeStyle = col;
+          ctx.lineWidth = isHover ? 9 : 7;
+          ctx.lineCap = "round";
+          ctx.shadowColor = col;
+          ctx.shadowBlur = isHover ? 18 : 12;
           ctx.beginPath(); ctx.moveTo(m.x1, m.y1); ctx.lineTo(m.x2, m.y2); ctx.stroke();
           ctx.shadowBlur = 0;
           ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2;
           ctx.beginPath(); ctx.moveTo(m.x1, m.y1); ctx.lineTo(m.x2, m.y2); ctx.stroke();
+
+          if (m.rotatable) {
+            ctx.beginPath(); ctx.arc(m.cx, m.cy, isHover ? 11 : 8.5, 0, Math.PI * 2);
+            ctx.fillStyle = "#0b0c12"; ctx.strokeStyle = "#fde68a"; ctx.lineWidth = 2.5;
+            ctx.fill(); ctx.stroke();
+            ctx.fillStyle = "#fde68a"; ctx.font = "700 10px 'JetBrains Mono', monospace"; ctx.textAlign = "center";
+            ctx.fillText("↻", m.cx, m.cy + 3.5);
+          }
         }
 
-        // Live Multi-Bounce Laser Sight Preview (when ready to shoot)
-        if (state === "play" && !bullet && roomDoneTimer <= 0) {
-          const allSegs = [...BOUNDS, ...rm.mirrors];
-          let ox = rm.shooter.x, oy = rm.shooter.y;
-          let dx = Math.cos(aimAngle), dy = Math.sin(aimAngle);
-          ctx.save();
-          ctx.strokeStyle = "rgba(239,68,68,0.58)";
-          ctx.lineWidth = 1.8;
-          ctx.setLineDash([7, 7]);
-          ctx.beginPath();
-          ctx.moveTo(ox, oy);
-          for (let b = 0; b < 4; b++) {
-            const hit = raycast(ox, oy, dx, dy, allSegs);
-            if (!hit) break;
-            ctx.lineTo(hit.x, hit.y);
-            ox = hit.x + hit.rx * 0.5;
-            oy = hit.y + hit.ry * 0.5;
-            dx = hit.rx; dy = hit.ry;
-          }
-          ctx.stroke();
+        // Live Multi-Bounce Laser Sight Preview
+        if (state === "play" && bullets.length === 0 && roomDoneTimer <= 0) {
+          const allSegs = [...BOUNDS, ...mirrors];
+          drawLaserPreview(rm.shooter.x, rm.shooter.y, Math.cos(aimAngle), Math.sin(aimAngle), 5, 0, allSegs, "rgba(239,68,68,0.62)");
+        }
+
+        // Cyan Split Prisms
+        for (const sp of splitters) {
+          if (sp.used) continue;
+          ctx.save(); ctx.translate(sp.x, sp.y); ctx.rotate(roomTime * 1.1);
+          ctx.fillStyle = "rgba(56,189,248,0.22)"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
+          ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 12;
+          ctx.beginPath(); ctx.moveTo(0, -16); ctx.lineTo(14, 0); ctx.lineTo(0, 16); ctx.lineTo(-14, 0); ctx.closePath();
+          ctx.fill(); ctx.stroke();
           ctx.restore();
         }
 
-        // Explosive Energy Prisms
+        // Golden Explosive Blast Cores
         for (const p of prisms) {
           if (!p.alive) continue;
-          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(Math.PI / 4);
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(Math.PI / 4 + Math.sin(roomTime * 3) * 0.12);
           ctx.fillStyle = "rgba(245,158,11,0.28)"; ctx.strokeStyle = "#fde68a"; ctx.lineWidth = 2.5;
+          ctx.shadowColor = "#f59e0b"; ctx.shadowBlur = 12;
           ctx.fillRect(-12, -12, 24, 24); ctx.strokeRect(-12, -12, 24, 24);
           ctx.restore();
         }
@@ -452,54 +762,128 @@
         ctx.fill(); ctx.stroke();
         ctx.restore();
 
-        // Active Bullet Ribbon Trail
-        if (trail.length > 1) {
-          ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 4; ctx.shadowColor = "#ef4444"; ctx.shadowBlur = 14;
-          ctx.beginPath();
-          trail.forEach((pt, i) => { if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
-          ctx.stroke(); ctx.shadowBlur = 0;
-        }
-        if (bullet) {
-          ctx.fillStyle = "#fde68a";
-          ctx.beginPath(); ctx.arc(bullet.x, bullet.y, 6, 0, Math.PI * 2); ctx.fill();
+        // Active Bullet Ribbon Trails & Projectiles
+        for (const b of bullets) {
+          if (b.trail.length > 1) {
+            ctx.strokeStyle = b.color; ctx.lineWidth = 4; ctx.shadowColor = b.color; ctx.shadowBlur = 14;
+            ctx.beginPath();
+            b.trail.forEach((pt, i) => { if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+            ctx.stroke(); ctx.shadowBlur = 0;
+          }
+          if (b.alive) {
+            ctx.fillStyle = "#fde68a";
+            ctx.beginPath(); ctx.arc(b.x, b.y, 6, 0, Math.PI * 2); ctx.fill();
+          }
         }
 
-        // Shockwave Rings & Particles
+        // Shockwave Rings, Particles & Floating Style Callouts
         for (const rg of rings) {
           ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
           ctx.strokeStyle = rg.col; ctx.lineWidth = 4; ctx.globalAlpha = Math.max(0, rg.life * 2.4); ctx.stroke();
         }
         ctx.globalAlpha = 1;
         for (const p of particles) { ctx.fillStyle = p.col; ctx.fillRect(p.x - 2, p.y - 2, 4, 4); }
+        for (const pop of popups) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, pop.life * 1.6);
+          ctx.fillStyle = pop.col;
+          ctx.font = "800 13px 'JetBrains Mono', monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(pop.text, pop.x, pop.y);
+          ctx.restore();
+        }
 
         if (roomDoneTimer > 0) {
           ctx.fillStyle = "#6ee7b7"; ctx.font = "800 32px 'Syne', sans-serif"; ctx.textAlign = "center";
-          ctx.fillText("CONTRACT CLEARED", 420, 250);
+          ctx.fillText("CONTRACT CLEARED", W / 2, H / 2);
         } else if (failBannerTimer > 0) {
           ctx.fillStyle = "#fca5a5"; ctx.font = "800 24px 'Syne', sans-serif"; ctx.textAlign = "center";
-          ctx.fillText("TARGETS REMAIN — RELOADING...", 420, 250);
+          ctx.fillText("TARGETS REMAIN — RELOADING...", W / 2, H / 2);
         }
 
         ctx.restore();
       }
 
-      function updateAim(clientX, clientY) {
+      function getCanvasCoords(clientX, clientY) {
         const rect = canvas.getBoundingClientRect();
-        const mx = ((clientX - rect.left) / rect.width) * 840;
-        const my = ((clientY - rect.top) / rect.height) * 500;
-        const rm = ROOMS[roomIdx];
-        aimAngle = Math.atan2(my - rm.shooter.y, mx - rm.shooter.x);
+        return {
+          x: ((clientX - rect.left) / rect.width) * W,
+          y: ((clientY - rect.top) / rect.height) * H
+        };
       }
 
+      function findRotatableMirrorAt(mx, my) {
+        for (const m of mirrors) {
+          if (!m.rotatable) continue;
+          if (distPointToSeg(mx, my, m.x1, m.y1, m.x2, m.y2) <= 22) return m;
+        }
+        return null;
+      }
+
+      function updateAim(clientX, clientY) {
+        const { x: mx, y: my } = getCanvasCoords(clientX, clientY);
+        hoveredMirror = findRotatableMirrorAt(mx, my);
+        canvas.style.cursor = (hoveredMirror && bullets.length === 0) ? "grab" : "crosshair";
+        if (!hoveredMirror) {
+          const rm = ROOMS[roomIdx];
+          aimAngle = Math.atan2(my - rm.shooter.y, mx - rm.shooter.x);
+        }
+      }
+
+      canvas.addEventListener("contextmenu", (e) => e.preventDefault());
       canvas.addEventListener("mousemove", (e) => { if (state === "play") updateAim(e.clientX, e.clientY); });
-      canvas.addEventListener("mousedown", (e) => { if (state === "play" && e.button === 0) { updateAim(e.clientX, e.clientY); fireShot(); } });
-      canvas.addEventListener("touchstart", (e) => { if (state === "play" && e.touches.length) { e.preventDefault(); updateAim(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
-      canvas.addEventListener("touchmove", (e) => { if (state === "play" && e.touches.length) { e.preventDefault(); updateAim(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
-      canvas.addEventListener("touchend", () => { if (state === "play") fireShot(); });
+      canvas.addEventListener("mousedown", (e) => {
+        if (state !== "play") return;
+        const { x: mx, y: my } = getCanvasCoords(e.clientX, e.clientY);
+        const rotM = findRotatableMirrorAt(mx, my);
+        if (rotM && bullets.length === 0 && roomDoneTimer <= 0) {
+          const step = (e.button === 2 ? -1 : 1) * (Math.PI / 12); // ±15°
+          rotM.angle += step;
+          syncMirrorEndpoints(roomTime);
+          playSfx(520, 740, 0.06, "triangle", 0.1);
+          return;
+        }
+        if (e.button === 0) {
+          updateAim(e.clientX, e.clientY);
+          fireShot();
+        }
+      });
+
+      let touchRotated = false;
+      canvas.addEventListener("touchstart", (e) => {
+        if (state === "play" && e.touches.length) {
+          e.preventDefault();
+          const { x: mx, y: my } = getCanvasCoords(e.touches[0].clientX, e.touches[0].clientY);
+          const rotM = findRotatableMirrorAt(mx, my);
+          if (rotM && bullets.length === 0 && roomDoneTimer <= 0) {
+            rotM.angle += Math.PI / 12;
+            syncMirrorEndpoints(roomTime);
+            playSfx(520, 740, 0.06, "triangle", 0.1);
+            touchRotated = true;
+            return;
+          }
+          touchRotated = false;
+          updateAim(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+      canvas.addEventListener("touchmove", (e) => {
+        if (state === "play" && e.touches.length && !touchRotated) {
+          e.preventDefault();
+          updateAim(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+      canvas.addEventListener("touchend", () => {
+        if (state === "play" && !touchRotated) fireShot();
+        touchRotated = false;
+      });
 
       window.addEventListener("keydown", (e) => {
+        keys[e.code] = true;
         if (state === "play" && e.code === "KeyR") loadRoom(roomIdx);
+        if (state === "play" && e.code === "Space") { e.preventDefault(); fireShot(); }
       });
+      window.addEventListener("keyup", (e) => { keys[e.code] = false; });
+
       $("resetShotBtn").addEventListener("click", () => { if (state === "play") loadRoom(roomIdx); });
       $("startBtn").addEventListener("click", () => {
         $("startOverlay").classList.remove("show");
@@ -518,12 +902,13 @@
         render();
         requestAnimationFrame(loop);
       }
-      window.onload = function () {
+
+      window.addEventListener("load", () => {
         $("startBest").textContent = bestScore.toLocaleString();
         loadRoom(0);
         lastTs = performance.now();
         requestAnimationFrame(loop);
-      };
+      });
     })();
   </script>
 </body>
