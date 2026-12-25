@@ -3,13 +3,102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Avinaba Maity — Python Systems, Discord Bots & UI/UX</title>
-  <meta name="description" content="Computer Science & AI Engineering student building custom Python Discord bots, web scrapers, and Figma UI/UX prototypes." />
+  <title>Avinaba Maity — Python Systems, AI/ML Labs, 3D Web &amp; UI/UX</title>
+  <meta name="description" content="Computer Science & AI Engineering student building MONARCH OS, 3D Three.js worlds, Python WASM IDE, AI/OS/Networks labs, custom Discord bots, web scrapers, and Figma UI/UX." />
+  <meta name="theme-color" content="#050507" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%23f4f4f6'%3EAM%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Scoped styles for the Interactive Labs & Worlds Bento Grid */
+    .labs-bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+      margin-top: 1.75rem;
+    }
+    .lab-bento-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+      padding: 1.35rem;
+      border-radius: 20px;
+      background: rgba(11, 12, 18, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-decoration: none;
+      color: #f4f4f6;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      overflow: hidden;
+    }
+    .lab-bento-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(239, 68, 68, 0.55);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 28px rgba(220, 38, 38, 0.14);
+    }
+    .lab-bento-card.featured-os {
+      border-color: rgba(239, 68, 68, 0.42);
+      background: linear-gradient(155deg, rgba(220, 38, 38, 0.14), rgba(11, 12, 18, 0.94));
+    }
+    .lab-bento-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .lab-bento-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.26rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fca5a5;
+    }
+    .lab-bento-icon {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+    .lab-bento-card h3 {
+      font-family: "Syne", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0.35rem 0 0.35rem;
+    }
+    .lab-bento-card p {
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: #94a3b8;
+      margin: 0;
+    }
+    .lab-bento-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: #e2e8f0;
+    }
+    .lab-bento-card:hover .lab-bento-foot span:last-child {
+      color: #ef4444;
+    }
+    @media (max-width: 960px) {
+      .labs-bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .labs-bento-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body class="cinematic-body">
   <!-- Custom Magnetic Cursor -->
@@ -23,7 +112,7 @@
 
   <!-- Vertical Edge Typography -->
   <div class="edge-label edge-left" aria-hidden="true">AVINABA MAITY // KOLKATA</div>
-  <div class="edge-label edge-right" aria-hidden="true">SYSTEMS • BOTS • UI/UX</div>
+  <div class="edge-label edge-right" aria-hidden="true">SYSTEMS • AI/ML • 3D WEB</div>
 
   <!-- Minimal Glass Navbar -->
   <nav class="cine-nav">
@@ -31,35 +120,37 @@
       <a href="index.html" class="logo"><span class="logo-dot"></span>AVINABA</a>
       <div class="nav-links">
         <a href="index.html" class="active">Home</a>
-        <a href="discord-bots.html">Discord Bots</a>
-        <a href="web-scraping.html">Web Scraping</a>
-        <a href="ui-ux.html">UI/UX</a>
-        <a href="systems-lab.html">Systems Lab</a>
-        <a href="os.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:rgba(220,38,38,0.18);border:1px solid rgba(239,68,68,0.55);color:#fecaca;font-family:'JetBrains Mono',monospace;font-size:0.74rem;font-weight:700;letter-spacing:0.06em;">
-  <span style="width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;"></span>
-  MONARCH OS
-</a>
-
+        <a href="#labs">Labs</a>
         <a href="ai-lab.html">AI Lab</a>
-        <a href="studio.html">Studio</a>
-        <a href="games.html">Games</a>
-        <a href="#showcase">Showcase</a>
-        <a href="#contact">Contact</a>
+        <a href="systems-lab.html">OS Lab</a>
+        <a href="net-lab.html">Net Lab</a>
+        <a href="ide.html">Python IDE</a>
+        <a href="games.html">Games (15)</a>
+        <a href="os.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(220,38,38,0.18);border:1px solid rgba(239,68,68,0.55);color:#fecaca;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.05em;">
+          <span style="width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;"></span>
+          MONARCH OS
+        </a>
+        <a href="world.html" style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.45);color:#bae6fd;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;">
+          🏛️ 3D World
+        </a>
         <a href="avinaba_maity_cv.pdf" download class="nav-cv">Resume ↓</a>
       </div>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
     </div>
     <div class="mobile-menu" id="mobileMenu">
       <a href="os.html" onclick="closeMobileMenu()" style="color:#fecaca;font-weight:700;">🖥️ Boot MONARCH OS</a>
+      <a href="world.html" onclick="closeMobileMenu()" style="color:#bae6fd;font-weight:700;">🏛️ Enter 3D Cyber-Sanctuary</a>
       <a href="index.html" class="active" onclick="closeMobileMenu()">Home</a>
+      <a href="ai-lab.html" onclick="closeMobileMenu()">🧠 AI &amp; ML Lab v2</a>
+      <a href="systems-lab.html" onclick="closeMobileMenu()">⚙️ OS &amp; Systems Lab</a>
+      <a href="net-lab.html" onclick="closeMobileMenu()">🌐 Networks &amp; Security Lab</a>
+      <a href="ide.html" onclick="closeMobileMenu()">🐍 Python WASM IDE</a>
+      <a href="shader-lab.html" onclick="closeMobileMenu()">✨ GPU Shader Studio</a>
+      <a href="games.html" onclick="closeMobileMenu()">🎮 Crimson Arcade (15 Games)</a>
+      <a href="studio.html" onclick="closeMobileMenu()">💼 Client Studio &amp; Bot Demo</a>
       <a href="discord-bots.html" onclick="closeMobileMenu()">Discord Bots</a>
       <a href="web-scraping.html" onclick="closeMobileMenu()">Web Scraping</a>
-      <a href="ui-ux.html" onclick="closeMobileMenu()">UI/UX</a>
-      <a href="systems-lab.html" onclick="closeMobileMenu()">Systems Lab</a>
-      <a href="ai-lab.html" onclick="closeMobileMenu()">AI Lab</a>
-      <a href="studio.html" onclick="closeMobileMenu()">Studio</a>
-      <a href="games.html" onclick="closeMobileMenu()">Games</a>
-      <a href="#showcase" onclick="closeMobileMenu()">Showcase</a>
+      <a href="ui-ux.html" onclick="closeMobileMenu()">UI/UX Prototyping</a>
       <a href="#contact" onclick="closeMobileMenu()">Contact</a>
       <a href="avinaba_maity_cv.pdf" download class="nav-cv" onclick="closeMobileMenu()">Resume ↓</a>
     </div>
@@ -76,7 +167,7 @@
     </div>
 
     <div class="scene-title-layer" id="sceneTitleLayer">
-      <span class="scene-kicker" id="sceneKicker">01 // PYTHON SYSTEMS &amp; AUTOMATION</span>
+      <span class="scene-kicker" id="sceneKicker">01 // PYTHON SYSTEMS, AI/ML &amp; INTERACTIVE 3D WEB</span>
       <h1 class="scene-giant-title" id="sceneGiantTitle">MONARCH</h1>
     </div>
 
@@ -86,20 +177,19 @@
       <div class="scene-info">
         <div class="status-pill">
           <span class="pulse-dot"></span>
-          Available for Freelance &amp; Remote Builds
+          Available for Internships, Freelance &amp; Remote Builds
         </div>
         <p class="scene-desc" id="sceneDesc">
-          Engineering 24/7 Python Discord bots, automated web scraping pipelines, and conversion-focused Figma prototypes.
+          Engineering 24/7 Python Discord bots, automated web scraping pipelines, browser AI/OS/Networks labs, and interactive 3D web experiences.
         </p>
         <div class="btn-row">
-        
-          <a href="#showcase" class="btn btn-primary magnetic">Explore Studio</a>
-          <a href="https://www.fiverr.com/devilmonarch" target="_blank" class="btn btn-glass magnetic">Fiverr ↗</a>
-          <a href="https://github.com/devil-monarch" target="_blank" class="btn btn-glass magnetic">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/avinaba-maity-251b7735a" target="_blank" class="btn btn-glass magnetic">LinkedIn ↗</a>
-          <a href="os.html" class="btn btn-secondary" style="border-color:rgba(239,68,68,0.55);background:rgba(220,38,38,0.16);color:#ffffff;">
-  🖥️ Boot MONARCH OS →
-</a>
+          <a href="os.html" class="btn btn-primary magnetic">🖥️ Boot MONARCH OS →</a>
+          <a href="world.html" class="btn btn-secondary magnetic" style="border-color:rgba(56,189,248,0.55);background:rgba(56,189,248,0.14);color:#e0f2fe;">
+            🏛️ Enter 3D World
+          </a>
+          <a href="#labs" class="btn btn-glass magnetic">Interactive Labs</a>
+          <a href="https://github.com/devil-monarch" target="_blank" rel="noopener noreferrer" class="btn btn-glass magnetic">GitHub ↗</a>
+          <a href="https://www.fiverr.com/devilmonarch" target="_blank" rel="noopener noreferrer" class="btn btn-glass magnetic">Fiverr ↗</a>
         </div>
       </div>
 
@@ -114,15 +204,15 @@
   </header>
 
   <!-- =========================================================
-       CHAPTER 01: INTERACTIVE SPLIT-SCREEN SHOWCASE (NO SCROLL TRAP)
+       CHAPTER 01: INTERACTIVE SPLIT-SCREEN SHOWCASE
        ========================================================= -->
   <section class="studio-section container" id="showcase">
     <div class="section-head">
       <div>
-        <span class="eyebrow">01 // INTERACTIVE SHOWCASE</span>
+        <span class="eyebrow">01 // CLIENT SERVICES &amp; ARCADE</span>
         <h2>Hover to Preview. Click to Explore.</h2>
       </div>
-      <span class="mono-hint">3 CORE SERVICES • 2–5 DAY DELIVERY• 1 PLAYABLE GAME</span>
+      <span class="mono-hint">3 CORE SERVICES • 15 PLAYABLE GAMES • 7 INTERACTIVE LABS</span>
     </div>
 
     <div class="split-grid">
@@ -152,7 +242,6 @@
           <h3>Custom Discord Bots</h3>
           <p>Slash commands, interactive buttons &amp; modals, ticket systems, moderation logs, and API integrations hosted 24/7.</p>
           <span class="stage-arrow">Open Full Page &amp; Tiers →</span>
-          
         </a>
 
         <a href="web-scraping.html" class="stage-item spotlight"
@@ -182,23 +271,24 @@
           <p>Modern dark/light wireframes, clickable app and web prototypes, and cohesive typography &amp; color systems.</p>
           <span class="stage-arrow">Open Full Page &amp; Tiers →</span>
         </a>
-       <a href="games.html" class="stage-item spotlight"
+
+        <a href="games.html" class="stage-item spotlight"
            data-img="images/hero-scene.png"
-           data-tag="HTML5 CANVAS &amp; THREE.JS • 3 PLAYABLE GAMES"
-           data-title="Games Arcade — Drift, Spindle &amp; Rush"
-           data-price="Play Free in Browser">
+           data-tag="HTML5 CANVAS &amp; THREE.JS • 15 PLAYABLE GAMES"
+           data-title="Crimson Arcade — 15 Browser Games"
+           data-price="Play Free &amp; Offline (PWA)">
           <div class="stage-item-top">
             <span class="stage-num">04</span>
-            <span class="price-pill">3 Games</span>
+            <span class="price-pill">15 Games</span>
           </div>
-          <h3>Games Arcade</h3>
-          <p>Play Crimson Drift (boss rush), Crimson Spindle (2D action-platformer), and Crimson Rush (3D endless runner) straight in your browser.</p>
-          <span class="stage-arrow">Open Games Hub →</span>
+          <h3>Crimson Arcade (15 Games)</h3>
+          <p>Play Boss Rush, 3D Endless Runner, Rhythm, Tower Defense, Twin-Stick Shooter, Drift Racer, Time-Loop Ghost Co-Op, and Mirror Ricochet.</p>
+          <span class="stage-arrow">Open 15-Game Hub →</span>
         </a>
       </div>
     </div>
 
-    <!-- Compact 3-Step Delivery Strip (Zero Extra Scrolling) -->
+    <!-- Compact 3-Step Delivery Strip -->
     <div class="process-strip">
       <div class="process-step spotlight">
         <span class="step-idx">01</span>
@@ -224,25 +314,145 @@
     </div>
   </section>
 
+  <!-- =========================================================
+       CHAPTER 01.5: INTERACTIVE ENGINEERING LABS, IDE & 3D WORLDS
+       ========================================================= -->
+  <section class="studio-section container" id="labs">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">02 // INTERACTIVE ENGINEERING LABS &amp; WORLDS</span>
+        <h2>Test My Computer Science Stack Live.</h2>
+      </div>
+      <span class="mono-hint">ZERO BACKEND • WEBASSEMBLY • WEBGL • PRESS CTRL+K ANYTIME</span>
+    </div>
+
+    <div class="labs-bento-grid">
+      <a href="os.html" class="lab-bento-card featured-os spotlight">
+        <div>
+          <div class="lab-bento-top">
+            <span class="lab-bento-tag">WEB DESKTOP // HYPRLAND</span>
+            <span class="lab-bento-icon">🖥️</span>
+          </div>
+          <h3>MONARCH OS</h3>
+          <p>Bootable Arch/Hyprland browser desktop with a 2s BIOS splash, draggable glass windows, and Live GitHub API Pulse.</p>
+        </div>
+        <div class="lab-bento-foot"><span>os.html</span><span>Boot OS →</span></div>
+      </a>
+
+      <a href="world.html" class="lab-bento-card spotlight">
+        <div>
+          <div class="lab-bento-top">
+            <span class="lab-bento-tag" style="color:#bae6fd;">THREE.JS // 3D WORLD</span>
+            <span class="lab-bento-icon">🏛️</span>
+          </div>
+          <h3>3D Cyber-Sanctuary</h3>
+          <p>Walkable moonlit obsidian temple courtyard where all 8 labs, IDE, and arcade stand as interactive holographic monoliths.</p>
+        </div>
+        <div class="lab-bento-foot"><span>world.html</span><span>Enter 3D →</span></div>
+      </a>
+
+      <a href="ide.html" class="lab-bento-card spotlight">
+        <div>
+          <div class="lab-bento-top">
+            <span class="lab-bento-tag" style="color:#fde68a;">PYODIDE // WASM</span>
+            <span class="lab-bento-icon">🐍</span>
+          </div>
+          <h3>MONARCH Python IDE</h3>
+          <p>Edit and execute real CPython 3.12 directly in your browser with Dijkstra routing, Perceptron ML, and scraper presets.</p>
+        </div>
+        <div class="lab-bento-foot"><span>ide.html</span><span>Run Python →</span></div>
+      </a>
+
+      <a href="ai-lab.html" class="lab-bento-card spotlight">
+        <div>
+          <div class="lab-bento-top">
+            <span class="lab-bento-tag" style="color:#6ee7b7;">5 MODULES // AI &amp; ML</span>
+            <span class="lab-bento-icon">🧠</span>
+          </div>
+          <h3>AI &amp; ML Mini-Lab v2</h3>
+          <p>Live Neural Network backpropagation, Transformer Self-Attention heatmap, Draw-a-Digit (0–9) Classifier, A* &amp; K-Means.</p>
+        </div>
+        <div class="lab-bento-foot"><span>ai-lab.html</span><span>Open AI Lab →</span></div>
+      </a>
+
+      <a href="systems-lab.html" class="lab-bento-card spotlight">
+        <div>
+          <div class="lab-bento-top">
+            <span class="lab-bento-tag">5 MODULES // OS &amp; ASM</span>
+            <span class="lab-bento-icon">⚙️</span>
+          </div>
+          <h3>OS &amp; Systems Lab</h3>
+          <p>CPU Process Scheduler, Virtual Memory Paging, Live x86 Assembly Debugger, Kernel Rings/VM-Exit &amp; ELF32 CrackMe.</p>
+        </div>
+        <div class="lab-bento-foot"><span>systems-lab.html</span><span>Open OS Lab →</span></div>
+      </a>
+
+      <a href="net-lab.html" class="lab-bento-card spotlight">
+        <div>
+          <div class="lab-bento-top">
+            <span class="lab-bento-tag" style="color:#d8b4fe;">3 MODULES // NET &amp; SEC</span>
+            <span class="lab-bento-icon">🌐</span>
+          </div>
+          <h3>Networks &amp; Security Lab</h3>
+          <p>Interactive TCP 3-Way Handshake with packet loss/RTO retransmit, TLS 1.3 Diffie-Hellman math, and DDoS Token-Bucket Firewall.</p>
+        </div>
+        <div class="lab-bento-foot"><span>net-lab.html</span><span>Open Net Lab →</span></div>
+      </a>
+
+      <a href="shader-lab.html" class="lab-bento-card spotlight">
+        <div>
+          <div class="lab-bento-top">
+            <span class="lab-bento-tag" style="color:#fda4af;">WEBGL // 60 FPS GLSL</span>
+            <span class="lab-bento-icon">✨</span>
+          </div>
+          <h3>GPU Shader Studio</h3>
+          <p>Live split-screen WebGL Fragment Shader IDE with Raymarched Black Hole, Plasma Grid, 3D SDF Crystal &amp; Pulse Wave.</p>
+        </div>
+        <div class="lab-bento-foot"><span>shader-lab.html</span><span>Compile GLSL →</span></div>
+      </a>
+
+      <a href="studio.html" class="lab-bento-card spotlight">
+        <div>
+          <div class="lab-bento-top">
+            <span class="lab-bento-tag" style="color:#a5b4fc;">FREELANCE // SANDBOX</span>
+            <span class="lab-bento-icon">💼</span>
+          </div>
+          <h3>Client Studio</h3>
+          <p>Instant USD/INR Project Quote Estimator paired with a live interactive Discord Bot Simulator (/music, /ticket, /scrape).</p>
+        </div>
+        <div class="lab-bento-foot"><span>studio.html</span><span>Open Studio →</span></div>
+      </a>
+
+      <a href="https://github.com/devil-monarch" target="_blank" rel="noopener noreferrer" class="lab-bento-card spotlight">
+        <div>
+          <div class="lab-bento-top">
+            <span class="lab-bento-tag" style="color:#6ee7b7;">C &amp; NASM // GITHUB</span>
+            <span class="lab-bento-icon">🔧</span>
+          </div>
+          <h3>Low-Level C &amp; x86 Repos</h3>
+          <p>Inspect real open-source systems code: 512-byte <code>tiny-x86-bootloader</code> (NASM/QEMU) and custom <code>my-malloc-c</code> heap allocator.</p>
+        </div>
+        <div class="lab-bento-foot"><span>@devil-monarch</span><span>View GitHub ↗</span></div>
+      </a>
+    </div>
+  </section>
+
   <!-- Subtle Studio Marquee -->
   <div class="cine-marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>PYTHON 3.12 • DISCORD.PY • PLAYWRIGHT • BEAUTIFULSOUP • PANDAS • RENDER CLOUD • FIGMA • REST APIS • </span>
-      <span>PYTHON 3.12 • DISCORD.PY • PLAYWRIGHT • BEAUTIFULSOUP • PANDAS • RENDER CLOUD • FIGMA • REST APIS • </span>
+      <span>PYTHON 3.12 • PYODIDE WASM • THREE.JS • WEBGL GLSL • DISCORD.PY • PLAYWRIGHT • C / x86 NASM • TCP / TLS • FIGMA • PWA • </span>
+      <span>PYTHON 3.12 • PYODIDE WASM • THREE.JS • WEBGL GLSL • DISCORD.PY • PLAYWRIGHT • C / x86 NASM • TCP / TLS • FIGMA • PWA • </span>
     </div>
   </div>
 
   <!-- =========================================================
-       CHAPTER 02: DIRECT CONTACT STUDIO
-       ========================================================= -->
- <!-- =========================================================
-       CHAPTER 02: INTERACTIVE CONTACT & BRIEF STUDIO
+       CHAPTER 03: INTERACTIVE CONTACT & BRIEF STUDIO
        ========================================================= -->
   <section class="studio-section container" id="contact">
     <div class="contact-shell spotlight">
       <div class="contact-left">
         <div class="contact-status-row">
-          <span class="eyebrow">02 // START A PROJECT</span>
+          <span class="eyebrow">03 // START A PROJECT</span>
           <span class="live-clock" id="liveClock">KOLKATA • --:-- IST</span>
         </div>
 
@@ -270,15 +480,15 @@
             <span>Email</span>
             <strong>avinaba.maity0@gmail.com ❐</strong>
           </button>
-          <a href="https://www.fiverr.com/devilmonarch" target="_blank" class="contact-chip magnetic">
+          <a href="https://www.fiverr.com/devilmonarch" target="_blank" rel="noopener noreferrer" class="contact-chip magnetic">
             <span>Fiverr</span>
             <strong>Order via Escrow ↗</strong>
           </a>
-          <a href="https://www.linkedin.com/in/avinaba-maity-251b7735a" target="_blank" class="contact-chip magnetic">
+          <a href="https://www.linkedin.com/in/avinaba-maity-251b7735a" target="_blank" rel="noopener noreferrer" class="contact-chip magnetic">
             <span>LinkedIn</span>
             <strong>Avinaba Maity ↗</strong>
           </a>
-          <a href="https://github.com/devil-monarch" target="_blank" class="contact-chip magnetic">
+          <a href="https://github.com/devil-monarch" target="_blank" rel="noopener noreferrer" class="contact-chip magnetic">
             <span>GitHub</span>
             <strong>@devil-monarch ↗</strong>
           </a>
@@ -348,26 +558,29 @@
     <footer class="studio-footer">
       <span>© 2026 Avinaba Maity • B.Tech CSE (AIML), Kolkata</span>
       <div class="footer-links">
-        <a href="discord-bots.html">Discord Bots</a>
-        <a href="web-scraping.html">Web Scraping</a>
-        <a href="ui-ux.html">UI/UX</a>
-        <a href="studio.html">Studio</a>
-        <a href="games.html">Games</a>
-        <a href="https://github.com/devil-monarch" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/avinaba-maity-251b7735a" target="_blank">LinkedIn</a>
+        <a href="os.html">Monarch OS</a>
+        <a href="world.html">3D World</a>
+        <a href="ide.html">Python IDE</a>
+        <a href="ai-lab.html">AI Lab</a>
+        <a href="systems-lab.html">Systems Lab</a>
+        <a href="net-lab.html">Networks Lab</a>
+        <a href="shader-lab.html">Shaders</a>
+        <a href="games.html">15 Games</a>
+        <a href="https://github.com/devil-monarch" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </footer>
   </section>
 
-  <!-- Floating Glass Quick-Jump Dock (1-Click Navigation) -->
+  <!-- Floating Glass Quick-Jump Dock -->
   <div class="floating-dock" aria-label="Quick navigation">
     <a href="#top" class="dock-link active" data-section="top">Top</a>
-    <a href="#showcase" class="dock-link" data-section="showcase">Showcase</a>
-    <a href="ai-lab.html" class="dock-link">AI Lab</a>
-    <a href="studio.html" class="dock-link">Studio</a>
+    <a href="#labs" class="dock-link" data-section="labs">Labs</a>
+    <a href="os.html" class="dock-link">OS</a>
+    <a href="world.html" class="dock-link">3D</a>
+    <a href="ide.html" class="dock-link">Python</a>
     <a href="games.html" class="dock-link">Games</a>
     <a href="#contact" class="dock-link" data-section="contact">Contact</a>
-    <a href="https://www.fiverr.com/devilmonarch" target="_blank" class="dock-cta">Fiverr ↗</a>
+    <a href="https://www.fiverr.com/devilmonarch" target="_blank" rel="noopener noreferrer" class="dock-cta">Fiverr ↗</a>
   </div>
 
   <div class="toast" id="toast">Email copied to clipboard!</div>
