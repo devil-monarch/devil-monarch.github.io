@@ -1074,7 +1074,7 @@
       }
 
       /* =====================================================================
-         GLOBAL GLASS + BLEEDING CRIMSON RED HEADLINE OVERRIDE (ALL PAGES)
+         GLOBAL SLEEK BLACK-OBSIDIAN & BLEEDING CRIMSON ICE HEADLINES (ALL PAGES)
          ===================================================================== */
       header.scene-hero .scene-vignette,
       .scene-vignette {
@@ -1083,7 +1083,7 @@
       header.scene-hero .scene-fog,
       .scene-fog {
         z-index: 3 !important;
-        opacity: 0.55 !important;
+        opacity: 0.52 !important;
       }
       header.scene-hero .scene-title-layer,
       .scene-title-layer {
@@ -1103,65 +1103,64 @@
         align-items: center !important;
         padding: 6px 16px !important;
         border-radius: 999px !important;
-        background: rgba(220, 38, 38, 0.24) !important;
-        border: 1px solid rgba(254, 202, 202, 0.42) !important;
+        background: rgba(12, 6, 9, 0.72) !important;
+        border: 1px solid rgba(220, 38, 38, 0.45) !important;
         backdrop-filter: blur(12px) !important;
         -webkit-backdrop-filter: blur(12px) !important;
-        color: #ffe4e6 !important;
+        color: #fda4af !important;
         opacity: 1 !important;
-        text-shadow: 0 0 14px rgba(239, 68, 68, 0.9) !important;
-        box-shadow: 0 8px 28px rgba(220, 38, 38, 0.38) !important;
+        text-shadow: 0 0 12px rgba(220, 38, 38, 0.8) !important;
+        box-shadow: 0 8px 26px rgba(0, 0, 0, 0.65), 0 0 18px rgba(220, 38, 38, 0.22) !important;
       }
       header.scene-hero .scene-giant-title,
       h1.scene-giant-title,
       .scene-giant-title {
-        /* Crystalline Crimson Block-of-Ice Facet Gradient (works cleanly on 1 or 2 lines) */
-        background-image: linear-gradient(
-          165deg,
-          #ffffff 0%,
-          #ffe4e6 14%,
-          #fda4af 26%,
-          #ef4444 45%,
-          #dc2626 58%,
-          #fecdd3 70%,
-          #b91c1c 86%,
-          #7f1d1d 100%
-        ) !important;
+        /* Sleek Smoked Black-Obsidian Ice + Fractured Crimson Crystal Veins */
+        background-image:
+          linear-gradient(120deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.0) 26%, rgba(220, 38, 38, 0.28) 52%, rgba(0, 0, 0, 0.48) 76%, rgba(255, 190, 195, 0.1) 100%),
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180' viewBox='0 0 320 180'%3E%3Cpolygon points='0,0 118,0 74,78 0,52' fill='%23ffffff' fill-opacity='0.06'/%3E%3Cpolygon points='118,0 245,0 182,92 74,78' fill='%23dc2626' fill-opacity='0.22'/%3E%3Cpolygon points='245,0 320,0 320,88 182,92' fill='%23000000' fill-opacity='0.34'/%3E%3Cpolygon points='0,52 74,78 134,180 0,180' fill='%23991b1b' fill-opacity='0.28'/%3E%3Cpolygon points='74,78 182,92 224,180 134,180' fill='%23ef4444' fill-opacity='0.26'/%3E%3Cpolygon points='182,92 320,88 320,180 224,180' fill='%23090204' fill-opacity='0.42'/%3E%3Cpath d='M74,78 L118,0 M74,78 L182,92 M182,92 L245,0 M182,92 L224,180 M74,78 L134,180' stroke='%23fca5a5' stroke-opacity='0.22' stroke-width='1.1' fill='none'/%3E%3C/svg%3E"),
+          linear-gradient(180deg, #1b0b0e 0%, #3a080f 24%, #b91c1c 56%, #ef4444 74%, #680910 92%, #180306 100%) !important;
+        background-size: 100% 100%, 260px 150px, 100% 100% !important;
         background-color: transparent !important;
         -webkit-background-clip: text !important;
         background-clip: text !important;
         -webkit-text-fill-color: transparent !important;
         color: transparent !important;
-        /* Remove stroke to eliminate internal overlapping-path artifacts on Syne font */
-        -webkit-text-stroke: 0 transparent !important;
+        /* Completely kill any hollow stroke / internal font path lines */
+        -webkit-text-stroke: 0px transparent !important;
+        -webkit-text-stroke-width: 0px !important;
+        -webkit-text-stroke-color: transparent !important;
         text-shadow: none !important;
         mix-blend-mode: normal !important;
         opacity: 1 !important;
-        /* Solid 3D Ice-Block Bevel + Deep Bleeding Crimson Halo */
+        /* 3D Extruded Black-Obsidian Block + Subtle Ice Rim + Bleeding Crimson Pool */
         filter:
-          drop-shadow(0 -1px 0px rgba(255, 255, 255, 0.72))
-          drop-shadow(0 2px 0px rgba(153, 27, 27, 0.96))
-          drop-shadow(0 4px 0px rgba(85, 10, 16, 0.95))
-          drop-shadow(0 8px 18px rgba(239, 68, 68, 0.82))
-          drop-shadow(0 18px 42px rgba(185, 28, 28, 0.72)) !important;
-        animation: amCrimsonBleed 3.4s ease-in-out infinite alternate !important;
+          drop-shadow(0 -1px 0px rgba(255, 185, 190, 0.34))
+          drop-shadow(0 2px 0px rgba(28, 4, 8, 0.98))
+          drop-shadow(0 4px 0px rgba(14, 2, 4, 0.98))
+          drop-shadow(0 6px 0px rgba(6, 1, 2, 0.96))
+          drop-shadow(0 12px 22px rgba(220, 38, 38, 0.68))
+          drop-shadow(0 22px 44px rgba(136, 14, 22, 0.62)) !important;
+        animation: amCrimsonBleed 3.8s ease-in-out infinite alternate !important;
       }
       @keyframes amCrimsonBleed {
         0% {
           filter:
-            drop-shadow(0 -1px 0px rgba(255, 255, 255, 0.68))
-            drop-shadow(0 2px 0px rgba(153, 27, 27, 0.96))
-            drop-shadow(0 4px 0px rgba(85, 10, 16, 0.95))
-            drop-shadow(0 8px 16px rgba(239, 68, 68, 0.74))
-            drop-shadow(0 16px 36px rgba(153, 27, 27, 0.68));
+            drop-shadow(0 -1px 0px rgba(255, 185, 190, 0.3))
+            drop-shadow(0 2px 0px rgba(28, 4, 8, 0.98))
+            drop-shadow(0 4px 0px rgba(14, 2, 4, 0.98))
+            drop-shadow(0 6px 0px rgba(6, 1, 2, 0.96))
+            drop-shadow(0 10px 18px rgba(200, 28, 34, 0.6))
+            drop-shadow(0 20px 38px rgba(120, 10, 18, 0.55));
         }
         100% {
           filter:
-            drop-shadow(0 -1px 1px rgba(255, 255, 255, 0.85))
-            drop-shadow(0 2px 0px rgba(185, 28, 28, 0.98))
-            drop-shadow(0 5px 0px rgba(95, 12, 18, 0.96))
-            drop-shadow(0 10px 26px rgba(255, 36, 50, 0.96))
-            drop-shadow(0 22px 52px rgba(220, 38, 38, 0.88));
+            drop-shadow(0 -1px 1px rgba(255, 205, 210, 0.42))
+            drop-shadow(0 2px 0px rgba(38, 5, 10, 0.98))
+            drop-shadow(0 4px 0px rgba(16, 2, 5, 0.98))
+            drop-shadow(0 6px 0px rgba(6, 1, 2, 0.96))
+            drop-shadow(0 14px 28px rgba(239, 68, 68, 0.85))
+            drop-shadow(0 26px 52px rgba(165, 16, 24, 0.72));
         }
       }
     `;
@@ -1180,6 +1179,12 @@
       if (document.getElementById("amConciergeRoot")) return;
 
       injectStyles();
+      /* Force-clear any inline or stylesheet text-stroke on hero headlines */
+      document.querySelectorAll(".scene-giant-title").forEach((el) => {
+        el.style.setProperty("-webkit-text-stroke", "0px transparent", "important");
+        el.style.setProperty("-webkit-text-stroke-width", "0px", "important");
+        el.style.setProperty("color", "transparent", "important");
+      });
       initPWA();
       const ctx = getPageContext();
       const initStatus = getKolkataStatus();
