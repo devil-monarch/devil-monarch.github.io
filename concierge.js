@@ -1115,39 +1115,53 @@
       header.scene-hero .scene-giant-title,
       h1.scene-giant-title,
       .scene-giant-title {
+        /* Crystalline Crimson Block-of-Ice Facet Gradient (works cleanly on 1 or 2 lines) */
         background-image: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.96) 0%,
-          rgba(254, 202, 202, 0.92) 28%,
-          #ff2432 64%,
-          #991b1b 100%
+          165deg,
+          #ffffff 0%,
+          #ffe4e6 14%,
+          #fda4af 26%,
+          #ef4444 45%,
+          #dc2626 58%,
+          #fecdd3 70%,
+          #b91c1c 86%,
+          #7f1d1d 100%
         ) !important;
         background-color: transparent !important;
         -webkit-background-clip: text !important;
         background-clip: text !important;
         -webkit-text-fill-color: transparent !important;
         color: transparent !important;
-        -webkit-text-stroke: 1.4px rgba(255, 228, 230, 0.45) !important;
+        /* Remove stroke to eliminate internal overlapping-path artifacts on Syne font */
+        -webkit-text-stroke: 0 transparent !important;
+        text-shadow: none !important;
         mix-blend-mode: normal !important;
         opacity: 1 !important;
+        /* Solid 3D Ice-Block Bevel + Deep Bleeding Crimson Halo */
         filter:
-          drop-shadow(0 0 10px rgba(255, 255, 255, 0.22))
-          drop-shadow(0 6px 22px rgba(255, 24, 40, 0.85))
-          drop-shadow(0 18px 46px rgba(185, 28, 28, 0.9)) !important;
-        animation: amCrimsonBleed 3.2s ease-in-out infinite alternate !important;
+          drop-shadow(0 -1px 0px rgba(255, 255, 255, 0.72))
+          drop-shadow(0 2px 0px rgba(153, 27, 27, 0.96))
+          drop-shadow(0 4px 0px rgba(85, 10, 16, 0.95))
+          drop-shadow(0 8px 18px rgba(239, 68, 68, 0.82))
+          drop-shadow(0 18px 42px rgba(185, 28, 28, 0.72)) !important;
+        animation: amCrimsonBleed 3.4s ease-in-out infinite alternate !important;
       }
       @keyframes amCrimsonBleed {
         0% {
           filter:
-            drop-shadow(0 0 8px rgba(255, 255, 255, 0.2))
-            drop-shadow(0 6px 20px rgba(255, 24, 40, 0.78))
-            drop-shadow(0 16px 40px rgba(153, 27, 27, 0.85));
+            drop-shadow(0 -1px 0px rgba(255, 255, 255, 0.68))
+            drop-shadow(0 2px 0px rgba(153, 27, 27, 0.96))
+            drop-shadow(0 4px 0px rgba(85, 10, 16, 0.95))
+            drop-shadow(0 8px 16px rgba(239, 68, 68, 0.74))
+            drop-shadow(0 16px 36px rgba(153, 27, 27, 0.68));
         }
         100% {
           filter:
-            drop-shadow(0 0 12px rgba(255, 255, 255, 0.34))
-            drop-shadow(0 8px 32px rgba(255, 36, 50, 1))
-            drop-shadow(0 22px 58px rgba(220, 38, 38, 0.95));
+            drop-shadow(0 -1px 1px rgba(255, 255, 255, 0.85))
+            drop-shadow(0 2px 0px rgba(185, 28, 28, 0.98))
+            drop-shadow(0 5px 0px rgba(95, 12, 18, 0.96))
+            drop-shadow(0 10px 26px rgba(255, 36, 50, 0.96))
+            drop-shadow(0 22px 52px rgba(220, 38, 38, 0.88));
         }
       }
     `;
