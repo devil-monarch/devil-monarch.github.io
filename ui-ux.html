@@ -4,10 +4,88 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Figma UI/UX Prototyping | Avinaba Maity</title>
+  <meta name="description" content="Structured user flows, obsidian dark/light UI design systems, and developer-ready Figma prototypes by Avinaba Maity." />
+  <meta name="theme-color" content="#050507" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060913'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23dc2626' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2310b981'%3EAM%3C/text%3E%3C/svg%3E" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Safe obsidian fallback before style.css loads */
+    body.cinematic-body {
+      margin: 0;
+      background: #050507;
+      color: #f4f4f6;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+  </style>
   <link rel="stylesheet" href="style.css" />
   <style>
+    /* =========================================================================
+       UNIFIED GLASS DROPDOWN (MATCHES index.html)
+       ========================================================================= */
+    .nav-dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-drop-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      padding: 6px 2px;
+    }
+    .nav-drop-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      min-width: 225px;
+      padding: 8px;
+      border-radius: 16px;
+      background: rgba(11, 12, 18, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1px solid rgba(239, 68, 68, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 60;
+    }
+    .nav-dropdown:hover .nav-drop-menu,
+    .nav-dropdown:focus-within .nav-drop-menu {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .nav-drop-menu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .nav-drop-menu a:hover {
+      background: rgba(220, 38, 38, 0.2);
+      color: #ffffff;
+    }
+
     /* =========================================================================
        SCOPED INTERACTIVE UI/UX SHOWCASE STYLES
        ========================================================================= */
@@ -719,7 +797,7 @@
   <div class="edge-label edge-left" aria-hidden="true">SERVICE 03 // UI/UX DESIGN</div>
   <div class="edge-label edge-right" aria-hidden="true">FIGMA PROTOTYPING</div>
 
-  <!-- Primary Navigation Bar -->
+  <!-- Unified Primary Navigation Bar (Matches index.html) -->
   <nav class="cine-nav">
     <div class="container nav-inner">
       <a href="index.html" class="logo"><span class="logo-dot"></span>AVINABA</a>
@@ -728,31 +806,52 @@
         <a href="discord-bots.html">Discord Bots</a>
         <a href="web-scraping.html">Web Scraping</a>
         <a href="ui-ux.html" class="active">UI/UX</a>
-        <a href="ai-lab.html">AI Lab</a>
-        <a href="studio.html">Studio</a>
+        <div class="nav-dropdown">
+          <a href="index.html#labs" class="nav-drop-trigger">Labs ▾</a>
+          <div class="nav-drop-menu" role="menu">
+            <a href="ai-lab.html">🧠 AI &amp; ML Lab v2</a>
+            <a href="systems-lab.html">⚙️ OS &amp; Systems Lab</a>
+            <a href="net-lab.html">🌐 Networks &amp; Security</a>
+            <a href="ide.html">🐍 Python WASM IDE</a>
+            <a href="shader-lab.html">✨ GPU Shader Studio</a>
+            <a href="studio.html">💼 Client Studio</a>
+          </div>
+        </div>
         <a href="games.html">Games</a>
-        <a href="index.html#contact">Contact</a>
-        <a href="avinaba_maity_cv.pdf" download class="nav-cv">Download CV</a>
+        <a href="os.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(220,38,38,0.18);border:1px solid rgba(239,68,68,0.55);color:#fecaca;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.05em;">
+          <span style="width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;"></span>
+          MONARCH OS
+        </a>
+        <a href="world.html" style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.45);color:#bae6fd;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;">
+          🏛️ 3D World
+        </a>
+        <a href="avinaba_maity_cv.pdf" download class="nav-cv">Resume ↓</a>
       </div>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
     </div>
     <div class="mobile-menu" id="mobileMenu">
+      <a href="os.html" onclick="closeMobileMenu()" style="color:#fecaca;font-weight:700;">🖥️ Boot MONARCH OS</a>
+      <a href="world.html" onclick="closeMobileMenu()" style="color:#bae6fd;font-weight:700;">🏛️ Enter 3D Cyber-Sanctuary</a>
       <a href="index.html" onclick="closeMobileMenu()">Home</a>
       <a href="discord-bots.html" onclick="closeMobileMenu()">Discord Bots</a>
       <a href="web-scraping.html" onclick="closeMobileMenu()">Web Scraping</a>
       <a href="ui-ux.html" class="active" onclick="closeMobileMenu()">UI/UX</a>
-      <a href="ai-lab.html" onclick="closeMobileMenu()">AI Lab</a>
-      <a href="studio.html" onclick="closeMobileMenu()">Studio</a>
-      <a href="games.html" onclick="closeMobileMenu()">Games</a>
+      <a href="ai-lab.html" onclick="closeMobileMenu()">🧠 AI &amp; ML Lab v2</a>
+      <a href="systems-lab.html" onclick="closeMobileMenu()">⚙️ OS &amp; Systems Lab</a>
+      <a href="net-lab.html" onclick="closeMobileMenu()">🌐 Networks &amp; Security Lab</a>
+      <a href="ide.html" onclick="closeMobileMenu()">🐍 Python WASM IDE</a>
+      <a href="shader-lab.html" onclick="closeMobileMenu()">✨ GPU Shader Studio</a>
+      <a href="studio.html" onclick="closeMobileMenu()">💼 Client Studio</a>
+      <a href="games.html" onclick="closeMobileMenu()">🎮 Crimson Arcade (15 Games)</a>
       <a href="index.html#contact" onclick="closeMobileMenu()">Contact</a>
-      <a href="avinaba_maity_cv.pdf" download class="nav-cv" onclick="closeMobileMenu()">Download CV</a>
+      <a href="avinaba_maity_cv.pdf" download class="nav-cv" onclick="closeMobileMenu()">Resume ↓</a>
     </div>
   </nav>
 
   <!-- Cinematic 3D Parallax Sub-Hero -->
   <header class="scene-hero" style="min-height: 74vh;">
     <div class="scene-bg-wrap" id="sceneBgWrap">
-      <img src="images/uiux-studio.png" alt="" class="scene-bg-img" style="filter: brightness(0.6) contrast(1.1);" />
+      <img src="images/uiux-studio.png" alt="" class="scene-bg-img" style="filter: brightness(0.6) contrast(1.1);" onerror="this.style.display='none'" />
       <div class="scene-tint" style="background: radial-gradient(circle at 50% 30%, rgba(220, 38, 38, 0.2), transparent 65%);"></div>
       <div class="scene-vignette"></div>
     </div>
@@ -1059,6 +1158,8 @@
       <span>© 2026 Avinaba Maity • UI/UX Prototyping</span>
       <div class="footer-links">
         <a href="index.html">← Home</a>
+        <a href="os.html">Monarch OS</a>
+        <a href="world.html">3D World</a>
         <a href="ai-lab.html">AI Lab</a>
         <a href="studio.html#estimator">Quote Estimator</a>
         <a href="https://github.com/devil-monarch" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -1070,13 +1171,20 @@
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js" onerror="console.info('Standalone preview mode without external script.js')"></script>
   <script src="concierge.js" defer></script>
 
   <!-- Interactive UI/UX Showcase Logic -->
   <script>
     (function () {
       "use strict";
+
+      if (typeof window.closeMobileMenu !== "function") {
+        window.closeMobileMenu = function () {
+          const m = document.getElementById("mobileMenu");
+          if (m) m.classList.remove("open", "active");
+        };
+      }
 
       function copyTextSafe(text, onDone) {
         try {
