@@ -11,6 +11,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Safe obsidian base fallbacks (overridden by style.css on GitHub Pages) */
+    body.cinematic-body {
+      margin: 0;
+      background: #050507;
+      color: #f4f4f6;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      padding: 10px 18px; border-radius: 999px; background: #11121a;
+      border: 1px solid rgba(239, 68, 68, 0.5); color: #fff; font-size: 0.82rem;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 9999;
+    }
+    .toast.show { opacity: 1; }
+  </style>
   <link rel="stylesheet" href="style.css" />
   <style>
     /* Scoped styles for the Interactive Labs & Worlds Bento Grid */
@@ -92,6 +109,67 @@
     .lab-bento-card:hover .lab-bento-foot span:last-child {
       color: #ef4444;
     }
+    /* Sleek Glass Dropdown for Interactive Labs in Top Navbar */
+    .nav-dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-drop-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      padding: 6px 2px;
+    }
+    .nav-drop-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      min-width: 225px;
+      padding: 8px;
+      border-radius: 16px;
+      background: rgba(11, 12, 18, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1px solid rgba(239, 68, 68, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 60;
+    }
+    .nav-dropdown:hover .nav-drop-menu,
+    .nav-dropdown:focus-within .nav-drop-menu {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .nav-drop-menu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .nav-drop-menu a:hover {
+      background: rgba(220, 38, 38, 0.2);
+      color: #ffffff;
+    }
     @media (max-width: 960px) {
       .labs-bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -120,12 +198,21 @@
       <a href="index.html" class="logo"><span class="logo-dot"></span>AVINABA</a>
       <div class="nav-links">
         <a href="index.html" class="active">Home</a>
-        <a href="#labs">Labs</a>
-        <a href="ai-lab.html">AI Lab</a>
-        <a href="systems-lab.html">OS Lab</a>
-        <a href="net-lab.html">Net Lab</a>
-        <a href="ide.html">Python IDE</a>
-        <a href="games.html">Games (15)</a>
+        <a href="discord-bots.html">Discord Bots</a>
+        <a href="web-scraping.html">Web Scraping</a>
+        <a href="ui-ux.html">UI/UX</a>
+        <div class="nav-dropdown">
+          <a href="#labs" class="nav-drop-trigger">Labs ▾</a>
+          <div class="nav-drop-menu" role="menu">
+            <a href="ai-lab.html">🧠 AI &amp; ML Lab v2</a>
+            <a href="systems-lab.html">⚙️ OS &amp; Systems Lab</a>
+            <a href="net-lab.html">🌐 Networks &amp; Security</a>
+            <a href="ide.html">🐍 Python WASM IDE</a>
+            <a href="shader-lab.html">✨ GPU Shader Studio</a>
+            <a href="studio.html">💼 Client Studio</a>
+          </div>
+        </div>
+        <a href="games.html">Games</a>
         <a href="os.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(220,38,38,0.18);border:1px solid rgba(239,68,68,0.55);color:#fecaca;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.05em;">
           <span style="width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;"></span>
           MONARCH OS
@@ -161,7 +248,7 @@
        ========================================================= -->
   <header class="scene-hero" id="top">
     <div class="scene-bg-wrap" id="sceneBgWrap">
-      <img src="images/hero-scene.png" alt="" class="scene-bg-img" id="sceneBgImg" />
+      <img src="images/hero-scene.png" alt="" class="scene-bg-img" id="sceneBgImg" onerror="this.style.display='none'" />
       <div class="scene-tint" id="sceneTint"></div>
       <div class="scene-vignette"></div>
     </div>
@@ -219,7 +306,7 @@
       <!-- Left: 3D Tilting Live Preview Stage -->
       <div class="stage-panel">
         <div class="stage-frame tilt-card" id="stageFrame">
-          <img src="images/discord-studio.png" alt="Service Preview" class="stage-img" id="stageImg" />
+          <img src="images/discord-studio.png" alt="Service Preview" class="stage-img" id="stageImg" onerror="this.src='https://placehold.co/800x500/0b0c12/ef4444?text=MONARCH+STUDIO'" />
           <div class="stage-overlay">
             <span class="stage-tag" id="stageTag">DISCORD.PY • 24/7 RENDER CLOUD</span>
             <h3 id="stageTitle">Custom Python Discord Bots</h3>
@@ -589,7 +676,49 @@
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js" onerror="console.info('Running in standalone preview mode without external script.js')"></script>
+  <script>
+    /* Safe fallback helpers so inline handlers never throw if script.js is unavailable */
+    (function () {
+      "use strict";
+      if (typeof window.closeMobileMenu !== "function") {
+        window.closeMobileMenu = function () {
+          const m = document.getElementById("mobileMenu");
+          if (m) m.classList.remove("open", "active");
+        };
+      }
+      if (typeof window.copyEmail !== "function") {
+        window.copyEmail = function () {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = "avinaba.maity0@gmail.com";
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          } catch (_e) {}
+          const toast = document.getElementById("toast");
+          if (toast) {
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2200);
+          }
+        };
+      }
+      /* Update live Kolkata IST clock if not already populated by script.js */
+      const clockEl = document.getElementById("liveClock");
+      if (clockEl && clockEl.textContent.includes("--:--")) {
+        try {
+          const ist = new Intl.DateTimeFormat("en-US", {
+            timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: true
+          }).format(new Date());
+          clockEl.textContent = "KOLKATA • " + ist + " IST";
+        } catch (_e) {}
+      }
+    })();
+  </script>
   <script src="concierge.js" defer></script>
 </body>
 </html>
