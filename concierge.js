@@ -152,7 +152,7 @@
   const JD_SKILL_MAP = [
     { keys: ["python", "automation", "script", "backend", "api", "fastapi", "flask"], label: "Python Automation & WASM IDE", proof: "ide.html" },
     { keys: ["machine learning", "ml", "ai", "neural", "deep learning", "transformer", "pytorch", "tensorflow", "data"], label: "AI & ML Mini-Lab v2 (MLP, Transformer, Digit Net)", proof: "ai-lab.html" },
-    { keys: ["c++", "c ", "assembly", "nasm", "kernel", "os", "operating system", "linux", "memory", "malloc", "embedded", "low-level"], label: "OS & Systems Lab + C/x86 Repos", proof: "systems-lab.html" },
+    { keys: ["c++", "c ", "assembly", "nasm", "kernel", "os", "operating system", "linux", "memory", "malloc", "embedded", "low-level", "kvm", "hypervisor", "vt-x", "ept", "vmm", "virtualization"], label: "OS & Systems Lab (VT-x/EPT) + tiny-kvm-vmm / C / x86", proof: "systems-lab.html" },
     { keys: ["network", "tcp", "tls", "security", "cyber", "firewall", "http", "socket"], label: "Computer Networks & Security Lab", proof: "net-lab.html" },
     { keys: ["scrape", "scraping", "playwright", "beautifulsoup", "pandas", "etl", "csv", "crawler"], label: "Playwright / Pandas Scraping Sandbox", proof: "web-scraping.html" },
     { keys: ["discord", "bot", "webhook", "sqlite", "cloud", "render"], label: "24/7 Discord Bots & Live Simulator", proof: "studio.html#bot-demo" },
@@ -171,7 +171,7 @@
       : 64;
     const topLabels = matches.length
       ? matches.slice(0, 3).map((m) => m.label).join(", ")
-      : "Python Automation, AI & ML Lab v2, and OS & Systems Lab";
+      : "Python Automation, AI & ML Lab v2, and OS & Systems Lab (VT-x/EPT + KVM)";
     const pitch = `Hi! Based on your role, Avinaba Maity (B.Tech CSE AI & ML, 7.87 CGPA) is a ${score}% match — backed by live interactive demos including ${topLabels}. Explore everything at https://devil-monarch.github.io or email ${EMAIL}.`;
     return { score, matches, pitch };
   }
@@ -183,14 +183,15 @@
     if (t.includes("python") || t.includes("ide") || t.includes("code")) { window.location.href = "ide.html"; return "Launching MONARCH Python IDE..."; }
     if (t.includes("network") || t.includes("security") || t.includes("tcp")) { window.location.href = "net-lab.html"; return "Opening Networks & Security Lab..."; }
     if (t.includes("shader") || t.includes("gpu") || t.includes("glsl")) { window.location.href = "shader-lab.html"; return "Launching GPU Shader Studio..."; }
-    if (t.includes("system") || t.includes("assembly") || t.includes("kernel")) { window.location.href = "systems-lab.html"; return "Opening OS & Systems Lab..."; }
+    if (t.includes("system") || t.includes("assembly") || t.includes("kernel") || t.includes("kvm") || t.includes("hypervisor") || t.includes("ept")) { window.location.href = "systems-lab.html"; return "Opening OS & Systems Lab..."; }
     if (t.includes("ai") || t.includes("machine") || t.includes("neural")) { window.location.href = "ai-lab.html"; return "Opening AI & ML Lab v2..."; }
     if (t.includes("studio") || t.includes("quote") || t.includes("bot")) { window.location.href = "studio.html"; return "Opening Client Studio..."; }
     if (t.includes("drift")) { window.location.href = "crimson_drift.html"; return "Launching Crimson Drift..."; }
     if (t.includes("rush")) { window.location.href = "crimson_rush.html"; return "Launching Crimson Rush..."; }
+    if (t.includes("ricochet")) { window.location.href = "crimson_ricochet.html"; return "Launching Crimson Ricochet..."; }
     if (t.includes("game") || t.includes("arcade")) { window.location.href = "games.html"; return "Opening 15-Game Crimson Arcade..."; }
     if (t.includes("home")) { window.location.href = "index.html"; return "Returning Home..."; }
-    return `Heard "${text}" — try "Boot Monarch OS", "Open 3D World", "Open Python IDE", or "Open Games".`;
+    return `Heard "${text}" — try "Boot Monarch OS", "Open 3D World", "Open Systems Lab", or "Open Games".`;
   }
 
   function getPageContext() {
@@ -236,13 +237,13 @@
       ]
     };
     if (path.includes("systems-lab")) return {
-      greeting: "Testing the 5-module OS & Systems Lab? Inspect CPU scheduling, Virtual Memory, x86 Assembly, VM-Exit, or CrackMe—or jump to the Networks Lab!",
-      primaryAction: { label: "Open Networks Lab →", href: "net-lab.html" },
+      greeting: "Testing the 6-module OS & Systems Lab? Inspect CPU scheduling, Virtual Memory, x86 Assembly, VM-Exit, CrackMe, and the Intel VT-x/EPT 2-Stage Page Walker—or view tiny-kvm-vmm on GitHub!",
+      primaryAction: { label: "tiny-kvm-vmm Repo ↗", href: "https://github.com/devil-monarch/tiny-kvm-vmm", external: true },
       chips: [
+        { q: "Tell me about the KVM hypervisor", label: "KVM / VT-x" },
         { q: "Where can I download Avinaba's CV?", label: "Download CV" },
         { q: "Tell me about the AI & ML Lab", label: "AI & ML Lab" },
-        { q: "Can we book a discovery call?", label: "Book Call (.ics)" },
-        { q: "What timezone is Avinaba in?", label: "IST Availability?" }
+        { q: "Can we book a discovery call?", label: "Book Call (.ics)" }
       ]
     };
     if (path.includes("ai-lab")) return {
@@ -356,14 +357,18 @@
     }
     if (q.includes("ai") || q.includes("ml") || q.includes("neural") || q.includes("transformer") || q.includes("lab") || q.includes("degree")) {
       return {
-        text: "Avinaba is pursuing B.Tech CSE (AI & ML) at Techno India University (7.87 CGPA). Explore his 5-module AI & ML Lab v2 (MLP, A*, K-Means, Transformer Attention, Digit Classifier), OS & Systems Lab, and Networks Lab!",
+        text: "Avinaba is pursuing B.Tech CSE (AI & ML) at Techno India University (7.87 CGPA). Explore his 5-module AI & ML Lab v2 (MLP, A*, K-Means, Transformer Attention, Digit Classifier), 6-module OS & Systems Lab (with VT-x/EPT), and Networks Lab!",
         actions: [{ label: "Open AI & ML Lab →", href: "ai-lab.html" }, { label: "Open Systems Lab →", href: "systems-lab.html" }, { label: "Download CV ↓", href: CV_URL, download: true }]
       };
     }
-    if (q.includes("os") || q.includes("system") || q.includes("schedul") || q.includes("memory") || q.includes("paging") || q.includes("kernel") || q.includes("assembly")) {
+    if (q.includes("os") || q.includes("system") || q.includes("schedul") || q.includes("memory") || q.includes("paging") || q.includes("kernel") || q.includes("assembly") || q.includes("kvm") || q.includes("hypervisor") || q.includes("vt-x") || q.includes("ept") || q.includes("vmcs") || q.includes("virtualization")) {
       return {
-        text: "Explore Avinaba's 5-tab OS & Systems Lab (CPU Scheduler, Virtual Memory, x86 Assembly Debugger, Kernel Rings/VM-Exit, CrackMe) or boot into MONARCH OS!",
-        actions: [{ label: "Open Systems Lab →", href: "systems-lab.html" }, { label: "Boot MONARCH OS →", href: "os.html" }]
+        text: "Explore Avinaba's 6-module OS & Systems Lab (CPU Scheduler, Virtual Memory, x86 Debugger, VM-Exit, CrackMe, and Intel VT-x/EPT 2-Stage Page Walker) or inspect his Linux /dev/kvm C hypervisor repository!",
+        actions: [
+          { label: "Open Systems Lab →", href: "systems-lab.html" },
+          { label: "tiny-kvm-vmm Repo ↗", href: "https://github.com/devil-monarch/tiny-kvm-vmm", external: true },
+          { label: "Boot MONARCH OS →", href: "os.html" }
+        ]
       };
     }
     if (q.includes("host") || q.includes("24/7") || q.includes("render") || q.includes("uptime")) {
@@ -404,11 +409,11 @@
     }
     if (q.includes("cv") || q.includes("resume") || q.includes("intern") || q.includes("hire") || q.includes("contact") || q.includes("email")) {
       return {
-        text: `Avinaba is open to freelance builds and remote CSE (AI & ML) / Python internships! Grab his CV below or reach out at ${EMAIL}.`,
+        text: `Avinaba is open to freelance builds and remote CSE (AI & ML) / Python / Systems internships! Grab his CV below or reach out at ${EMAIL}.`,
         actions: [{ label: "Download CV ↓", href: CV_URL, download: true }, { label: "Copy Email", copyEmail: true }, { label: "LinkedIn ↗", href: LINKEDIN_URL, external: true }]
       };
     }
-    if (q.includes("game") || q.includes("arcade") || q.includes("drift") || q.includes("spindle") || q.includes("rush")) {
+    if (q.includes("game") || q.includes("arcade") || q.includes("drift") || q.includes("spindle") || q.includes("rush") || q.includes("ricochet")) {
       return {
         text: "Check out the Crimson Arcade with 15 playable browser games spanning Boss Rush, 3D Runner, Rhythm, Tower Defense, Twin-Stick Shooter, Drift Racer, Time-Loop Ghost Co-Op, and Mirror-Bounce Assassin!",
         actions: [{ label: "Open 15-Game Hub →", href: "games.html" }, { label: "Quote Web Prototype →", href: "studio.html#estimator" }]
@@ -685,7 +690,7 @@
           <div class="am-concierge-log" id="amConciergeLog"></div>
           <div class="am-concierge-chips" id="amConciergeChips"></div>
           <form class="am-concierge-form" id="amConciergeForm">
-            <input type="text" class="am-concierge-input" id="amConciergeInput" placeholder="Ask about pricing, bots, labs, call, IST..." autocomplete="off" />
+            <input type="text" class="am-concierge-input" id="amConciergeInput" placeholder="Ask about pricing, bots, labs, KVM, call, IST..." autocomplete="off" />
             <button type="submit" class="am-concierge-send">Ask</button>
           </form>
         </div>
@@ -716,7 +721,7 @@
             </div>
             <button type="button" class="am-concierge-close" id="amJdClose" aria-label="Close JD Matcher">×</button>
           </div>
-          <textarea id="amJdInput" rows="4" placeholder="Paste any internship or job description (e.g., Python Backend, AI/ML Intern, Systems C/Linux, TCP/IP Networking, Frontend 3D)..." style="width:100%;padding:10px;border-radius:12px;background:#05060a;border:1px solid rgba(255,255,255,0.14);color:#e2e8f0;font-family:'JetBrains Mono',monospace;font-size:0.75rem;outline:none;resize:vertical;"></textarea>
+          <textarea id="amJdInput" rows="4" placeholder="Paste any internship or job description (e.g., Python Backend, AI/ML Intern, Systems C/Linux/KVM Hypervisor, TCP/IP Networking, Frontend 3D)..." style="width:100%;padding:10px;border-radius:12px;background:#05060a;border:1px solid rgba(255,255,255,0.14);color:#e2e8f0;font-family:'JetBrains Mono',monospace;font-size:0.75rem;outline:none;resize:vertical;"></textarea>
           <div style="display:flex;gap:8px;margin-top:10px;">
             <button type="button" id="amJdAnalyzeBtn" style="flex:1;padding:10px;border-radius:999px;border:none;background:linear-gradient(135deg,#b91c1c,#ef4444);color:#fff;font-weight:700;font-size:0.8rem;cursor:pointer;">Analyze Match %</button>
             <button type="button" id="amJdSampleBtn" style="padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#cbd5e1;font-family:'JetBrains Mono',monospace;font-size:0.7rem;cursor:pointer;">Sample JD</button>
@@ -744,14 +749,14 @@
             <button type="button" class="am-term-chip" data-tcmd="ls projects">ls projects</button>
             <button type="button" class="am-term-chip" data-tcmd="open world">open world</button>
             <button type="button" class="am-term-chip" data-tcmd="open ide">open ide</button>
+            <button type="button" class="am-term-chip" data-tcmd="open systems-lab">open systems-lab</button>
             <button type="button" class="am-term-chip" data-tcmd="open net">open net</button>
-            <button type="button" class="am-term-chip" data-tcmd="open shader">open shader</button>
             <button type="button" class="am-term-chip" data-tcmd="open os">open os</button>
             <button type="button" class="am-term-chip" data-tcmd="sudo hire">sudo hire</button>
           </div>
           <form class="am-term-form" id="amTermForm">
             <span class="am-term-prompt">avinaba@arch:~$</span>
-            <input type="text" class="am-term-input" id="amTermInput" placeholder="Type 'help', 'neofetch', 'open world', 'open ide', 'sudo hire'..." autocomplete="off" spellcheck="false" />
+            <input type="text" class="am-term-input" id="amTermInput" placeholder="Type 'help', 'neofetch', 'open systems-lab', 'open world', 'sudo hire'..." autocomplete="off" spellcheck="false" />
           </form>
         </div>
       `;
@@ -766,7 +771,7 @@
         <div class="am-cmd-box">
           <div class="am-cmd-head">
             <span style="color:#ef4444;font-family:'JetBrains Mono',monospace;font-weight:700;">⌘K</span>
-            <input type="text" class="am-cmd-input" id="amCmdInput" placeholder="Search 3D World, Python IDE, Net Lab, Shaders, Monarch OS, 15 Games..." autocomplete="off" />
+            <input type="text" class="am-cmd-input" id="amCmdInput" placeholder="Search KVM, VT-x/EPT, 3D World, Python IDE, Net Lab, Monarch OS, 15 Games..." autocomplete="off" />
             <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#71717a;">ESC</span>
           </div>
           <div class="am-cmd-list" id="amCmdList"></div>
@@ -851,7 +856,7 @@
             rec.lang = "en-US";
             rec.interimResults = false;
             voiceFab.classList.add("listening");
-            showVoiceToast("🎙️ Listening... Say 'Boot Monarch OS', 'Open 3D World', or 'Open Python IDE'");
+            showVoiceToast("🎙️ Listening... Say 'Boot Monarch OS', 'Open Systems Lab', or 'Open 3D World'");
             rec.onresult = (e) => showVoiceToast(executeVoiceTranscript(e.results[0][0].transcript));
             rec.onerror = () => showVoiceToast("Voice capture cancelled.");
             rec.onend = () => voiceFab.classList.remove("listening");
@@ -866,7 +871,7 @@
       document.getElementById("amJdClose").addEventListener("click", () => setJdOpen(false));
       jdBackdrop.addEventListener("click", (e) => { if (e.target === jdBackdrop) setJdOpen(false); });
       document.getElementById("amJdSampleBtn").addEventListener("click", () => {
-        jdInput.value = "Seeking a Computer Science Intern with strong Python, Machine Learning (Neural Networks/Transformers), Linux/C Operating Systems, TCP/IP Networking, and interactive 3D/Web frontend skills.";
+        jdInput.value = "Seeking a Computer Science Intern with strong Python, Machine Learning (Neural Networks/Transformers), Linux/C Operating Systems, KVM/VT-x Hypervisor Virtualization, TCP/IP Networking, and interactive 3D/Web frontend skills.";
       });
       document.getElementById("amJdAnalyzeBtn").addEventListener("click", () => {
         const res = analyzeJobDescription(jdInput.value);
@@ -976,7 +981,7 @@
           setJdOpen(false);
           cmdBackdrop.classList.remove("open");
           if (!termBody.childElementCount) {
-            termPrint("DEVIL-MONARCH OS v3.0 // Interactive Systems, Networks & AI/ML Shell", "am-term-out-gold");
+            termPrint("DEVIL-MONARCH OS v3.0 // Interactive Systems, KVM/VT-x, Networks & AI/ML Shell", "am-term-out-gold");
             termPrint("Type 'help' or click any command chip below to inspect Avinaba's stack.", "am-term-out-muted");
           }
           setTimeout(() => { if (termInput) termInput.focus(); }, 40);
@@ -1013,7 +1018,7 @@
           ].join("\n"), "am-term-out-muted");
         } else if (lower === "whoami") {
           const st = getKolkataStatus();
-          termPrint(`Avinaba Maity — B.Tech CSE (AI & ML), Techno India University (7.87 CGPA)\nLocation: Kolkata, India • ${st.badgeText}\nFocus: Python Automation, Pyodide WASM, Low-Level C/x86, Networks, Figma UI/UX & Three.js`, "am-term-out-accent");
+          termPrint(`Avinaba Maity — B.Tech CSE (AI & ML), Techno India University (7.87 CGPA)\nLocation: Kolkata, India • ${st.badgeText}\nFocus: Python Automation, Pyodide WASM, Low-Level C/x86/KVM Hypervisors, Networks, Figma UI/UX & Three.js`, "am-term-out-accent");
         } else if (lower === "neofetch") {
           termPrint([
             "    /\\      avinaba@devil-monarch",
@@ -1021,8 +1026,8 @@
             "  / /\\ \\    OS: MONARCH OS v3.0 (Arch/Hyprland Web)",
             " / ____ \\   Degree: B.Tech CSE (AI & ML) • 7.87 CGPA",
             "/_/    \\_\\  Langs: Python, C, C++, Java, SQL, x86 Asm, GLSL",
-            "            Labs: AI v2, OS/Kernel, Networks/TLS, Python WASM IDE",
-            "            3D/GPU: Three.js Cyber-Sanctuary + WebGL Shader Studio",
+            "            Labs: AI v2, OS/Kernel + VT-x/EPT, Networks/TLS, Python WASM IDE",
+            "            Repos: tiny-kvm-vmm, tiny-x86-bootloader, my-malloc-c",
             "            Arcade: 15 Playable Browser Games (PWA Offline Ready)"
           ].join("\n"), "am-term-out-gold");
         } else if (lower === "ls" || lower === "ls projects") {
@@ -1031,7 +1036,7 @@
             "drwxr-xr-x  os.html            # MONARCH OS Web Desktop + Live GitHub Pulse",
             "drwxr-xr-x  ide.html           # Real CPython 3.12 WebAssembly Runner",
             "drwxr-xr-x  ai-lab.html        # MLP, A*, K-Means, Transformer & Digit Net",
-            "drwxr-xr-x  systems-lab.html   # CPU, MMU, x86 Debugger, VM-Exit & CrackMe",
+            "drwxr-xr-x  systems-lab.html   # CPU, MMU, x86, VM-Exit, CrackMe & VT-x/EPT",
             "drwxr-xr-x  net-lab.html       # TCP Handshake, TLS 1.3 DH & DDoS Firewall",
             "drwxr-xr-x  shader-lab.html    # 60 FPS WebGL GLSL Raymarching Studio",
             "drwxr-xr-x  studio.html        # Quote Estimator (USD/INR) & Bot Simulator",
@@ -1041,7 +1046,7 @@
           termPrint(JSON.stringify({
             languages: ["Python", "C", "C++", "Java", "JavaScript", "SQL", "x86 Assembly (NASM)", "GLSL"],
             automation_cloud: ["discord.py", "Playwright", "BeautifulSoup", "Pandas", "Pyodide WASM", "Render"],
-            ai_ml_cs: ["Neural Networks", "Transformer Attention", "Operating Systems", "TCP/TLS Networks", "Linux"],
+            ai_ml_cs: ["Neural Networks", "Transformer Attention", "Operating Systems", "KVM / Intel VT-x & EPT", "TCP/TLS Networks", "Linux"],
             design_web: ["Figma", "Design Systems", "HTML5 Canvas", "Three.js", "WebGL", "PWA"]
           }, null, 2), "am-term-out-muted");
         } else if (lower.startsWith("play ")) {
@@ -1065,9 +1070,9 @@
             world: "world.html", "3d": "world.html", ide: "ide.html", python: "ide.html",
             net: "net-lab.html", "net-lab": "net-lab.html", shader: "shader-lab.html", shaders: "shader-lab.html",
             os: "os.html", monarch: "os.html", "ai-lab": "ai-lab.html", lab: "ai-lab.html",
-            "systems-lab": "systems-lab.html", systems: "systems-lab.html", studio: "studio.html",
-            bots: "discord-bots.html", scraping: "web-scraping.html", uiux: "ui-ux.html",
-            games: "games.html", home: "index.html"
+            "systems-lab": "systems-lab.html", systems: "systems-lab.html", kvm: "systems-lab.html",
+            studio: "studio.html", bots: "discord-bots.html", scraping: "web-scraping.html",
+            uiux: "ui-ux.html", games: "games.html", home: "index.html"
           };
           if (map[p]) {
             termPrint(`Navigating to ${map[p]}...`, "am-term-out-gold");
@@ -1142,7 +1147,7 @@
         { label: "🖥️ Boot MONARCH OS (Web Desktop + GitHub Pulse)", tag: "OS", keys: "desktop os hyprland github pulse", run: () => { window.location.href = "os.html"; } },
         { label: "🎯 Open Recruiter Job Description Matcher", tag: "RECRUITER", keys: "jd match recruiter job pitch", run: () => { setCmdOpen(false); setJdOpen(true); } },
         { label: "🧠 Open AI & ML Mini-Lab v2 (Transformer + Digit Net)", tag: "LAB", keys: "ai ml neural transformer digit astar kmeans", run: () => { window.location.href = "ai-lab.html"; } },
-        { label: "⚙️ Open OS & Systems Lab (CPU, MMU, x86, VM-Exit, CrackMe)", tag: "LAB", keys: "systems os cpu memory assembly kernel crackme", run: () => { window.location.href = "systems-lab.html"; } },
+        { label: "⚙️ Open OS & Systems Lab (CPU, MMU, x86, VM-Exit, CrackMe, VT-x/EPT)", tag: "LAB", keys: "systems os cpu memory assembly kernel crackme vtx ept vmcs kvm hypervisor", run: () => { window.location.href = "systems-lab.html"; } },
         { label: "🎮 Open Crimson Arcade Hub (15 Playable Games)", tag: "ARCADE", keys: "games arcade hub scores", run: () => { window.location.href = "games.html"; } },
         { label: "🎲 Launch Random Crimson Arcade Game", tag: "PLAY", keys: "random surprise game play", run: () => { const pick = ALL_GAMES_LIST[Math.floor(Math.random() * ALL_GAMES_LIST.length)]; window.location.href = pick[1]; } },
         { label: "💼 Open Client Studio (Quote Estimator & Bot Simulator)", tag: "STUDIO", keys: "studio quote estimator discord bot", run: () => { window.location.href = "studio.html"; } },
@@ -1150,6 +1155,7 @@
         { label: "📅 Book Discovery Call (.ics Calendar Invite)", tag: "ACTION", keys: "book call meeting ics schedule", run: () => { downloadDiscoveryCallICS(); } },
         { label: "📋 Copy Email (avinaba.maity0@gmail.com)", tag: "ACTION", keys: "copy email contact", run: () => { copyTextSafe(EMAIL); showVoiceToast("Email copied ✓"); } },
         { label: "💻 Open Interactive Linux Terminal (Alt+T)", tag: "CLI", keys: "terminal cli shell neofetch", run: () => { setCmdOpen(false); setTermOpen(true); } },
+        { label: "🛡️ GitHub Repo: tiny-kvm-vmm (Linux /dev/kvm Hypervisor)", tag: "GITHUB", keys: "github repo kvm hypervisor vmm vt-x virtualization c", run: () => { window.open("https://github.com/devil-monarch/tiny-kvm-vmm", "_blank", "noopener"); } },
         { label: "🔧 GitHub Repo: tiny-x86-bootloader (NASM / QEMU)", tag: "GITHUB", keys: "github repo bootloader asm nasm", run: () => { window.open("https://github.com/devil-monarch/tiny-x86-bootloader", "_blank", "noopener"); } },
         { label: "🔧 GitHub Repo: my-malloc-c (Custom C Heap Allocator)", tag: "GITHUB", keys: "github repo malloc c heap", run: () => { window.open("https://github.com/devil-monarch/my-malloc-c", "_blank", "noopener"); } },
         { label: "🏠 Portfolio Home", tag: "PAGE", keys: "home index portfolio", run: () => { window.location.href = "index.html"; } },
@@ -1169,7 +1175,7 @@
         const all = [...extra, ...CMD_ITEMS];
         cmdFiltered = q
           ? all.filter((it) => it.label.toLowerCase().includes(q) || it.keys.includes(q) || it.tag.toLowerCase().includes(q))
-          : all.slice(0, 15);
+          : all.slice(0, 16);
         cmdSelIdx = Math.min(cmdSelIdx, Math.max(0, cmdFiltered.length - 1));
 
         cmdList.innerHTML = "";
