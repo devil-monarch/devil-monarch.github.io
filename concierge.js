@@ -1076,55 +1076,78 @@
       /* =====================================================================
          GLOBAL GLASS + BLEEDING CRIMSON RED HEADLINE OVERRIDE (ALL PAGES)
          ===================================================================== */
-      .scene-title-layer {
-        z-index: 6 !important;
-        opacity: 1 !important;
+      header.scene-hero .scene-vignette,
+      .scene-vignette {
+        z-index: 2 !important;
       }
+      header.scene-hero .scene-fog,
+      .scene-fog {
+        z-index: 3 !important;
+        opacity: 0.55 !important;
+      }
+      header.scene-hero .scene-title-layer,
+      .scene-title-layer {
+        z-index: 8 !important;
+        opacity: 1 !important;
+        mix-blend-mode: normal !important;
+        isolation: isolate !important;
+        pointer-events: none !important;
+      }
+      header.scene-hero .scene-hud,
+      .scene-hud {
+        z-index: 12 !important;
+      }
+      header.scene-hero .scene-kicker,
       .scene-kicker {
         display: inline-flex !important;
-        align-items: center;
-        padding: 5px 14px !important;
+        align-items: center !important;
+        padding: 6px 16px !important;
         border-radius: 999px !important;
-        background: rgba(220, 38, 38, 0.16) !important;
-        border: 1px solid rgba(254, 202, 202, 0.28) !important;
-        backdrop-filter: blur(10px) !important;
-        -webkit-backdrop-filter: blur(10px) !important;
-        color: #fecaca !important;
-        text-shadow: 0 0 14px rgba(239, 68, 68, 0.75) !important;
-        box-shadow: 0 8px 26px rgba(220, 38, 38, 0.28) !important;
+        background: rgba(220, 38, 38, 0.24) !important;
+        border: 1px solid rgba(254, 202, 202, 0.42) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        color: #ffe4e6 !important;
+        opacity: 1 !important;
+        text-shadow: 0 0 14px rgba(239, 68, 68, 0.9) !important;
+        box-shadow: 0 8px 28px rgba(220, 38, 38, 0.38) !important;
       }
+      header.scene-hero .scene-giant-title,
+      h1.scene-giant-title,
       .scene-giant-title {
-        background: linear-gradient(
+        background-image: linear-gradient(
           180deg,
-          rgba(255, 255, 255, 0.98) 0%,
-          rgba(254, 202, 202, 0.94) 32%,
-          #ef4444 68%,
+          rgba(255, 255, 255, 0.96) 0%,
+          rgba(254, 202, 202, 0.92) 28%,
+          #ff2432 64%,
           #991b1b 100%
         ) !important;
+        background-color: transparent !important;
         -webkit-background-clip: text !important;
         background-clip: text !important;
         -webkit-text-fill-color: transparent !important;
         color: transparent !important;
-        -webkit-text-stroke: 1px rgba(255, 228, 230, 0.34) !important;
+        -webkit-text-stroke: 1.4px rgba(255, 228, 230, 0.45) !important;
+        mix-blend-mode: normal !important;
         opacity: 1 !important;
         filter:
-          drop-shadow(0 2px 6px rgba(255, 255, 255, 0.2))
-          drop-shadow(0 6px 20px rgba(239, 68, 68, 0.72))
-          drop-shadow(0 16px 40px rgba(153, 27, 27, 0.78)) !important;
-        animation: amCrimsonBleed 3.6s ease-in-out infinite alternate !important;
+          drop-shadow(0 0 10px rgba(255, 255, 255, 0.22))
+          drop-shadow(0 6px 22px rgba(255, 24, 40, 0.85))
+          drop-shadow(0 18px 46px rgba(185, 28, 28, 0.9)) !important;
+        animation: amCrimsonBleed 3.2s ease-in-out infinite alternate !important;
       }
       @keyframes amCrimsonBleed {
         0% {
           filter:
-            drop-shadow(0 2px 6px rgba(255, 255, 255, 0.18))
-            drop-shadow(0 6px 18px rgba(239, 68, 68, 0.65))
-            drop-shadow(0 14px 34px rgba(153, 27, 27, 0.72));
+            drop-shadow(0 0 8px rgba(255, 255, 255, 0.2))
+            drop-shadow(0 6px 20px rgba(255, 24, 40, 0.78))
+            drop-shadow(0 16px 40px rgba(153, 27, 27, 0.85));
         }
         100% {
           filter:
-            drop-shadow(0 2px 8px rgba(255, 255, 255, 0.28))
-            drop-shadow(0 8px 28px rgba(239, 68, 68, 0.92))
-            drop-shadow(0 20px 52px rgba(185, 28, 28, 0.9));
+            drop-shadow(0 0 12px rgba(255, 255, 255, 0.34))
+            drop-shadow(0 8px 32px rgba(255, 36, 50, 1))
+            drop-shadow(0 22px 58px rgba(220, 38, 38, 0.95));
         }
       }
     `;
