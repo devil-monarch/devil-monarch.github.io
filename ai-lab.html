@@ -4,13 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI &amp; ML Mini-Lab // Avinaba Maity</title>
-  <meta name="description" content="Interactive browser-based AI & Machine Learning sandbox by Avinaba Maity (B.Tech CSE AI & ML) — Neural Network Decision Boundary Classifier, A* Pathfinding Visualizer, and K-Means Clustering." />
+  <meta name="description" content="Interactive browser-based AI & Machine Learning sandbox by Avinaba Maity (B.Tech CSE AI & ML) — Neural Network Decision Boundary Classifier, Transformer Self-Attention, Draw-a-Digit Classifier, A* Pathfinding, and K-Means Clustering." />
+  <meta name="theme-color" content="#050507" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Cpolygon points='32,12 52,32 32,52 12,32' fill='none' stroke='%23dc2626' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ef4444'/%3E%3C/svg%3E" />
 
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Fonts: Inter, Plus Jakarta Sans, Syne & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -32,15 +34,94 @@
       };
     }
   </script>
+  <link rel="stylesheet" href="style.css" />
   <style>
+    /* Unified Cinematic Dropdown & Standalone Fallbacks */
+    body.cinematic-body {
+      margin: 0;
+      background: #050507;
+      color: #f4f4f6;
+    }
     canvas.lab-canvas {
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
     }
+    .nav-dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-drop-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      padding: 6px 2px;
+    }
+    .nav-drop-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      min-width: 225px;
+      padding: 8px;
+      border-radius: 16px;
+      background: rgba(11, 12, 18, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1px solid rgba(239, 68, 68, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 60;
+    }
+    .nav-dropdown:hover .nav-drop-menu,
+    .nav-dropdown:focus-within .nav-drop-menu {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .nav-drop-menu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .nav-drop-menu a:hover,
+    .nav-drop-menu a.active-sub {
+      background: rgba(220, 38, 38, 0.2);
+      color: #ffffff;
+    }
   </style>
 </head>
-<body class="bg-obsidian text-zinc-100 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col selection:bg-red-600/30 selection:text-white">
+<body class="cinematic-body bg-obsidian text-zinc-100 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col selection:bg-red-600/30 selection:text-white">
+
+  <!-- Custom Magnetic Cursor, Film Grain, Scroll Progress & Ambient Particles -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Vertical Edge Typography -->
+  <div class="edge-label edge-left" aria-hidden="true">LAB 01 // AI &amp; MACHINE LEARNING</div>
+  <div class="edge-label edge-right" aria-hidden="true">BACKPROP • ATTENTION • A*</div>
 
   <!-- Ambient Atmospheric Glows -->
   <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
@@ -50,79 +131,98 @@
   </div>
 
   <!-- =========================================================================
-       STICKY NAVIGATION BAR
+       UNIFIED CINEMATIC GLASS NAVIGATION BAR (MATCHES index.html)
        ========================================================================= -->
-  <header class="sticky top-0 z-40 bg-obsidian/80 backdrop-blur-xl border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-2.5 group">
-        <span class="w-8 h-8 rounded-lg bg-red-600/15 border border-red-500/40 flex items-center justify-center group-hover:bg-red-600/25 transition">
-          <svg class="w-4 h-4 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <polygon points="12 2 22 12 12 22 2 12"></polygon>
-            <circle cx="12" cy="12" r="2.5" fill="currentColor"></circle>
-          </svg>
-        </span>
-        <span class="font-bold tracking-tight text-base sm:text-lg text-white">
-          Avinaba<span class="text-red-500">.</span>
-          <span class="hidden sm:inline font-mono text-xs font-medium text-zinc-400 ml-1.5 tracking-widest uppercase">// AI Lab</span>
-        </span>
-      </a>
-      <nav class="hidden md:flex items-center gap-4 lg:gap-5 text-sm font-medium text-zinc-400" aria-label="Primary">
-        <a href="index.html" class="hover:text-white transition">Home</a>
-        <a href="discord-bots.html" class="hover:text-white transition">Discord Bots</a>
-        <a href="web-scraping.html" class="hover:text-white transition">Web Scraping</a>
-        <a href="ui-ux.html" class="hover:text-white transition">UI/UX</a>
-        <a href="ai-lab.html" class="text-white px-3 py-1.5 rounded-full bg-red-600/15 border border-red-500/40" aria-current="page">AI Lab</a>
-        <a href="systems-lab.html" class="hover:text-white transition">Systems Lab</a>
-        <a href="studio.html" class="hover:text-white transition">Studio</a>
-        <a href="games.html" class="hover:text-white transition">Games</a>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <a href="studio.html#estimator" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider px-3.5 py-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-zinc-200 transition">
-          Hire / Quote →
+  <nav class="cine-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-dot"></span>AVINABA</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="discord-bots.html">Discord Bots</a>
+        <a href="web-scraping.html">Web Scraping</a>
+        <a href="ui-ux.html">UI/UX</a>
+        <div class="nav-dropdown">
+          <a href="#sandbox" class="nav-drop-trigger active">Labs ▾</a>
+          <div class="nav-drop-menu" role="menu">
+            <a href="ai-lab.html" class="active-sub">🧠 AI &amp; ML Lab v2</a>
+            <a href="systems-lab.html">⚙️ OS &amp; Systems Lab</a>
+            <a href="net-lab.html">🌐 Networks &amp; Security</a>
+            <a href="ide.html">🐍 Python WASM IDE</a>
+            <a href="shader-lab.html">✨ GPU Shader Studio</a>
+            <a href="studio.html">💼 Client Studio</a>
+          </div>
+        </div>
+        <a href="games.html">Games</a>
+        <a href="os.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(220,38,38,0.18);border:1px solid rgba(239,68,68,0.55);color:#fecaca;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.05em;">
+          <span style="width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;"></span>
+          MONARCH OS
         </a>
-        <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-xl border border-white/10 bg-white/5 text-zinc-200 hover:bg-white/10 transition" aria-label="Toggle Navigation" aria-expanded="false">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-        </button>
+        <a href="world.html" style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.45);color:#bae6fd;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;">
+          🏛️ 3D World
+        </a>
+        <a href="avinaba_maity_cv.pdf" download class="nav-cv">Resume ↓</a>
       </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="os.html" onclick="closeMobileMenu()" style="color:#fecaca;font-weight:700;">🖥️ Boot MONARCH OS</a>
+      <a href="world.html" onclick="closeMobileMenu()" style="color:#bae6fd;font-weight:700;">🏛️ Enter 3D Cyber-Sanctuary</a>
+      <a href="index.html" onclick="closeMobileMenu()">Home</a>
+      <a href="discord-bots.html" onclick="closeMobileMenu()">Discord Bots</a>
+      <a href="web-scraping.html" onclick="closeMobileMenu()">Web Scraping</a>
+      <a href="ui-ux.html" onclick="closeMobileMenu()">UI/UX</a>
+      <a href="ai-lab.html" class="active" onclick="closeMobileMenu()">🧠 AI &amp; ML Lab v2</a>
+      <a href="systems-lab.html" onclick="closeMobileMenu()">⚙️ OS &amp; Systems Lab</a>
+      <a href="net-lab.html" onclick="closeMobileMenu()">🌐 Networks &amp; Security Lab</a>
+      <a href="ide.html" onclick="closeMobileMenu()">🐍 Python WASM IDE</a>
+      <a href="shader-lab.html" onclick="closeMobileMenu()">✨ GPU Shader Studio</a>
+      <a href="studio.html" onclick="closeMobileMenu()">💼 Client Studio</a>
+      <a href="games.html" onclick="closeMobileMenu()">🎮 Crimson Arcade (15 Games)</a>
+      <a href="index.html#contact" onclick="closeMobileMenu()">Contact</a>
+      <a href="avinaba_maity_cv.pdf" download class="nav-cv" onclick="closeMobileMenu()">Resume ↓</a>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       CINEMATIC 3D PARALLAX SUB-HERO
+       ========================================================================= -->
+  <header class="scene-hero" style="min-height: 70vh;">
+    <div class="scene-bg-wrap" id="sceneBgWrap">
+      <img src="images/hero-scene.png" alt="" class="scene-bg-img" style="filter: brightness(0.42) contrast(1.15) hue-rotate(-8deg);" onerror="this.style.display='none'" />
+      <div class="scene-tint" style="background: radial-gradient(circle at 50% 30%, rgba(220, 38, 38, 0.24), rgba(6, 182, 212, 0.12) 55%, transparent 75%);"></div>
+      <div class="scene-vignette"></div>
     </div>
 
-    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-panel/95 backdrop-blur-xl px-4 py-3 space-y-1">
-      <a href="index.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Home</a>
-      <a href="discord-bots.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Discord Bots</a>
-      <a href="web-scraping.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Web Scraping</a>
-      <a href="ui-ux.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">UI/UX</a>
-      <a href="ai-lab.html" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-red-400 bg-red-600/10 border border-red-500/25">AI &amp; ML Lab (Active)</a>
-      <a href="systems-lab.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">OS &amp; Systems Lab</a>
-      <a href="studio.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Client Studio</a>
-      <a href="games.html" class="block px-3 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-white">Games</a>
+    <div class="scene-title-layer" id="sceneTitleLayer" style="top: 32%;">
+      <span class="scene-kicker">B.TECH CSE (AI &amp; ML) // 5 CLIENT-SIDE CANVAS ENGINES</span>
+      <h1 class="scene-giant-title" style="font-size: clamp(3rem, 10vw, 8.5rem);">AI &amp; ML LAB</h1>
+    </div>
+
+    <div class="scene-fog"></div>
+
+    <div class="container scene-hud">
+      <div class="scene-info">
+        <div class="breadcrumb"><a href="index.html">← Back to Home</a> / <span>AI &amp; ML Mini-Lab v2</span></div>
+        <p class="scene-desc">
+          Watch Neural Network backpropagation, Multi-Head Transformer Self-Attention, Handwritten Digit classification, A* Search, and K-Means Voronoi clustering compute live in pure JS &amp; Canvas.
+        </p>
+        <div class="btn-row">
+          <a href="#sandbox" class="btn btn-primary magnetic">Launch Interactive Labs ↓</a>
+          <a href="ide.html" class="btn btn-secondary magnetic">🐍 Python WASM IDE →</a>
+          <a href="systems-lab.html" class="btn btn-secondary magnetic">⚙️ OS &amp; Systems Lab</a>
+        </div>
+      </div>
     </div>
   </header>
 
   <!-- =========================================================================
-       MAIN CONTENT: HERO + 3 LIVE BROWSER AI/ML SANDBOXES
+       MAIN CONTENT: 5 LIVE BROWSER AI/ML SANDBOXES
        ========================================================================= -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+  <main id="sandbox" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 relative z-10 scroll-mt-20">
 
-    <!-- Hero Header -->
-    <section class="text-center max-w-3xl mx-auto mb-9">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/10 border border-red-500/30 font-mono text-xs tracking-widest uppercase text-red-300 mb-4">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        B.Tech CSE (AI &amp; ML) • 100% Client-Side Canvas
-      </div>
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-3 leading-tight">
-        Interactive <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-red-500 to-amber-400">AI &amp; ML Mini-Lab</span>
-      </h1>
-      <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
-        Watch core machine learning and heuristic search algorithms compute live in your browser—built from scratch in pure JavaScript and HTML5 Canvas with zero external ML libraries.
-      </p>
-
-      <!-- Lab Switcher Tabs -->
-      <div class="mt-7 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-panel/90 border border-white/10" role="tablist" aria-label="Select AI/ML Experiment">
+    <!-- Lab Switcher Tabs -->
+    <section class="text-center max-w-4xl mx-auto mb-8 reveal">
+      <div class="inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-panel/90 border border-white/10 shadow-xl shadow-black/50 backdrop-blur-md" role="tablist" aria-label="Select AI/ML Experiment">
         <button type="button" data-lab="nn" class="lab-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-red-600 text-white shadow-lg shadow-red-600/25 transition">
           01 // Neural Network
         </button>
@@ -144,7 +244,7 @@
     <!-- =======================================================================
          LAB 01: NEURAL NETWORK LIVE DECISION BOUNDARY CLASSIFIER
          ======================================================================= -->
-    <section id="panel-nn" class="lab-panel rounded-3xl bg-panel/90 border border-white/10 p-5 sm:p-7 shadow-2xl shadow-black/60">
+    <section id="panel-nn" class="lab-panel spotlight rounded-3xl bg-panel/90 border border-white/10 p-5 sm:p-7 shadow-2xl shadow-black/60">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 pb-4 border-b border-white/10">
         <div>
           <span class="font-mono text-[11px] uppercase tracking-widest text-red-400">Multi-Layer Perceptron (2 → 6 → 6 → 1 • tanh + Sigmoid)</span>
@@ -223,7 +323,7 @@
     <!-- =======================================================================
          LAB 02: A* HEURISTIC PATHFINDING VISUALIZER
          ======================================================================= -->
-    <section id="panel-astar" class="lab-panel hidden rounded-3xl bg-panel/90 border border-white/10 p-5 sm:p-7 shadow-2xl shadow-black/60">
+    <section id="panel-astar" class="lab-panel hidden spotlight rounded-3xl bg-panel/90 border border-white/10 p-5 sm:p-7 shadow-2xl shadow-black/60">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 pb-4 border-b border-white/10">
         <div>
           <span class="font-mono text-[11px] uppercase tracking-widest text-amber-400">f(n) = g(n) + h(n) • Heuristic Graph Search</span>
@@ -435,12 +535,12 @@
     </section>
 
     <!-- Academic & Engineering Footer Banner -->
-    <section class="mt-10 rounded-3xl bg-gradient-to-br from-panel via-panel to-red-950/25 border border-white/10 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <section class="mt-10 reveal spotlight rounded-3xl bg-gradient-to-br from-panel via-panel to-red-950/25 border border-white/10 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div>
         <span class="font-mono text-xs uppercase tracking-widest text-red-400">Techno India University • B.Tech CSE (AI &amp; ML)</span>
         <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">Looking for an AI/ML or Python Automation Engineer?</h3>
         <p class="text-sm text-zinc-400 mt-1.5 max-w-xl">
-          Download my CV for internships, test my live Discord Bot &amp; Quote Estimator in the Client Studio, or press <code class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs text-red-300">&gt;_ CLI</code> in the corner to explore my Linux terminal.
+          Download my CV for internships, test my live Discord Bot &amp; Quote Estimator in the Client Studio, or press <code class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs text-red-300">Ctrl + K</code> / <code class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs text-red-300">Alt + T</code> anywhere.
         </p>
       </div>
       <div class="flex flex-wrap gap-3 shrink-0">
@@ -454,34 +554,48 @@
     </section>
   </main>
 
-  <footer class="border-t border-white/10 py-6 mt-auto">
+  <footer class="border-t border-white/10 py-6 mt-auto relative z-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 font-mono">
       <span>© 2026 Avinaba Maity // Interactive AI &amp; ML Sandbox</span>
-      <div class="flex items-center gap-5">
+      <div class="flex flex-wrap items-center gap-4">
         <a href="index.html" class="hover:text-zinc-200 transition">Portfolio</a>
+        <a href="os.html" class="hover:text-zinc-200 transition">Monarch OS</a>
+        <a href="world.html" class="hover:text-zinc-200 transition">3D World</a>
         <a href="systems-lab.html" class="hover:text-zinc-200 transition">Systems Lab</a>
-        <a href="studio.html" class="hover:text-zinc-200 transition">Client Studio</a>
-        <a href="games.html" class="hover:text-zinc-200 transition">Games Arcade</a>
+        <a href="net-lab.html" class="hover:text-zinc-200 transition">Networks Lab</a>
+        <a href="ide.html" class="hover:text-zinc-200 transition">Python IDE</a>
+        <a href="games.html" class="hover:text-zinc-200 transition">15 Games</a>
       </div>
     </div>
   </footer>
 
+  <!-- Cinematic Smooth Scroll & Interactive Cursor/Particles (Matches index.html) -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js" onerror="console.info('Standalone preview mode without external script.js')"></script>
+
   <!-- =========================================================================
-       PURE JAVASCRIPT AI & ML ALGORITHMS (NN BACKPROP, A*, K-MEANS)
+       PURE JAVASCRIPT AI & ML ALGORITHMS (NN BACKPROP, A*, K-MEANS, ATTN, DIGIT)
        ========================================================================= -->
   <script>
     (() => {
       "use strict";
 
       /* -----------------------------------------------------------------------
-         MOBILE MENU & LAB TAB SWITCHING
+         MOBILE MENU FALLBACK & LAB TAB SWITCHING
          ----------------------------------------------------------------------- */
-      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      if (typeof window.closeMobileMenu !== "function") {
+        window.closeMobileMenu = function () {
+          const m = document.getElementById("mobileMenu");
+          if (m) m.classList.remove("open", "active");
+        };
+      }
+      const menuToggle = document.getElementById("menuToggle");
       const mobileMenu = document.getElementById("mobileMenu");
-      if (mobileMenuBtn && mobileMenu) {
-        mobileMenuBtn.addEventListener("click", () => {
-          const isHidden = mobileMenu.classList.toggle("hidden");
-          mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+      if (menuToggle && mobileMenu && typeof window.lenis === "undefined") {
+        menuToggle.addEventListener("click", () => {
+          mobileMenu.classList.toggle("open");
         });
       }
 
