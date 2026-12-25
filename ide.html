@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MONARCH IDE // Live Python WebAssembly Runner — Avinaba Maity</title>
   <meta name="description" content="Execute real CPython 3.12 code directly in your browser via Pyodide WebAssembly — interactive code runner by Avinaba Maity." />
+  <meta name="theme-color" content="#050507" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='800' font-size='24' fill='%23f59e0b'%3EPY%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     if (typeof tailwind !== "undefined") {
@@ -25,27 +27,187 @@
       };
     }
   </script>
+  <style>
+    /* Safe fallbacks before style.css loads (overridden by style.css on GitHub Pages) */
+    body.cinematic-body { margin: 0; background: #050507; color: #f4f4f6; }
+    .edge-label { display: none; }
+    .mobile-menu { display: none; }
+    .mobile-menu.open { display: flex; flex-direction: column; gap: 6px; padding: 12px 16px; background: rgba(11, 12, 18, 0.96); border-top: 1px solid rgba(255, 255, 255, 0.1); }
+    .cine-nav { position: sticky; top: 0; z-index: 40; background: rgba(5, 5, 7, 0.85); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .nav-inner { max-width: 1180px; margin: 0 auto; padding: 0 1rem; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .nav-links { display: flex; align-items: center; gap: 1rem; font-size: 0.85rem; }
+    .menu-toggle { display: none; background: transparent; border: 1px solid rgba(255, 255, 255, 0.15); color: #fff; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+    @media (max-width: 900px) { .nav-links { display: none; } .menu-toggle { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Unified Glass Dropdown (Matches index.html) */
+    .nav-dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-drop-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      padding: 6px 2px;
+    }
+    .nav-drop-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      min-width: 225px;
+      padding: 8px;
+      border-radius: 16px;
+      background: rgba(11, 12, 18, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1px solid rgba(239, 68, 68, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 60;
+    }
+    .nav-dropdown:hover .nav-drop-menu,
+    .nav-dropdown:focus-within .nav-drop-menu {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .nav-drop-menu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .nav-drop-menu a:hover,
+    .nav-drop-menu a.active-drop {
+      background: rgba(220, 38, 38, 0.2);
+      color: #ffffff;
+    }
+  </style>
 </head>
-<body class="bg-obsidian text-zinc-100 font-sans antialiased min-h-screen flex flex-col selection:bg-red-600/30 selection:text-white">
+<body class="cinematic-body bg-obsidian text-zinc-100 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col selection:bg-red-600/30 selection:text-white">
+  <!-- Custom Magnetic Cursor, Scroll Progress & Ambient Particle Canvas -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
 
-  <!-- Sticky Topbar -->
-  <header class="sticky top-0 z-40 bg-obsidian/85 backdrop-blur-xl border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <a href="index.html" class="font-bold text-base text-white">Avinaba<span class="text-red-500">.</span></a>
-        <span class="font-mono text-xs text-amber-300 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 truncate">MONARCH IDE // CPython WASM</span>
+  <div class="edge-label edge-left" aria-hidden="true">LAB 04 // MONARCH PYTHON IDE</div>
+  <div class="edge-label edge-right" aria-hidden="true">CPYTHON 3.12 • WEBASSEMBLY</div>
+
+  <!-- Ambient Atmospheric Glows -->
+  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[78vw] max-w-4xl h-96 rounded-full bg-amber-600/12 blur-3xl"></div>
+    <div class="absolute bottom-0 -right-24 w-96 h-96 rounded-full bg-red-600/12 blur-3xl"></div>
+    <div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-emerald-600/10 blur-3xl"></div>
+  </div>
+
+  <!-- =========================================================================
+       UNIFIED CINEMATIC GLASS NAVBAR (MATCHES index.html)
+       ========================================================================= -->
+  <nav class="cine-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-dot"></span>AVINABA</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="discord-bots.html">Discord Bots</a>
+        <a href="web-scraping.html">Web Scraping</a>
+        <a href="ui-ux.html">UI/UX</a>
+        <div class="nav-dropdown">
+          <a href="ide.html" class="nav-drop-trigger active">Labs ▾</a>
+          <div class="nav-drop-menu" role="menu">
+            <a href="ai-lab.html">🧠 AI &amp; ML Lab v2</a>
+            <a href="systems-lab.html">⚙️ OS &amp; Systems Lab</a>
+            <a href="net-lab.html">🌐 Networks &amp; Security</a>
+            <a href="ide.html" class="active-drop">🐍 Python WASM IDE</a>
+            <a href="shader-lab.html">✨ GPU Shader Studio</a>
+            <a href="studio.html">💼 Client Studio</a>
+          </div>
+        </div>
+        <a href="games.html">Games</a>
+        <a href="os.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(220,38,38,0.18);border:1px solid rgba(239,68,68,0.55);color:#fecaca;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.05em;">
+          <span style="width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;"></span>
+          MONARCH OS
+        </a>
+        <a href="world.html" style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.45);color:#bae6fd;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;">
+          🏛️ 3D World
+        </a>
+        <a href="avinaba_maity_cv.pdf" download class="nav-cv">Resume ↓</a>
       </div>
-      <div class="flex items-center gap-2">
-        <span id="pyStatusBadge" class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-[11px] text-amber-300">Loading Pyodide...</span>
-        <a href="os.html" class="hidden sm:inline-flex px-3 py-1.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 font-mono text-xs text-zinc-200 transition">Monarch OS</a>
-        <a href="index.html" class="px-3 py-1.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 font-mono text-xs text-zinc-200 transition">← Home</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="os.html" onclick="closeMobileMenu()" style="color:#fecaca;font-weight:700;">🖥️ Boot MONARCH OS</a>
+      <a href="world.html" onclick="closeMobileMenu()" style="color:#bae6fd;font-weight:700;">🏛️ Enter 3D Cyber-Sanctuary</a>
+      <a href="index.html" onclick="closeMobileMenu()">Home</a>
+      <a href="discord-bots.html" onclick="closeMobileMenu()">Discord Bots</a>
+      <a href="web-scraping.html" onclick="closeMobileMenu()">Web Scraping</a>
+      <a href="ui-ux.html" onclick="closeMobileMenu()">UI/UX</a>
+      <a href="ai-lab.html" onclick="closeMobileMenu()">🧠 AI &amp; ML Lab v2</a>
+      <a href="systems-lab.html" onclick="closeMobileMenu()">⚙️ OS &amp; Systems Lab</a>
+      <a href="net-lab.html" onclick="closeMobileMenu()">🌐 Networks &amp; Security Lab</a>
+      <a href="ide.html" class="active" onclick="closeMobileMenu()">🐍 Python WASM IDE</a>
+      <a href="shader-lab.html" onclick="closeMobileMenu()">✨ GPU Shader Studio</a>
+      <a href="studio.html" onclick="closeMobileMenu()">💼 Client Studio</a>
+      <a href="games.html" onclick="closeMobileMenu()">🎮 Crimson Arcade (15 Games)</a>
+      <a href="index.html#contact" onclick="closeMobileMenu()">Contact</a>
+      <a href="avinaba_maity_cv.pdf" download class="nav-cv" onclick="closeMobileMenu()">Resume ↓</a>
+    </div>
+  </nav>
+
+  <!-- Cinematic 3D Parallax Sub-Hero -->
+  <header class="scene-hero" style="min-height: 52vh;">
+    <div class="scene-bg-wrap" id="sceneBgWrap">
+      <img src="images/scraping-studio.png" alt="" class="scene-bg-img" style="filter: brightness(0.32) contrast(1.15);" onerror="this.style.display='none'" />
+      <div class="scene-tint" style="background: radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.22), transparent 65%);"></div>
+      <div class="scene-vignette"></div>
+    </div>
+
+    <div class="scene-title-layer" id="sceneTitleLayer" style="top: 28%;">
+      <span class="scene-kicker">LAB 04 // REAL CPYTHON 3.12 IN WEBASSEMBLY (PYODIDE)</span>
+      <h1 class="scene-giant-title" style="font-size: clamp(2.8rem, 9.5vw, 8rem);">PYTHON IDE</h1>
+    </div>
+
+    <div class="scene-fog"></div>
+
+    <div class="container scene-hud">
+      <div class="scene-info">
+        <div class="breadcrumb"><a href="index.html">← Back to Home</a> / <span>Python WASM IDE</span></div>
+        <p class="scene-desc">
+          Edit and execute real CPython 3.12 code directly in your browser with zero backend—featuring Dijkstra routing, a pure Python Perceptron, scraped data cleaning, and a Discord slash-command router.
+        </p>
+        <div class="btn-row">
+          <a href="#ideWorkspace" class="btn btn-primary">Open Live Editor ↓</a>
+          <a href="shader-lab.html" class="btn btn-secondary">GPU Shader Studio →</a>
+          <a href="os.html" class="btn btn-secondary">Boot MONARCH OS →</a>
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex flex-col gap-4">
+  <main id="ideWorkspace" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col gap-4 relative z-10">
     <!-- Presets & Run Toolbar -->
-    <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-panel border border-white/10 p-3">
+    <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-panel/90 border border-white/10 p-3 backdrop-blur-xl shadow-xl shadow-black/40">
       <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Python Script Presets">
         <button type="button" data-py="algo" class="py-tab px-3 py-1.5 rounded-xl font-mono text-xs font-bold bg-red-600 text-white transition">01_dijkstra.py</button>
         <button type="button" data-py="ml" class="py-tab px-3 py-1.5 rounded-xl font-mono text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">02_perceptron.py</button>
@@ -53,7 +215,8 @@
         <button type="button" data-py="bot" class="py-tab px-3 py-1.5 rounded-xl font-mono text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">04_bot_router.py</button>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="pyStatusBadge" class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-[11px] text-amber-300">Loading Pyodide...</span>
         <button id="runPyBtn" type="button" disabled class="px-5 py-2 rounded-full bg-gradient-to-r from-red-700 to-red-500 hover:brightness-110 disabled:opacity-45 text-white font-mono text-xs font-bold shadow-lg shadow-red-600/25 transition">
           ▶ Run Python (Ctrl+Enter)
         </button>
@@ -86,11 +249,49 @@ Once ready, edit any Python code on the left and press ▶ Run Python!</pre>
     </div>
   </main>
 
+  <!-- Unified Footer -->
+  <footer class="border-t border-white/10 py-6 mt-auto relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 font-mono">
+      <span>© 2026 Avinaba Maity // MONARCH Python WebAssembly IDE</span>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="index.html" class="hover:text-zinc-200 transition">Portfolio</a>
+        <a href="os.html" class="hover:text-zinc-200 transition">Monarch OS</a>
+        <a href="world.html" class="hover:text-zinc-200 transition">3D World</a>
+        <a href="ai-lab.html" class="hover:text-zinc-200 transition">AI Lab</a>
+        <a href="systems-lab.html" class="hover:text-zinc-200 transition">Systems Lab</a>
+        <a href="net-lab.html" class="hover:text-zinc-200 transition">Networks Lab</a>
+        <a href="shader-lab.html" class="hover:text-zinc-200 transition">GPU Shaders</a>
+        <a href="games.html" class="hover:text-zinc-200 transition">15 Games</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Smooth Scroll & Cinematic Cursor / Particle Scripts -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js" onerror="console.info('Standalone preview mode without external script.js')"></script>
+
   <!-- Load Pyodide WebAssembly Runtime -->
   <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
   <script>
     (() => {
       "use strict";
+
+      /* Mobile Menu Safe Fallback */
+      if (typeof window.closeMobileMenu !== "function") {
+        window.closeMobileMenu = function () {
+          const m = document.getElementById("mobileMenu");
+          if (m) m.classList.remove("open", "active");
+        };
+      }
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (menuToggle && mobileMenu && typeof window.lenis === "undefined") {
+        menuToggle.addEventListener("click", () => {
+          mobileMenu.classList.toggle("open");
+        });
+      }
 
       const PRESETS = {
         algo: {
@@ -277,6 +478,6 @@ for call in [("/ping", ("Recruiter",)), ("/quote", ("Client", "Standard"))]:
       initPyodide();
     })();
   </script>
-  <script src="concierge.js" defer></script>
+  <script src="concierge.js" defer onerror="console.info('Standalone preview mode without external concierge.js')"></script>
 </body>
 </html>
