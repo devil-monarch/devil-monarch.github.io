@@ -152,11 +152,11 @@
   const JD_SKILL_MAP = [
     { keys: ["python", "automation", "script", "backend", "api", "fastapi", "flask"], label: "Python Automation & WASM IDE", proof: "ide.html" },
     { keys: ["machine learning", "ml", "ai", "neural", "deep learning", "transformer", "pytorch", "tensorflow", "data"], label: "AI & ML Mini-Lab v2 (MLP, Transformer, Digit Net)", proof: "ai-lab.html" },
-    { keys: ["c++", "c ", "assembly", "nasm", "kernel", "os", "operating system", "linux", "memory", "malloc", "embedded", "low-level", "kvm", "hypervisor", "vt-x", "ept", "vmm", "virtualization"], label: "OS & Systems Lab (VT-x/EPT) + tiny-kvm-vmm / C / x86", proof: "systems-lab.html" },
+    { keys: ["c++", "c ", "assembly", "nasm", "kernel", "os", "operating system", "linux", "memory", "malloc", "embedded", "low-level", "kvm", "hypervisor", "vt-x", "ept", "vmm", "virtualization", "ebpf", "seccomp", "syscall", "lsm"], label: "7-Module Systems Lab (VT-x/EPT + eBPF) & tiny-kvm-vmm", proof: "systems-lab.html" },
     { keys: ["network", "tcp", "tls", "security", "cyber", "firewall", "http", "socket"], label: "Computer Networks & Security Lab", proof: "net-lab.html" },
     { keys: ["scrape", "scraping", "playwright", "beautifulsoup", "pandas", "etl", "csv", "crawler"], label: "Playwright / Pandas Scraping Sandbox", proof: "web-scraping.html" },
     { keys: ["discord", "bot", "webhook", "sqlite", "cloud", "render"], label: "24/7 Discord Bots & Live Simulator", proof: "studio.html#bot-demo" },
-    { keys: ["frontend", "javascript", "html", "css", "tailwind", "canvas", "three.js", "webgl", "shader", "glsl", "pwa", "ui", "ux", "figma"], label: "3D Sanctuary, GLSL Shaders, Monarch OS & Figma UI", proof: "world.html" }
+    { keys: ["frontend", "javascript", "html", "css", "tailwind", "canvas", "three.js", "webgl", "shader", "glsl", "pwa", "ui", "ux", "figma"], label: "3D Sanctuary (9 Monoliths), Shaders, Monarch OS & Figma UI", proof: "world.html" }
   ];
 
   function analyzeJobDescription(jdText) {
@@ -171,7 +171,7 @@
       : 64;
     const topLabels = matches.length
       ? matches.slice(0, 3).map((m) => m.label).join(", ")
-      : "Python Automation, AI & ML Lab v2, and OS & Systems Lab (VT-x/EPT + KVM)";
+      : "Python Automation, AI & ML Lab v2, and 7-Module Systems Lab (VT-x/EPT + eBPF + KVM)";
     const pitch = `Hi! Based on your role, Avinaba Maity (B.Tech CSE AI & ML, 7.87 CGPA) is a ${score}% match — backed by live interactive demos including ${topLabels}. Explore everything at https://devil-monarch.github.io or email ${EMAIL}.`;
     return { score, matches, pitch };
   }
@@ -183,7 +183,7 @@
     if (t.includes("python") || t.includes("ide") || t.includes("code")) { window.location.href = "ide.html"; return "Launching MONARCH Python IDE..."; }
     if (t.includes("network") || t.includes("security") || t.includes("tcp")) { window.location.href = "net-lab.html"; return "Opening Networks & Security Lab..."; }
     if (t.includes("shader") || t.includes("gpu") || t.includes("glsl")) { window.location.href = "shader-lab.html"; return "Launching GPU Shader Studio..."; }
-    if (t.includes("system") || t.includes("assembly") || t.includes("kernel") || t.includes("kvm") || t.includes("hypervisor") || t.includes("ept")) { window.location.href = "systems-lab.html"; return "Opening OS & Systems Lab..."; }
+    if (t.includes("system") || t.includes("assembly") || t.includes("kernel") || t.includes("kvm") || t.includes("hypervisor") || t.includes("ept") || t.includes("ebpf") || t.includes("seccomp") || t.includes("syscall")) { window.location.href = "systems-lab.html"; return "Opening 7-Module OS & Systems Lab..."; }
     if (t.includes("ai") || t.includes("machine") || t.includes("neural")) { window.location.href = "ai-lab.html"; return "Opening AI & ML Lab v2..."; }
     if (t.includes("studio") || t.includes("quote") || t.includes("bot")) { window.location.href = "studio.html"; return "Opening Client Studio..."; }
     if (t.includes("drift")) { window.location.href = "crimson_drift.html"; return "Launching Crimson Drift..."; }
@@ -196,12 +196,22 @@
 
   function getPageContext() {
     const path = (window.location.pathname || "").toLowerCase();
+    if (path.includes("os.html") || path.endsWith("/os")) return {
+      greeting: "Booted into MONARCH OS! Try the native Kernel eBPF/Seccomp Guard on the dock, sync Live GitHub Pulse, or launch any lab inside draggable glass windows.",
+      primaryAction: { label: "Enter 3D Sanctuary →", href: "world.html" },
+      chips: [
+        { q: "Tell me about the KVM hypervisor and eBPF", label: "KVM & eBPF" },
+        { q: "Where can I download Avinaba's CV?", label: "Download CV" },
+        { q: "Can we book a discovery call?", label: "Book Call (.ics)" },
+        { q: "What timezone is Avinaba in?", label: "IST Availability?" }
+      ]
+    };
     if (path.includes("world")) return {
-      greeting: "Exploring the 3D Cyber-Sanctuary? Walk up to any glowing monolith and press E, or ask me about Avinaba's projects, CV, or availability!",
+      greeting: "Exploring the 3D Cyber-Sanctuary? Visit all 9 glowing monoliths (incl. KVM Core), trigger the eBPF Dome Beacon, inspect the Arcade Trophy Pedestal, or hunt all 5 Monarch Shards on the Radar!",
       primaryAction: { label: "Boot MONARCH OS →", href: "os.html" },
       chips: [
+        { q: "Tell me about the KVM hypervisor and eBPF", label: "KVM & eBPF" },
         { q: "Where can I download Avinaba's CV?", label: "Download CV" },
-        { q: "Tell me about the Python IDE", label: "Python WASM IDE" },
         { q: "Can we book a discovery call?", label: "Book Call (.ics)" },
         { q: "What timezone is Avinaba in?", label: "IST Availability?" }
       ]
@@ -217,7 +227,7 @@
       ]
     };
     if (path.includes("net-lab")) return {
-      greeting: "Testing TCP Handshakes, TLS 1.3 Diffie-Hellman, and the DDoS Token-Bucket Firewall? Explore the OS & AI Labs next or grab Avinaba's CV!",
+      greeting: "Testing TCP Handshakes, TLS 1.3 Diffie-Hellman, and the DDoS Token-Bucket Firewall? Explore the 7-Module Systems Lab & AI Lab next or grab Avinaba's CV!",
       primaryAction: { label: "Open Systems Lab →", href: "systems-lab.html" },
       chips: [
         { q: "Where can I download Avinaba's CV?", label: "Download CV" },
@@ -237,10 +247,10 @@
       ]
     };
     if (path.includes("systems-lab")) return {
-      greeting: "Testing the 6-module OS & Systems Lab? Inspect CPU scheduling, Virtual Memory, x86 Assembly, VM-Exit, CrackMe, and the Intel VT-x/EPT 2-Stage Page Walker—or view tiny-kvm-vmm on GitHub!",
+      greeting: "Testing the 7-module OS & Systems Lab? Inspect CPU scheduling, Virtual Memory, x86 Assembly, VM-Exit, CrackMe, Intel VT-x/EPT 2-Stage Page Walking, and the live eBPF/Seccomp Syscall Filter—or inspect tiny-kvm-vmm on GitHub!",
       primaryAction: { label: "tiny-kvm-vmm Repo ↗", href: "https://github.com/devil-monarch/tiny-kvm-vmm", external: true },
       chips: [
-        { q: "Tell me about the KVM hypervisor", label: "KVM / VT-x" },
+        { q: "Tell me about the KVM hypervisor and eBPF", label: "KVM / eBPF" },
         { q: "Where can I download Avinaba's CV?", label: "Download CV" },
         { q: "Tell me about the AI & ML Lab", label: "AI & ML Lab" },
         { q: "Can we book a discovery call?", label: "Book Call (.ics)" }
@@ -307,7 +317,7 @@
       ]
     };
     return {
-      greeting: "Hi! I'm Avinaba's Client Concierge. Ask about Discord bots, web scraping, Figma UI/UX, live Kolkata (IST) availability, or book a call!",
+      greeting: "Hi! I'm Avinaba's Client Concierge. Ask about Discord bots, web scraping, Figma UI/UX, KVM/eBPF labs, live Kolkata (IST) availability, or book a call!",
       primaryAction: { label: "Open Quote Estimator →", href: "studio.html#estimator" },
       chips: [
         { q: "How much for a Discord bot?", label: "Discord bot price?" },
@@ -343,9 +353,9 @@
         actions: [{ label: "Launch Python IDE →", href: "ide.html" }, { label: "Enter 3D World →", href: "world.html" }]
       };
     }
-    if (q.includes("world") || q.includes("3d") || q.includes("sanctuary") || q.includes("shader") || q.includes("glsl")) {
+    if (q.includes("world") || q.includes("3d") || q.includes("sanctuary") || q.includes("shader") || q.includes("glsl") || q.includes("shard") || q.includes("monolith")) {
       return {
-        text: "Explore Avinaba's Three.js 3D Cyber-Sanctuary (walkable obsidian courtyard with 8 monoliths) or compile 60 FPS WebGL GLSL Fragment Shaders live in the GPU Shader Studio!",
+        text: "Explore Avinaba's Three.js 3D Cyber-Sanctuary (9 holographic monoliths incl. KVM Core, live Radar, Arcade Trophy Pedestal, eBPF Dome Defense & 5 Monarch Shards) or compile 60 FPS WebGL GLSL Shaders live!",
         actions: [{ label: "Enter 3D World →", href: "world.html" }, { label: "GPU Shader Studio →", href: "shader-lab.html" }]
       };
     }
@@ -357,13 +367,13 @@
     }
     if (q.includes("ai") || q.includes("ml") || q.includes("neural") || q.includes("transformer") || q.includes("lab") || q.includes("degree")) {
       return {
-        text: "Avinaba is pursuing B.Tech CSE (AI & ML) at Techno India University (7.87 CGPA). Explore his 5-module AI & ML Lab v2 (MLP, A*, K-Means, Transformer Attention, Digit Classifier), 6-module OS & Systems Lab (with VT-x/EPT), and Networks Lab!",
+        text: "Avinaba is pursuing B.Tech CSE (AI & ML) at Techno India University (7.87 CGPA). Explore his 5-module AI & ML Lab v2 (MLP, A*, K-Means, Transformer Attention, Digit Classifier), 7-module OS & Systems Lab (VT-x/EPT + eBPF/Seccomp), and Networks Lab!",
         actions: [{ label: "Open AI & ML Lab →", href: "ai-lab.html" }, { label: "Open Systems Lab →", href: "systems-lab.html" }, { label: "Download CV ↓", href: CV_URL, download: true }]
       };
     }
-    if (q.includes("os") || q.includes("system") || q.includes("schedul") || q.includes("memory") || q.includes("paging") || q.includes("kernel") || q.includes("assembly") || q.includes("kvm") || q.includes("hypervisor") || q.includes("vt-x") || q.includes("ept") || q.includes("vmcs") || q.includes("virtualization")) {
+    if (q.includes("os") || q.includes("system") || q.includes("schedul") || q.includes("memory") || q.includes("paging") || q.includes("kernel") || q.includes("assembly") || q.includes("kvm") || q.includes("hypervisor") || q.includes("vt-x") || q.includes("ept") || q.includes("vmcs") || q.includes("virtualization") || q.includes("ebpf") || q.includes("seccomp") || q.includes("syscall")) {
       return {
-        text: "Explore Avinaba's 6-module OS & Systems Lab (CPU Scheduler, Virtual Memory, x86 Debugger, VM-Exit, CrackMe, and Intel VT-x/EPT 2-Stage Page Walker) or inspect his Linux /dev/kvm C hypervisor repository!",
+        text: "Explore Avinaba's 7-module OS & Systems Lab (CPU Scheduler, Virtual Memory, x86 Debugger, VM-Exit, CrackMe, Intel VT-x/EPT 2-Stage Page Walker & eBPF/Seccomp Syscall Filter), boot MONARCH OS with its live eBPF Guard, or inspect his 16/64-bit Linux /dev/kvm C hypervisor repo!",
         actions: [
           { label: "Open Systems Lab →", href: "systems-lab.html" },
           { label: "tiny-kvm-vmm Repo ↗", href: "https://github.com/devil-monarch/tiny-kvm-vmm", external: true },
@@ -690,7 +700,7 @@
           <div class="am-concierge-log" id="amConciergeLog"></div>
           <div class="am-concierge-chips" id="amConciergeChips"></div>
           <form class="am-concierge-form" id="amConciergeForm">
-            <input type="text" class="am-concierge-input" id="amConciergeInput" placeholder="Ask about pricing, bots, labs, KVM, call, IST..." autocomplete="off" />
+            <input type="text" class="am-concierge-input" id="amConciergeInput" placeholder="Ask about pricing, bots, labs, KVM, eBPF, IST..." autocomplete="off" />
             <button type="submit" class="am-concierge-send">Ask</button>
           </form>
         </div>
@@ -721,7 +731,7 @@
             </div>
             <button type="button" class="am-concierge-close" id="amJdClose" aria-label="Close JD Matcher">×</button>
           </div>
-          <textarea id="amJdInput" rows="4" placeholder="Paste any internship or job description (e.g., Python Backend, AI/ML Intern, Systems C/Linux/KVM Hypervisor, TCP/IP Networking, Frontend 3D)..." style="width:100%;padding:10px;border-radius:12px;background:#05060a;border:1px solid rgba(255,255,255,0.14);color:#e2e8f0;font-family:'JetBrains Mono',monospace;font-size:0.75rem;outline:none;resize:vertical;"></textarea>
+          <textarea id="amJdInput" rows="4" placeholder="Paste any internship or job description (e.g., Python Backend, AI/ML Intern, Systems C/Linux/KVM/eBPF, TCP/IP Networking, Frontend 3D)..." style="width:100%;padding:10px;border-radius:12px;background:#05060a;border:1px solid rgba(255,255,255,0.14);color:#e2e8f0;font-family:'JetBrains Mono',monospace;font-size:0.75rem;outline:none;resize:vertical;"></textarea>
           <div style="display:flex;gap:8px;margin-top:10px;">
             <button type="button" id="amJdAnalyzeBtn" style="flex:1;padding:10px;border-radius:999px;border:none;background:linear-gradient(135deg,#b91c1c,#ef4444);color:#fff;font-weight:700;font-size:0.8rem;cursor:pointer;">Analyze Match %</button>
             <button type="button" id="amJdSampleBtn" style="padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#cbd5e1;font-family:'JetBrains Mono',monospace;font-size:0.7rem;cursor:pointer;">Sample JD</button>
@@ -771,7 +781,7 @@
         <div class="am-cmd-box">
           <div class="am-cmd-head">
             <span style="color:#ef4444;font-family:'JetBrains Mono',monospace;font-weight:700;">⌘K</span>
-            <input type="text" class="am-cmd-input" id="amCmdInput" placeholder="Search KVM, VT-x/EPT, 3D World, Python IDE, Net Lab, Monarch OS, 15 Games..." autocomplete="off" />
+            <input type="text" class="am-cmd-input" id="amCmdInput" placeholder="Search KVM, eBPF, VT-x/EPT, 3D World, Python IDE, Monarch OS, 15 Games..." autocomplete="off" />
             <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#71717a;">ESC</span>
           </div>
           <div class="am-cmd-list" id="amCmdList"></div>
@@ -871,7 +881,7 @@
       document.getElementById("amJdClose").addEventListener("click", () => setJdOpen(false));
       jdBackdrop.addEventListener("click", (e) => { if (e.target === jdBackdrop) setJdOpen(false); });
       document.getElementById("amJdSampleBtn").addEventListener("click", () => {
-        jdInput.value = "Seeking a Computer Science Intern with strong Python, Machine Learning (Neural Networks/Transformers), Linux/C Operating Systems, KVM/VT-x Hypervisor Virtualization, TCP/IP Networking, and interactive 3D/Web frontend skills.";
+        jdInput.value = "Seeking a Computer Science Intern with strong Python, Machine Learning (Neural Networks/Transformers), Linux/C Operating Systems, KVM/VT-x Hypervisor Virtualization, eBPF/Seccomp Security, TCP/IP Networking, and interactive 3D/Web frontend skills.";
       });
       document.getElementById("amJdAnalyzeBtn").addEventListener("click", () => {
         const res = analyzeJobDescription(jdInput.value);
@@ -981,7 +991,7 @@
           setJdOpen(false);
           cmdBackdrop.classList.remove("open");
           if (!termBody.childElementCount) {
-            termPrint("DEVIL-MONARCH OS v3.0 // Interactive Systems, KVM/VT-x, Networks & AI/ML Shell", "am-term-out-gold");
+            termPrint("DEVIL-MONARCH OS v3.0 // Interactive Systems, KVM/VT-x, eBPF, Networks & AI/ML Shell", "am-term-out-gold");
             termPrint("Type 'help' or click any command chip below to inspect Avinaba's stack.", "am-term-out-muted");
           }
           setTimeout(() => { if (termInput) termInput.focus(); }, 40);
@@ -1011,42 +1021,42 @@
             "  ls projects      -> List all interactive labs, 3D world, IDE & games",
             "  cat skills.json  -> Dump structured JSON of technical skills",
             "  play drift|spindle|rush|vanguard|echo|ricochet -> Launch arcade game",
-            "  open world|ide|net|shader|os|ai-lab|systems-lab|studio|games -> Navigate",
+            "  open world|ide|net|shader|os|ai-lab|systems-lab|ebpf|studio|games -> Navigate",
             "  book             -> Download 1-click Discovery Call (.ics)",
             "  sudo hire        -> Recruiter & freelance fast-track",
             "  clear / exit     -> Clear terminal or close shell"
           ].join("\n"), "am-term-out-muted");
         } else if (lower === "whoami") {
           const st = getKolkataStatus();
-          termPrint(`Avinaba Maity — B.Tech CSE (AI & ML), Techno India University (7.87 CGPA)\nLocation: Kolkata, India • ${st.badgeText}\nFocus: Python Automation, Pyodide WASM, Low-Level C/x86/KVM Hypervisors, Networks, Figma UI/UX & Three.js`, "am-term-out-accent");
+          termPrint(`Avinaba Maity — B.Tech CSE (AI & ML), Techno India University (7.87 CGPA)\nLocation: Kolkata, India • ${st.badgeText}\nFocus: Linux KVM Hypervisors, eBPF/Seccomp, Low-Level C/x86, Python Automation, Pyodide WASM, Figma UI/UX & Three.js`, "am-term-out-accent");
         } else if (lower === "neofetch") {
           termPrint([
             "    /\\      avinaba@devil-monarch",
             "   /  \\     -------------------------",
-            "  / /\\ \\    OS: MONARCH OS v3.0 (Arch/Hyprland Web)",
+            "  / /\\ \\    OS: MONARCH OS v3.0 (Arch/Hyprland Web + eBPF Guard)",
             " / ____ \\   Degree: B.Tech CSE (AI & ML) • 7.87 CGPA",
-            "/_/    \\_\\  Langs: Python, C, C++, Java, SQL, x86 Asm, GLSL",
-            "            Labs: AI v2, OS/Kernel + VT-x/EPT, Networks/TLS, Python WASM IDE",
-            "            Repos: tiny-kvm-vmm, tiny-x86-bootloader, my-malloc-c",
-            "            Arcade: 15 Playable Browser Games (PWA Offline Ready)"
+            "/_/    \\_\\  Langs: Python, C, C++, Java, SQL, x86-64 Asm, GLSL",
+            "            Labs: 7-Mod OS/Kernel (VT-x/EPT + eBPF), AI v2, Net Lab, WASM IDE",
+            "            Repos: tiny-kvm-vmm (16/64-bit), my-malloc-c, tiny-x86-bootloader",
+            "            3D/Arcade: 9-Monolith Cyber-Sanctuary + 15 Offline PWA Games"
           ].join("\n"), "am-term-out-gold");
         } else if (lower === "ls" || lower === "ls projects") {
           termPrint([
-            "drwxr-xr-x  world.html         # 3D Walkable Cyber-Sanctuary (Three.js)",
-            "drwxr-xr-x  os.html            # MONARCH OS Web Desktop + Live GitHub Pulse",
+            "drwxr-xr-x  world.html         # 3D Sanctuary (9 Monoliths, Radar, eBPF Dome & Shards)",
+            "drwxr-xr-x  os.html            # MONARCH OS Desktop + Native eBPF Guard + GitHub Pulse",
             "drwxr-xr-x  ide.html           # Real CPython 3.12 WebAssembly Runner",
-            "drwxr-xr-x  ai-lab.html        # MLP, A*, K-Means, Transformer & Digit Net",
-            "drwxr-xr-x  systems-lab.html   # CPU, MMU, x86, VM-Exit, CrackMe & VT-x/EPT",
-            "drwxr-xr-x  net-lab.html       # TCP Handshake, TLS 1.3 DH & DDoS Firewall",
+            "drwxr-xr-x  ai-lab.html        # 5 Modules: MLP, A*, K-Means, Transformer & Digit Net",
+            "drwxr-xr-x  systems-lab.html   # 7 Modules: CPU, MMU, x86, VM-Exit, CrackMe, VT-x & eBPF",
+            "drwxr-xr-x  net-lab.html       # 3 Modules: TCP Handshake, TLS 1.3 DH & DDoS Firewall",
             "drwxr-xr-x  shader-lab.html    # 60 FPS WebGL GLSL Raymarching Studio",
             "drwxr-xr-x  studio.html        # Quote Estimator (USD/INR) & Bot Simulator",
             "drwxr-xr-x  games.html         # 15 Playable HTML5/Three.js Browser Games"
           ].join("\n"), "am-term-out-accent");
         } else if (lower === "cat skills.json") {
           termPrint(JSON.stringify({
-            languages: ["Python", "C", "C++", "Java", "JavaScript", "SQL", "x86 Assembly (NASM)", "GLSL"],
+            languages: ["Python", "C", "C++", "Java", "JavaScript", "SQL", "x86-64 Assembly (NASM)", "GLSL"],
             automation_cloud: ["discord.py", "Playwright", "BeautifulSoup", "Pandas", "Pyodide WASM", "Render"],
-            ai_ml_cs: ["Neural Networks", "Transformer Attention", "Operating Systems", "KVM / Intel VT-x & EPT", "TCP/TLS Networks", "Linux"],
+            ai_ml_cs: ["Neural Networks", "Transformer Attention", "Operating Systems", "Linux KVM (16/64-Bit)", "Intel VT-x & EPT", "eBPF / Seccomp-BPF", "TCP/TLS Networks", "Linux"],
             design_web: ["Figma", "Design Systems", "HTML5 Canvas", "Three.js", "WebGL", "PWA"]
           }, null, 2), "am-term-out-muted");
         } else if (lower.startsWith("play ")) {
@@ -1071,6 +1081,7 @@
             net: "net-lab.html", "net-lab": "net-lab.html", shader: "shader-lab.html", shaders: "shader-lab.html",
             os: "os.html", monarch: "os.html", "ai-lab": "ai-lab.html", lab: "ai-lab.html",
             "systems-lab": "systems-lab.html", systems: "systems-lab.html", kvm: "systems-lab.html",
+            ebpf: "systems-lab.html", seccomp: "systems-lab.html",
             studio: "studio.html", bots: "discord-bots.html", scraping: "web-scraping.html",
             uiux: "ui-ux.html", games: "games.html", home: "index.html"
           };
@@ -1078,7 +1089,7 @@
             termPrint(`Navigating to ${map[p]}...`, "am-term-out-gold");
             setTimeout(() => { window.location.href = map[p]; }, 280);
           } else {
-            termPrint("Pages: world | ide | net | shader | os | ai-lab | systems-lab | studio | games | home", "am-term-out-muted");
+            termPrint("Pages: world | ide | net | shader | os | ai-lab | systems-lab | ebpf | studio | games | home", "am-term-out-muted");
           }
         } else if (lower === "book") {
           downloadDiscoveryCallICS();
@@ -1140,14 +1151,14 @@
       ];
 
       const CMD_ITEMS = [
-        { label: "🏛️ Enter 3D Cyber-Sanctuary (Walkable Three.js World)", tag: "3D WORLD", keys: "3d world sanctuary walkable three", run: () => { window.location.href = "world.html"; } },
-        { label: "🐍 Launch MONARCH IDE (Real Python WASM Runner)", tag: "PYTHON", keys: "python ide pyodide wasm code editor", run: () => { window.location.href = "ide.html"; } },
-        { label: "🌐 Open Computer Networks & Security Lab (TCP, TLS, DDoS)", tag: "NET LAB", keys: "network tcp tls security ddos firewall", run: () => { window.location.href = "net-lab.html"; } },
-        { label: "✨ Open GPU / GLSL Shader & Raymarching Studio", tag: "WEBGL", keys: "shader glsl webgl raymarching gpu", run: () => { window.location.href = "shader-lab.html"; } },
-        { label: "🖥️ Boot MONARCH OS (Web Desktop + GitHub Pulse)", tag: "OS", keys: "desktop os hyprland github pulse", run: () => { window.location.href = "os.html"; } },
-        { label: "🎯 Open Recruiter Job Description Matcher", tag: "RECRUITER", keys: "jd match recruiter job pitch", run: () => { setCmdOpen(false); setJdOpen(true); } },
+        { label: "🏛️ Enter 3D Cyber-Sanctuary (9 Monoliths, Radar & eBPF Dome)", tag: "3D WORLD", keys: "3d world sanctuary walkable three monoliths kvm radar shards trophy ebpf", run: () => { window.location.href = "world.html"; } },
+        { label: "🖥️ Boot MONARCH OS (Web Desktop + eBPF Guard + GitHub Pulse)", tag: "OS", keys: "desktop os hyprland github pulse ebpf seccomp", run: () => { window.location.href = "os.html"; } },
+        { label: "⚙️ Open OS & Systems Lab (7 Modules: VT-x/EPT, eBPF, x86, MMU)", tag: "LAB", keys: "systems os cpu memory assembly kernel crackme vtx ept vmcs kvm hypervisor ebpf seccomp syscall", run: () => { window.location.href = "systems-lab.html"; } },
         { label: "🧠 Open AI & ML Mini-Lab v2 (Transformer + Digit Net)", tag: "LAB", keys: "ai ml neural transformer digit astar kmeans", run: () => { window.location.href = "ai-lab.html"; } },
-        { label: "⚙️ Open OS & Systems Lab (CPU, MMU, x86, VM-Exit, CrackMe, VT-x/EPT)", tag: "LAB", keys: "systems os cpu memory assembly kernel crackme vtx ept vmcs kvm hypervisor", run: () => { window.location.href = "systems-lab.html"; } },
+        { label: "🌐 Open Computer Networks & Security Lab (TCP, TLS, DDoS)", tag: "NET LAB", keys: "network tcp tls security ddos firewall", run: () => { window.location.href = "net-lab.html"; } },
+        { label: "🐍 Launch MONARCH IDE (Real Python WASM Runner)", tag: "PYTHON", keys: "python ide pyodide wasm code editor", run: () => { window.location.href = "ide.html"; } },
+        { label: "✨ Open GPU / GLSL Shader & Raymarching Studio", tag: "WEBGL", keys: "shader glsl webgl raymarching gpu", run: () => { window.location.href = "shader-lab.html"; } },
+        { label: "🎯 Open Recruiter Job Description Matcher", tag: "RECRUITER", keys: "jd match recruiter job pitch", run: () => { setCmdOpen(false); setJdOpen(true); } },
         { label: "🎮 Open Crimson Arcade Hub (15 Playable Games)", tag: "ARCADE", keys: "games arcade hub scores", run: () => { window.location.href = "games.html"; } },
         { label: "🎲 Launch Random Crimson Arcade Game", tag: "PLAY", keys: "random surprise game play", run: () => { const pick = ALL_GAMES_LIST[Math.floor(Math.random() * ALL_GAMES_LIST.length)]; window.location.href = pick[1]; } },
         { label: "💼 Open Client Studio (Quote Estimator & Bot Simulator)", tag: "STUDIO", keys: "studio quote estimator discord bot", run: () => { window.location.href = "studio.html"; } },
@@ -1155,7 +1166,7 @@
         { label: "📅 Book Discovery Call (.ics Calendar Invite)", tag: "ACTION", keys: "book call meeting ics schedule", run: () => { downloadDiscoveryCallICS(); } },
         { label: "📋 Copy Email (avinaba.maity0@gmail.com)", tag: "ACTION", keys: "copy email contact", run: () => { copyTextSafe(EMAIL); showVoiceToast("Email copied ✓"); } },
         { label: "💻 Open Interactive Linux Terminal (Alt+T)", tag: "CLI", keys: "terminal cli shell neofetch", run: () => { setCmdOpen(false); setTermOpen(true); } },
-        { label: "🛡️ GitHub Repo: tiny-kvm-vmm (Linux /dev/kvm Hypervisor)", tag: "GITHUB", keys: "github repo kvm hypervisor vmm vt-x virtualization c", run: () => { window.open("https://github.com/devil-monarch/tiny-kvm-vmm", "_blank", "noopener"); } },
+        { label: "🛡️ GitHub Repo: tiny-kvm-vmm (16/64-Bit Linux /dev/kvm Hypervisor)", tag: "GITHUB", keys: "github repo kvm hypervisor vmm vt-x virtualization 64bit long mode paging c", run: () => { window.open("https://github.com/devil-monarch/tiny-kvm-vmm", "_blank", "noopener"); } },
         { label: "🔧 GitHub Repo: tiny-x86-bootloader (NASM / QEMU)", tag: "GITHUB", keys: "github repo bootloader asm nasm", run: () => { window.open("https://github.com/devil-monarch/tiny-x86-bootloader", "_blank", "noopener"); } },
         { label: "🔧 GitHub Repo: my-malloc-c (Custom C Heap Allocator)", tag: "GITHUB", keys: "github repo malloc c heap", run: () => { window.open("https://github.com/devil-monarch/my-malloc-c", "_blank", "noopener"); } },
         { label: "🏠 Portfolio Home", tag: "PAGE", keys: "home index portfolio", run: () => { window.location.href = "index.html"; } },
