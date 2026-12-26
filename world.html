@@ -4,51 +4,100 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>3D Cyber-Sanctuary // Avinaba Maity</title>
-  <meta name="description" content="Walkable Three.js 3D obsidian temple courtyard showcasing Avinaba Maity's AI Lab, OS Lab, Networks Lab, Python IDE, Shader Studio, and 15-Game Crimson Arcade." />
+  <meta name="description" content="Walkable Three.js 3D obsidian temple courtyard showcasing Avinaba Maity's 9 holographic monoliths, Linux KVM hypervisor core, live Arcade Trophy Pedestal, eBPF Dome Defense, and Monarch Shards quest." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Cpolygon points='32,10 54,32 32,54 10,32' fill='none' stroke='%23dc2626' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2338bdf8'/%3E%3C/svg%3E" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
-    :root { --bg: #050508; --panel: rgba(10,11,18,0.88); --border: rgba(255,255,255,0.14); --red: #ef4444; --gold: #f59e0b; --cyan: #38bdf8; --text: #f4f4f6; --muted: #94a3b8; }
+    :root {
+      --bg: #050508;
+      --panel: rgba(10, 11, 18, 0.88);
+      --border: rgba(255, 255, 255, 0.14);
+      --red: #ef4444;
+      --gold: #f59e0b;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --purple: #a855f7;
+      --text: #f4f4f6;
+      --muted: #94a3b8;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
     html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Inter", sans-serif; touch-action: none; }
     #worldCanvasWrap { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; }
 
+    /* Top HUD Bar */
     .topbar {
       position: fixed; top: 14px; left: 14px; right: 14px; z-index: 20; pointer-events: none;
       display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;
     }
+    .nav-cluster { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
     .pill-nav {
-      pointer-events: auto; display: inline-flex; align-items: center; gap: 8px;
-      padding: 8px 14px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border);
-      backdrop-filter: blur(12px); font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: #e2e8f0; text-decoration: none;
+      pointer-events: auto; display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 13px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      font-family: "JetBrains Mono", monospace; font-size: 0.71rem; font-weight: 600; color: #e2e8f0;
+      text-decoration: none; cursor: pointer; transition: all 0.16s ease;
     }
-    .pill-nav:hover { border-color: var(--red); color: #fff; }
+    .pill-nav:hover { border-color: var(--red); color: #fff; background: rgba(220, 38, 38, 0.22); }
+    .pill-nav.active-emerald { border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7; background: rgba(16, 185, 129, 0.15); }
+    .pill-nav.active-gold { border-color: rgba(245, 158, 11, 0.65); color: #fde68a; background: rgba(245, 158, 11, 0.18); box-shadow: 0 0 18px rgba(245, 158, 11, 0.28); }
+
+    .right-hud {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none;
+    }
     .minimap-pill {
       pointer-events: auto; padding: 8px 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--border);
-      backdrop-filter: blur(12px); font-family: "JetBrains Mono", monospace; font-size: 0.68rem; color: var(--muted);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      font-family: "JetBrains Mono", monospace; font-size: 0.67rem; color: var(--muted); text-align: right;
     }
     .minimap-pill strong { color: #fff; }
 
+    /* Live Courtyard Radar */
+    .radar-wrap {
+      pointer-events: auto; position: relative; width: 138px; height: 138px; border-radius: 50%;
+      background: rgba(7, 9, 16, 0.88); border: 1.5px solid rgba(239, 68, 68, 0.45);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75), inset 0 0 22px rgba(220, 38, 38, 0.14);
+      backdrop-filter: blur(10px); overflow: hidden;
+    }
+    .radar-wrap canvas { width: 100%; height: 100%; display: block; }
+    .radar-label {
+      position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%);
+      font-family: "JetBrains Mono", monospace; font-size: 0.54rem; letter-spacing: 0.14em;
+      color: rgba(252, 165, 165, 0.85); pointer-events: none;
+    }
+
+    /* Event / Shard Toast Banner */
+    .event-toast {
+      position: fixed; top: 72px; left: 50%; transform: translateX(-50%) translateY(-10px); z-index: 30;
+      padding: 10px 18px; border-radius: 999px; background: rgba(10, 11, 20, 0.94);
+      border: 1px solid rgba(245, 158, 11, 0.65); color: #fde68a;
+      font-family: "JetBrains Mono", monospace; font-size: 0.74rem; font-weight: 700;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8), 0 0 24px rgba(245, 158, 11, 0.25);
+      opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease;
+      white-space: nowrap; max-width: calc(100vw - 28px); overflow: hidden; text-overflow: ellipsis;
+    }
+    .event-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
     /* Station Proximity Prompt */
     .prompt-card {
-      position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%) translateY(12px); z-index: 25;
-      width: min(420px, calc(100vw - 28px)); padding: 14px 18px; border-radius: 18px;
+      position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%) translateY(12px); z-index: 25;
+      width: min(460px, calc(100vw - 28px)); padding: 14px 18px; border-radius: 18px;
       background: rgba(11, 12, 20, 0.94); border: 1px solid rgba(239, 68, 68, 0.55);
-      box-shadow: 0 22px 60px rgba(0,0,0,0.82), 0 0 32px rgba(220,38,38,0.22);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.82), 0 0 32px rgba(220, 38, 38, 0.22);
       backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: space-between; gap: 14px;
       opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease;
     }
     .prompt-card.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
     .prompt-kicker { font-family: "JetBrains Mono", monospace; font-size: 0.62rem; color: #fca5a5; text-transform: uppercase; letter-spacing: 0.14em; }
-    .prompt-title { font-family: "Syne", sans-serif; font-size: 1.08rem; font-weight: 800; color: #fff; margin-top: 2px; }
+    .prompt-title { font-family: "Syne", sans-serif; font-size: 1.06rem; font-weight: 800; color: #fff; margin-top: 2px; }
     .prompt-desc { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
     .prompt-btn {
-      padding: 10px 16px; border-radius: 999px; border: none; cursor: pointer; shrink: 0; white-space: nowrap;
+      padding: 10px 16px; border-radius: 999px; border: none; cursor: pointer; flex-shrink: 0; white-space: nowrap;
       background: linear-gradient(135deg, #b91c1c, #ef4444); color: #fff;
       font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 700;
-      box-shadow: 0 8px 24px rgba(220,38,38,0.4);
+      box-shadow: 0 8px 24px rgba(220, 38, 38, 0.4); transition: filter 0.15s ease;
     }
+    .prompt-btn:hover { filter: brightness(1.12); }
 
     /* Quick Teleport Bar */
     .teleport-bar {
@@ -57,37 +106,38 @@
       border-radius: 999px; background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(12px);
     }
     .tp-btn {
-      padding: 6px 11px; border-radius: 999px; border: 1px solid transparent; background: rgba(255,255,255,0.04);
-      color: #cbd5e1; font-family: "JetBrains Mono", monospace; font-size: 0.66rem; font-weight: 600;
+      padding: 6px 11px; border-radius: 999px; border: 1px solid transparent; background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1; font-family: "JetBrains Mono", monospace; font-size: 0.65rem; font-weight: 600;
       white-space: nowrap; cursor: pointer; transition: all 0.15s ease;
     }
-    .tp-btn:hover, .tp-btn.near { border-color: var(--red); background: rgba(220,38,38,0.22); color: #fff; }
+    .tp-btn:hover, .tp-btn.near { border-color: var(--red); background: rgba(220, 38, 38, 0.22); color: #fff; }
 
     /* Mobile Joystick */
     .joy-base {
       position: fixed; left: 18px; bottom: 76px; z-index: 24; width: 104px; height: 104px;
-      border-radius: 50%; background: rgba(255,255,255,0.05); border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 50%; background: rgba(255, 255, 255, 0.05); border: 1.5px solid rgba(255, 255, 255, 0.2);
       display: none; backdrop-filter: blur(6px);
     }
     body.is-touch .joy-base { display: block; }
     .joy-knob {
-      width: 40px; height: 40px; border-radius: 50%; background: rgba(239,68,68,0.6); border: 1.5px solid #fca5a5;
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none;
+      width: 40px; height: 40px; border-radius: 50%; background: rgba(239, 68, 68, 0.6); border: 1.5px solid #fca5a5;
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none;
     }
 
-    /* Entry Splash */
-    .splash {
+    /* Entry Splash & Holographic Inspect Modal (KVM Core / Arcade Hall of Fame) */
+    .splash, .holo-modal-bg {
       position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 18px;
-      background: radial-gradient(circle at 50% 45%, rgba(24,8,12,0.58), rgba(5,5,8,0.92)); backdrop-filter: blur(10px);
+      background: radial-gradient(circle at 50% 45%, rgba(24, 8, 16, 0.62), rgba(5, 5, 8, 0.92)); backdrop-filter: blur(10px);
     }
-    .splash.hidden { display: none; }
+    .splash.hidden, .holo-modal-bg.hidden { display: none; }
     .modal {
-      width: 100%; max-width: 490px; background: var(--panel); border: 1px solid var(--border);
-      border-top: 1px solid rgba(239,68,68,0.6); border-radius: 24px; padding: 28px 24px; text-align: center;
-      box-shadow: 0 32px 90px rgba(0,0,0,0.85);
+      width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto;
+      background: rgba(10, 11, 19, 0.96); border: 1px solid var(--border);
+      border-top: 1px solid rgba(239, 68, 68, 0.65); border-radius: 24px; padding: 26px 24px;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.88);
     }
     .title {
-      font-family: "Syne", sans-serif; font-size: clamp(2rem, 6vw, 2.7rem); font-weight: 800;
+      font-family: "Syne", sans-serif; font-size: clamp(1.9rem, 5.5vw, 2.65rem); font-weight: 800;
       background: linear-gradient(180deg, #fff 20%, #fca5a5 75%, #dc2626 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px;
     }
@@ -95,27 +145,77 @@
       width: 100%; padding: 14px; border-radius: 999px; border: none; cursor: pointer; margin-top: 16px;
       background: linear-gradient(135deg, #b91c1c, #ef4444); color: #fff;
       font-family: "Syne", sans-serif; font-weight: 800; letter-spacing: 0.12em;
-      box-shadow: 0 12px 32px rgba(220,38,38,0.45);
+      box-shadow: 0 12px 32px rgba(220, 38, 38, 0.45);
+    }
+
+    /* KVM Holographic Inspector Cards */
+    .kvm-card {
+      padding: 13px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1); margin-top: 10px; text-align: left;
+    }
+    .kvm-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .kvm-repo-name { font-family: "JetBrains Mono", monospace; font-size: 0.82rem; font-weight: 700; color: #fff; }
+    .kvm-tag {
+      font-family: "JetBrains Mono", monospace; font-size: 0.62rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px; background: rgba(168, 85, 247, 0.2); border: 1px solid rgba(168, 85, 247, 0.5); color: #e9d5ff;
+    }
+    .kvm-desc { font-size: 0.76rem; color: #cbd5e1; line-height: 1.5; }
+    .kvm-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .kvm-link {
+      display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 999px;
+      background: rgba(168, 85, 247, 0.18); border: 1px solid rgba(168, 85, 247, 0.5);
+      color: #f3e8ff; font-family: "JetBrains Mono", monospace; font-size: 0.69rem; font-weight: 700; text-decoration: none;
+    }
+    .kvm-link:hover { background: #9333ea; color: #fff; }
+    .arch-strip {
+      margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #05060b;
+      border: 1px solid rgba(16, 185, 129, 0.35); font-family: "JetBrains Mono", monospace; font-size: 0.68rem; color: #6ee7b7; line-height: 1.55;
+    }
+
+    @media (max-width: 680px) {
+      .minimap-pill { display: none; }
+      .radar-wrap { width: 106px; height: 106px; }
+      .prompt-card { bottom: 72px; padding: 12px 14px; }
     }
   </style>
 </head>
 <body>
   <div id="worldCanvasWrap"></div>
 
+  <!-- Top HUD -->
   <header class="topbar">
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <div class="nav-cluster">
       <a href="index.html" class="pill-nav">← Portfolio</a>
       <a href="os.html" class="pill-nav" style="border-color:rgba(239,68,68,0.45);color:#fecaca;">🖥️ Monarch OS</a>
+      <button id="shardHudBtn" type="button" class="pill-nav" title="Find all 5 hidden Monarch Shards to unlock Overclock Mode">
+        💎 Shards: <span id="shardCountText">0/5</span>
+      </button>
+      <button id="audioToggleBtn" type="button" class="pill-nav active-emerald" title="Toggle Procedural Web Audio">
+        🔊 Audio: ON
+      </button>
+      <button id="overclockToggleBtn" type="button" class="pill-nav active-gold" style="display:none;" title="Toggle Overclock Mode Visuals">
+        ⚡ OVERCLOCK: ON
+      </button>
     </div>
-    <div class="minimap-pill">
-      <div><strong>WASD / Arrows</strong> Move • <strong>Drag</strong> Look • <strong>E</strong> Enter Monolith</div>
-      <div id="coordsHud" style="color:#6ee7b7;margin-top:2px;">POS: (0.0, 12.0) • 8 Stations Active</div>
+
+    <div class="right-hud">
+      <div class="minimap-pill">
+        <div><strong>WASD / Arrows</strong> Move • <strong>Drag</strong> Look • <strong>E</strong> Interact</div>
+        <div id="coordsHud" style="color:#6ee7b7;margin-top:2px;">POS: (0.0, 11.8) • 9 Monoliths + 2 Shrines</div>
+      </div>
+      <div class="radar-wrap" id="radarWrap" title="Live Sanctuary Radar">
+        <canvas id="radarCanvas" width="276" height="276"></canvas>
+        <div class="radar-label">RADAR</div>
+      </div>
     </div>
   </header>
 
-  <!-- Proximity Monolith Launch Prompt -->
+  <!-- Live Event / Shard Notification Toast -->
+  <div class="event-toast" id="eventToast" role="status" aria-live="polite">SHARD COLLECTED</div>
+
+  <!-- Proximity Monolith / Console Prompt -->
   <div class="prompt-card" id="promptCard">
-    <div>
+    <div style="min-width:0;">
       <div class="prompt-kicker" id="promptKicker">STATION 01</div>
       <div class="prompt-title" id="promptTitle">AI &amp; ML Lab</div>
       <div class="prompt-desc" id="promptDesc">Neural Net, Transformer Attention &amp; Digit Net</div>
@@ -131,13 +231,90 @@
 
   <!-- Entry Splash -->
   <div class="splash" id="splash">
-    <div class="modal">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:#fca5a5;letter-spacing:0.18em;margin-bottom:8px;">THREE.JS 3D PORTFOLIO WORLD</div>
+    <div class="modal" style="text-align:center;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:#fca5a5;letter-spacing:0.18em;margin-bottom:8px;">THREE.JS 3D PORTFOLIO SANCTUARY v2</div>
       <h1 class="title">CYBER-SANCTUARY</h1>
-      <p style="font-size:0.86rem;color:#94a3b8;line-height:1.6;">
-        Explore a moonlit obsidian temple courtyard in real-time 3D. Walk or teleport to any of the <strong>8 holographic monoliths</strong> to launch my AI Lab, OS Lab, Network Lab, Python WASM IDE, GPU Shaders, or 15-Game Arcade.
+      <p style="font-size:0.85rem;color:#94a3b8;line-height:1.65;">
+        Explore a moonlit obsidian courtyard featuring <strong>9 holographic monoliths</strong> (including the <strong>KVM Hypervisor Core</strong>), a live <strong>Crimson Arcade Trophy Pedestal</strong>, an interactive <strong>eBPF Dome Defense Beacon</strong>, and <strong>5 hidden Monarch Shards</strong> that unlock Overclock Mode.
       </p>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:#cbd5e1;">
+        <span style="padding:4px 10px;border-radius:999px;background:rgba(255,255,255,0.06);">WASD / Joystick</span>
+        <span style="padding:4px 10px;border-radius:999px;background:rgba(255,255,255,0.06);">Drag to Look</span>
+        <span style="padding:4px 10px;border-radius:999px;background:rgba(255,255,255,0.06);">E to Interact</span>
+      </div>
       <button class="btn-main" id="enterWorldBtn" type="button">ENTER 3D SANCTUARY →</button>
+    </div>
+  </div>
+
+  <!-- 9th Monolith: Holographic KVM & Low-Level Inspect Modal -->
+  <div class="holo-modal-bg hidden" id="kvmModal" role="dialog" aria-label="Low-Level & KVM Hypervisor Core Inspector">
+    <div class="modal" style="border-top-color:rgba(168,85,247,0.75);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.66rem;color:#d8b4fe;letter-spacing:0.16em;">MONOLITH 09 // LOW-LEVEL &amp; VIRTUALIZATION CORE</div>
+          <h2 style="font-family:'Syne',sans-serif;font-size:1.45rem;font-weight:800;color:#fff;margin-top:3px;">Linux KVM &amp; Bare-Metal Systems</h2>
+        </div>
+        <button id="closeKvmModalBtn" type="button" class="pill-nav" style="padding:6px 11px;">✕ ESC</button>
+      </div>
+
+      <div class="arch-strip">
+        <strong>64-Bit Long Mode Architecture (vmm64.c):</strong><br />
+        CR3=0x2000 → PML4 → PDPT → PD → PT[32]<br />
+        Non-Identity Proof: VA 0x20080 → GPA 0x1080 | COM1 OUT 0x3F8 → KVM_EXIT_IO<br />
+        CI Status: GCC -Wall -Wextra -Werror (Ubuntu Passing ✓)
+      </div>
+
+      <div class="kvm-card">
+        <div class="kvm-card-head">
+          <span class="kvm-repo-name">🛡️ tiny-kvm-vmm</span>
+          <span class="kvm-tag">C11 • /dev/kvm • x86-64</span>
+        </div>
+        <p class="kvm-desc">From-scratch Type-2 hypervisor booting both 16-bit Real Mode and 64-bit Long Mode guests natively on Intel VT-x/AMD-V with 4-level guest page tables and COM1 serial trapping.</p>
+        <div class="kvm-actions">
+          <a href="https://github.com/devil-monarch/tiny-kvm-vmm" target="_blank" rel="noopener noreferrer" class="kvm-link">Inspect Repo on GitHub ↗</a>
+          <a href="systems-lab.html" class="kvm-link" style="background:rgba(220,38,38,0.18);border-color:rgba(239,68,68,0.5);color:#fecaca;">Open VT-x / EPT Walker →</a>
+        </div>
+      </div>
+
+      <div class="kvm-card">
+        <div class="kvm-card-head">
+          <span class="kvm-repo-name">🧠 my-malloc-c</span>
+          <span class="kvm-tag">C • 64 KB Heap Arena</span>
+        </div>
+        <p class="kvm-desc">Custom 8-byte aligned dynamic memory allocator (`my_malloc`, `my_calloc`, `my_free`) with doubly-linked block headers, splitting, bidirectional coalescing, and live heap dump.</p>
+        <div class="kvm-actions">
+          <a href="https://github.com/devil-monarch/my-malloc-c" target="_blank" rel="noopener noreferrer" class="kvm-link">Inspect my-malloc-c ↗</a>
+        </div>
+      </div>
+
+      <div class="kvm-card">
+        <div class="kvm-card-head">
+          <span class="kvm-repo-name">⚡ tiny-x86-bootloader</span>
+          <span class="kvm-tag">NASM • 512B • QEMU</span>
+        </div>
+        <p class="kvm-desc">512-byte 16-bit real-mode bootloader loaded at `0x7C00` driving VGA text output via BIOS `INT 0x10` with the `0xAA55` boot signature.</p>
+        <div class="kvm-actions">
+          <a href="https://github.com/devil-monarch/tiny-x86-bootloader" target="_blank" rel="noopener noreferrer" class="kvm-link">Inspect Bootloader ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Central Trophy Pedestal: Live Crimson Arcade Stats Modal -->
+  <div class="holo-modal-bg hidden" id="trophyModal" role="dialog" aria-label="Crimson Arcade Trophy Pedestal">
+    <div class="modal" style="border-top-color:rgba(245,158,11,0.75);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.66rem;color:#fde68a;letter-spacing:0.16em;">CENTRAL SHRINE // LIVE LOCALSTORAGE TELEMETRY</div>
+          <h2 style="font-family:'Syne',sans-serif;font-size:1.45rem;font-weight:800;color:#fff;margin-top:3px;">Crimson Arcade Trophy Pedestal</h2>
+        </div>
+        <button id="closeTrophyModalBtn" type="button" class="pill-nav" style="padding:6px 11px;">✕ ESC</button>
+      </div>
+      <div id="trophyModalContent" style="margin-top:14px;"></div>
+      <div class="kvm-actions" style="margin-top:16px;">
+        <a href="games.html" class="kvm-link" style="background:linear-gradient(135deg,#b91c1c,#ef4444);border:none;color:#fff;padding:10px 18px;">Enter 15-Game Crimson Arcade →</a>
+        <a href="crimson_ricochet.html" class="kvm-link" style="background:rgba(245,158,11,0.18);border-color:rgba(245,158,11,0.5);color:#fde68a;padding:10px 16px;">Play Crimson Ricochet ↗</a>
+      </div>
     </div>
   </div>
 
@@ -145,235 +322,1071 @@
     (() => {
       "use strict";
 
-      const STATIONS = [
-        { id: "os",      label: "MONARCH OS",   kicker: "01 // WEB DESKTOP",     desc: "Arch/Hyprland Desktop + GitHub Pulse", href: "os.html",          col: 0xef4444, angle: 0 },
-        { id: "ai",      label: "AI & ML LAB",  kicker: "02 // MACHINE LEARNING",desc: "MLP, Transformer, Digit Net & A*",     href: "ai-lab.html",      col: 0x38bdf8, angle: Math.PI * 0.25 },
-        { id: "systems", label: "SYSTEMS LAB",  kicker: "03 // OS & ASSEMBLY",   desc: "CPU, MMU, x86 Debugger & CrackMe",     href: "systems-lab.html", col: 0x10b981, angle: Math.PI * 0.5 },
-        { id: "net",     label: "NETWORKS LAB", kicker: "04 // NET & SECURITY",  desc: "TCP Handshake, TLS 1.3 & DDoS",        href: "net-lab.html",     col: 0xa855f7, angle: Math.PI * 0.75 },
-        { id: "ide",     label: "PYTHON IDE",   kicker: "05 // PYODIDE WASM",    desc: "Execute Real Python in Browser",       href: "ide.html",         col: 0xf59e0b, angle: Math.PI },
-        { id: "shader",  label: "GPU SHADERS",  kicker: "06 // GLSL STUDIO",     desc: "60 FPS WebGL Raymarching IDE",         href: "shader-lab.html",  col: 0xf43f5e, angle: Math.PI * 1.25 },
-        { id: "games",   label: "15 GAMES",     kicker: "07 // CRIMSON ARCADE",  desc: "15 Playable Browser Games & Ranks",    href: "games.html",       col: 0xec4899, angle: Math.PI * 1.5 },
-        { id: "studio",  label: "CLIENT STUDIO",kicker: "08 // FREELANCE HUB",   desc: "Quote Estimator & Live Bot Demo",      href: "studio.html",      col: 0x22d3ee, angle: Math.PI * 1.75 }
-      ];
-
-      const RING_R = 16.5;
       const $ = (id) => document.getElementById(id);
 
-      let scene, camera, renderer;
-      let playerGroup, monolithMeshes = [], floatCrystals = [], dustPoints;
+      /* -----------------------------------------------------------------------
+         1. PROCEDURAL WEB AUDIO ENGINE (HUM, CHIMES, SHIELD DEFLECTIONS)
+         ----------------------------------------------------------------------- */
+      const SoundFX = (() => {
+        let ctx = null;
+        let enabled = true;
+        let humOsc = null;
+        let humGain = null;
+        let humFilter = null;
+
+        function ensureCtx() {
+          if (!enabled) return null;
+          if (!ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            ctx = new AC();
+          }
+          if (ctx.state === "suspended") ctx.resume().catch(() => {});
+          return ctx;
+        }
+
+        function startHum() {
+          const c = ensureCtx();
+          if (!c || humOsc) return;
+          humOsc = c.createOscillator();
+          humFilter = c.createBiquadFilter();
+          humGain = c.createGain();
+          humOsc.type = "triangle";
+          humOsc.frequency.value = 110;
+          humFilter.type = "lowpass";
+          humFilter.frequency.value = 280;
+          humGain.gain.value = 0.0001;
+          humOsc.connect(humFilter);
+          humFilter.connect(humGain);
+          humGain.connect(c.destination);
+          humOsc.start();
+        }
+
+        function setProximityHum(intensity, pitchHz) {
+          if (!enabled || !ctx || !humGain || !humOsc) return;
+          const now = ctx.currentTime;
+          const targetGain = Math.max(0.0001, Math.min(0.055, intensity * 0.055));
+          humGain.gain.setTargetAtTime(targetGain, now, 0.12);
+          if (pitchHz) humOsc.frequency.setTargetAtTime(pitchHz, now, 0.14);
+        }
+
+        function playTone(freq, dur, type = "sine", vol = 0.08, endFreq = null) {
+          const c = ensureCtx();
+          if (!c) return;
+          const now = c.currentTime;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        }
+
+        return {
+          init() { startHum(); },
+          setEnabled(val) {
+            enabled = val;
+            if (!enabled && humGain && ctx) humGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.05);
+            if (enabled) startHum();
+          },
+          isEnabled() { return enabled; },
+          setProximityHum,
+          shard(idx) {
+            const notes = [523.25, 659.25, 783.99, 987.77, 1174.66];
+            const base = notes[idx % notes.length];
+            playTone(base, 0.18, "triangle", 0.09, base * 1.25);
+            setTimeout(() => playTone(base * 1.5, 0.24, "sine", 0.07), 90);
+          },
+          overclock() {
+            [330, 440, 554.37, 659.25, 880].forEach((f, i) => {
+              setTimeout(() => playTone(f, 0.32, "sawtooth", 0.055, f * 1.05), i * 85);
+            });
+          },
+          shieldUp() {
+            playTone(140, 0.55, "sawtooth", 0.07, 420);
+            setTimeout(() => playTone(620, 0.35, "sine", 0.06, 320), 160);
+          },
+          deflect() {
+            playTone(760 + Math.random() * 240, 0.13, "triangle", 0.045, 220);
+          },
+          teleport() {
+            playTone(260, 0.2, "sine", 0.06, 620);
+          }
+        };
+      })();
+
+      /* -----------------------------------------------------------------------
+         2. LIVE CRIMSON ARCADE STATS READER (FROM localStorage)
+         ----------------------------------------------------------------------- */
+      function readArcadeStats() {
+        let totalScore = 0;
+        let xp = 0;
+        let gamesWithScores = 0;
+        let topGame = "Crimson Drift";
+        let topVal = 0;
+
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i) || "";
+            const lk = k.toLowerCase();
+            if (!lk.includes("crimson") && !lk.includes("arcade") && !lk.includes("monarch_game")) continue;
+            const raw = localStorage.getItem(k);
+            if (!raw) continue;
+            const num = Number(raw);
+            if (!Number.isNaN(num) && num > 0) {
+              if (lk.includes("xp")) xp += Math.floor(num);
+              else {
+                totalScore += Math.floor(num);
+                gamesWithScores++;
+                if (num > topVal) { topVal = Math.floor(num); topGame = k.replace(/[_-]+/g, " ").toUpperCase().slice(0, 18); }
+              }
+            } else if (raw.startsWith("{")) {
+              try {
+                const obj = JSON.parse(raw);
+                if (typeof obj.xp === "number") xp += Math.floor(obj.xp);
+                if (typeof obj.highScore === "number" && obj.highScore > 0) {
+                  totalScore += Math.floor(obj.highScore);
+                  gamesWithScores++;
+                  if (obj.highScore > topVal) { topVal = Math.floor(obj.highScore); topGame = k.replace(/[_-]+/g, " ").toUpperCase().slice(0, 18); }
+                }
+                if (obj.scores && typeof obj.scores === "object") {
+                  Object.entries(obj.scores).forEach(([gk, gv]) => {
+                    const s = Number(gv);
+                    if (!Number.isNaN(s) && s > 0) {
+                      totalScore += Math.floor(s);
+                      gamesWithScores++;
+                      if (s > topVal) { topVal = Math.floor(s); topGame = gk.replace(/[_-]+/g, " ").toUpperCase().slice(0, 18); }
+                    }
+                  });
+                }
+              } catch (_e) {}
+            }
+          }
+        } catch (_err) {}
+
+        const combinedXp = xp + Math.floor(totalScore * 0.25);
+        const rank = combinedXp >= 5000 ? "CRIMSON MONARCH"
+          : combinedXp >= 2000 ? "CYBER SHOGUN"
+          : combinedXp >= 600  ? "SHADOW RONIN"
+          : combinedXp > 0     ? "ARCADE ADEPT"
+          : "SANCTUARY GUEST";
+
+        return {
+          rank,
+          xp: combinedXp,
+          totalScore,
+          gamesPlayed: gamesWithScores,
+          topGame: topVal > 0 ? `${topGame} (${topVal})` : "Play Arcade to Set Record!"
+        };
+      }
+
+      /* -----------------------------------------------------------------------
+         3. SANCTUARY STATIONS (9 OUTER MONOLITHS + 2 INNER INTERACTIVE SHRINES)
+         ----------------------------------------------------------------------- */
+      const RING_R = 17.6;
+      const OUTER_DEFS = [
+        { id: "os",      label: "MONARCH OS",    kicker: "01 // WEB DESKTOP",     desc: "Arch/Hyprland Desktop + eBPF Guard + GitHub Pulse", holo: ["Bootable Web Desktop", "Live GitHub API + eBPF"], href: "os.html",          col: 0xef4444, pitch: 110 },
+        { id: "ai",      label: "AI & ML LAB",   kicker: "02 // MACHINE LEARNING",desc: "MLP Backprop, Transformer Attention & Digit Net",    holo: ["5 Live ML Playgrounds", "Draw-a-Digit & Attention"], href: "ai-lab.html",      col: 0x38bdf8, pitch: 123 },
+        { id: "systems", label: "SYSTEMS LAB",   kicker: "03 // OS & KERNEL",     desc: "7 Modules: CPU, MMU, x86, VT-x/EPT & eBPF",          holo: ["7 Kernel Simulators", "VT-x/EPT + eBPF + CrackMe"], href: "systems-lab.html", col: 0x10b981, pitch: 138 },
+        { id: "kvm",     label: "KVM CORE",      kicker: "04 // HYPERVISOR REPOS",desc: "64-Bit Linux /dev/kvm VMM, my_malloc & Bootloader",  holo: ["64-Bit Long Mode VMM", "4-Level Paging + C Repos"],  action: "kvm",             col: 0xa855f7, pitch: 146, isKvm: true },
+        { id: "net",     label: "NETWORKS LAB",  kicker: "05 // NET & SECURITY",  desc: "TCP Handshake, TLS 1.3 DH & DDoS Firewall",          holo: ["Live Packet Visualizer", "TLS 1.3 & Token Bucket"],  href: "net-lab.html",     col: 0x8b5cf6, pitch: 164 },
+        { id: "ide",     label: "PYTHON IDE",    kicker: "06 // PYODIDE WASM",    desc: "Execute Real CPython 3.12 Directly in Browser",      holo: ["Zero-Install Python", "Dijkstra & ML Presets"],      href: "ide.html",         col: 0xf59e0b, pitch: 185 },
+        { id: "shader",  label: "GPU SHADERS",   kicker: "07 // GLSL STUDIO",     desc: "60 FPS WebGL Fragment & Raymarching Studio",         holo: ["Live GLSL Compiler", "Real-Time 3D Raymarching"],    href: "shader-lab.html",  col: 0xf43f5e, pitch: 196 },
+        { id: "games",   label: "15 GAMES",      kicker: "08 // CRIMSON ARCADE",  desc: "15 Playable Browser Games, Ranks & Bounties",        holo: ["15 Built-In Games", "Drift, Rush & Ricochet"],       href: "games.html",       col: 0xec4899, pitch: 220 },
+        { id: "studio",  label: "CLIENT STUDIO", kicker: "09 // FREELANCE HUB",   desc: "USD/INR Quote Estimator & Live Discord Bot Demo",    holo: ["Instant Quote Tool", "Discord Bots & Scrapers"],     href: "studio.html",      col: 0x22d3ee, pitch: 246 }
+      ];
+
+      const STATIONS = OUTER_DEFS.map((st, idx) => {
+        const angle = (idx / OUTER_DEFS.length) * Math.PI * 2;
+        return {
+          ...st,
+          angle,
+          x: Math.sin(angle) * RING_R,
+          z: -Math.cos(angle) * RING_R,
+          type: "monolith",
+          triggerDist: 5.5
+        };
+      });
+
+      // Inner Interactive Stations
+      const TROPHY_STATION = {
+        id: "trophy",
+        label: "ARCADE TROPHY",
+        kicker: "CENTRAL PEDESTAL // LIVE STATS",
+        desc: "Inspect your unlocked Crimson Arcade Rank, XP & High Scores",
+        action: "trophy",
+        col: 0xf59e0b,
+        pitch: 261,
+        x: 0,
+        z: 0,
+        type: "trophy",
+        triggerDist: 4.5
+      };
+
+      const BEACON_STATION = {
+        id: "beacon",
+        label: "eBPF BEACON",
+        kicker: "SECURITY CONSOLE // LIVE 3D EVENT",
+        desc: "Trigger a live cyber-attack wave & watch the eBPF Dome deflect it!",
+        action: "beacon",
+        col: 0x10b981,
+        pitch: 174,
+        x: 0,
+        z: 6.4,
+        type: "beacon",
+        triggerDist: 3.9
+      };
+
+      const ALL_INTERACTABLES = [...STATIONS, TROPHY_STATION, BEACON_STATION];
+
+      // 5 Collectible Monarch Shards
+      const SHARD_DEFS = [
+        { id: "kvm",    skill: "KVM",    col: 0xa855f7, x: 10.6,  z: -6.2 },
+        { id: "ebpf",   skill: "eBPF",   col: 0x10b981, x: -10.8, z: -5.8 },
+        { id: "ai",     skill: "AI",     col: 0x38bdf8, x: 11.4,  z: 5.6  },
+        { id: "python", skill: "PYTHON", col: 0xf59e0b, x: -11.2, z: 6.1  },
+        { id: "games",  skill: "GAMES",  col: 0xef4444, x: 0.0,   z: -11.4 }
+      ];
+
+      /* -----------------------------------------------------------------------
+         4. THREE.JS WORLD STATE
+         ----------------------------------------------------------------------- */
+      let scene, camera, renderer, gridHelper, bloodMoon, moonHalo, coreLight, ambientLight;
+      let playerGroup, dustPoints, dustMat;
+      let floatObjects = [], holoCards = [], shardObjects = [];
+      let ebpfDome, ebpfDomeMat, ebpfWire, ebpfWireMat;
+      let activeBeams = [], activeRipples = [], burstParticles = [];
       let started = false, nearestStation = null;
 
-      const player = { x: 0, z: 8, yaw: Math.PI, pitch: -0.14, speed: 10.5 };
+      const player = { x: 0, z: 12.2, yaw: Math.PI, pitch: -0.14, baseSpeed: 10.8 };
       const keys = {};
       const drag = { active: false, lastX: 0, lastY: 0 };
       const joy = { active: false, id: null, dx: 0, dy: 0, cx: 0, cy: 0 };
 
+      let collectedShards = 0;
+      let overclockUnlocked = false;
+      let overclockActive = false;
+      let shieldEvent = { active: false, timeLeft: 0, nextSpawn: 0, deflected: 0 };
+      let toastTimer = null;
+
+      function showToast(msg, borderCol = "rgba(245, 158, 11, 0.65)", textCol = "#fde68a") {
+        const el = $("eventToast");
+        if (!el) return;
+        el.textContent = msg;
+        el.style.borderColor = borderCol;
+        el.style.color = textCol;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 3400);
+      }
+
+      /* -----------------------------------------------------------------------
+         5. PROCEDURAL CANVAS TEXTURES (MONOLITHS, HOLO POPUPS, TROPHY BOARD)
+         ----------------------------------------------------------------------- */
       function makeLabelTexture(title, kicker, hexColor) {
         const c = document.createElement("canvas");
         c.width = 512; c.height = 256;
         const g = c.getContext("2d");
-        g.fillStyle = "rgba(8, 10, 18, 0.88)";
+        g.fillStyle = "rgba(8, 10, 18, 0.9)";
         g.fillRect(0, 0, 512, 256);
         const cssCol = "#" + hexColor.toString(16).padStart(6, "0");
         g.strokeStyle = cssCol;
         g.lineWidth = 8;
         g.strokeRect(8, 8, 496, 240);
         g.fillStyle = cssCol;
-        g.font = "700 22px 'JetBrains Mono', monospace";
+        g.font = "700 21px 'JetBrains Mono', monospace";
         g.textAlign = "center";
-        g.fillText(kicker, 256, 86);
+        g.fillText(kicker, 256, 82);
         g.fillStyle = "#ffffff";
-        g.font = "800 46px 'Syne', sans-serif";
-        g.fillText(title, 256, 152);
+        g.font = "800 44px 'Syne', sans-serif";
+        g.fillText(title, 256, 148);
         g.fillStyle = "#94a3b8";
-        g.font = "600 20px 'JetBrains Mono', monospace";
-        g.fillText("WALK NEAR & PRESS [E]", 256, 206);
+        g.font = "600 19px 'JetBrains Mono', monospace";
+        g.fillText("WALK NEAR & PRESS [E]", 256, 204);
         return new THREE.CanvasTexture(c);
       }
 
+      function makeHoloPopupTexture(title, lines, hexColor) {
+        const c = document.createElement("canvas");
+        c.width = 512; c.height = 220;
+        const g = c.getContext("2d");
+        const cssCol = "#" + hexColor.toString(16).padStart(6, "0");
+        g.fillStyle = "rgba(6, 10, 18, 0.88)";
+        g.fillRect(0, 0, 512, 220);
+        g.strokeStyle = cssCol;
+        g.lineWidth = 5;
+        g.strokeRect(6, 6, 500, 208);
+
+        g.fillStyle = cssCol;
+        g.fillRect(6, 6, 500, 44);
+        g.fillStyle = "#050508";
+        g.font = "800 22px 'JetBrains Mono', monospace";
+        g.textAlign = "center";
+        g.fillText("HOLOGRAM PREVIEW // " + title, 256, 36);
+
+        g.fillStyle = "#ffffff";
+        g.font = "700 27px 'Inter', sans-serif";
+        g.fillText(lines[0] || "", 256, 108);
+        g.fillStyle = "#cbd5e1";
+        g.font = "600 22px 'JetBrains Mono', monospace";
+        g.fillText(lines[1] || "", 256, 152);
+        g.fillStyle = cssCol;
+        g.font = "700 18px 'JetBrains Mono', monospace";
+        g.fillText("[ PRESS E TO LAUNCH ]", 256, 194);
+        return new THREE.CanvasTexture(c);
+      }
+
+      function makeTrophyTexture(stats) {
+        const c = document.createElement("canvas");
+        c.width = 512; c.height = 280;
+        const g = c.getContext("2d");
+        g.fillStyle = "rgba(10, 8, 16, 0.9)";
+        g.fillRect(0, 0, 512, 280);
+        g.strokeStyle = "#f59e0b";
+        g.lineWidth = 7;
+        g.strokeRect(8, 8, 496, 264);
+
+        g.fillStyle = "#fde68a";
+        g.font = "700 20px 'JetBrains Mono', monospace";
+        g.textAlign = "center";
+        g.fillText("CRIMSON ARCADE // TROPHY PEDESTAL", 256, 48);
+
+        g.fillStyle = "#ffffff";
+        g.font = "800 36px 'Syne', sans-serif";
+        g.fillText(stats.rank, 256, 104);
+
+        g.fillStyle = "#6ee7b7";
+        g.font = "700 24px 'JetBrains Mono', monospace";
+        g.fillText(`XP: ${stats.xp}   |   GAMES: ${stats.gamesPlayed}`, 256, 156);
+
+        g.fillStyle = "#fca5a5";
+        g.font = "600 19px 'JetBrains Mono', monospace";
+        g.fillText("TOP: " + stats.topGame, 256, 204);
+
+        g.fillStyle = "#94a3b8";
+        g.font = "600 17px 'JetBrains Mono', monospace";
+        g.fillText("LIVE LOCALSTORAGE SYNC • PRESS [E]", 256, 246);
+        return new THREE.CanvasTexture(c);
+      }
+
+      function makeShardSpriteTexture(skill, hexColor) {
+        const c = document.createElement("canvas");
+        c.width = 256; c.height = 96;
+        const g = c.getContext("2d");
+        const cssCol = "#" + hexColor.toString(16).padStart(6, "0");
+        g.fillStyle = "rgba(8, 10, 18, 0.85)";
+        g.fillRect(8, 12, 240, 72);
+        g.strokeStyle = cssCol;
+        g.lineWidth = 4;
+        g.strokeRect(8, 12, 240, 72);
+        g.fillStyle = "#ffffff";
+        g.font = "800 30px 'JetBrains Mono', monospace";
+        g.textAlign = "center";
+        g.fillText("◆ " + skill, 128, 58);
+        return new THREE.CanvasTexture(c);
+      }
+
+      /* -----------------------------------------------------------------------
+         6. BUILD 3D WORLD
+         ----------------------------------------------------------------------- */
       function initWorld() {
         scene = new THREE.Scene();
         scene.background = new THREE.Color(0x050509);
-        scene.fog = new THREE.FogExp2(0x06060c, 0.022);
+        scene.fog = new THREE.FogExp2(0x06060c, 0.02);
 
-        camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 160);
+        camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 180);
         renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         $("worldCanvasWrap").appendChild(renderer.domElement);
 
         // Lighting
-        scene.add(new THREE.HemisphereLight(0x94a3b8, 0x16090e, 0.7));
+        ambientLight = new THREE.HemisphereLight(0x94a3b8, 0x16090e, 0.78);
+        scene.add(ambientLight);
         const moon = new THREE.DirectionalLight(0xdbeafe, 1.35);
         moon.position.set(16, 28, -22);
         scene.add(moon);
-        const coreLight = new THREE.PointLight(0xdc2626, 2.8, 32);
-        coreLight.position.set(0, 5, 0);
+        coreLight = new THREE.PointLight(0xdc2626, 3.0, 38);
+        coreLight.position.set(0, 5.5, 0);
         scene.add(coreLight);
 
-        // Obsidian Temple Courtyard Floor + Neon Grid
+        // Obsidian Temple Floor & Neon Grid
         const floor = new THREE.Mesh(
-          new THREE.CylinderGeometry(28, 29, 0.6, 64),
+          new THREE.CylinderGeometry(28.5, 29.5, 0.6, 64),
           new THREE.MeshStandardMaterial({ color: 0x0a0b12, roughness: 0.35, metalness: 0.65 })
         );
         floor.position.y = -0.3;
         scene.add(floor);
 
-        const grid = new THREE.GridHelper(56, 32, 0xdc2626, 0x1e1f2e);
-        grid.position.y = 0.02;
-        scene.add(grid);
+        gridHelper = new THREE.GridHelper(58, 34, 0xdc2626, 0x1e1f2e);
+        gridHelper.position.y = 0.02;
+        scene.add(gridHelper);
 
-        // Central Floating Crimson Core Shrine
-        const shrineRing = new THREE.Mesh(
-          new THREE.TorusGeometry(2.6, 0.08, 12, 48),
-          new THREE.MeshBasicMaterial({ color: 0xef4444 })
-        );
-        shrineRing.position.y = 3.2;
-        scene.add(shrineRing);
-        floatCrystals.push({ mesh: shrineRing, spin: 0.7, baseY: 3.2 });
-
-        const shrineCore = new THREE.Mesh(
-          new THREE.OctahedronGeometry(1.15, 0),
-          new THREE.MeshStandardMaterial({ color: 0xdc2626, emissive: 0x991b1b, emissiveIntensity: 0.9, roughness: 0.2, metalness: 0.8 })
-        );
-        shrineCore.position.y = 3.2;
-        scene.add(shrineCore);
-        floatCrystals.push({ mesh: shrineCore, spin: -1.1, baseY: 3.2 });
-
-        // Blood Moon Backdrop
-        const bloodMoon = new THREE.Mesh(
+        // Blood Moon + Overclock Halo
+        bloodMoon = new THREE.Mesh(
           new THREE.CircleGeometry(10, 36),
           new THREE.MeshBasicMaterial({ color: 0xef4444, fog: false })
         );
-        bloodMoon.position.set(0, 22, -75);
+        bloodMoon.position.set(0, 23, -78);
         scene.add(bloodMoon);
 
-        // 8 Holographic Portfolio Monoliths arranged in a Grand Sanctuary Circle
+        moonHalo = new THREE.Mesh(
+          new THREE.RingGeometry(10.6, 12.2, 48),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.0, fog: false })
+        );
+        moonHalo.position.set(0, 23, -77.8);
+        scene.add(moonHalo);
+
+        /* --- CENTRAL TROPHY / ARCADE PEDESTAL (0, 0, 0) --- */
+        const stats = readArcadeStats();
+        const trophyGroup = new THREE.Group();
+        const trophyBase = new THREE.Mesh(
+          new THREE.CylinderGeometry(2.2, 2.7, 0.65, 8),
+          new THREE.MeshStandardMaterial({ color: 0x141622, roughness: 0.35, metalness: 0.8 })
+        );
+        trophyBase.position.y = 0.32;
+        trophyGroup.add(trophyBase);
+
+        const trophyRing = new THREE.Mesh(
+          new THREE.RingGeometry(2.55, 2.85, 36),
+          new THREE.MeshBasicMaterial({ color: 0xf59e0b, side: THREE.DoubleSide })
+        );
+        trophyRing.rotation.x = -Math.PI / 2;
+        trophyRing.position.y = 0.05;
+        trophyGroup.add(trophyRing);
+
+        const shrineTorus = new THREE.Mesh(
+          new THREE.TorusGeometry(2.3, 0.07, 12, 48),
+          new THREE.MeshBasicMaterial({ color: 0xef4444 })
+        );
+        shrineTorus.position.y = 3.2;
+        trophyGroup.add(shrineTorus);
+        floatObjects.push({ mesh: shrineTorus, spinY: 0.7, spinX: 0.35, baseY: 3.2 });
+
+        const shrineCore = new THREE.Mesh(
+          new THREE.OctahedronGeometry(1.05, 0),
+          new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xb91c1c, emissiveIntensity: 0.95, roughness: 0.2, metalness: 0.85 })
+        );
+        shrineCore.position.y = 3.2;
+        trophyGroup.add(shrineCore);
+        floatObjects.push({ mesh: shrineCore, spinY: -1.2, spinX: 0, baseY: 3.2 });
+
+        const trophyBillboard = new THREE.Mesh(
+          new THREE.PlaneGeometry(3.8, 2.05),
+          new THREE.MeshBasicMaterial({ map: makeTrophyTexture(stats), transparent: true, opacity: 0.94, side: THREE.DoubleSide })
+        );
+        trophyBillboard.position.set(0, 5.7, 0);
+        trophyGroup.add(trophyBillboard);
+        floatObjects.push({ mesh: trophyBillboard, faceCam: true, baseY: 5.7 });
+        scene.add(trophyGroup);
+
+        /* --- INTERACTIVE eBPF SECURITY BEACON CONSOLE (0, 0, 6.4) --- */
+        const beaconGroup = new THREE.Group();
+        beaconGroup.position.set(BEACON_STATION.x, 0, BEACON_STATION.z);
+
+        const bPed = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.0, 1.3, 1.25, 6),
+          new THREE.MeshStandardMaterial({ color: 0x0d1519, roughness: 0.3, metalness: 0.8 })
+        );
+        bPed.position.y = 0.62;
+        beaconGroup.add(bPed);
+
+        const bRing = new THREE.Mesh(
+          new THREE.RingGeometry(1.35, 1.6, 32),
+          new THREE.MeshBasicMaterial({ color: 0x10b981, side: THREE.DoubleSide })
+        );
+        bRing.rotation.x = -Math.PI / 2;
+        bRing.position.y = 0.05;
+        beaconGroup.add(bRing);
+
+        const bOrb = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(0.52, 1),
+          new THREE.MeshBasicMaterial({ color: 0x10b981, wireframe: true })
+        );
+        bOrb.position.y = 2.05;
+        beaconGroup.add(bOrb);
+        floatObjects.push({ mesh: bOrb, spinY: 1.5, spinX: 0.6, baseY: 2.05 });
+
+        const bSign = new THREE.Mesh(
+          new THREE.PlaneGeometry(2.3, 1.0),
+          new THREE.MeshBasicMaterial({ map: makeHoloPopupTexture("eBPF SHIELD", ["Security Beacon", "Test Dome Defense"], 0x10b981), transparent: true, opacity: 0.92, side: THREE.DoubleSide })
+        );
+        bSign.position.set(0, 3.25, 0);
+        beaconGroup.add(bSign);
+        floatObjects.push({ mesh: bSign, faceCam: true, baseY: 3.25 });
+        scene.add(beaconGroup);
+
+        /* --- eBPF GEODESIC DOME SHIELD (HIDDEN UNTIL ACTIVATED) --- */
+        ebpfDomeMat = new THREE.MeshBasicMaterial({
+          color: 0x10b981, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false
+        });
+        ebpfDome = new THREE.Mesh(
+          new THREE.SphereGeometry(24.5, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.5),
+          ebpfDomeMat
+        );
+        ebpfDome.visible = false;
+        scene.add(ebpfDome);
+
+        ebpfWireMat = new THREE.MeshBasicMaterial({
+          color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.0
+        });
+        ebpfWire = new THREE.Mesh(
+          new THREE.SphereGeometry(24.6, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.5),
+          ebpfWireMat
+        );
+        ebpfWire.visible = false;
+        scene.add(ebpfWire);
+
+        /* --- 9 OUTER HOLOGRAPHIC MONOLITHS (INCLUDING #04 KVM CORE) --- */
         const tpBar = $("teleportBar");
         STATIONS.forEach((st) => {
-          const sx = Math.sin(st.angle) * RING_R;
-          const sz = -Math.cos(st.angle) * RING_R;
-          st.x = sx; st.z = sz;
-
           const g = new THREE.Group();
-          g.position.set(sx, 0, sz);
+          g.position.set(st.x, 0, st.z);
           g.lookAt(0, 0, 0);
 
-          // Obsidian Base Pedestal
           const ped = new THREE.Mesh(
             new THREE.CylinderGeometry(1.75, 2.05, 0.45, 8),
-            new THREE.MeshStandardMaterial({ color: 0x141622, roughness: 0.4, metalness: 0.7 })
+            new THREE.MeshStandardMaterial({ color: st.isKvm ? 0x1a1026 : 0x141622, roughness: 0.4, metalness: 0.75 })
           );
           ped.position.y = 0.22;
           g.add(ped);
 
-          // Glowing Ring
           const ring = new THREE.Mesh(
-            new THREE.RingGeometry(1.9, 2.15, 32),
+            new THREE.RingGeometry(1.9, 2.18, 32),
             new THREE.MeshBasicMaterial({ color: st.col, side: THREE.DoubleSide })
           );
           ring.rotation.x = -Math.PI / 2;
           ring.position.y = 0.05;
           g.add(ring);
 
-          // Tall Holographic Monolith Slab
           const slab = new THREE.Mesh(
-            new THREE.BoxGeometry(2.8, 4.4, 0.36),
-            new THREE.MeshStandardMaterial({ color: 0x0d0f18, roughness: 0.25, metalness: 0.85 })
+            new THREE.BoxGeometry(2.8, 4.5, 0.38),
+            new THREE.MeshStandardMaterial({
+              color: st.isKvm ? 0x120a1f : 0x0d0f18,
+              emissive: st.isKvm ? 0x3b0764 : 0x000000,
+              emissiveIntensity: st.isKvm ? 0.55 : 0,
+              roughness: 0.22,
+              metalness: 0.85
+            })
           );
-          slab.position.y = 2.65;
+          slab.position.y = 2.68;
           g.add(slab);
 
-          // Illuminated Screen Sign
           const sign = new THREE.Mesh(
             new THREE.PlaneGeometry(2.6, 1.3),
             new THREE.MeshBasicMaterial({ map: makeLabelTexture(st.label, st.kicker, st.col) })
           );
-          sign.position.set(0, 3.1, 0.2);
+          sign.position.set(0, 3.15, 0.21);
           g.add(sign);
 
-          // Hovering Beacon Crystal above Monolith
-          const cry = new THREE.Mesh(
-            new THREE.OctahedronGeometry(0.45, 0),
-            new THREE.MeshBasicMaterial({ color: st.col, wireframe: true })
-          );
-          cry.position.y = 5.65;
-          g.add(cry);
-          floatCrystals.push({ mesh: cry, spin: 1.4, baseY: 5.65 });
+          // Hovering Beacon Crystal (or Dual Wireframe Rings for KVM Hypervisor Core)
+          if (st.isKvm) {
+            const kvmRing1 = new THREE.Mesh(
+              new THREE.TorusGeometry(0.95, 0.05, 8, 28),
+              new THREE.MeshBasicMaterial({ color: 0xc084fc, wireframe: true })
+            );
+            kvmRing1.position.y = 5.85;
+            g.add(kvmRing1);
+            floatObjects.push({ mesh: kvmRing1, spinY: 1.4, spinX: 0.9, baseY: 5.85 });
+
+            const kvmRing2 = new THREE.Mesh(
+              new THREE.TorusGeometry(0.65, 0.04, 8, 24),
+              new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true })
+            );
+            kvmRing2.position.y = 5.85;
+            g.add(kvmRing2);
+            floatObjects.push({ mesh: kvmRing2, spinY: -1.8, spinX: 1.2, baseY: 5.85 });
+
+            const kvmCore = new THREE.Mesh(
+              new THREE.OctahedronGeometry(0.38, 0),
+              new THREE.MeshBasicMaterial({ color: 0xa855f7 })
+            );
+            kvmCore.position.y = 5.85;
+            g.add(kvmCore);
+            floatObjects.push({ mesh: kvmCore, spinY: 2.0, spinX: 0, baseY: 5.85 });
+          } else {
+            const cry = new THREE.Mesh(
+              new THREE.OctahedronGeometry(0.44, 0),
+              new THREE.MeshBasicMaterial({ color: st.col, wireframe: true })
+            );
+            cry.position.y = 5.7;
+            g.add(cry);
+            floatObjects.push({ mesh: cry, spinY: 1.4, spinX: 0, baseY: 5.7 });
+          }
+
+          // Proximity Rising 3D Hologram Pop-up Card
+          const holoMat = new THREE.MeshBasicMaterial({
+            map: makeHoloPopupTexture(st.label, st.holo, st.col),
+            transparent: true,
+            opacity: 0,
+            side: THREE.DoubleSide,
+            depthWrite: false
+          });
+          const holoMesh = new THREE.Mesh(new THREE.PlaneGeometry(3.15, 1.38), holoMat);
+          holoMesh.position.set(0, 4.3, 0.95);
+          g.add(holoMesh);
+          holoCards.push({ st, mesh: holoMesh, mat: holoMat, baseY: 4.3, targetY: 5.25 });
 
           scene.add(g);
-          monolithMeshes.push({ st, group: g });
 
-          // Add Teleport Shortcut Pill
+          // Teleport Pill
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "tp-btn";
           btn.dataset.sid = st.id;
           btn.textContent = st.label;
-          btn.addEventListener("click", () => {
-            // Teleport right in front of the chosen monolith facing it
-            const distIn = RING_R - 4.2;
-            player.x = Math.sin(st.angle) * distIn;
-            player.z = -Math.cos(st.angle) * distIn;
-            player.yaw = Math.atan2(st.x - player.x, st.z - player.z);
-          });
+          btn.addEventListener("click", () => teleportTo(st));
           tpBar.appendChild(btn);
         });
 
-        // Player Avatar (Sleek Glowing Shinobi Drone)
+        // Add Quick Teleport Pills for eBPF Beacon & Trophy Pedestal
+        [BEACON_STATION, TROPHY_STATION].forEach((st) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tp-btn";
+          btn.dataset.sid = st.id;
+          btn.textContent = st.id === "beacon" ? "🛡️ eBPF" : "🏆 TROPHY";
+          btn.addEventListener("click", () => teleportTo(st));
+          tpBar.appendChild(btn);
+        });
+
+        /* --- 5 COLLECTIBLE MONARCH SHARDS --- */
+        SHARD_DEFS.forEach((sd, i) => {
+          const sg = new THREE.Group();
+          sg.position.set(sd.x, 1.35, sd.z);
+
+          const cube = new THREE.Mesh(
+            new THREE.BoxGeometry(0.62, 0.62, 0.62),
+            new THREE.MeshStandardMaterial({ color: sd.col, emissive: sd.col, emissiveIntensity: 0.7, roughness: 0.2, metalness: 0.8 })
+          );
+          sg.add(cube);
+
+          const cage = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.68, 0),
+            new THREE.MeshBasicMaterial({ color: 0xfde68a, wireframe: true })
+          );
+          sg.add(cage);
+
+          const beam = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.05, 0.14, 4.2, 8),
+            new THREE.MeshBasicMaterial({ color: sd.col, transparent: true, opacity: 0.25 })
+          );
+          beam.position.y = 1.4;
+          sg.add(beam);
+
+          const lbl = new THREE.Mesh(
+            new THREE.PlaneGeometry(1.7, 0.64),
+            new THREE.MeshBasicMaterial({ map: makeShardSpriteTexture(sd.skill, sd.col), transparent: true, side: THREE.DoubleSide })
+          );
+          lbl.position.y = 1.25;
+          sg.add(lbl);
+
+          scene.add(sg);
+          shardObjects.push({ ...sd, idx: i, group: sg, cube, cage, lbl, collected: false });
+        });
+
+        /* --- PLAYER AVATAR --- */
         playerGroup = new THREE.Group();
         const body = new THREE.Mesh(
           new THREE.ConeGeometry(0.45, 1.35, 6),
-          new THREE.MeshStandardMaterial({ color: 0xf4f4f6, emissive: 0x991b1b, emissiveIntensity: 0.5, roughness: 0.3, metalness: 0.7 })
+          new THREE.MeshStandardMaterial({ color: 0xf4f4f6, emissive: 0x991b1b, emissiveIntensity: 0.55, roughness: 0.3, metalness: 0.7 })
         );
         body.position.y = 0.9;
         playerGroup.add(body);
         scene.add(playerGroup);
 
-        // Ambient Floating Embers
-        const count = 240;
+        /* --- FLOATING EMBERS --- */
+        const count = 260;
         const pos = new Float32Array(count * 3);
         for (let i = 0; i < count; i++) {
-          pos[i * 3] = (Math.random() - 0.5) * 60;
-          pos[i * 3 + 1] = Math.random() * 16;
-          pos[i * 3 + 2] = (Math.random() - 0.5) * 60;
+          pos[i * 3] = (Math.random() - 0.5) * 62;
+          pos[i * 3 + 1] = Math.random() * 17;
+          pos[i * 3 + 2] = (Math.random() - 0.5) * 62;
         }
         const geo = new THREE.BufferGeometry();
         geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-        dustPoints = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xef4444, size: 0.16, transparent: true, opacity: 0.75 }));
+        dustMat = new THREE.PointsMaterial({ color: 0xef4444, size: 0.17, transparent: true, opacity: 0.78 });
+        dustPoints = new THREE.Points(geo, dustMat);
         scene.add(dustPoints);
       }
 
+      /* -----------------------------------------------------------------------
+         7. INTERACTIONS: TELEPORT, MODALS, eBPF SHIELD WAVE, SHARDS & OVERCLOCK
+         ----------------------------------------------------------------------- */
+      function teleportTo(st) {
+        SoundFX.teleport();
+        if (st.type === "monolith") {
+          const distIn = RING_R - 4.4;
+          player.x = Math.sin(st.angle) * distIn;
+          player.z = -Math.cos(st.angle) * distIn;
+        } else if (st.id === "beacon") {
+          player.x = 0;
+          player.z = 9.4;
+        } else {
+          player.x = 0;
+          player.z = 3.6;
+        }
+        player.yaw = Math.atan2(st.x - player.x, st.z - player.z);
+      }
+
+      function spawnParticleBurst(x, y, z, hexCol, count = 16) {
+        const mat = new THREE.MeshBasicMaterial({ color: hexCol });
+        const geo = new THREE.BoxGeometry(0.14, 0.14, 0.14);
+        for (let i = 0; i < count; i++) {
+          const m = new THREE.Mesh(geo, mat);
+          m.position.set(x, y, z);
+          const a = Math.random() * Math.PI * 2;
+          const spd = 2.5 + Math.random() * 5.0;
+          scene.add(m);
+          burstParticles.push({
+            mesh: m,
+            vx: Math.cos(a) * spd,
+            vy: 2.0 + Math.random() * 4.5,
+            vz: Math.sin(a) * spd,
+            life: 0.75 + Math.random() * 0.35
+          });
+        }
+      }
+
+      function triggerEbpfShieldEvent() {
+        SoundFX.shieldUp();
+        shieldEvent.active = true;
+        shieldEvent.timeLeft = 9.5;
+        shieldEvent.nextSpawn = 0.15;
+        shieldEvent.deflected = 0;
+        ebpfDome.visible = true;
+        ebpfWire.visible = true;
+        showToast("🛡️ eBPF DOME SHIELD ONLINE — INTERCEPTING INCOMING ATTACKS!", "rgba(16, 185, 129, 0.7)", "#6ee7b7");
+      }
+
+      function spawnAttackBeam() {
+        // Pick a random impact point on upper hemisphere of radius 24.5
+        const theta = Math.random() * Math.PI * 2;
+        const phi = 0.25 + Math.random() * (Math.PI * 0.34);
+        const R = 24.5;
+        const tx = R * Math.sin(phi) * Math.cos(theta);
+        const ty = R * Math.cos(phi);
+        const tz = R * Math.sin(phi) * Math.sin(theta);
+
+        const startPos = new THREE.Vector3(tx * 1.9, ty * 1.9 + 14, tz * 1.9);
+        const targetPos = new THREE.Vector3(tx, ty, tz);
+        const dir = new THREE.Vector3().subVectors(targetPos, startPos).normalize();
+
+        const beamGeo = new THREE.CylinderGeometry(0.12, 0.12, 5.2, 6);
+        beamGeo.rotateX(Math.PI / 2);
+        const beamMat = new THREE.MeshBasicMaterial({ color: 0xff2244 });
+        const mesh = new THREE.Mesh(beamGeo, beamMat);
+        mesh.position.copy(startPos);
+        mesh.lookAt(targetPos);
+        scene.add(mesh);
+
+        activeBeams.push({ mesh, dir, targetPos, speed: 46 });
+      }
+
+      function spawnShieldRipple(pos) {
+        const ringMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9, side: THREE.DoubleSide });
+        const ring = new THREE.Mesh(new THREE.RingGeometry(0.35, 0.65, 24), ringMat);
+        ring.position.copy(pos);
+        ring.lookAt(0, 0, 0);
+        scene.add(ring);
+        activeRipples.push({ mesh: ring, mat: ringMat, scale: 1, life: 0.55 });
+      }
+
+      function setOverclockMode(on) {
+        overclockActive = on;
+        const btn = $("overclockToggleBtn");
+        if (btn) btn.textContent = on ? "⚡ OVERCLOCK: ON" : "⚡ OVERCLOCK: OFF";
+        if (on) {
+          scene.background.setHex(0x0b0518);
+          scene.fog.color.setHex(0x0d061c);
+          bloodMoon.material.color.setHex(0x38bdf8);
+          moonHalo.material.opacity = 0.85;
+          coreLight.color.setHex(0x38bdf8);
+          dustMat.color.setHex(0x38bdf8);
+        } else {
+          scene.background.setHex(0x050509);
+          scene.fog.color.setHex(0x06060c);
+          bloodMoon.material.color.setHex(0xef4444);
+          moonHalo.material.opacity = 0.0;
+          coreLight.color.setHex(0xdc2626);
+          dustMat.color.setHex(0xef4444);
+        }
+      }
+
+      function openTrophyModal() {
+        const stats = readArcadeStats();
+        $("trophyModalContent").innerHTML = `
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-family:'JetBrains Mono',monospace;">
+            <div style="padding:12px;border-radius:14px;background:#05060b;border:1px solid rgba(245,158,11,0.35);">
+              <div style="font-size:0.62rem;color:#94a3b8;">ARCADE RANK</div>
+              <div style="font-size:0.95rem;font-weight:800;color:#fde68a;margin-top:3px;">${stats.rank}</div>
+            </div>
+            <div style="padding:12px;border-radius:14px;background:#05060b;border:1px solid rgba(16,185,129,0.35);">
+              <div style="font-size:0.62rem;color:#94a3b8;">TOTAL XP</div>
+              <div style="font-size:0.95rem;font-weight:800;color:#6ee7b7;margin-top:3px;">${stats.xp} XP</div>
+            </div>
+            <div style="padding:12px;border-radius:14px;background:#05060b;border:1px solid rgba(255,255,255,0.12);">
+              <div style="font-size:0.62rem;color:#94a3b8;">RECORDED TITLES</div>
+              <div style="font-size:0.95rem;font-weight:800;color:#fff;margin-top:3px;">${stats.gamesPlayed} / 15</div>
+            </div>
+            <div style="padding:12px;border-radius:14px;background:#05060b;border:1px solid rgba(239,68,68,0.35);">
+              <div style="font-size:0.62rem;color:#94a3b8;">TOP RECORD</div>
+              <div style="font-size:0.78rem;font-weight:700;color:#fca5a5;margin-top:4px;word-break:break-word;">${stats.topGame}</div>
+            </div>
+          </div>
+          <p style="font-size:0.76rem;color:#94a3b8;line-height:1.55;margin-top:12px;">
+            Your scores and XP from the 15-game Crimson Arcade automatically sync here in real time via browser <code style="color:#fde68a;">localStorage</code>.
+          </p>
+        `;
+        $("trophyModal").classList.remove("hidden");
+      }
+
+      function activateStation(st) {
+        if (!st) return;
+        if (st.action === "kvm") {
+          $("kvmModal").classList.remove("hidden");
+        } else if (st.action === "trophy") {
+          openTrophyModal();
+        } else if (st.action === "beacon") {
+          triggerEbpfShieldEvent();
+        } else if (st.href) {
+          window.location.href = st.href;
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         8. LIVE COURTYARD RADAR RENDERER
+         ----------------------------------------------------------------------- */
+      const radarCanvas = $("radarCanvas");
+      const radarCtx = radarCanvas ? radarCanvas.getContext("2d") : null;
+
+      function drawRadar(timeSec) {
+        if (!radarCtx || !radarCanvas) return;
+        const W = radarCanvas.width, H = radarCanvas.height;
+        const cx = W / 2, cy = H / 2, R = W * 0.44;
+        const WORLD_R = 26.5;
+
+        radarCtx.clearRect(0, 0, W, H);
+
+        // Rings & Crosshair
+        radarCtx.strokeStyle = overclockActive ? "rgba(56, 189, 248, 0.25)" : "rgba(239, 68, 68, 0.22)";
+        radarCtx.lineWidth = 2;
+        [0.33, 0.66, 1].forEach((f) => {
+          radarCtx.beginPath();
+          radarCtx.arc(cx, cy, R * f, 0, Math.PI * 2);
+          radarCtx.stroke();
+        });
+        radarCtx.beginPath();
+        radarCtx.moveTo(cx - R, cy); radarCtx.lineTo(cx + R, cy);
+        radarCtx.moveTo(cx, cy - R); radarCtx.lineTo(cx, cy + R);
+        radarCtx.stroke();
+
+        // Radar Sweep
+        const sweepA = (timeSec * 1.4) % (Math.PI * 2);
+        radarCtx.save();
+        radarCtx.translate(cx, cy);
+        radarCtx.rotate(sweepA);
+        const grad = radarCtx.createLinearGradient(0, 0, R, 0);
+        grad.addColorStop(0, "rgba(16, 185, 129, 0.22)");
+        grad.addColorStop(1, "rgba(16, 185, 129, 0.0)");
+        radarCtx.fillStyle = grad;
+        radarCtx.beginPath();
+        radarCtx.moveTo(0, 0);
+        radarCtx.arc(0, 0, R, -0.35, 0);
+        radarCtx.closePath();
+        radarCtx.fill();
+        radarCtx.restore();
+
+        // 9 Outer Monoliths
+        STATIONS.forEach((st) => {
+          const rx = cx + (st.x / WORLD_R) * R;
+          const ry = cy + (st.z / WORLD_R) * R;
+          radarCtx.fillStyle = "#" + st.col.toString(16).padStart(6, "0");
+          radarCtx.beginPath();
+          radarCtx.arc(rx, ry, nearestStation && nearestStation.id === st.id ? 7.5 : 5.5, 0, Math.PI * 2);
+          radarCtx.fill();
+        });
+
+        // Central Trophy Pedestal
+        radarCtx.fillStyle = "#f59e0b";
+        radarCtx.beginPath();
+        radarCtx.arc(cx, cy, 6, 0, Math.PI * 2);
+        radarCtx.fill();
+
+        // eBPF Security Beacon
+        const bx = cx + (BEACON_STATION.x / WORLD_R) * R;
+        const by = cy + (BEACON_STATION.z / WORLD_R) * R;
+        radarCtx.fillStyle = "#10b981";
+        radarCtx.fillRect(bx - 5, by - 5, 10, 10);
+
+        // Uncollected Monarch Shards (Pulsing Gold)
+        const pulse = 3.5 + Math.sin(timeSec * 5) * 1.4;
+        shardObjects.forEach((sh) => {
+          if (sh.collected) return;
+          const sx = cx + (sh.x / WORLD_R) * R;
+          const sy = cy + (sh.z / WORLD_R) * R;
+          radarCtx.fillStyle = "#fde68a";
+          radarCtx.beginPath();
+          radarCtx.arc(sx, sy, pulse, 0, Math.PI * 2);
+          radarCtx.fill();
+        });
+
+        // Player Directional Arrow
+        const px = cx + (player.x / WORLD_R) * R;
+        const py = cy + (player.z / WORLD_R) * R;
+        const headingAngle = Math.atan2(Math.sin(player.yaw), -Math.cos(player.yaw));
+        radarCtx.save();
+        radarCtx.translate(px, py);
+        radarCtx.rotate(headingAngle);
+        radarCtx.fillStyle = "#ffffff";
+        radarCtx.beginPath();
+        radarCtx.moveTo(0, -10);
+        radarCtx.lineTo(7, 8);
+        radarCtx.lineTo(0, 4);
+        radarCtx.lineTo(-7, 8);
+        radarCtx.closePath();
+        radarCtx.fill();
+        radarCtx.restore();
+      }
+
+      /* -----------------------------------------------------------------------
+         9. MAIN UPDATE LOOP
+         ----------------------------------------------------------------------- */
       function update(dt) {
         const t = performance.now() * 0.001;
-        floatCrystals.forEach((fc, i) => {
-          fc.mesh.rotation.y += dt * fc.spin;
-          fc.mesh.position.y = fc.baseY + Math.sin(t * 2 + i) * 0.22;
+
+        floatObjects.forEach((fc, i) => {
+          if (fc.spinY) fc.mesh.rotation.y += dt * fc.spinY;
+          if (fc.spinX) fc.mesh.rotation.x += dt * fc.spinX;
+          if (fc.faceCam) fc.mesh.lookAt(camera.position);
+          fc.mesh.position.y = fc.baseY + Math.sin(t * 2 + i) * 0.2;
         });
-        if (dustPoints) dustPoints.rotation.y += dt * 0.03;
+
+        if (dustPoints) dustPoints.rotation.y += dt * (overclockActive ? 0.11 : 0.03);
+        if (overclockActive && moonHalo) {
+          const s = 1 + Math.sin(t * 3.5) * 0.06;
+          moonHalo.scale.set(s, s, 1);
+        }
+
+        // Animate Shards & Collection
+        shardObjects.forEach((sh) => {
+          if (sh.collected) return;
+          sh.cube.rotation.y += dt * 1.9;
+          sh.cube.rotation.x += dt * 1.1;
+          sh.cage.rotation.y -= dt * 1.4;
+          sh.group.position.y = 1.35 + Math.sin(t * 2.6 + sh.idx) * 0.25;
+          sh.lbl.lookAt(camera.position);
+
+          if (started && Math.hypot(player.x - sh.x, player.z - sh.z) < 2.2) {
+            sh.collected = true;
+            sh.group.visible = false;
+            collectedShards++;
+            $("shardCountText").textContent = `${collectedShards}/5`;
+            spawnParticleBurst(sh.x, 1.4, sh.z, sh.col, 18);
+            SoundFX.shard(collectedShards - 1);
+
+            if (collectedShards === SHARD_DEFS.length) {
+              overclockUnlocked = true;
+              $("overclockToggleBtn").style.display = "inline-flex";
+              setOverclockMode(true);
+              SoundFX.overclock();
+              showToast("⚡ ALL 5 MONARCH SHARDS COLLECTED — OVERCLOCK MODE UNLOCKED (+SPEED)!", "rgba(56, 189, 248, 0.75)", "#bae6fd");
+            } else {
+              showToast(`💎 MONARCH SHARD [${sh.skill}] COLLECTED (${collectedShards}/5)`, "rgba(245, 158, 11, 0.65)", "#fde68a");
+            }
+          }
+        });
+
+        // Animate eBPF Dome Defense Simulation
+        if (shieldEvent.active) {
+          shieldEvent.timeLeft -= dt;
+          ebpfDomeMat.opacity = 0.14 + Math.sin(t * 6) * 0.03;
+          ebpfWireMat.opacity = 0.28 + Math.cos(t * 5) * 0.06;
+          ebpfWire.rotation.y += dt * 0.18;
+
+          shieldEvent.nextSpawn -= dt;
+          if (shieldEvent.nextSpawn <= 0 && shieldEvent.timeLeft > 1.2) {
+            spawnAttackBeam();
+            shieldEvent.nextSpawn = 0.24 + Math.random() * 0.22;
+          }
+
+          if (shieldEvent.timeLeft <= 0) {
+            shieldEvent.active = false;
+            ebpfDome.visible = false;
+            ebpfWire.visible = false;
+            showToast(`🛡️ eBPF SHIELD CYCLE COMPLETE — ${shieldEvent.deflected} ATTACKS DEFLECTED ✓`, "rgba(16, 185, 129, 0.7)", "#6ee7b7");
+          }
+        }
+
+        // Update Attack Beams
+        for (let i = activeBeams.length - 1; i >= 0; i--) {
+          const b = activeBeams[i];
+          b.mesh.position.addScaledVector(b.dir, b.speed * dt);
+          if (b.mesh.position.distanceTo(b.targetPos) < 2.2) {
+            spawnShieldRipple(b.targetPos);
+            spawnParticleBurst(b.targetPos.x, b.targetPos.y, b.targetPos.z, 0x38bdf8, 8);
+            SoundFX.deflect();
+            shieldEvent.deflected++;
+            scene.remove(b.mesh);
+            activeBeams.splice(i, 1);
+          }
+        }
+
+        // Update Shield Ripples
+        for (let i = activeRipples.length - 1; i >= 0; i--) {
+          const rp = activeRipples[i];
+          rp.life -= dt;
+          rp.scale += dt * 6.5;
+          rp.mesh.scale.set(rp.scale, rp.scale, 1);
+          rp.mat.opacity = Math.max(0, rp.life * 1.6);
+          if (rp.life <= 0) { scene.remove(rp.mesh); activeRipples.splice(i, 1); }
+        }
+
+        // Update Burst Particles
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const p = burstParticles[i];
+          p.life -= dt;
+          p.vy -= 9.8 * dt;
+          p.mesh.position.x += p.vx * dt;
+          p.mesh.position.y += p.vy * dt;
+          p.mesh.position.z += p.vz * dt;
+          p.mesh.scale.setScalar(Math.max(0.01, p.life));
+          if (p.life <= 0) { scene.remove(p.mesh); burstParticles.splice(i, 1); }
+        }
 
         if (!started) {
-          camera.position.set(Math.sin(t * 0.22) * 21, 7.5, Math.cos(t * 0.22) * 21);
-          camera.lookAt(0, 2.6, 0);
+          camera.position.set(Math.sin(t * 0.22) * 22, 8.2, Math.cos(t * 0.22) * 22);
+          camera.lookAt(0, 2.8, 0);
+          drawRadar(t);
           return;
         }
 
-        // Keyboard + Touch Movement relative to camera yaw
-        let fwd = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
-        let side = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
-        if (joy.active) { fwd = -joy.dy; side = joy.dx; }
-        if (keys.KeyQ) player.yaw += 2.0 * dt;
+        // Pause movement while a modal is open
+        const modalOpen = !$("kvmModal").classList.contains("hidden") || !$("trophyModal").classList.contains("hidden");
+        if (!modalOpen) {
+          let fwd = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
+          let side = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
+          if (joy.active) { fwd = -joy.dy; side = joy.dx; }
+          if (keys.KeyQ) player.yaw += 2.0 * dt;
 
-        const len = Math.hypot(fwd, side);
-        if (len > 0.05) {
-          const nf = fwd / Math.max(1, len), ns = side / Math.max(1, len);
-          const fx = Math.sin(player.yaw), fz = Math.cos(player.yaw);
-          const rx = -fz, rz = fx;
-          player.x += (fx * nf + rx * ns) * player.speed * dt;
-          player.z += (fz * nf + rz * ns) * player.speed * dt;
+          const spd = overclockActive ? player.baseSpeed * 1.38 : player.baseSpeed;
+          const len = Math.hypot(fwd, side);
+          if (len > 0.05) {
+            const nf = fwd / Math.max(1, len), ns = side / Math.max(1, len);
+            const fx = Math.sin(player.yaw), fz = Math.cos(player.yaw);
+            const rx = -fz, rz = fx;
+            player.x += (fx * nf + rx * ns) * spd * dt;
+            player.z += (fz * nf + rz * ns) * spd * dt;
+          }
         }
 
-        // Keep inside courtyard bounds
+        // Courtyard bounds
         const r = Math.hypot(player.x, player.z);
         if (r > 25.5) { player.x = (player.x / r) * 25.5; player.z = (player.z / r) * 25.5; }
 
@@ -381,25 +1394,47 @@
         playerGroup.rotation.y = player.yaw;
 
         // Smooth 3rd-person orbit camera
-        const camDist = 6.2;
+        const camDist = 6.3;
         const targetCX = player.x - Math.sin(player.yaw) * camDist;
         const targetCZ = player.z - Math.cos(player.yaw) * camDist;
         const targetCY = 3.2 - player.pitch * 4.5;
         camera.position.lerp(new THREE.Vector3(targetCX, Math.max(1.5, targetCY), targetCZ), 1 - Math.exp(-8 * dt));
-        camera.lookAt(player.x + Math.sin(player.yaw) * 4, 1.8, player.z + Math.cos(player.yaw) * 4);
+        camera.lookAt(player.x + Math.sin(player.yaw) * 4, 1.85, player.z + Math.cos(player.yaw) * 4);
 
-        // Check nearest Monolith station
-        let best = null, bestD = 5.4;
-        for (const st of STATIONS) {
+        // Proximity 3D Hologram Pop-ups + Audio Hum
+        let best = null;
+        let bestDist = Infinity;
+        for (const st of ALL_INTERACTABLES) {
           const d = Math.hypot(player.x - st.x, player.z - st.z);
-          if (d < bestD) { bestD = d; best = st; }
+          if (d < st.triggerDist && d < bestDist) { bestDist = d; best = st; }
         }
+
+        holoCards.forEach((hc) => {
+          const d = Math.hypot(player.x - hc.st.x, player.z - hc.st.z);
+          const prox = Math.max(0, Math.min(1, (8.2 - d) / 3.2));
+          hc.mat.opacity += (prox * 0.96 - hc.mat.opacity) * Math.min(1, dt * 7);
+          const wantY = hc.baseY + prox * (hc.targetY - hc.baseY);
+          hc.mesh.position.y += (wantY - hc.mesh.position.y) * Math.min(1, dt * 7);
+        });
+
+        if (best) {
+          const intensity = Math.max(0, 1 - bestDist / best.triggerDist);
+          SoundFX.setProximityHum(intensity, best.pitch);
+        } else {
+          SoundFX.setProximityHum(0, 110);
+        }
+
         nearestStation = best;
         const card = $("promptCard");
-        if (best) {
+        if (best && !modalOpen) {
           $("promptKicker").textContent = best.kicker;
           $("promptTitle").textContent = best.label;
           $("promptDesc").textContent = best.desc;
+          $("promptLaunchBtn").textContent = best.action === "beacon"
+            ? "ACTIVATE [E] 🛡️"
+            : best.action === "kvm" || best.action === "trophy"
+              ? "INSPECT [E] ↗"
+              : "ENTER [E] →";
           card.classList.add("show");
         } else {
           card.classList.remove("show");
@@ -408,13 +1443,30 @@
         document.querySelectorAll(".tp-btn").forEach((b) => {
           b.classList.toggle("near", Boolean(best && b.dataset.sid === best.id));
         });
-        $("coordsHud").textContent = `POS: (${player.x.toFixed(1)}, ${player.z.toFixed(1)}) • ${best ? "NEAR " + best.label : "Explore 8 Monoliths"}`;
+
+        const statusStr = shieldEvent.active
+          ? `🛡️ eBPF SHIELD: ${shieldEvent.deflected} DEFLECTED`
+          : best
+            ? `NEAR ${best.label}`
+            : `Shards ${collectedShards}/5 • 9 Monoliths`;
+        $("coordsHud").textContent = `POS: (${player.x.toFixed(1)}, ${player.z.toFixed(1)}) • ${statusStr}`;
+
+        drawRadar(t);
       }
 
-      // Controls
+      /* -----------------------------------------------------------------------
+         10. CONTROLS & UI EVENT BINDINGS
+         ----------------------------------------------------------------------- */
       window.addEventListener("keydown", (e) => {
         keys[e.code] = true;
-        if (e.code === "KeyE" && nearestStation) window.location.href = nearestStation.href;
+        if (e.code === "Escape") {
+          $("kvmModal").classList.add("hidden");
+          $("trophyModal").classList.add("hidden");
+        }
+        if (e.code === "KeyE" && started && nearestStation) {
+          const modalOpen = !$("kvmModal").classList.contains("hidden") || !$("trophyModal").classList.contains("hidden");
+          if (!modalOpen) activateStation(nearestStation);
+        }
       });
       window.addEventListener("keyup", (e) => { keys[e.code] = false; });
 
@@ -427,26 +1479,76 @@
       });
       window.addEventListener("mouseup", () => { drag.active = false; });
 
-      window.addEventListener("touchstart", () => { document.body.classList.add("is-touch"); }, { once: true, passive: true });
+      // Touch Look (outside joystick)
+      let lookTouchId = null, lookLastX = 0, lookLastY = 0;
+      $("worldCanvasWrap").addEventListener("touchstart", (e) => {
+        document.body.classList.add("is-touch");
+        if (!started || lookTouchId !== null) return;
+        const t = e.changedTouches[0];
+        lookTouchId = t.identifier; lookLastX = t.clientX; lookLastY = t.clientY;
+      }, { passive: true });
+      $("worldCanvasWrap").addEventListener("touchmove", (e) => {
+        if (!started || lookTouchId === null) return;
+        const t = Array.from(e.changedTouches).find((c) => c.identifier === lookTouchId);
+        if (!t) return;
+        player.yaw -= (t.clientX - lookLastX) * 0.007;
+        player.pitch = Math.max(-0.45, Math.min(0.25, player.pitch + (t.clientY - lookLastY) * 0.004));
+        lookLastX = t.clientX; lookLastY = t.clientY;
+      }, { passive: true });
+      const endLook = (e) => {
+        if (Array.from(e.changedTouches).some((c) => c.identifier === lookTouchId)) lookTouchId = null;
+      };
+      $("worldCanvasWrap").addEventListener("touchend", endLook);
+      $("worldCanvasWrap").addEventListener("touchcancel", endLook);
+
+      // Mobile Joystick
       const joyBase = $("joyBase"), joyKnob = $("joyKnob");
       joyBase.addEventListener("touchstart", (e) => {
-        e.preventDefault();
+        e.preventDefault(); e.stopPropagation();
         const t = e.changedTouches[0], r = joyBase.getBoundingClientRect();
         joy.active = true; joy.id = t.identifier; joy.cx = r.left + r.width / 2; joy.cy = r.top + r.height / 2;
       }, { passive: false });
       joyBase.addEventListener("touchmove", (e) => {
-        e.preventDefault(); if (!joy.active) return;
+        e.preventDefault(); e.stopPropagation(); if (!joy.active) return;
         const t = Array.from(e.changedTouches).find((c) => c.identifier === joy.id); if (!t) return;
         let dx = t.clientX - joy.cx, dy = t.clientY - joy.cy, d = Math.hypot(dx, dy);
         if (d > 36) { dx = (dx / d) * 36; dy = (dy / d) * 36; }
         joy.dx = dx / 36; joy.dy = dy / 36;
         joyKnob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
       }, { passive: false });
-      const endJoy = () => { joy.active = false; joy.dx = 0; joy.dy = 0; joyKnob.style.transform = "translate(-50%,-50%)"; };
+      const endJoy = () => { joy.active = false; joy.dx = 0; joy.dy = 0; joyKnob.style.transform = "translate(-50%, -50%)"; };
       joyBase.addEventListener("touchend", endJoy); joyBase.addEventListener("touchcancel", endJoy);
 
-      $("promptLaunchBtn").addEventListener("click", () => { if (nearestStation) window.location.href = nearestStation.href; });
-      $("enterWorldBtn").addEventListener("click", () => { started = true; $("splash").classList.add("hidden"); });
+      // Buttons & Modals
+      $("promptLaunchBtn").addEventListener("click", () => activateStation(nearestStation));
+      $("enterWorldBtn").addEventListener("click", () => {
+        started = true;
+        $("splash").classList.add("hidden");
+        SoundFX.init();
+      });
+      $("closeKvmModalBtn").addEventListener("click", () => $("kvmModal").classList.add("hidden"));
+      $("closeTrophyModalBtn").addEventListener("click", () => $("trophyModal").classList.add("hidden"));
+      $("kvmModal").addEventListener("click", (e) => { if (e.target === $("kvmModal")) $("kvmModal").classList.add("hidden"); });
+      $("trophyModal").addEventListener("click", (e) => { if (e.target === $("trophyModal")) $("trophyModal").classList.add("hidden"); });
+
+      $("audioToggleBtn").addEventListener("click", () => {
+        const next = !SoundFX.isEnabled();
+        SoundFX.setEnabled(next);
+        $("audioToggleBtn").textContent = next ? "🔊 Audio: ON" : "🔇 Audio: OFF";
+        $("audioToggleBtn").classList.toggle("active-emerald", next);
+      });
+
+      $("shardHudBtn").addEventListener("click", () => {
+        if (overclockUnlocked) showToast("⚡ All 5 Shards collected! Use the Overclock toggle anytime.", "rgba(56, 189, 248, 0.7)", "#bae6fd");
+        else showToast(`💎 Walk into the ${5 - collectedShards} pulsing gold dots on your Radar to unlock Overclock Mode!`, "rgba(245, 158, 11, 0.65)", "#fde68a");
+      });
+
+      $("overclockToggleBtn").addEventListener("click", () => {
+        if (!overclockUnlocked) return;
+        setOverclockMode(!overclockActive);
+      });
+
+      $("radarWrap").addEventListener("mousedown", (e) => e.stopPropagation());
 
       window.addEventListener("resize", () => {
         if (!camera || !renderer) return;
