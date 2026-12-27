@@ -186,6 +186,54 @@
       background: rgba(220, 38, 38, 0.2);
       color: #ffffff;
     }
+    /* 21-Style Showcase Navbar Pill */
+    .nav-showcase-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #f8fafc;
+      background: linear-gradient(135deg, rgba(103, 232, 249, 0.15), rgba(232, 121, 249, 0.22));
+      border: 1px solid rgba(103, 232, 249, 0.5);
+      box-shadow: 0 0 20px rgba(103, 232, 249, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-showcase-pill:hover {
+      transform: translateY(-1px);
+      border-color: #e879f9;
+      box-shadow: 0 6px 26px rgba(232, 121, 249, 0.3), 0 0 18px rgba(103, 232, 249, 0.22);
+      color: #ffffff;
+    }
+    .nav-showcase-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #67e8f9, #e879f9);
+      box-shadow: 0 0 10px #67e8f9;
+      animation: showcasePulse 2.2s ease-in-out infinite;
+    }
+    .nav-showcase-count {
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 0.6rem;
+      background: rgba(255, 255, 255, 0.14);
+      color: #67e8f9;
+    }
+    @keyframes showcasePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
     @media (max-width: 960px) {
       .labs-bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -236,11 +284,17 @@
         <a href="world.html" style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.45);color:#bae6fd;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;">
           🏛️ 3D World
         </a>
+        <a href="https://devil-monarch.github.io/works/" target="_blank" rel="noopener noreferrer" class="nav-showcase-pill" title="Explore 21 interactive WebGL & UI/UX portfolio styles">
+          <span class="nav-showcase-dot" aria-hidden="true"></span>
+          <span>21-Style Works</span>
+          <span class="nav-showcase-count">21× ↗</span>
+        </a>
         <a href="avinaba_maity_cv.pdf" download class="nav-cv">Resume ↓</a>
       </div>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
     </div>
     <div class="mobile-menu" id="mobileMenu">
+      <a href="https://devil-monarch.github.io/works/" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()" style="color:#f5d0fe;font-weight:700;">✦ 21-Style Works Showcase ↗</a>
       <a href="os.html" onclick="closeMobileMenu()" style="color:#fecaca;font-weight:700;">🖥️ Boot MONARCH OS</a>
       <a href="world.html" onclick="closeMobileMenu()" style="color:#bae6fd;font-weight:700;">🏛️ Enter 3D Cyber-Sanctuary</a>
       <a href="index.html" class="active" onclick="closeMobileMenu()">Home</a>
@@ -289,6 +343,9 @@
           <a href="os.html" class="btn btn-primary magnetic">🖥️ Boot MONARCH OS →</a>
           <a href="world.html" class="btn btn-secondary magnetic" style="border-color:rgba(56,189,248,0.55);background:rgba(56,189,248,0.14);color:#e0f2fe;">
             🏛️ Enter 3D World
+          </a>
+          <a href="https://devil-monarch.github.io/works/" target="_blank" rel="noopener noreferrer" class="btn btn-glass magnetic" style="border-color:rgba(232,121,249,0.55);color:#f5d0fe;">
+            ✦ 21-Style Works ↗
           </a>
           <a href="#labs" class="btn btn-glass magnetic">Interactive Labs</a>
           <a href="https://github.com/devil-monarch" target="_blank" rel="noopener noreferrer" class="btn btn-glass magnetic">GitHub ↗</a>
@@ -661,6 +718,7 @@
     <footer class="studio-footer">
       <span>© 2026 Avinaba Maity • B.Tech CSE (AIML), Kolkata</span>
       <div class="footer-links">
+        <a href="https://devil-monarch.github.io/works/" target="_blank" rel="noopener noreferrer">21-Style Works</a>
         <a href="os.html">Monarch OS</a>
         <a href="world.html">3D World</a>
         <a href="ide.html">Python IDE</a>
@@ -680,6 +738,7 @@
     <a href="#labs" class="dock-link" data-section="labs">Labs</a>
     <a href="os.html" class="dock-link">OS</a>
     <a href="world.html" class="dock-link">3D</a>
+    <a href="https://devil-monarch.github.io/works/" target="_blank" rel="noopener noreferrer" class="dock-link">21×</a>
     <a href="ide.html" class="dock-link">Python</a>
     <a href="games.html" class="dock-link">Games</a>
     <a href="#contact" class="dock-link" data-section="contact">Contact</a>
