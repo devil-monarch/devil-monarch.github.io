@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 // Page Fault — Avinaba Maity</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#050507" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23ef4444' stroke-opacity='0.55' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%23f4f4f6'%3EAM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #050507;
+      --surface: rgba(11, 12, 18, 0.9);
+      --border: rgba(255, 255, 255, 0.11);
+      --crimson: #ef4444;
+      --crimson-deep: #b91c1c;
+      --pearl: #f4f4f6;
+      --muted: #94a3b8;
+    }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(220, 38, 38, 0.16) 0%, transparent 52%),
+        radial-gradient(circle at 82% 80%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+        var(--bg);
+      color: var(--pearl);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Subtle architectural grid + ambient ember canvas */
+    .bg-grid {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 50% 45%, #000 25%, transparent 82%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 25%, transparent 82%);
+    }
+
+    #emberCanvas {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    }
+
+    .stage {
+      position: relative; z-index: 5; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 28px 18px;
+    }
+
+    .fault-card {
+      width: min(680px, 100%);
+      padding: clamp(24px, 4.5vw, 42px);
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 1px solid rgba(239, 68, 68, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 34px 90px rgba(0, 0, 0, 0.78),
+        0 0 48px rgba(220, 38, 38, 0.14);
+    }
+
+    .top-row {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
+    }
+
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(220, 38, 38, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em;
+      color: #fca5a5; text-transform: uppercase;
+    }
+
+    .kicker-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--crimson); box-shadow: 0 0 10px var(--crimson);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .brand-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.66rem; letter-spacing: 0.14em; color: #64748b;
+      text-decoration: none;
+    }
+    .brand-tag:hover { color: #e2e8f0; }
+
+    .hero-code {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(4.2rem, 15vw, 7.6rem);
+      font-weight: 800; line-height: 0.9; letter-spacing: -0.04em;
+      background: linear-gradient(180deg, #ffffff 12%, #fca5a5 52%, #dc2626 95%);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 12px 28px rgba(220, 38, 38, 0.38));
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(1.3rem, 3vw, 1.75rem);
+      font-weight: 700; color: #ffffff; margin-bottom: 8px;
+    }
+
+    .sub {
+      font-size: 0.9rem; line-height: 1.6; color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* Kernel Page-Fault Readout */
+    .trace-box {
+      padding: 14px 16px; border-radius: 14px;
+      background: #06070c; border: 1px solid rgba(255, 255, 255, 0.09);
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem;
+      line-height: 1.68; color: #cbd5e1; margin-bottom: 18px;
+      overflow-x: auto;
+    }
+    .trace-key { color: #64748b; }
+    .trace-bad { color: #fca5a5; font-weight: 700; word-break: break-all; }
+    .trace-ok  { color: #6ee7b7; }
+
+    /* Dynamic Smart Route Suggestion Banner */
+    .suggest-box {
+      display: none; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+      padding: 13px 16px; border-radius: 14px; margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.1));
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+    .suggest-box.show { display: flex; }
+    .suggest-label {
+      font-family: "JetBrains Mono", monospace; font-size: 0.7rem; color: #d1fae5;
+      line-height: 1.45;
+    }
+
+    /* Primary Action Row */
+    .btn-row {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 11px 18px; border-radius: 999px; text-decoration: none;
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.04em; cursor: pointer; transition: all 0.18s ease;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05); color: #f8fafc;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: rgba(239, 68, 68, 0.6); color: #fff; }
+    .btn-primary {
+      background: linear-gradient(135deg, #b91c1c, #dc2626 60%, #ef4444);
+      border-color: rgba(254, 202, 202, 0.35); color: #ffffff;
+      box-shadow: 0 12px 28px rgba(220, 38, 38, 0.34);
+    }
+    .btn-primary:hover { filter: brightness(1.08); border-color: #fca5a5; }
+    .btn-works {
+      background: linear-gradient(135deg, rgba(103, 232, 249, 0.14), rgba(232, 121, 249, 0.2));
+      border-color: rgba(103, 232, 249, 0.48); color: #f5d0fe;
+    }
+    .btn-works:hover { border-color: #e879f9; color: #fff; }
+    .btn-suggest {
+      background: #10b981; border-color: #10b981; color: #050507; padding: 8px 15px;
+    }
+    .btn-suggest:hover { background: #34d399; border-color: #34d399; color: #050507; }
+
+    /* Quick Destination Grid */
+    .quick-label {
+      font-family: "JetBrains Mono", monospace; font-size: 0.62rem;
+      letter-spacing: 0.16em; color: #64748b; margin-bottom: 9px;
+    }
+    .quick-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      margin-bottom: 22px;
+    }
+    .quick-link {
+      padding: 10px 12px; border-radius: 12px; text-decoration: none;
+      background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #e2e8f0; font-family: "JetBrains Mono", monospace; font-size: 0.68rem;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: all 0.16s ease;
+    }
+    .quick-link:hover {
+      background: rgba(220, 38, 38, 0.14); border-color: rgba(239, 68, 68, 0.45);
+      color: #fff; transform: translateY(-2px);
+    }
+
+    /* Auto-Return Footer Bar */
+    .redirect-foot {
+      padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .redirect-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      font-family: "JetBrains Mono", monospace; font-size: 0.65rem; color: #94a3b8;
+    }
+    .pause-btn {
+      background: none; border: 1px solid rgba(255, 255, 255, 0.16); color: #cbd5e1;
+      border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 0.62rem;
+      cursor: pointer;
+    }
+    .pause-btn:hover { border-color: #ef4444; color: #fff; }
+    .bar-track {
+      width: 100%; height: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #dc2626, #ef4444, #67e8f9);
+      transition: width 0.2s linear;
+    }
+
+    @media (max-width: 600px) {
+      .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="emberCanvas" aria-hidden="true"></canvas>
+
+  <main class="stage">
+    <section class="fault-card" id="faultCard" aria-labelledby="faultTitle">
+      <div class="top-row">
+        <span class="kicker"><span class="kicker-dot"></span>KERNEL PAGE FAULT // 0x194</span>
+        <a href="/" class="brand-tag">DEVIL-MONARCH.GITHUB.IO</a>
+      </div>
+
+      <div class="hero-code" aria-hidden="true">404</div>
+      <h1 id="faultTitle">Unmapped Memory Address.</h1>
+      <p class="sub">
+        The route you requested isn't mapped on this server. Jump straight back to the main studio, boot MONARCH OS, or explore all 21 interactive styles.
+      </p>
+
+      <div class="trace-box" role="region" aria-label="Route Diagnostics">
+        <div><span class="trace-key">CR2_FAULT_PATH  :</span> <span class="trace-bad" id="badPath">/unknown</span></div>
+        <div><span class="trace-key">ERR_CODE        :</span> ENOENT — Route not present in PML4 table</div>
+        <div><span class="trace-key">RECOVERY_TARGET :</span> <span class="trace-ok">https://devil-monarch.github.io/</span></div>
+      </div>
+
+      <div class="suggest-box" id="suggestBox">
+        <div class="suggest-label" id="suggestLabel">Closest matching route found</div>
+        <a href="/" class="btn btn-suggest" id="suggestLink">Open Route →</a>
+      </div>
+
+      <div class="btn-row">
+        <a href="/" class="btn btn-primary">← Return Home</a>
+        <a href="/os.html" class="btn">🖥️ Boot MONARCH OS</a>
+        <a href="/works/" class="btn btn-works">✦ 21-Style Works ↗</a>
+      </div>
+
+      <div class="quick-label">DIRECT SYSTEM ROUTES</div>
+      <div class="quick-grid">
+        <a href="/world.html" class="quick-link"><span>3D Sanctuary</span><span>→</span></a>
+        <a href="/systems-lab.html" class="quick-link"><span>Systems / KVM</span><span>→</span></a>
+        <a href="/ai-lab.html" class="quick-link"><span>AI &amp; ML Lab</span><span>→</span></a>
+        <a href="/ide.html" class="quick-link"><span>Python WASM</span><span>→</span></a>
+        <a href="/games.html" class="quick-link"><span>15 Games</span><span>→</span></a>
+        <a href="/studio.html" class="quick-link"><span>Client Studio</span><span>→</span></a>
+      </div>
+
+      <div class="redirect-foot">
+        <div class="redirect-row">
+          <span id="redirectMsg">Auto-returning to Home in 12s (hover card to pause)…</span>
+          <button type="button" class="pause-btn" id="pauseBtn">Pause</button>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* 1. Show requested path & match closest real destination */
+      const rawPath = window.location.pathname || "/404";
+      const badPathEl = document.getElementById("badPath");
+      if (badPathEl) badPathEl.textContent = rawPath + (window.location.search || "");
+
+      const lower = rawPath.toLowerCase();
+      const ROUTES = [
+        { keys: ["work", "21", "style", "showcase", "book", "rift", "dot", "tunnel"], label: "21-Style Interactive Works", href: "/works/" },
+        { keys: ["os", "desktop", "hypr", "monarch"], label: "MONARCH OS Web Desktop", href: "/os.html" },
+        { keys: ["world", "3d", "sanctuary", "three"], label: "3D Cyber-Sanctuary", href: "/world.html" },
+        { keys: ["kvm", "sys", "kernel", "ebpf", "seccomp", "x86", "vtx", "ept"], label: "7-Module OS & Systems Lab", href: "/systems-lab.html" },
+        { keys: ["ai", "ml", "neural", "transform", "digit"], label: "AI & ML Mini-Lab v2", href: "/ai-lab.html" },
+        { keys: ["net", "tcp", "tls", "ddos", "sec"], label: "Networks & Security Lab", href: "/net-lab.html" },
+        { keys: ["ide", "py", "wasm", "code"], label: "MONARCH Python WASM IDE", href: "/ide.html" },
+        { keys: ["shader", "glsl", "gpu", "webgl"], label: "GPU Shader Studio", href: "/shader-lab.html" },
+        { keys: ["game", "arcade", "drift", "rush", "play"], label: "Crimson Arcade (15 Games)", href: "/games.html" },
+        { keys: ["bot", "discord"], label: "Custom Discord Bots", href: "/discord-bots.html" },
+        { keys: ["scrap", "playwright", "crawl", "data"], label: "Python Web Scraping", href: "/web-scraping.html" },
+        { keys: ["ui", "ux", "figma", "design"], label: "UI/UX Prototyping", href: "/ui-ux.html" },
+        { keys: ["studio", "quote", "price", "hire"], label: "Client Studio & Quote Estimator", href: "/studio.html" },
+        { keys: ["cv", "resume", "pdf"], label: "Avinaba Maity ATS Resume (PDF)", href: "/avinaba_maity_cv.pdf" }
+      ];
+
+      const match = ROUTES.find((r) => r.keys.some((k) => lower.includes(k)));
+      if (match) {
+        const box = document.getElementById("suggestBox");
+        const lbl = document.getElementById("suggestLabel");
+        const lnk = document.getElementById("suggestLink");
+        lbl.innerHTML = `DID YOU MEAN <strong>${match.label}</strong>?`;
+        lnk.href = match.href;
+        lnk.textContent = `Jump to ${match.href} →`;
+        box.classList.add("show");
+      }
+
+      /* 2. Gentle 12s auto-return (pauses automatically on hover/focus or Pause click) */
+      const TOTAL_SEC = 12;
+      let elapsed = 0;
+      let paused = false;
+      const msgEl = document.getElementById("redirectMsg");
+      const fillEl = document.getElementById("barFill");
+      const pauseBtn = document.getElementById("pauseBtn");
+      const card = document.getElementById("faultCard");
+
+      const setPaused = (state, reason) => {
+        paused = state;
+        pauseBtn.textContent = paused ? "Resume" : "Pause";
+        if (paused) msgEl.textContent = reason || "Auto-return paused — choose any route above.";
+      };
+
+      pauseBtn.addEventListener("click", () => setPaused(!paused));
+      card.addEventListener("mouseenter", () => { if (!paused) setPaused(true, "Auto-return paused while inspecting routes."); }, { once: true });
+
+      const timer = setInterval(() => {
+        if (paused || document.hidden) return;
+        elapsed += 0.2;
+        const pct = Math.min(100, (elapsed / TOTAL_SEC) * 100);
+        fillEl.style.width = `${pct.toFixed(1)}%`;
+        const rem = Math.max(0, Math.ceil(TOTAL_SEC - elapsed));
+        msgEl.textContent = `Auto-returning to Home in ${rem}s…`;
+        if (elapsed >= TOTAL_SEC) {
+          clearInterval(timer);
+          window.location.replace("/");
+        }
+      }, 200);
+
+      /* 3. Lightweight Ambient Crimson Embers */
+      const canvas = document.getElementById("emberCanvas");
+      if (canvas && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const ctx = canvas.getContext("2d");
+        const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+        resize();
+        window.addEventListener("resize", resize);
+
+        const count = window.innerWidth < 720 ? 14 : 28;
+        const pts = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.6 + 0.5,
+          vy: -(Math.random() * 0.4 + 0.14),
+          vx: (Math.random() - 0.5) * 0.22,
+          a: Math.random() * 0.45 + 0.15
+        }));
+
+        function draw() {
+          if (!document.hidden) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            pts.forEach((p) => {
+              p.x += p.vx; p.y += p.vy;
+              if (p.y < -8) { p.y = canvas.height + 8; p.x = Math.random() * canvas.width; }
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(239, 68, 68, ${p.a})`;
+              ctx.fill();
+            });
+          }
+          requestAnimationFrame(draw);
+        }
+        requestAnimationFrame(draw);
+      }
+    })();
+  </script>
+</body>
+</html>
