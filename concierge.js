@@ -2,14 +2,14 @@
  * =============================================================================
  * AVINABA MAITY // GLOBAL CLIENT CONCIERGE + VOICE + JD MATCHER + CLI + CMD-K
  * =============================================================================
- * Self-injecting global suite:
+ * Self-injecting global suite (Unified with devil-monarch.github.io/works/):
  *  1. Live Kolkata (IST) Availability vs. Visitor Local Time
  *  2. Smart Page-Aware Client Concierge + 1-click `.ics` Discovery Call Invite
  *  3. Recruiter Job Description Matcher (`🎯 JD Match`)
- *  4. Web Speech API Voice Control (`🎙️`)
- *  5. Raycast-Style Global Command Palette (`⌘K` / `Ctrl + K`)
+ *  4. Web Speech API Voice Control (`🎙️`) — incl. /works/ 21-Style jumps
+ *  5. Cross-Site Raycast-Style Command Palette (`⌘K` / `Ctrl + K`)
  *  6. Interactive Linux Terminal (`>_ CLI` / `Alt + T`) + PWA Auto-Register
- *  7. Smoked-Obsidian Crimson Headlines, Labs Dropdown Fix & Interactive Motion
+ *  7. Smoked-Obsidian Crimson Headlines, Multi-Dropdown Fix & Interactive Motion
  */
 (function () {
   "use strict";
@@ -20,9 +20,39 @@
   const FIVERR_URL = "https://www.fiverr.com/devilmonarch";
   const GITHUB_URL = "https://github.com/devil-monarch";
   const LINKEDIN_URL = "https://www.linkedin.com/in/avinaba-maity-251b7735a";
+  const WORKS_URL = "https://devil-monarch.github.io/works/";
   const CV_URL = "avinaba_maity_cv.pdf";
 
+  const WORKS_STYLES = [
+    ["01", "Action Spiral",          "action-spiral",         "3D Translucent Spine & Helical Cards"],
+    ["02", "Liquid Cursor Reveal",   "liquid-reveal",         "GPU Metaballs over Portrait"],
+    ["03", "3D Page Flythrough",     "page-flythrough",       "Tilted Cobalt-to-Purple 3D Runway"],
+    ["04", "Object Click Momentum",  "object-momentum",       "3D Physics Collision Cluster"],
+    ["05", "Particle Disintegration","particle-disintegrate", "28k Depth-Lit 3D Face Particles"],
+    ["06", "Genie Scroll",           "genie-scroll",          "Editorial Posters with Genie Pinch"],
+    ["07", "3D Product Flip",        "product-flip",          "Sculpted 3D Can & Back System Specs"],
+    ["08", "Hyperspace Tunnel",      "hyperspace-tunnel",     "80-Tile Curved Mosaic Warp Tunnel"],
+    ["09", "Clip-Path Reveal",       "clip-path-reveal",      "Liquid Dark-Chrome Expanding Portal"],
+    ["10", "Cylinder Carousel",      "cylinder-carousel",     "Curved 3D WebGL Poster Drum"],
+    ["11", "Agentic Build",          "agentic-build",         "4 AI Agents Drawing Blueprint Live"],
+    ["12", "Dot Matrix Reveal",      "dot-matrix-reveal",     "WebGLRenderTarget Halftone Matrix"],
+    ["13", "Liquid Distortion",      "liquid-distortion",     "Viscous UV-Advection Fluid Stretch"],
+    ["14", "Particle Morph",         "particle-morph",        "Brutalist Gallery Morphing Sculptures"],
+    ["15", "Record Wall",            "record-wall",           "Oak Vinyl Shelf, Disc & Tonearm"],
+    ["16", "Rift Transition",        "rift-transition",       "Pixel-Dithered Amber Rift Shader"],
+    ["17", "Floral Scramble",        "floral-scramble",       "Dual-Depth Botanical Meadow Physics"],
+    ["18", "Grid Collage",           "grid-collage",          "Perforated Stamp & 3D Flip Tiles"],
+    ["19", "Book Flip",              "book-flip",             "Hardcover Library & Hinged Spread"],
+    ["20", "Warped Grid",            "warped-grid",           "3D Gravity-Well Wireframe Index"],
+    ["21", "Walkthrough Zoom",       "walkthrough-zoom",      "5-Room Twilight Glass Pavilion"]
+  ];
+
   let deferredInstallPrompt = null;
+
+  function openWorksStyle(styleId) {
+    const target = styleId ? `${WORKS_URL}#style=${styleId}` : WORKS_URL;
+    window.open(target, "_blank", "noopener,noreferrer");
+  }
 
   function initPWA() {
     try {
@@ -156,7 +186,7 @@
     { keys: ["network", "tcp", "tls", "security", "cyber", "firewall", "http", "socket"], label: "Computer Networks & Security Lab", proof: "net-lab.html" },
     { keys: ["scrape", "scraping", "playwright", "beautifulsoup", "pandas", "etl", "csv", "crawler"], label: "Playwright / Pandas Scraping Sandbox", proof: "web-scraping.html" },
     { keys: ["discord", "bot", "webhook", "sqlite", "cloud", "render"], label: "24/7 Discord Bots & Live Simulator", proof: "studio.html#bot-demo" },
-    { keys: ["frontend", "javascript", "html", "css", "tailwind", "canvas", "three.js", "webgl", "shader", "glsl", "pwa", "ui", "ux", "figma"], label: "3D Sanctuary (9 Monoliths), Shaders, Monarch OS & Figma UI", proof: "world.html" }
+    { keys: ["frontend", "javascript", "html", "css", "tailwind", "canvas", "three.js", "webgl", "shader", "glsl", "pwa", "ui", "ux", "figma", "creative", "design"], label: "21-Style WebGL & UI/UX Works Showcase + 3D Sanctuary", proof: WORKS_URL, external: true }
   ];
 
   function analyzeJobDescription(jdText) {
@@ -171,13 +201,26 @@
       : 64;
     const topLabels = matches.length
       ? matches.slice(0, 3).map((m) => m.label).join(", ")
-      : "Python Automation, AI & ML Lab v2, and 7-Module Systems Lab (VT-x/EPT + eBPF + KVM)";
-    const pitch = `Hi! Based on your role, Avinaba Maity (B.Tech CSE AI & ML, 7.87 CGPA) is a ${score}% match — backed by live interactive demos including ${topLabels}. Explore everything at https://devil-monarch.github.io or email ${EMAIL}.`;
+      : "Python Automation, AI & ML Lab v2, 7-Module Systems Lab (KVM/eBPF), and 21-Style WebGL Showcase";
+    const pitch = `Hi! Based on your role, Avinaba Maity (B.Tech CSE AI & ML, 7.87 CGPA) is a ${score}% match — backed by live interactive demos including ${topLabels}. Explore everything at https://devil-monarch.github.io & ${WORKS_URL} or email ${EMAIL}.`;
     return { score, matches, pitch };
   }
 
   function executeVoiceTranscript(text) {
     const t = (text || "").toLowerCase();
+    // Voice jumps directly into the 21-Style /works/ Showcase
+    if (t.includes("dot matrix") || t.includes("halftone")) { openWorksStyle("dot-matrix-reveal"); return "Opening 21-Style Works → Dot Matrix Reveal..."; }
+    if (t.includes("book") || t.includes("library")) { openWorksStyle("book-flip"); return "Opening 21-Style Works → Book Flip..."; }
+    if (t.includes("hyperspace") || t.includes("tunnel")) { openWorksStyle("hyperspace-tunnel"); return "Opening 21-Style Works → Hyperspace Tunnel..."; }
+    if (t.includes("record") || t.includes("vinyl")) { openWorksStyle("record-wall"); return "Opening 21-Style Works → Record Wall..."; }
+    if (t.includes("warped") || t.includes("gravity")) { openWorksStyle("warped-grid"); return "Opening 21-Style Works → Warped Grid..."; }
+    if (t.includes("floral") || t.includes("flower")) { openWorksStyle("floral-scramble"); return "Opening 21-Style Works → Floral Scramble..."; }
+    if (t.includes("rift")) { openWorksStyle("rift-transition"); return "Opening 21-Style Works → Rift Transition..."; }
+    if (t.includes("walkthrough") || t.includes("pavilion")) { openWorksStyle("walkthrough-zoom"); return "Opening 21-Style Works → Walkthrough Zoom..."; }
+    if (t.includes("face") || t.includes("particle")) { openWorksStyle("particle-disintegrate"); return "Opening 21-Style Works → 3D Face Particles..."; }
+    if (t.includes("works") || t.includes("21") || t.includes("showcase") || t.includes("styles")) { openWorksStyle(""); return "Opening 21-Style Works Showcase..."; }
+
+    // OG Site voice navigation
     if (t.includes("monarch") || t.includes("desktop") || t.includes("os")) { window.location.href = "os.html"; return "Booting MONARCH OS..."; }
     if (t.includes("world") || t.includes("3d") || t.includes("sanctuary")) { window.location.href = "world.html"; return "Entering 3D Cyber-Sanctuary..."; }
     if (t.includes("python") || t.includes("ide") || t.includes("code")) { window.location.href = "ide.html"; return "Launching MONARCH Python IDE..."; }
@@ -191,29 +234,29 @@
     if (t.includes("ricochet")) { window.location.href = "crimson_ricochet.html"; return "Launching Crimson Ricochet..."; }
     if (t.includes("game") || t.includes("arcade")) { window.location.href = "games.html"; return "Opening 15-Game Crimson Arcade..."; }
     if (t.includes("home")) { window.location.href = "index.html"; return "Returning Home..."; }
-    return `Heard "${text}" — try "Boot Monarch OS", "Open 3D World", "Open Systems Lab", or "Open Games".`;
+    return `Heard "${text}" — try "Open Works", "Boot Monarch OS", "Open Systems Lab", or "Dot Matrix".`;
   }
 
   function getPageContext() {
     const path = (window.location.pathname || "").toLowerCase();
     if (path.includes("os.html") || path.endsWith("/os")) return {
-      greeting: "Booted into MONARCH OS! Try the native Kernel eBPF/Seccomp Guard on the dock, sync Live GitHub Pulse, or launch any lab inside draggable glass windows.",
-      primaryAction: { label: "Enter 3D Sanctuary →", href: "world.html" },
+      greeting: "Booted into MONARCH OS! Try the native Kernel eBPF/Seccomp Guard on the dock, sync Live GitHub Pulse, or jump into the 21-Style Works Showcase.",
+      primaryAction: { label: "21-Style Works ↗", href: WORKS_URL, external: true },
       chips: [
+        { q: "Tell me about the 21-Style Works showcase", label: "21-Style Works" },
         { q: "Tell me about the KVM hypervisor and eBPF", label: "KVM & eBPF" },
         { q: "Where can I download Avinaba's CV?", label: "Download CV" },
-        { q: "Can we book a discovery call?", label: "Book Call (.ics)" },
-        { q: "What timezone is Avinaba in?", label: "IST Availability?" }
+        { q: "Can we book a discovery call?", label: "Book Call (.ics)" }
       ]
     };
     if (path.includes("world")) return {
-      greeting: "Exploring the 3D Cyber-Sanctuary? Visit all 9 glowing monoliths (incl. KVM Core), trigger the eBPF Dome Beacon, inspect the Arcade Trophy Pedestal, or hunt all 5 Monarch Shards on the Radar!",
-      primaryAction: { label: "Boot MONARCH OS →", href: "os.html" },
+      greeting: "Exploring the 3D Cyber-Sanctuary? Visit all 9 glowing monoliths (incl. KVM Core), trigger the eBPF Dome Beacon, or check out the 21-Style WebGL Works!",
+      primaryAction: { label: "21-Style Works ↗", href: WORKS_URL, external: true },
       chips: [
+        { q: "Tell me about the 21-Style Works showcase", label: "21-Style Works" },
         { q: "Tell me about the KVM hypervisor and eBPF", label: "KVM & eBPF" },
         { q: "Where can I download Avinaba's CV?", label: "Download CV" },
-        { q: "Can we book a discovery call?", label: "Book Call (.ics)" },
-        { q: "What timezone is Avinaba in?", label: "IST Availability?" }
+        { q: "Can we book a discovery call?", label: "Book Call (.ics)" }
       ]
     };
     if (path.includes("ide")) return {
@@ -237,17 +280,17 @@
       ]
     };
     if (path.includes("shader-lab")) return {
-      greeting: "Experimenting with 60 FPS WebGL GLSL Fragment Shaders? Visit the 3D Cyber-Sanctuary or ask about interactive web prototypes!",
-      primaryAction: { label: "Enter 3D World →", href: "world.html" },
+      greeting: "Experimenting with 60 FPS WebGL GLSL Fragment Shaders? Visit the 21-Style WebGL Showcase or the 3D Cyber-Sanctuary next!",
+      primaryAction: { label: "21-Style Works ↗", href: WORKS_URL, external: true },
       chips: [
-        { q: "Can you build a custom web prototype?", label: "Web prototypes?" },
+        { q: "Tell me about the 21-Style Works showcase", label: "21-Style Works" },
         { q: "Where can I download Avinaba's CV?", label: "Download CV" },
         { q: "Can we book a discovery call?", label: "Book Call (.ics)" },
         { q: "What timezone is Avinaba in?", label: "IST Availability?" }
       ]
     };
     if (path.includes("systems-lab")) return {
-      greeting: "Testing the 7-module OS & Systems Lab? Inspect CPU scheduling, Virtual Memory, x86 Assembly, VM-Exit, CrackMe, Intel VT-x/EPT 2-Stage Page Walking, and the live eBPF/Seccomp Syscall Filter—or inspect tiny-kvm-vmm on GitHub!",
+      greeting: "Testing the 7-module OS & Systems Lab? Inspect CPU scheduling, Virtual Memory, x86 Assembly, VM-Exit, CrackMe, Intel VT-x/EPT 2-Stage Page Walking, and eBPF/Seccomp—or inspect tiny-kvm-vmm on GitHub!",
       primaryAction: { label: "tiny-kvm-vmm Repo ↗", href: "https://github.com/devil-monarch/tiny-kvm-vmm", external: true },
       chips: [
         { q: "Tell me about the KVM hypervisor and eBPF", label: "KVM / eBPF" },
@@ -287,12 +330,12 @@
       ]
     };
     if (path.includes("ui-ux")) return {
-      greeting: "Exploring Figma UI/UX prototyping? Ask about screen packages, design-system deliverables, or calculate a custom estimate!",
-      primaryAction: { label: "Estimate Design Scope →", href: "studio.html#estimator" },
+      greeting: "Exploring Figma UI/UX prototyping? Try all 4 live interactive UI/UX design systems & 21 WebGL aesthetics in the Works Showcase, or calculate an estimate!",
+      primaryAction: { label: "21-Style Works ↗", href: WORKS_URL, external: true },
       chips: [
+        { q: "Tell me about the 21-Style Works showcase", label: "21-Style Works" },
         { q: "What Figma deliverables do I get?", label: "Figma deliverables?" },
         { q: "How fast is delivery?", label: "Turnaround?" },
-        { q: "How do I pay?", label: "Payments?" },
         { q: "Can we book a discovery call?", label: "Book Call (.ics)" }
       ]
     };
@@ -310,18 +353,18 @@
       greeting: "Welcome to the 15-game Crimson Arcade! Need a custom browser game, interactive prototype, or Python automation? Ask away!",
       primaryAction: { label: "Open Quote Estimator →", href: "studio.html#estimator" },
       chips: [
-        { q: "Can you build a custom web prototype?", label: "Web prototypes?" },
+        { q: "Tell me about the 21-Style Works showcase", label: "21-Style Works" },
         { q: "How much for a Discord bot?", label: "Discord bots?" },
         { q: "Tell me about the AI & ML Lab", label: "AI & ML Lab" },
         { q: "Can we book a discovery call?", label: "Book Call (.ics)" }
       ]
     };
     return {
-      greeting: "Hi! I'm Avinaba's Client Concierge. Ask about Discord bots, web scraping, Figma UI/UX, KVM/eBPF labs, live Kolkata (IST) availability, or book a call!",
-      primaryAction: { label: "Open Quote Estimator →", href: "studio.html#estimator" },
+      greeting: "Hi! I'm Avinaba's Client Concierge. Ask about Discord bots, web scraping, Figma UI/UX, the 21-Style Works showcase, KVM/eBPF labs, or press Ctrl+K to jump anywhere!",
+      primaryAction: { label: "21-Style Works ↗", href: WORKS_URL, external: true },
       chips: [
+        { q: "Tell me about the 21-Style Works showcase", label: "21-Style Works" },
         { q: "How much for a Discord bot?", label: "Discord bot price?" },
-        { q: "Can you host it 24/7?", label: "24/7 hosting?" },
         { q: "How do I pay?", label: "How to pay?" },
         { q: "Can we book a discovery call?", label: "Book Call (.ics)" }
       ]
@@ -330,6 +373,16 @@
 
   function getConciergeReply(query) {
     const q = (query || "").toLowerCase();
+    if (q.includes("21") || q.includes("works") || q.includes("style") || q.includes("showcase") || q.includes("book flip") || q.includes("dot matrix") || q.includes("hyperspace")) {
+      return {
+        text: "Avinaba's 21-Style Works Showcase (/works/) lets you switch live between 21 WebGL, GLSL shader, and editorial portfolio engines—including a 28k-particle 3D Face Bust, Dot Matrix Halftone, Hyperspace Tunnel, Record Wall, Book Flip, Warped Grid, plus a live Shader Mixer, Ambient Synth & X-Ray Telemetry!",
+        actions: [
+          { label: "Launch 21-Style Works ↗", href: WORKS_URL, external: true },
+          { label: "3D Face Particles ↗", href: WORKS_URL + "#style=particle-disintegrate", external: true },
+          { label: "Walkthrough Zoom ↗", href: WORKS_URL + "#style=walkthrough-zoom", external: true }
+        ]
+      };
+    }
     if (q.includes("call") || q.includes("meet") || q.includes("book") || q.includes("schedule") || q.includes("ics")) {
       return {
         text: "Let's talk! Download a 1-click Discovery Call calendar invite (.ics) for 6:00 PM IST, or send a direct email/Fiverr ping with your preferred time.",
@@ -355,8 +408,8 @@
     }
     if (q.includes("world") || q.includes("3d") || q.includes("sanctuary") || q.includes("shader") || q.includes("glsl") || q.includes("shard") || q.includes("monolith")) {
       return {
-        text: "Explore Avinaba's Three.js 3D Cyber-Sanctuary (9 holographic monoliths incl. KVM Core, live Radar, Arcade Trophy Pedestal, eBPF Dome Defense & 5 Monarch Shards) or compile 60 FPS WebGL GLSL Shaders live!",
-        actions: [{ label: "Enter 3D World →", href: "world.html" }, { label: "GPU Shader Studio →", href: "shader-lab.html" }]
+        text: "Explore Avinaba's Three.js 3D Cyber-Sanctuary (9 holographic monoliths incl. KVM Core, live Radar, eBPF Dome Defense & 5 Monarch Shards), compile 60 FPS GLSL Shaders, or explore all 21 live WebGL aesthetics in /works/!",
+        actions: [{ label: "Enter 3D World →", href: "world.html" }, { label: "21-Style Works ↗", href: WORKS_URL, external: true }, { label: "GPU Shader Studio →", href: "shader-lab.html" }]
       };
     }
     if (q.includes("network") || q.includes("tcp") || q.includes("tls") || q.includes("ddos") || q.includes("security")) {
@@ -401,8 +454,12 @@
     }
     if (q.includes("ui") || q.includes("ux") || q.includes("figma") || q.includes("design") || q.includes("deliverable") || q.includes("prototype")) {
       return {
-        text: "Figma UI/UX packages start at $25 (3 screens) and $55 (up to 8 screens + clickable prototype + reusable color/type style guide + dev-ready CSS tokens).",
-        actions: [{ label: "UI/UX Playground →", href: "ui-ux.html" }, { label: "Quote Estimator →", href: "studio.html#estimator" }]
+        text: "Figma UI/UX packages start at $25 (3 screens) and $55 (up to 8 screens + clickable prototype + reusable color/type style guide + dev-ready CSS tokens). You can also inspect 4 live UI/UX Design Systems inside /works/!",
+        actions: [
+          { label: "UI/UX Playground →", href: "ui-ux.html" },
+          { label: "4 Live UI/UX Systems ↗", href: WORKS_URL + "#ui-aurelia", external: true },
+          { label: "Quote Estimator →", href: "studio.html#estimator" }
+        ]
       };
     }
     if (q.includes("pay") || q.includes("fiverr") || q.includes("price") || q.includes("cost") || q.includes("inr") || q.includes("usd") || q.includes("quote")) {
@@ -430,8 +487,8 @@
       };
     }
     return {
-      text: `Great question! You can estimate an exact budget & timeline in the Client Studio, download a Discovery Call invite (.ics), or email ${EMAIL} directly (replies within 24h).`,
-      actions: [{ label: "Quote Estimator →", href: "studio.html#estimator" }, { label: "Book Call (.ics) ↓", downloadIcs: true }, { label: "Copy Email", copyEmail: true }]
+      text: `Great question! You can estimate an exact budget & timeline in the Client Studio, explore all 21 interactive styles in /works/, download a Discovery Call invite (.ics), or email ${EMAIL} directly.`,
+      actions: [{ label: "21-Style Works ↗", href: WORKS_URL, external: true }, { label: "Quote Estimator →", href: "studio.html#estimator" }, { label: "Book Call (.ics) ↓", downloadIcs: true }]
     };
   }
 
@@ -500,17 +557,18 @@
       .am-term-input{flex:1;min-width:0;border:none;background:transparent;color:#fff;font-family:inherit;font-size:.8rem;outline:none}
       .am-cmd-backdrop{position:fixed;inset:0;z-index:10010;background:rgba(3,4,8,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:flex-start;justify-content:center;padding:9vh 16px 16px;font-family:"Inter",-apple-system,BlinkMacSystemFont,sans-serif}
       .am-cmd-backdrop.open{display:flex}
-      .am-cmd-box{width:min(600px,100%);background:rgba(11,12,18,.97);border:1px solid rgba(255,255,255,.16);border-top:1px solid rgba(239,68,68,.65);border-radius:18px;overflow:hidden;box-shadow:0 32px 95px rgba(0,0,0,.9),0 0 42px rgba(220,38,38,.16)}
+      .am-cmd-box{width:min(620px,100%);background:rgba(11,12,18,.97);border:1px solid rgba(255,255,255,.16);border-top:1px solid rgba(239,68,68,.65);border-radius:18px;overflow:hidden;box-shadow:0 32px 95px rgba(0,0,0,.9),0 0 42px rgba(220,38,38,.16)}
       .am-cmd-head{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
       .am-cmd-input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:.92rem;font-family:inherit}
-      .am-cmd-list{max-height:360px;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:3px}
+      .am-cmd-list{max-height:380px;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:3px}
       .am-cmd-item{width:100%;text-align:left;padding:10px 12px;border-radius:11px;border:1px solid transparent;background:transparent;color:#e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;transition:all .12s ease}
       .am-cmd-item.selected,.am-cmd-item:hover{background:rgba(220,38,38,.18);border-color:rgba(239,68,68,.45);color:#fff}
-      .am-cmd-tag{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.64rem;color:#94a3b8;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.06);flex-shrink:0}
+      .am-cmd-tag{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.62rem;color:#94a3b8;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.06);flex-shrink:0}
+      .am-cmd-tag.works-tag{background:rgba(103,232,249,.14);color:#67e8f9;border:1px solid rgba(103,232,249,.32)}
       .am-cmd-foot{padding:8px 14px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.64rem;color:#71717a;background:#06070c}
       @media(max-width:560px){.am-concierge-root{right:10px;bottom:10px}.am-tz-strip{flex-direction:column;align-items:flex-start}.am-cli-fab{padding:.62rem .74rem;font-size:.68rem}.am-concierge-fab{padding:.62rem .92rem;font-size:.74rem}}
 
-      /* --- 1. SMOOTH SEMI-TRANSPARENT OBSIDIAN & BLEEDING CRIMSON HEADLINES (ZERO INTERNAL LINES) --- */
+      /* --- 1. SMOOTH SEMI-TRANSPARENT OBSIDIAN & BLEEDING CRIMSON HEADLINES --- */
       header.scene-hero .scene-vignette,.scene-vignette{z-index:2!important}
       header.scene-hero .scene-fog,.scene-fog{z-index:3!important;opacity:.48!important}
       header.scene-hero .scene-title-layer,.scene-title-layer{z-index:8!important;opacity:1!important;mix-blend-mode:normal!important;isolation:isolate!important;pointer-events:none!important}
@@ -554,7 +612,7 @@
         100%{filter:drop-shadow(0 5px 12px rgba(0,0,0,.88)) drop-shadow(0 14px 32px rgba(239,68,68,.78)) drop-shadow(0 0 24px rgba(220,38,38,.48))}
       }
 
-      /* --- 2. ROCK-SOLID LABS DROPDOWN (FULL VERTICAL MENU + HOVER BRIDGE) --- */
+      /* --- 2. ROCK-SOLID DROPDOWNS (SERVICES + LABS) --- */
       .cine-nav,.cine-nav .container,.cine-nav .nav-inner,.cine-nav .nav-links{overflow:visible!important}
       .cine-nav{z-index:9995!important}
       .nav-dropdown,.nav-drop{position:relative!important;display:inline-flex!important;align-items:center!important}
@@ -584,7 +642,7 @@
       }
       .nav-drop-menu a:hover,.nav-dropdown-menu a:hover{background:rgba(220,38,38,.2)!important;color:#fff!important}
 
-      /* --- 3. SCROLL REVEAL & CRIMSON SPOTLIGHT FOR NEWER PAGES --- */
+      /* --- 3. SCROLL REVEAL & CRIMSON SPOTLIGHT --- */
       .monarch-reveal{opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
       .monarch-reveal.is-visible{opacity:1;transform:translateY(0)}
       .monarch-spot{position:relative;overflow:hidden;transition:border-color .25s ease,box-shadow .25s ease}
@@ -597,13 +655,21 @@
   }
 
   function enhanceNavDropdowns() {
-    document.querySelectorAll(".nav-dropdown, .nav-drop").forEach((dd) => {
+    const allDropdowns = Array.from(document.querySelectorAll(".nav-dropdown, .nav-drop"));
+    allDropdowns.forEach((dd) => {
       if (dd.dataset.amDropBound) return;
       dd.dataset.amDropBound = "1";
       let closeTimer = null;
 
-      const openMenu = () => { clearTimeout(closeTimer); dd.classList.add("is-open"); };
-      const scheduleClose = () => { clearTimeout(closeTimer); closeTimer = setTimeout(() => dd.classList.remove("is-open"), 280); };
+      const openMenu = () => {
+        clearTimeout(closeTimer);
+        allDropdowns.forEach((other) => { if (other !== dd) other.classList.remove("is-open"); });
+        dd.classList.add("is-open");
+      };
+      const scheduleClose = () => {
+        clearTimeout(closeTimer);
+        closeTimer = setTimeout(() => dd.classList.remove("is-open"), 280);
+      };
 
       dd.addEventListener("mouseenter", openMenu);
       dd.addEventListener("mouseleave", scheduleClose);
@@ -613,7 +679,9 @@
         trigger.addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
-          dd.classList.toggle("is-open");
+          const willOpen = !dd.classList.contains("is-open");
+          allDropdowns.forEach((other) => other.classList.remove("is-open"));
+          if (willOpen) dd.classList.add("is-open");
         });
       }
       document.addEventListener("click", (e) => {
@@ -700,14 +768,14 @@
           <div class="am-concierge-log" id="amConciergeLog"></div>
           <div class="am-concierge-chips" id="amConciergeChips"></div>
           <form class="am-concierge-form" id="amConciergeForm">
-            <input type="text" class="am-concierge-input" id="amConciergeInput" placeholder="Ask about pricing, bots, labs, KVM, eBPF, IST..." autocomplete="off" />
+            <input type="text" class="am-concierge-input" id="amConciergeInput" placeholder="Ask about 21 styles, pricing, bots, KVM, eBPF, IST..." autocomplete="off" />
             <button type="submit" class="am-concierge-send">Ask</button>
           </form>
         </div>
         <div class="am-fab-stack">
           <button type="button" class="am-cli-fab" id="amVoiceFab" title="Voice Control">🎙️</button>
           <button type="button" class="am-cli-fab" id="amJdFab" title="Recruiter Job Description Matcher">🎯 JD Match</button>
-          <button type="button" class="am-cli-fab" id="amCmdFab" title="Command Palette (Ctrl + K)"><span style="color:#f59e0b;">⌘K</span></button>
+          <button type="button" class="am-cli-fab" id="amCmdFab" title="Cross-Site Command Palette (Ctrl + K)"><span style="color:#f59e0b;">⌘K</span></button>
           <button type="button" class="am-cli-fab" id="amCliFab" title="Open Interactive Linux Terminal (Alt + T)"><span style="color:#ef4444;">&gt;_</span> CLI</button>
           <button type="button" class="am-concierge-fab" id="amConciergeFab" aria-expanded="false" aria-controls="amConciergePanel">
             <span class="am-concierge-pulse ${initStatus.isOnline ? "" : "offhours"}" id="amFabPulse" aria-hidden="true"></span>
@@ -731,7 +799,7 @@
             </div>
             <button type="button" class="am-concierge-close" id="amJdClose" aria-label="Close JD Matcher">×</button>
           </div>
-          <textarea id="amJdInput" rows="4" placeholder="Paste any internship or job description (e.g., Python Backend, AI/ML Intern, Systems C/Linux/KVM/eBPF, TCP/IP Networking, Frontend 3D)..." style="width:100%;padding:10px;border-radius:12px;background:#05060a;border:1px solid rgba(255,255,255,0.14);color:#e2e8f0;font-family:'JetBrains Mono',monospace;font-size:0.75rem;outline:none;resize:vertical;"></textarea>
+          <textarea id="amJdInput" rows="4" placeholder="Paste any internship or job description (e.g., Python Backend, AI/ML Intern, Systems C/Linux/KVM/eBPF, TCP/IP Networking, Frontend WebGL/UI-UX)..." style="width:100%;padding:10px;border-radius:12px;background:#05060a;border:1px solid rgba(255,255,255,0.14);color:#e2e8f0;font-family:'JetBrains Mono',monospace;font-size:0.75rem;outline:none;resize:vertical;"></textarea>
           <div style="display:flex;gap:8px;margin-top:10px;">
             <button type="button" id="amJdAnalyzeBtn" style="flex:1;padding:10px;border-radius:999px;border:none;background:linear-gradient(135deg,#b91c1c,#ef4444);color:#fff;font-weight:700;font-size:0.8rem;cursor:pointer;">Analyze Match %</button>
             <button type="button" id="amJdSampleBtn" style="padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#cbd5e1;font-family:'JetBrains Mono',monospace;font-size:0.7rem;cursor:pointer;">Sample JD</button>
@@ -757,16 +825,16 @@
           <div class="am-term-quick" id="amTermQuick">
             <button type="button" class="am-term-chip" data-tcmd="neofetch">neofetch</button>
             <button type="button" class="am-term-chip" data-tcmd="ls projects">ls projects</button>
-            <button type="button" class="am-term-chip" data-tcmd="open world">open world</button>
-            <button type="button" class="am-term-chip" data-tcmd="open ide">open ide</button>
+            <button type="button" class="am-term-chip" data-tcmd="open works">open works</button>
+            <button type="button" class="am-term-chip" data-tcmd="style random">style random</button>
             <button type="button" class="am-term-chip" data-tcmd="open systems-lab">open systems-lab</button>
-            <button type="button" class="am-term-chip" data-tcmd="open net">open net</button>
+            <button type="button" class="am-term-chip" data-tcmd="open world">open world</button>
             <button type="button" class="am-term-chip" data-tcmd="open os">open os</button>
             <button type="button" class="am-term-chip" data-tcmd="sudo hire">sudo hire</button>
           </div>
           <form class="am-term-form" id="amTermForm">
             <span class="am-term-prompt">avinaba@arch:~$</span>
-            <input type="text" class="am-term-input" id="amTermInput" placeholder="Type 'help', 'neofetch', 'open systems-lab', 'open world', 'sudo hire'..." autocomplete="off" spellcheck="false" />
+            <input type="text" class="am-term-input" id="amTermInput" placeholder="Type 'help', 'neofetch', 'open works', 'style dot-matrix', 'sudo hire'..." autocomplete="off" spellcheck="false" />
           </form>
         </div>
       `;
@@ -776,18 +844,18 @@
       cmdBackdrop.className = "am-cmd-backdrop";
       cmdBackdrop.id = "amCmdBackdrop";
       cmdBackdrop.setAttribute("role", "dialog");
-      cmdBackdrop.setAttribute("aria-label", "Global Command Palette");
+      cmdBackdrop.setAttribute("aria-label", "Cross-Site Global Command Palette");
       cmdBackdrop.innerHTML = `
         <div class="am-cmd-box">
           <div class="am-cmd-head">
             <span style="color:#ef4444;font-family:'JetBrains Mono',monospace;font-weight:700;">⌘K</span>
-            <input type="text" class="am-cmd-input" id="amCmdInput" placeholder="Search KVM, eBPF, VT-x/EPT, 3D World, Python IDE, Monarch OS, 15 Games..." autocomplete="off" />
+            <input type="text" class="am-cmd-input" id="amCmdInput" placeholder="Search 21 /works/ Styles, KVM, eBPF, 3D World, Python IDE, Monarch OS, 15 Games..." autocomplete="off" />
             <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#71717a;">ESC</span>
           </div>
           <div class="am-cmd-list" id="amCmdList"></div>
           <div class="am-cmd-foot">
             <span>↑↓ Navigate • Enter to Run</span>
-            <span>MONARCH COMMAND PALETTE</span>
+            <span>MONARCH CROSS-SITE PALETTE (OG + 21 STYLES)</span>
           </div>
         </div>
       `;
@@ -866,7 +934,7 @@
             rec.lang = "en-US";
             rec.interimResults = false;
             voiceFab.classList.add("listening");
-            showVoiceToast("🎙️ Listening... Say 'Boot Monarch OS', 'Open Systems Lab', or 'Open 3D World'");
+            showVoiceToast("🎙️ Listening... Say 'Open Works', 'Dot Matrix', 'Boot Monarch OS', or 'Systems Lab'");
             rec.onresult = (e) => showVoiceToast(executeVoiceTranscript(e.results[0][0].transcript));
             rec.onerror = () => showVoiceToast("Voice capture cancelled.");
             rec.onend = () => voiceFab.classList.remove("listening");
@@ -881,11 +949,11 @@
       document.getElementById("amJdClose").addEventListener("click", () => setJdOpen(false));
       jdBackdrop.addEventListener("click", (e) => { if (e.target === jdBackdrop) setJdOpen(false); });
       document.getElementById("amJdSampleBtn").addEventListener("click", () => {
-        jdInput.value = "Seeking a Computer Science Intern with strong Python, Machine Learning (Neural Networks/Transformers), Linux/C Operating Systems, KVM/VT-x Hypervisor Virtualization, eBPF/Seccomp Security, TCP/IP Networking, and interactive 3D/Web frontend skills.";
+        jdInput.value = "Seeking a Computer Science Intern with strong Python, Machine Learning (Neural Networks/Transformers), Linux/C Operating Systems, KVM/VT-x Hypervisor Virtualization, eBPF/Seccomp Security, TCP/IP Networking, and interactive 3D WebGL / UI-UX frontend skills.";
       });
       document.getElementById("amJdAnalyzeBtn").addEventListener("click", () => {
         const res = analyzeJobDescription(jdInput.value);
-        const chips = res.matches.map((m) => `<a href="${m.proof}" style="display:inline-block;padding:4px 9px;border-radius:999px;background:rgba(220,38,38,0.18);border:1px solid rgba(239,68,68,0.45);color:#fecaca;font-family:'JetBrains Mono',monospace;font-size:0.66rem;text-decoration:none;margin:3px;">✓ ${m.label} →</a>`).join("");
+        const chips = res.matches.map((m) => `<a href="${m.proof}" ${m.external ? 'target="_blank" rel="noopener noreferrer"' : ""} style="display:inline-block;padding:4px 9px;border-radius:999px;background:rgba(220,38,38,0.18);border:1px solid rgba(239,68,68,0.45);color:#fecaca;font-family:'JetBrains Mono',monospace;font-size:0.66rem;text-decoration:none;margin:3px;">✓ ${m.label} →</a>`).join("");
         jdResult.style.display = "block";
         jdResult.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -991,8 +1059,8 @@
           setJdOpen(false);
           cmdBackdrop.classList.remove("open");
           if (!termBody.childElementCount) {
-            termPrint("DEVIL-MONARCH OS v3.0 // Interactive Systems, KVM/VT-x, eBPF, Networks & AI/ML Shell", "am-term-out-gold");
-            termPrint("Type 'help' or click any command chip below to inspect Avinaba's stack.", "am-term-out-muted");
+            termPrint("DEVIL-MONARCH OS v3.5 // Systems, KVM/VT-x, eBPF, AI/ML & 21-Style Works Shell", "am-term-out-gold");
+            termPrint("Type 'help', 'open works', 'style random', or click any command chip below.", "am-term-out-muted");
           }
           setTimeout(() => { if (termInput) termInput.focus(); }, 40);
         }
@@ -1018,30 +1086,33 @@
             "Available commands:",
             "  whoami           -> Developer profile & live Kolkata (IST) status",
             "  neofetch         -> System specs, degree & core tech stack",
-            "  ls projects      -> List all interactive labs, 3D world, IDE & games",
+            "  ls projects      -> List all labs, 21-Style Works, 3D world, IDE & games",
+            "  style <name|random> -> Jump straight into any of the 21 /works/ WebGL styles",
             "  cat skills.json  -> Dump structured JSON of technical skills",
             "  play drift|spindle|rush|vanguard|echo|ricochet -> Launch arcade game",
-            "  open world|ide|net|shader|os|ai-lab|systems-lab|ebpf|studio|games -> Navigate",
+            "  open works|world|ide|net|shader|os|ai-lab|systems-lab|studio|games -> Navigate",
             "  book             -> Download 1-click Discovery Call (.ics)",
             "  sudo hire        -> Recruiter & freelance fast-track",
             "  clear / exit     -> Clear terminal or close shell"
           ].join("\n"), "am-term-out-muted");
         } else if (lower === "whoami") {
           const st = getKolkataStatus();
-          termPrint(`Avinaba Maity — B.Tech CSE (AI & ML), Techno India University (7.87 CGPA)\nLocation: Kolkata, India • ${st.badgeText}\nFocus: Linux KVM Hypervisors, eBPF/Seccomp, Low-Level C/x86, Python Automation, Pyodide WASM, Figma UI/UX & Three.js`, "am-term-out-accent");
+          termPrint(`Avinaba Maity — B.Tech CSE (AI & ML), Techno India University (7.87 CGPA)\nLocation: Kolkata, India • ${st.badgeText}\nFocus: Linux KVM Hypervisors, eBPF/Seccomp, Low-Level C/x86, Python Automation, Pyodide WASM, Figma UI/UX & 21-Style WebGL`, "am-term-out-accent");
         } else if (lower === "neofetch") {
           termPrint([
             "    /\\      avinaba@devil-monarch",
             "   /  \\     -------------------------",
-            "  / /\\ \\    OS: MONARCH OS v3.0 (Arch/Hyprland Web + eBPF Guard)",
+            "  / /\\ \\    OS: MONARCH OS v3.5 (Arch/Hyprland Web + eBPF Guard)",
             " / ____ \\   Degree: B.Tech CSE (AI & ML) • 7.87 CGPA",
             "/_/    \\_\\  Langs: Python, C, C++, Java, SQL, x86-64 Asm, GLSL",
             "            Labs: 7-Mod OS/Kernel (VT-x/EPT + eBPF), AI v2, Net Lab, WASM IDE",
+            "            Showcase: /works/ (21 Live WebGL Styles + 4 UI/UX Design Systems)",
             "            Repos: tiny-kvm-vmm (16/64-bit), my-malloc-c, tiny-x86-bootloader",
             "            3D/Arcade: 9-Monolith Cyber-Sanctuary + 15 Offline PWA Games"
           ].join("\n"), "am-term-out-gold");
         } else if (lower === "ls" || lower === "ls projects") {
           termPrint([
+            "drwxr-xr-x  /works/            # 21 Live WebGL & UI/UX Styles (PWA + X-Ray Mixer)",
             "drwxr-xr-x  world.html         # 3D Sanctuary (9 Monoliths, Radar, eBPF Dome & Shards)",
             "drwxr-xr-x  os.html            # MONARCH OS Desktop + Native eBPF Guard + GitHub Pulse",
             "drwxr-xr-x  ide.html           # Real CPython 3.12 WebAssembly Runner",
@@ -1052,12 +1123,29 @@
             "drwxr-xr-x  studio.html        # Quote Estimator (USD/INR) & Bot Simulator",
             "drwxr-xr-x  games.html         # 15 Playable HTML5/Three.js Browser Games"
           ].join("\n"), "am-term-out-accent");
+        } else if (lower.startsWith("style ")) {
+          const q = lower.slice(6).trim();
+          if (q === "random" || q === "shuffle") {
+            const pick = WORKS_STYLES[Math.floor(Math.random() * WORKS_STYLES.length)];
+            termPrint(`Launching /works/ -> [${pick[0]}] ${pick[1]}...`, "am-term-out-gold");
+            setTimeout(() => openWorksStyle(pick[2]), 260);
+          } else {
+            const found = WORKS_STYLES.find(([num, name, id]) =>
+              num === q || id.includes(q) || name.toLowerCase().includes(q)
+            );
+            if (found) {
+              termPrint(`Launching /works/ -> [${found[0]}] ${found[1]}...`, "am-term-out-gold");
+              setTimeout(() => openWorksStyle(found[2]), 260);
+            } else {
+              termPrint("Try: style random | style 05 | style dot-matrix | style hyperspace | style book-flip | style warped", "am-term-out-muted");
+            }
+          }
         } else if (lower === "cat skills.json") {
           termPrint(JSON.stringify({
             languages: ["Python", "C", "C++", "Java", "JavaScript", "SQL", "x86-64 Assembly (NASM)", "GLSL"],
             automation_cloud: ["discord.py", "Playwright", "BeautifulSoup", "Pandas", "Pyodide WASM", "Render"],
             ai_ml_cs: ["Neural Networks", "Transformer Attention", "Operating Systems", "Linux KVM (16/64-Bit)", "Intel VT-x & EPT", "eBPF / Seccomp-BPF", "TCP/TLS Networks", "Linux"],
-            design_web: ["Figma", "Design Systems", "HTML5 Canvas", "Three.js", "WebGL", "PWA"]
+            design_web: ["Figma", "Design Systems", "21-Style WebGL Showcase", "Three.js", "WebGL Shaders", "PWA"]
           }, null, 2), "am-term-out-muted");
         } else if (lower.startsWith("play ")) {
           const g = lower.split(/\s+/)[1];
@@ -1076,6 +1164,11 @@
           }
         } else if (lower.startsWith("open ")) {
           const p = lower.split(/\s+/)[1];
+          if (p === "works" || p === "showcase" || p === "styles" || p === "21") {
+            termPrint(`Opening ${WORKS_URL} ...`, "am-term-out-gold");
+            setTimeout(() => openWorksStyle(""), 260);
+            return;
+          }
           const map = {
             world: "world.html", "3d": "world.html", ide: "ide.html", python: "ide.html",
             net: "net-lab.html", "net-lab": "net-lab.html", shader: "shader-lab.html", shaders: "shader-lab.html",
@@ -1089,7 +1182,7 @@
             termPrint(`Navigating to ${map[p]}...`, "am-term-out-gold");
             setTimeout(() => { window.location.href = map[p]; }, 280);
           } else {
-            termPrint("Pages: world | ide | net | shader | os | ai-lab | systems-lab | ebpf | studio | games | home", "am-term-out-muted");
+            termPrint("Pages: works | world | ide | net | shader | os | ai-lab | systems-lab | ebpf | studio | games | home", "am-term-out-muted");
           }
         } else if (lower === "book") {
           downloadDiscoveryCallICS();
@@ -1099,9 +1192,10 @@
           termPrint([
             "[sudo] access granted for recruiter/client.",
             `✓ Email copied to clipboard: ${EMAIL}`,
-            `✓ Fiverr Escrow : ${FIVERR_URL}`,
-            `✓ LinkedIn      : ${LINKEDIN_URL}`,
-            `✓ GitHub        : ${GITHUB_URL}`,
+            `✓ 21-Style Works : ${WORKS_URL}`,
+            `✓ Fiverr Escrow  : ${FIVERR_URL}`,
+            `✓ LinkedIn       : ${LINKEDIN_URL}`,
+            `✓ GitHub         : ${GITHUB_URL}`,
             "Tip: run 'book' for a .ics Discovery Call or 'open studio' for an instant quote."
           ].join("\n"), "am-term-out-accent");
         } else if (lower === "clear") {
@@ -1126,7 +1220,7 @@
         }
       });
 
-      // Global Command Palette
+      // Cross-Site Global Command Palette (OG + All 21 /works/ Styles + 4 UI/UX Systems + 15 Games)
       const cmdInput = document.getElementById("amCmdInput");
       const cmdList = document.getElementById("amCmdList");
       let cmdSelIdx = 0;
@@ -1151,6 +1245,8 @@
       ];
 
       const CMD_ITEMS = [
+        { label: "✦ Open 21-Style Works Showcase (/works/)", tag: "21× WORKS", isWorks: true, keys: "works 21 styles showcase webgl uiux gallery", run: () => openWorksStyle("") },
+        { label: "🎲 Launch Random Style in /works/ (21 Engines)", tag: "21× WORKS", isWorks: true, keys: "random shuffle style works surprise webgl", run: () => { const pick = WORKS_STYLES[Math.floor(Math.random() * WORKS_STYLES.length)]; openWorksStyle(pick[2]); } },
         { label: "🏛️ Enter 3D Cyber-Sanctuary (9 Monoliths, Radar & eBPF Dome)", tag: "3D WORLD", keys: "3d world sanctuary walkable three monoliths kvm radar shards trophy ebpf", run: () => { window.location.href = "world.html"; } },
         { label: "🖥️ Boot MONARCH OS (Web Desktop + eBPF Guard + GitHub Pulse)", tag: "OS", keys: "desktop os hyprland github pulse ebpf seccomp", run: () => { window.location.href = "os.html"; } },
         { label: "⚙️ Open OS & Systems Lab (7 Modules: VT-x/EPT, eBPF, x86, MMU)", tag: "LAB", keys: "systems os cpu memory assembly kernel crackme vtx ept vmcs kvm hypervisor ebpf seccomp syscall", run: () => { window.location.href = "systems-lab.html"; } },
@@ -1166,10 +1262,21 @@
         { label: "📅 Book Discovery Call (.ics Calendar Invite)", tag: "ACTION", keys: "book call meeting ics schedule", run: () => { downloadDiscoveryCallICS(); } },
         { label: "📋 Copy Email (avinaba.maity0@gmail.com)", tag: "ACTION", keys: "copy email contact", run: () => { copyTextSafe(EMAIL); showVoiceToast("Email copied ✓"); } },
         { label: "💻 Open Interactive Linux Terminal (Alt+T)", tag: "CLI", keys: "terminal cli shell neofetch", run: () => { setCmdOpen(false); setTermOpen(true); } },
+        { label: "🎨 UI/UX System 01: Aurelia Swiss Fintech (/works/)", tag: "UI/UX", isWorks: true, keys: "ui ux figma aurelia fintech design system works", run: () => window.open(`${WORKS_URL}#ui-aurelia`, "_blank", "noopener,noreferrer") },
+        { label: "🎨 UI/UX System 02: Kuro Editorial Commerce (/works/)", tag: "UI/UX", isWorks: true, keys: "ui ux figma kuro luxury editorial works", run: () => window.open(`${WORKS_URL}#ui-kuro`, "_blank", "noopener,noreferrer") },
+        { label: "🎨 UI/UX System 03: Solstice Spatial Audio (/works/)", tag: "UI/UX", isWorks: true, keys: "ui ux figma solstice spatial audio glass works", run: () => window.open(`${WORKS_URL}#ui-solstice`, "_blank", "noopener,noreferrer") },
+        { label: "🎨 UI/UX System 04: Linearis Dark SaaS (/works/)", tag: "UI/UX", isWorks: true, keys: "ui ux figma linearis saas monochrome works", run: () => window.open(`${WORKS_URL}#ui-linearis`, "_blank", "noopener,noreferrer") },
         { label: "🛡️ GitHub Repo: tiny-kvm-vmm (16/64-Bit Linux /dev/kvm Hypervisor)", tag: "GITHUB", keys: "github repo kvm hypervisor vmm vt-x virtualization 64bit long mode paging c", run: () => { window.open("https://github.com/devil-monarch/tiny-kvm-vmm", "_blank", "noopener"); } },
         { label: "🔧 GitHub Repo: tiny-x86-bootloader (NASM / QEMU)", tag: "GITHUB", keys: "github repo bootloader asm nasm", run: () => { window.open("https://github.com/devil-monarch/tiny-x86-bootloader", "_blank", "noopener"); } },
         { label: "🔧 GitHub Repo: my-malloc-c (Custom C Heap Allocator)", tag: "GITHUB", keys: "github repo malloc c heap", run: () => { window.open("https://github.com/devil-monarch/my-malloc-c", "_blank", "noopener"); } },
         { label: "🏠 Portfolio Home", tag: "PAGE", keys: "home index portfolio", run: () => { window.location.href = "index.html"; } },
+        ...WORKS_STYLES.map(([num, name, id, desc]) => ({
+          label: `✦ Style ${num}: ${name} — ${desc}`,
+          tag: "WORKS STYLE",
+          isWorks: true,
+          keys: `works style ${num} ${name.toLowerCase()} ${id} ${desc.toLowerCase()} 21 webgl`,
+          run: () => openWorksStyle(id)
+        })),
         ...ALL_GAMES_LIST.map(([name, href, genre]) => ({
           label: `🎮 Play ${name}`,
           tag: genre.toUpperCase(),
@@ -1186,22 +1293,24 @@
         const all = [...extra, ...CMD_ITEMS];
         cmdFiltered = q
           ? all.filter((it) => it.label.toLowerCase().includes(q) || it.keys.includes(q) || it.tag.toLowerCase().includes(q))
-          : all.slice(0, 16);
+          : all.slice(0, 18);
         cmdSelIdx = Math.min(cmdSelIdx, Math.max(0, cmdFiltered.length - 1));
 
         cmdList.innerHTML = "";
         if (!cmdFiltered.length) {
-          cmdList.innerHTML = `<div style="padding:18px;text-align:center;color:#71717a;font-family:'JetBrains Mono',monospace;font-size:0.76rem;">No matching commands or games.</div>`;
+          cmdList.innerHTML = `<div style="padding:18px;text-align:center;color:#71717a;font-family:'JetBrains Mono',monospace;font-size:0.76rem;">No matching commands, styles, or games.</div>`;
           return;
         }
         cmdFiltered.forEach((it, idx) => {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "am-cmd-item" + (idx === cmdSelIdx ? " selected" : "");
-          btn.innerHTML = `<span style="font-size:0.82rem;font-weight:600;">${it.label}</span><span class="am-cmd-tag">${it.tag}</span>`;
+          btn.innerHTML = `<span style="font-size:0.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${it.label}</span><span class="am-cmd-tag ${it.isWorks ? "works-tag" : ""}">${it.tag}</span>`;
           btn.addEventListener("click", () => { setCmdOpen(false); it.run(); });
           cmdList.appendChild(btn);
         });
+        const selEl = cmdList.querySelector(".am-cmd-item.selected");
+        if (selEl) selEl.scrollIntoView({ block: "nearest" });
       }
 
       function setCmdOpen(open) {
